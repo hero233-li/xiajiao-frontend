@@ -35,8 +35,8 @@ import {
 export type TaskView = 'daily' | 'weekly' | 'monthly';
 
 const VIEW_META: Record<TaskView, { label: string; to: string; desc: string }> = {
-  daily: { label: '每日任务', to: '/tasks/daily', desc: '只看今天 5 件事，勾完自动推进周任务' },
-  weekly: { label: '周任务', to: '/tasks/weekly', desc: '按周验收输出，勾完自动推进月任务' },
+  daily: { label: '每日任务', to: '/tasks/daily', desc: '主题日大整块深潜（早 2h + 晚 3h），自动联动周任务' },
+  weekly: { label: '周任务', to: '/tasks/weekly', desc: '四线各抓 1 个整目标（各 ~10h/周），勾完自动推进月任务' },
   monthly: { label: '月任务', to: '/tasks/monthly', desc: '阶段大目标，自动汇总名下周任务进度' },
 };
 
@@ -348,8 +348,8 @@ export function TasksPage({ view }: { view: TaskView }) {
           >
             <option value="zikao">自考</option>
             <option value="english">英语</option>
-            <option value="tech">Agent/工作</option>
-            <option value="admin">考研/行政</option>
+            <option value="tech">Agent</option>
+            <option value="admin">考研</option>
           </select>
           <input
             type="text"
@@ -377,12 +377,15 @@ export function TasksPage({ view }: { view: TaskView }) {
               <h2 className="text-ink text-[15px] font-semibold tabular-nums">
                 {selectedDay}（{dayWeekdayLabel}）
               </h2>
+              <span className="bg-surface-2 text-ink rounded-full px-2.5 py-0.5 text-[11px] font-medium">
+                {dailyData.dayTheme}
+              </span>
               <button
                 type="button"
                 onClick={() => jumpToWeekly(dailyData.week.id)}
                 className="bg-brand-soft text-brand-ink hover:bg-brand hover:text-white rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors cursor-pointer"
               >
-                所属 {dailyData.week.code} · {dailyData.week.stage}
+                {dailyData.week.code} · {dailyData.week.stage}
               </button>
             </div>
 
@@ -538,6 +541,10 @@ export function TasksPage({ view }: { view: TaskView }) {
               ))}
             </div>
           </header>
+
+          <p className="bg-surface-2/70 text-secondary mt-3 rounded-[12px] px-3 py-2 text-[11px] leading-relaxed">
+            主题日轮转：周一 C++ · 周二 数二 · 周三 英语 · 周四 C++ · 周五 数二 · 周六 英语+Agent · 周日 收口+Agent
+          </p>
 
           <ul className="mt-4 flex flex-col gap-2">
             {activeWeek.tasks.map((task) => {

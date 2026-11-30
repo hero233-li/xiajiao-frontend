@@ -45,7 +45,7 @@ export function PlanPage() {
       </section>
 
       <p className="text-muted text-[12px]">
-        计划已于 2026-11-24 按 2 年软件测试背景、单科串行自考与 PETS-3 笔试路线修订（src/data/studyPlan.md）。
+        计划已于 2026-11-30 定稿（主题日四线等权 + 自考凭阑意闭环 + virtual小满考研全流程 + 14 周 Agent 路线，src/data/studyPlan.md）。
       </p>
     </div>
   );
