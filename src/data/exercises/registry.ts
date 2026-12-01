@@ -29,9 +29,12 @@ export const KAOYAN_EXERCISE_COURSES: ExerciseCourseMeta[] = [
     examType: 'kaoyan',
     code: '302',
     name: '数学二',
-    subtitle: '高等数学（约 80%）+ 线性代数（约 20%）',
-    sourceNote: '暂未导入教材习题',
-    importHint: '将资料放入 /Users/huagu/IDEA/复旦大学考研 后即可按同样结构导入',
+    subtitle: '高等数学（第 1–15 讲）+ 线性代数',
+    sourceNote: '张宇《考研数学基础 30 讲》高数分册（数学二范围）：正文例题与每讲基础习题精练，公式按 LaTeX 渲染',
+    loader: async () => {
+      const mod = await import('./kaoyanMath302Calc.json');
+      return mod.default as ExerciseCourseBank;
+    },
   },
   {
     courseId: 'ky-cs408',

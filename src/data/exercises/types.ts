@@ -1,6 +1,14 @@
 export type ExamTrack = 'zikao' | 'kaoyan';
 
-export type QuestionType = 'choice' | 'fill' | 'code-fill' | 'analysis' | 'coding';
+export type QuestionType =
+  | 'choice'
+  | 'fill'
+  | 'code-fill'
+  | 'analysis'
+  | 'coding'
+  | 'calc'
+  | 'proof'
+  | 'solve';
 
 export type AnswerSource = 'appendix' | 'reference';
 
@@ -71,4 +79,7 @@ export const QUESTION_TYPE_LABELS: Record<QuestionType, string> = {
   'code-fill': '程序填空',
   analysis: '程序分析',
   coding: '程序设计',
+  calc: '计算题',
+  proof: '证明题',
+  solve: '解答题',
 };

@@ -21,6 +21,9 @@ import '@radix-ui/colors/blue-dark.css';
 import '@radix-ui/colors/green.css';
 import '@radix-ui/colors/green-dark.css';
 
+// KaTeX 数学公式样式（考研习题的 $...$ / $$...$$ 渲染）
+import 'katex/dist/katex.min.css';
+
 import { App } from './app/App';
 import { applyTheme, initialTheme } from './lib/theme';
 import './styles/index.css';

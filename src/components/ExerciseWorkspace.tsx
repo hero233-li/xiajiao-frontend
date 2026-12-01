@@ -230,9 +230,12 @@ function QuestionCard({
                 <span className="text-muted text-[11px]">{answerSourceLabel}</span>
               </div>
               {question.explanation && (
-                <p className="text-secondary mt-1.5 text-[12.5px] leading-relaxed">
-                  {renderInlineCode(question.explanation)}
-                </p>
+                <div className="mt-1.5">
+                  <ExerciseRichText
+                    text={question.explanation}
+                    className="text-secondary text-[12.5px] leading-relaxed"
+                  />
+                </div>
               )}
             </div>
           )}
@@ -325,9 +328,12 @@ function QuestionCard({
               )}
               {question.answerCode && <CodeBlock code={question.answerCode} compact />}
               {question.explanation && (
-                <p className="text-secondary hairline-t pt-2 text-[12.5px] leading-relaxed">
-                  {renderInlineCode(question.explanation)}
-                </p>
+                <div className="hairline-t pt-2">
+                  <ExerciseRichText
+                    text={question.explanation}
+                    className="text-secondary text-[12.5px] leading-relaxed"
+                  />
+                </div>
               )}
             </div>
           )}
