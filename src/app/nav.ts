@@ -5,6 +5,7 @@ import {
   Code2,
   GraduationCap,
   Languages,
+  Library,
   ListChecks,
   type LucideIcon,
 } from 'lucide-react';
@@ -37,6 +38,7 @@ export const navGroups: { title: string; items: NavItem[] }[] = [
           { to: '/tasks/monthly', label: '月任务' },
         ],
       },
+      { to: '/books', label: '书单与资料', icon: Library },
       {
         to: '/zikao/courses',
         label: '自考',

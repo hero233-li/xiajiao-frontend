@@ -4,6 +4,7 @@ import { useSession } from '../lib/useSession';
 import { CODE_TRACKS } from '../data/codeTracks';
 import { HomePage } from '../pages/HomePage';
 import { TasksPage } from '../pages/TasksPage';
+import { BooksPage } from '../pages/BooksPage';
 import { LoginPage } from '../pages/LoginPage';
 import { Placeholder } from '../pages/Placeholder';
 import { CoursesPage } from '../pages/zikao/CoursesPage';
@@ -41,6 +42,7 @@ export function App() {
         <Route path="/tasks/daily" element={<TasksPage view="daily" />} />
         <Route path="/tasks/weekly" element={<TasksPage view="weekly" />} />
         <Route path="/tasks/monthly" element={<TasksPage view="monthly" />} />
+        <Route path="/books" element={<BooksPage />} />
         <Route path="/zikao/courses" element={<CoursesPage />} />
         <Route path="/zikao/exercises" element={<ZikaoExercisesPage />} />
         <Route path="/zikao/schedule" element={<SchedulePage />} />
