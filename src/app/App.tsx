@@ -7,9 +7,11 @@ import { TasksPage } from '../pages/TasksPage';
 import { LoginPage } from '../pages/LoginPage';
 import { Placeholder } from '../pages/Placeholder';
 import { CoursesPage } from '../pages/zikao/CoursesPage';
+import { ZikaoExercisesPage } from '../pages/zikao/ExercisesPage';
 import { PlanPage } from '../pages/zikao/PlanPage';
 import { SchedulePage } from '../pages/zikao/SchedulePage';
 import { PostgradSubjectsPage } from '../pages/kaoyan/SubjectsPage';
+import { KaoyanExercisesPage } from '../pages/kaoyan/ExercisesPage';
 import { EnglishSchedulePage } from '../pages/english/EnglishSchedulePage';
 import { RoadmapPage } from '../pages/code/RoadmapPage';
 import { TrackPage } from '../pages/code/TrackPage';
@@ -40,11 +42,13 @@ export function App() {
         <Route path="/tasks/weekly" element={<TasksPage view="weekly" />} />
         <Route path="/tasks/monthly" element={<TasksPage view="monthly" />} />
         <Route path="/zikao/courses" element={<CoursesPage />} />
+        <Route path="/zikao/exercises" element={<ZikaoExercisesPage />} />
         <Route path="/zikao/schedule" element={<SchedulePage />} />
         <Route path="/zikao/exams" element={<Placeholder title="历年试卷" note="历年真题与答案解析，稍后补充。" />} />
         <Route path="/zikao/plan" element={<PlanPage />} />
         <Route path="/courses" element={<Navigate to="/zikao/courses" replace />} />
         <Route path="/kaoyan/subjects" element={<PostgradSubjectsPage />} />
+        <Route path="/kaoyan/exercises" element={<KaoyanExercisesPage />} />
         <Route path="/english/schedule" element={<EnglishSchedulePage />} />
         <Route path="/code/roadmap" element={<RoadmapPage />} />
         <Route

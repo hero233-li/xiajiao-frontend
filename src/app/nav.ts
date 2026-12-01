@@ -43,6 +43,7 @@ export const navGroups: { title: string; items: NavItem[] }[] = [
         icon: BookOpen,
         children: [
           { to: '/zikao/courses', label: '自考我的科目' },
+          { to: '/zikao/exercises', label: '教材习题' },
           { to: '/zikao/schedule', label: '考试日程' },
           { to: '/zikao/exams', label: '历年试卷' },
           { to: '/zikao/plan', label: '本期计划' },
@@ -52,7 +53,10 @@ export const navGroups: { title: string; items: NavItem[] }[] = [
         to: '/kaoyan/subjects',
         label: '考研',
         icon: GraduationCap,
-        children: [{ to: '/kaoyan/subjects', label: '我的科目' }],
+        children: [
+          { to: '/kaoyan/subjects', label: '我的科目' },
+          { to: '/kaoyan/exercises', label: '考研习题' },
+        ],
       },
       {
         to: '/english/schedule',
