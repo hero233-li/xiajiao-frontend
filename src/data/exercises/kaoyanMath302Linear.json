@@ -998,6 +998,262 @@
           "explanation": "（1）设 $[\\alpha_1,\\alpha_2,\\alpha_3]=[\\beta_1,\\beta_2,\\beta_3]C$，其中 $C$ 是过渡矩阵，则 $$C=[\\beta_1,\\beta_2,\\beta_3]^{-1}[\\alpha_1,\\alpha_2,\\alpha_3]=\\begin{bmatrix}1&1&1\\\\0&1&1\\\\0&0&1\\end{bmatrix}^{-1}\\begin{bmatrix}1&0&1\\\\a&1&0\\\\0&b&1\\end{bmatrix}$$ $$=\\begin{bmatrix}1&-1&0\\\\0&1&-1\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}1&0&1\\\\a&1&0\\\\0&b&1\\end{bmatrix}=\\begin{bmatrix}1-a&-1&1\\\\a&1-b&-1\\\\0&b&1\\end{bmatrix}=\\begin{bmatrix}0&-1&1\\\\1&0&-1\\\\0&1&1\\end{bmatrix},$$ 故 $a=b=1$．（2）设 $\\xi=[\\alpha_1,\\alpha_2,\\alpha_3]\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}=[\\beta_1,\\beta_2,\\beta_3]\\begin{bmatrix}1\\\\0\\\\2\\end{bmatrix}$，则 $$\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}=[\\alpha_1,\\alpha_2,\\alpha_3]^{-1}[\\beta_1,\\beta_2,\\beta_3]\\begin{bmatrix}1\\\\0\\\\2\\end{bmatrix}=\\begin{bmatrix}1&0&1\\\\1&1&0\\\\0&1&1\\end{bmatrix}^{-1}\\begin{bmatrix}1&1&1\\\\0&1&1\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}1\\\\0\\\\2\\end{bmatrix}$$ $$=\\frac{1}{2}\\begin{bmatrix}1&1&-1\\\\-1&1&1\\\\1&-1&1\\end{bmatrix}\\begin{bmatrix}1&1&1\\\\0&1&1\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}1\\\\0\\\\2\\end{bmatrix}=\\frac{1}{2}\\begin{bmatrix}3\\\\1\\\\3\\end{bmatrix},$$ 得 $\\xi$ 在基（Ⅱ）$\\alpha_1,\\alpha_2,\\alpha_3$ 下的坐标为 $\\left[\\dfrac{3}{2},\\dfrac{1}{2},\\dfrac{3}{2}\\right]^{\\mathrm{T}}$．"
         }
       ]
+    },
+    {
+      "id": "ky302-linear-ch7",
+      "no": 7,
+      "title": "第7讲 特征值与特征向量",
+      "shortTitle": "第7讲 特征值",
+      "pdfPages": "81-86",
+      "questions": [
+        {
+          "id": "ky302-linear-ch7-ex01",
+          "type": "fill",
+          "sectionTitle": "例题·一、利用特征值命题",
+          "no": 1,
+          "stem": "设 $A$ 是 3 阶矩阵，$|A|=3$，且满足 $|A^{2}+2A|=0$，$|2A^{2}+A|=0$，则 $A_{11}+A_{22}+A_{33}=$ ______．",
+          "answer": "$-\\dfrac{13}{2}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $-\\dfrac{13}{2}$．\n\n由题设知，\n$$|A^{2}+2A|=|A(A+2E)|=|A||A+2E|=0,$$\n因 $|A|=3\\neq 0$，则 $|A+2E|=0$，故 $A$ 有特征值 $\\lambda_1=-2$．\n\n又\n$$|2A^{2}+A|=|A(2A+E)|=8|A|\\left|A+\\frac{1}{2}E\\right|=0,$$\n即 $\\left|A+\\dfrac{1}{2}E\\right|=0$，得 $A$ 有特征值 $\\lambda_2=-\\dfrac{1}{2}$．\n\n因 $|A|=3=\\lambda_1\\lambda_2\\lambda_3$，故 $\\lambda_3=3$．\n\n由本讲的“一、(3)①”知，$A^{*}$ 的特征值为 $\\dfrac{|A|}{\\lambda}$，故 $A^{*}$ 有特征值 $\\mu_1=-\\dfrac{3}{2}$，$\\mu_2=-6$，$\\mu_3=1$，由本讲的“一、(2)”知，\n$$A_{11}+A_{22}+A_{33}=\\mathrm{tr}(A^{*})=\\mu_1+\\mu_2+\\mu_3=-\\frac{3}{2}-6+1=-\\frac{13}{2}.$$"
+        },
+        {
+          "id": "ky302-linear-ch7-ex02",
+          "type": "choice",
+          "sectionTitle": "例题·一、利用特征值命题",
+          "no": 2,
+          "stem": "设 $A=\\begin{bmatrix}1&2\\\\5&4\\end{bmatrix}$，$P=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$，$B=P^{-1}A^{100}P$，则 $B+E$ 的线性无关的特征向量可以为（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(B)．\n\n设 $A$ 的特征向量为 $\\alpha$，因 $B=P^{-1}f(A)P$，故由本讲的“一、(3)①”知，$P^{-1}\\alpha$ 是 $B$ 的特征向量，从而也是 $B+E$ 的特征向量．\n\n由于\n$$|\\lambda E-A|=\\begin{vmatrix}\\lambda-1&-2\\\\-5&\\lambda-4\\end{vmatrix}=(\\lambda+1)(\\lambda-6)=0,$$\n故 $A$ 的特征值为 $\\lambda_1=-1$，$\\lambda_2=6$，容易求得 $A$ 的对应于特征值 $\\lambda_1=-1$ 与 $\\lambda_2=6$ 的线性无关的特征向量分别为\n$$\\begin{bmatrix}-1\\\\1\\end{bmatrix},\\quad \\begin{bmatrix}2\\\\5\\end{bmatrix}.$$\n由于 $P^{-1}=\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}$，故\n$$P^{-1}\\begin{bmatrix}-1\\\\1\\end{bmatrix}=\\begin{bmatrix}-2\\\\1\\end{bmatrix},\\quad P^{-1}\\begin{bmatrix}2\\\\5\\end{bmatrix}=\\begin{bmatrix}-3\\\\5\\end{bmatrix},$$\n于是，$B+E$ 的线性无关的特征向量可以为 $\\begin{bmatrix}-2\\\\1\\end{bmatrix}$，$\\begin{bmatrix}-3\\\\5\\end{bmatrix}$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\begin{bmatrix}0\\\\1\\end{bmatrix}$，$\\begin{bmatrix}7\\\\5\\end{bmatrix}$"
+            },
+            {
+              "key": "B",
+              "text": "$\\begin{bmatrix}-2\\\\1\\end{bmatrix}$，$\\begin{bmatrix}-3\\\\5\\end{bmatrix}$"
+            },
+            {
+              "key": "C",
+              "text": "$\\begin{bmatrix}1\\\\-1\\end{bmatrix}$，$\\begin{bmatrix}2\\\\5\\end{bmatrix}$"
+            },
+            {
+              "key": "D",
+              "text": "$\\begin{bmatrix}0\\\\1\\end{bmatrix}$，$\\begin{bmatrix}3\\\\2\\end{bmatrix}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch7-ex03",
+          "type": "choice",
+          "sectionTitle": "例题·二、利用特征向量命题",
+          "no": 3,
+          "stem": "已知 $P^{-1}AP=\\begin{bmatrix}1&0&0\\\\0&3&0\\\\0&0&3\\end{bmatrix}$，$\\alpha_1$ 是矩阵 $A$ 属于特征值 $\\lambda=1$ 的特征向量，$\\alpha_2$，$\\alpha_3$ 是矩阵 $A$ 属于特征值 $\\lambda=3$ 的线性无关的特征向量，则矩阵 $P$ 不可以是（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(D)．\n\n设 $P=[\\gamma_1,\\gamma_2,\\gamma_3]$，由 $P^{-1}AP=\\begin{bmatrix}a_1&0&0\\\\0&a_2&0\\\\0&0&a_3\\end{bmatrix}$ 得\n$$A[\\gamma_1,\\gamma_2,\\gamma_3]=[\\gamma_1,\\gamma_2,\\gamma_3]\\begin{bmatrix}a_1&0&0\\\\0&a_2&0\\\\0&0&a_3\\end{bmatrix},$$\n即 $[A\\gamma_1,A\\gamma_2,A\\gamma_3]=[a_1\\gamma_1,a_2\\gamma_2,a_3\\gamma_3]$．由此，$\\gamma_i$ 是矩阵 $A$ 属于特征值 $a_i$（$i=1,2,3$）的特征向量，又因矩阵 $P$ 可逆，因此，$\\gamma_1$，$\\gamma_2$，$\\gamma_3$ 线性无关．\n\n若 $\\alpha$ 是属于特征值 $\\lambda$ 的特征向量，则 $-2\\alpha$ 仍是属于特征值 $\\lambda$ 的特征向量，故(A)正确．\n\n若 $\\alpha$，$\\beta$ 是属于特征值 $\\lambda$ 的线性无关的特征向量，则非零向量 $k_1\\alpha+k_2\\beta$ 仍是属于特征值 $\\lambda$ 的特征向量．本题中，$\\alpha_2$，$\\alpha_3$ 是属于 $\\lambda=3$ 的线性无关的特征向量，故 $\\alpha_2+\\alpha_3$，$\\alpha_2-2\\alpha_3$ 仍是属于 $\\lambda=3$ 的特征向量，并且 $\\alpha_2+\\alpha_3$，$\\alpha_2-2\\alpha_3$ 线性无关，故(B)正确．\n\n关于(C)，因为 $\\alpha_2$，$\\alpha_3$ 均是 $\\lambda=3$ 的特征向量，所以 $\\alpha_2$，$\\alpha_3$ 谁在前谁在后均正确，即(C)正确．\n\n由于 $\\alpha_1$，$\\alpha_2$ 是不同特征值的特征向量，因此 $\\alpha_1+\\alpha_2$，$\\alpha_1-\\alpha_2$ 不再是矩阵 $A$ 的特征向量，故(D)不正确．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$[\\alpha_1,-2\\alpha_2,\\alpha_3]$"
+            },
+            {
+              "key": "B",
+              "text": "$[\\alpha_1,\\alpha_2+\\alpha_3,\\alpha_2-2\\alpha_3]$"
+            },
+            {
+              "key": "C",
+              "text": "$[\\alpha_1,\\alpha_3,\\alpha_2]$"
+            },
+            {
+              "key": "D",
+              "text": "$[\\alpha_1+\\alpha_2,\\alpha_1-\\alpha_2,\\alpha_3]$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch7-ex04",
+          "type": "calc",
+          "sectionTitle": "例题·三、利用矩阵方程命题",
+          "no": 4,
+          "stem": "设 $A$，$B$，$C$ 均是 3 阶矩阵，且满足 $(A+2E)B=O$，$CA^{\\mathrm{T}}=2C$，其中\n$$B=\\begin{bmatrix}1&2&3\\\\-1&1&0\\\\2&-1&1\\end{bmatrix},\\quad C=\\begin{bmatrix}1&-2&1\\\\-2&4&-2\\\\-1&2&-1\\end{bmatrix},$$\n求矩阵 $A$ 的特征值与特征向量．",
+          "answer": "$A$ 的特征值为 $\\lambda_1=\\lambda_2=-2$，$\\lambda_3=2$；属于 $\\lambda=-2$ 的全部特征向量为 $k_1\\begin{bmatrix}1\\\\-1\\\\2\\end{bmatrix}+k_2\\begin{bmatrix}2\\\\1\\\\-1\\end{bmatrix}$（$k_1$，$k_2$ 不全为零），属于 $\\lambda=2$ 的全部特征向量为 $k_3\\begin{bmatrix}1\\\\-2\\\\1\\end{bmatrix}$（$k_3\\neq0$）．",
+          "answerSource": "appendix",
+          "explanation": "【解】由 $(A+2E)B=O$ 知，$B$ 的列向量均是齐次线性方程组 $(A+2E)x=0$ 的解，其中第 1 列、第 2 列线性无关，故 $(A+2E)x=0$ 有非零解，则 $|A+2E|=0$，即 $A$ 有特征值 $\\lambda_1=\\lambda_2=-2$．\n\n由 $CA^{\\mathrm{T}}=2C$ 得 $A^{\\mathrm{T}}C^{\\mathrm{T}}=2C^{\\mathrm{T}}$，即 $C^{\\mathrm{T}}$ 的列向量均是齐次线性方程组 $(A^{\\mathrm{T}}-2E)x=0$ 的解，其第 1 列为 $[1,-2,-1]^{\\mathrm{T}}\\neq 0$，故 $|A^{\\mathrm{T}}-2E|=0$，即 $|A-2E|=0$，得 $A$ 有特征值 $\\lambda_3=2$．\n\n于是 $A$ 的特征值为 $\\lambda_1=\\lambda_2=-2$，$\\lambda_3=2$．\n\n记 $B=[\\beta_1,\\beta_2,\\beta_3]$，其中 $\\beta_1=[1,-1,2]^{\\mathrm{T}}$，$\\beta_2=[2,1,-1]^{\\mathrm{T}}$，$\\beta_3=\\beta_1+\\beta_2$，则 $\\beta_1$，$\\beta_2$ 是 $A$ 的属于特征值 $-2$ 的两个线性无关的特征向量，故属于 $\\lambda=-2$ 的全部特征向量为 $k_1\\beta_1+k_2\\beta_2$（$k_1$，$k_2$ 不全为零）．\n\n记 $C^{\\mathrm{T}}=[\\alpha_1,\\alpha_2,\\alpha_3]$，其中 $\\alpha_1=[1,-2,-1]^{\\mathrm{T}}$，$\\alpha_2=-2\\alpha_1$，$\\alpha_3=-\\alpha_1$，则 $\\alpha_1$ 是 $A$ 的属于特征值 $2$ 的特征向量，故属于 $\\lambda=2$ 的全部特征向量为 $k_3\\alpha_1$（$k_3\\neq0$）．"
+        }
+      ]
+    },
+    {
+      "id": "ky302-linear-ch8",
+      "no": 8,
+      "title": "第8讲 相似理论",
+      "shortTitle": "第8讲 相似理论",
+      "pdfPages": "87-98",
+      "questions": [
+        {
+          "id": "ky302-linear-ch8-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·一、化归相似对角化的基本局面",
+          "no": 1,
+          "stem": "设 $A$ 为 3 阶矩阵，$P$ 为 3 阶可逆矩阵，且 $P^{-1}AP=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&2\\end{bmatrix}$．若 $P=[\\alpha_1,\\alpha_2,\\alpha_3]$，$Q=[\\alpha_1+\\alpha_2,\\alpha_2,\\alpha_3]$，则 $Q^{-1}AQ=$（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(B)．\n\n由 $P^{-1}AP=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&2\\end{bmatrix}$ 知，矩阵 $A$ 可相似对角化，因而其相似变换矩阵 $P$ 的列向量 $\\alpha_1$，$\\alpha_2$，$\\alpha_3$ 分别是 $A$ 的属于特征值 $\\lambda_1=\\lambda_2=1$，$\\lambda_3=2$ 的特征向量．\n\n由于 $\\lambda_1=\\lambda_2=1$ 是 $A$ 的二重特征值，因而 $\\alpha_1+\\alpha_2$ 仍是 $A$ 的属于特征值 $1$ 的特征向量，即 $A(\\alpha_1+\\alpha_2)=1\\cdot(\\alpha_1+\\alpha_2)$，且 $\\alpha_1+\\alpha_2$ 与 $\\alpha_3$ 线性无关，从而有\n$$Q^{-1}AQ=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&2\\end{bmatrix},$$\n故选(B)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\begin{bmatrix}1&0&0\\\\0&2&0\\\\0&0&1\\end{bmatrix}$"
+            },
+            {
+              "key": "B",
+              "text": "$\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&2\\end{bmatrix}$"
+            },
+            {
+              "key": "C",
+              "text": "$\\begin{bmatrix}2&0&0\\\\0&1&0\\\\0&0&2\\end{bmatrix}$"
+            },
+            {
+              "key": "D",
+              "text": "$\\begin{bmatrix}2&0&0\\\\0&2&0\\\\0&1&1\\end{bmatrix}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch8-ex02",
+          "type": "choice",
+          "sectionTitle": "例题·二、用各种条件判 $A$ 能否相似对角化",
+          "no": 2,
+          "stem": "下列矩阵中不能相似于对角矩阵的是（　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(A)．\n\n因矩阵 $D$ 是对称矩阵，故必相似于对角矩阵；矩阵 $C$ 有三个不同的特征值，故能相似于对角矩阵．\n\n矩阵 $A$，矩阵 $B$ 的特征值均为 $\\lambda_1=1$（二重），$\\lambda_2=2$（单根）．当 $\\lambda=1$ 时，$r(E-A)=2$，只对应一个线性无关的特征向量，故矩阵 $A$ 不能相似于对角矩阵；而当 $\\lambda=1$ 时，$r(E-B)=1$，有两个线性无关的特征向量，故矩阵 $B$ 能相似于对角矩阵，故选(A)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$A=\\begin{bmatrix}1&1&0\\\\0&1&0\\\\0&0&2\\end{bmatrix}$"
+            },
+            {
+              "key": "B",
+              "text": "$B=\\begin{bmatrix}1&0&0\\\\0&1&1\\\\0&0&2\\end{bmatrix}$"
+            },
+            {
+              "key": "C",
+              "text": "$C=\\begin{bmatrix}1&1&0\\\\0&2&1\\\\0&0&3\\end{bmatrix}$"
+            },
+            {
+              "key": "D",
+              "text": "$D=\\begin{bmatrix}1&0&0\\\\0&1&1\\\\0&1&2\\end{bmatrix}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch8-ex03",
+          "type": "calc",
+          "sectionTitle": "例题·二、用各种条件判 $A$ 能否相似对角化",
+          "no": 3,
+          "stem": "设矩阵 $A=\\begin{bmatrix}2&1&0\\\\1&2&0\\\\1&a&b\\end{bmatrix}$ 仅有两个不同的特征值．若 $A$ 相似于对角矩阵，求 $a$，$b$ 的值，并求可逆矩阵 $P$，使得 $P^{-1}AP$ 为对角矩阵．",
+          "answer": "$a=b=1$ 时 $P=\\begin{bmatrix}-1&0&1\\\\1&0&1\\\\0&1&1\\end{bmatrix}$，$P^{-1}AP=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&3\\end{bmatrix}$；或 $a=-1$，$b=3$ 时 $P=\\begin{bmatrix}1&0&-1\\\\1&0&1\\\\0&1&1\\end{bmatrix}$，$P^{-1}AP=\\begin{bmatrix}3&0&0\\\\0&3&0\\\\0&0&1\\end{bmatrix}$．",
+          "answerSource": "appendix",
+          "explanation": "【解】因为\n$$|\\lambda E-A|=\\begin{vmatrix}\\lambda-2&-1&0\\\\-1&\\lambda-2&0\\\\-1&-a&\\lambda-b\\end{vmatrix}=(\\lambda-b)\\left[(\\lambda-2)^{2}-1\\right]=(\\lambda-b)(\\lambda-1)(\\lambda-3),$$\n所以 $A$ 的特征值为 $\\lambda_1=b$，$\\lambda_2=1$，$\\lambda_3=3$．\n\n因为矩阵 $A$ 仅有两个不同的特征值，所以 $\\lambda_1=\\lambda_2$ 或 $\\lambda_1=\\lambda_3$．\n\n①当 $\\lambda_1=\\lambda_2=1$ 时，有 $b=1$．因为 $A$ 相似于对角矩阵，所以 $r(E-A)=1$，故 $a=1$．\n\n解方程组 $(E-A)x=0$，得 $A$ 的对应于特征值 $1$ 的线性无关的特征向量 $\\xi_1=\\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix}$，$\\xi_2=\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}$；对于 $\\lambda_3=3$，解方程组 $(3E-A)x=0$，得 $A$ 的对应于特征值 $3$ 的特征向量 $\\xi_3=\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$．\n\n令 $P=[\\xi_1,\\xi_2,\\xi_3]=\\begin{bmatrix}-1&0&1\\\\1&0&1\\\\0&1&1\\end{bmatrix}$，则 $P^{-1}AP=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&3\\end{bmatrix}$．\n\n②当 $\\lambda_1=\\lambda_3=3$ 时，有 $b=3$．因为 $A$ 相似于对角矩阵，所以 $r(3E-A)=1$，故 $a=-1$．\n\n解方程组 $(3E-A)x=0$，得 $A$ 的对应于特征值 $3$ 的线性无关的特征向量 $\\eta_1=\\begin{bmatrix}1\\\\1\\\\0\\end{bmatrix}$，$\\eta_2=\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}$；对于 $\\lambda_2=1$，解方程组 $(E-A)x=0$，得 $A$ 的对应于特征值 $1$ 的特征向量 $\\eta_3=\\begin{bmatrix}-1\\\\1\\\\1\\end{bmatrix}$．\n\n令 $P=[\\eta_1,\\eta_2,\\eta_3]=\\begin{bmatrix}1&0&-1\\\\1&0&1\\\\0&1&1\\end{bmatrix}$，则 $P^{-1}AP=\\begin{bmatrix}3&0&0\\\\0&3&0\\\\0&0&1\\end{bmatrix}$．"
+        },
+        {
+          "id": "ky302-linear-ch8-ex04",
+          "type": "choice",
+          "sectionTitle": "例题·三、非对称矩阵 $A$ 与实对称矩阵 $A$ 相似对角化的异同",
+          "no": 4,
+          "stem": "设 $A$ 是 3 阶实矩阵，则“$A$ 是实对称矩阵”是“$A$ 有 3 个相互正交的特征向量”的（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(C)．\n\n充分性是显然的．实对称矩阵对应不同特征值的特征向量一定是正交的，同一特征值的线性无关的特征向量可进行施密特正交化处理，从而得到 3 个相互正交的特征向量．\n\n必要性：若 $A$ 有 3 个相互正交的特征向量 $\\eta_1$，$\\eta_2$，$\\eta_3$，令 $Q=[\\eta_1,\\eta_2,\\eta_3]$，则 $Q$ 为正交矩阵，且 $Q^{-1}AQ=\\Lambda$ 为对角矩阵，即 $A=Q\\Lambda Q^{\\mathrm{T}}$，故 $A^{\\mathrm{T}}=Q\\Lambda^{\\mathrm{T}}Q^{\\mathrm{T}}=Q\\Lambda Q^{\\mathrm{T}}=A$，即 $A$ 是实对称矩阵．",
+          "options": [
+            {
+              "key": "A",
+              "text": "充分非必要条件"
+            },
+            {
+              "key": "B",
+              "text": "必要非充分条件"
+            },
+            {
+              "key": "C",
+              "text": "充要条件"
+            },
+            {
+              "key": "D",
+              "text": "既非充分又非必要条件"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch8-ex05",
+          "type": "calc",
+          "sectionTitle": "例题·三、非对称矩阵 $A$ 与实对称矩阵 $A$ 相似对角化的异同",
+          "no": 5,
+          "stem": "设 $A$ 是 3 阶实对称矩阵，已知 $A$ 的每行元素之和为 3，且有二重特征值 $\\lambda_1=\\lambda_2=1$．求 $A$ 的全部特征值、特征向量，并求 $A^{n}$．",
+          "answer": "$\\lambda_1=\\lambda_2=1$，$\\lambda_3=3$；属于 $\\lambda=1$ 的全部特征向量为 $k_1\\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix}+k_2\\begin{bmatrix}-1\\\\0\\\\1\\end{bmatrix}$（$k_1$，$k_2$ 不全为零），属于 $\\lambda=3$ 的全部特征向量为 $k_3\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$（$k_3\\neq0$）；$$A^{n}=\\frac{1}{3}\\begin{bmatrix}2+3^{n}&-1+3^{n}&-1+3^{n}\\\\-1+3^{n}&2+3^{n}&-1+3^{n}\\\\-1+3^{n}&-1+3^{n}&2+3^{n}\\end{bmatrix}.$$",
+          "answerSource": "appendix",
+          "explanation": "【解】因 $A$ 的每行元素之和为 3，故 $A\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}=3\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$，即 $\\lambda_3=3$，对应的特征向量为 $\\xi_3=\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$．\n\n又 $A$ 为实对称矩阵，属于不同特征值的特征向量相互正交，设 $\\lambda_1=\\lambda_2=1$ 的特征向量为 $x=[x_1,x_2,x_3]^{\\mathrm{T}}$，则 $x_1+x_2+x_3=0$，解得 $\\xi_1=\\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix}$，$\\xi_2=\\begin{bmatrix}-1\\\\0\\\\1\\end{bmatrix}$．\n\n故 $A$ 的特征值为 $\\lambda_1=\\lambda_2=1$，$\\lambda_3=3$；属于 $\\lambda=1$ 的全部特征向量为 $k_1\\xi_1+k_2\\xi_2$（$k_1$，$k_2$ 不全为零），属于 $\\lambda=3$ 的全部特征向量为 $k_3\\xi_3$（$k_3\\neq0$）．\n\n法一　令 $P=[\\xi_1,\\xi_2,\\xi_3]=\\begin{bmatrix}-1&-1&1\\\\1&0&1\\\\0&1&1\\end{bmatrix}$，则 $P^{-1}=\\frac{1}{3}\\begin{bmatrix}-1&2&-1\\\\-1&-1&2\\\\1&1&1\\end{bmatrix}$，且 $P^{-1}AP=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&3\\end{bmatrix}$，于是\n$$A^{n}=P\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&3^{n}\\end{bmatrix}P^{-1}=\\frac{1}{3}\\begin{bmatrix}2+3^{n}&-1+3^{n}&-1+3^{n}\\\\-1+3^{n}&2+3^{n}&-1+3^{n}\\\\-1+3^{n}&-1+3^{n}&2+3^{n}\\end{bmatrix}.$$\n\n法二　将 $\\xi_1$，$\\xi_2$ 正交化、单位化，得 $\\eta_1=\\frac{1}{\\sqrt{2}}\\begin{bmatrix}1\\\\-1\\\\0\\end{bmatrix}$，$\\eta_2=\\frac{1}{\\sqrt{6}}\\begin{bmatrix}1\\\\1\\\\-2\\end{bmatrix}$，$\\eta_3=\\frac{1}{\\sqrt{3}}\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$，令 $Q=[\\eta_1,\\eta_2,\\eta_3]$，则 $Q^{\\mathrm{T}}AQ=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&3\\end{bmatrix}$，同样可得 $A^{n}$．\n\n法三　由 $A$ 为实对称矩阵且 $\\lambda_1=\\lambda_2=1$，$\\lambda_3=3$，可设 $A=Q\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&3\\end{bmatrix}Q^{\\mathrm{T}}$，再由 $A$ 的每行元素之和为 $3$ 定出 $A=\\begin{bmatrix}2&1&0\\\\1&2&0\\\\0&0&3\\end{bmatrix}$ 型的矩阵，进而求 $A^{n}$．"
+        },
+        {
+          "id": "ky302-linear-ch8-ex06",
+          "type": "solve",
+          "sectionTitle": "例题·四、$A$ 与 $B$ 相似",
+          "no": 6,
+          "stem": "若矩阵 $A$ 的伴随矩阵 $A^{*}=\\begin{bmatrix}3&2&-2\\\\0&-1&0\\\\a&2&-3\\end{bmatrix}$ 相似于矩阵 $B=\\begin{bmatrix}-1&0&0\\\\-2&1&0\\\\0&0&-1\\end{bmatrix}$，其中 $|A|>0$．\n\n(1) 求 $a$ 的值，并求可逆矩阵 $Q$，使得 $Q^{-1}A^{*}Q=B$；\n\n(2) 求 $A^{99}$．",
+          "answer": "(1) $a=4$，$Q=\\begin{bmatrix}0&1&1\\\\-2&0&0\\\\-1&1&2\\end{bmatrix}$；(2) $A^{99}=\\begin{bmatrix}3&2&-2\\\\0&-1&0\\\\4&2&-3\\end{bmatrix}$．",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) 由 $|\\lambda E-B|=\\begin{vmatrix}\\lambda+1&0&0\\\\2&\\lambda-1&0\\\\0&0&\\lambda+1\\end{vmatrix}=(\\lambda+1)^{2}(\\lambda-1)$ 知，$B$ 的特征值为 $-1$，$-1$，$1$．\n\n因 $A^{*}$ 与 $B$ 相似，故 $A^{*}$ 的特征值也为 $-1$，$-1$，$1$，于是\n$$|\\lambda E-A^{*}|=\\begin{vmatrix}\\lambda-3&-2&2\\\\0&\\lambda+1&0\\\\-a&-2&\\lambda+3\\end{vmatrix}=(\\lambda+1)\\left(\\lambda^{2}-9+2a\\right).$$\n令 $\\lambda^{2}-9+2a=(\\lambda+1)(\\lambda-1)=\\lambda^{2}-1$，得 $a=4$．\n\n当 $a=4$ 时，$A^{*}=\\begin{bmatrix}3&2&-2\\\\0&-1&0\\\\4&2&-3\\end{bmatrix}$．由 $(\\lambda E-A^{*})x=0$ 求得对应于 $\\lambda=-1$ 的线性无关的特征向量 $\\xi_1=\\begin{bmatrix}0\\\\-2\\\\-1\\end{bmatrix}$，$\\xi_2=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$；对应于 $\\lambda=1$ 的特征向量 $\\xi_3=\\begin{bmatrix}1\\\\0\\\\2\\end{bmatrix}$．令 $P_1=[\\xi_1,\\xi_2,\\xi_3]=\\begin{bmatrix}0&1&1\\\\-2&0&0\\\\-1&1&2\\end{bmatrix}$，则 $P_1^{-1}A^{*}P_1=\\begin{bmatrix}-1&0&0\\\\0&-1&0\\\\0&0&1\\end{bmatrix}$，取 $Q=P_1$，即得 $Q^{-1}A^{*}Q=B$．\n\n(2) 由 $A^{*}$ 的特征值为 $-1$，$-1$，$1$ 知 $|A^{*}|=1$，而 $|A^{*}|=|A|^{2}$，且 $|A|>0$，故 $|A|=1$．于是 $A^{*}=|A|A^{-1}=A^{-1}$，即 $A=(A^{*})^{-1}$，又 $|A^{*}|=1$，故 $A=A^{*}=\\begin{bmatrix}3&2&-2\\\\0&-1&0\\\\4&2&-3\\end{bmatrix}$，从而 $A^{99}=A=\\begin{bmatrix}3&2&-2\\\\0&-1&0\\\\4&2&-3\\end{bmatrix}$．"
+        },
+        {
+          "id": "ky302-linear-ch8-ex07",
+          "type": "choice",
+          "sectionTitle": "例题·五、相似对角化的应用",
+          "no": 7,
+          "stem": "设 $A$，$B$ 是可逆矩阵，且 $A$ 与 $B$ 相似，则下列结论错误的是（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(C)．\n\n因为 $A\\sim B$，所以 $A^{\\mathrm{T}}\\sim B^{\\mathrm{T}}$，$A^{*}\\sim B^{*}$，$A^{-1}\\sim B^{-1}$．当 $P^{-1}AP=B$ 且 $A$ 可逆时，若 $L(A)=af(A)+bA^{-1}+cA^{*}$，则 $P^{-1}L(A)P=L(B)$，即 $L(A)\\sim L(B)$，故(A)，(B)，(D)均正确．\n\n对于选项(C)，可举反例，设 $A=\\begin{bmatrix}1&0\\\\0&2\\end{bmatrix}$，$B=\\begin{bmatrix}1&1\\\\0&2\\end{bmatrix}$，则 $A+A^{\\mathrm{T}}=\\begin{bmatrix}2&0\\\\0&4\\end{bmatrix}$，$B+B^{\\mathrm{T}}=\\begin{bmatrix}2&1\\\\1&4\\end{bmatrix}$，显然 $A+A^{\\mathrm{T}}$ 和 $B+B^{\\mathrm{T}}$ 特征值不同，不相似，故(C)错误．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$A^{\\mathrm{T}}$ 与 $B^{\\mathrm{T}}$ 相似"
+            },
+            {
+              "key": "B",
+              "text": "$A^{2}+A^{-1}$ 与 $B^{2}+B^{-1}$ 相似"
+            },
+            {
+              "key": "C",
+              "text": "$A+A^{\\mathrm{T}}$ 与 $B+B^{\\mathrm{T}}$ 相似"
+            },
+            {
+              "key": "D",
+              "text": "$A^{*}-A^{-1}$ 与 $B^{*}-B^{-1}$ 相似"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch8-ex08",
+          "type": "calc",
+          "sectionTitle": "例题·五、相似对角化的应用",
+          "no": 8,
+          "stem": "已知数列 $\\{x_n\\}$，$\\{y_n\\}$，$\\{z_n\\}$ 满足 $x_0=-1$，$y_0=0$，$z_0=2$，且\n$$\\begin{cases}x_n=-2x_{n-1}+2z_{n-1},\\\\y_n=-2y_{n-1}-2z_{n-1},\\\\z_n=-6x_{n-1}-3y_{n-1}+3z_{n-1},\\end{cases}$$\n记 $\\alpha_n=\\begin{bmatrix}x_n\\\\y_n\\\\z_n\\end{bmatrix}$，写出满足 $\\alpha_n=A\\alpha_{n-1}$ 的矩阵 $A$，并求 $A^{n}$ 及 $x_n$，$y_n$，$z_n$（$n=1,2,\\cdots$）．",
+          "answer": "$A=\\begin{bmatrix}-2&0&2\\\\0&-2&-2\\\\-6&-3&3\\end{bmatrix}$；$$A^{n}=\\begin{bmatrix}-4-(-2)^{n}&-2-(-2)^{n}&2\\\\4-(-2)^{n+1}&2-(-2)^{n+1}&-2\\\\-6&-3&3\\end{bmatrix};$$ $x_n=8+(-2)^{n}$，$y_n=-8+(-2)^{n+1}$，$z_n=12$（$n=1,2,\\cdots$）．",
+          "answerSource": "appendix",
+          "explanation": "【解】由题设得\n$$\\begin{bmatrix}x_n\\\\y_n\\\\z_n\\end{bmatrix}=\\begin{bmatrix}-2&0&2\\\\0&-2&-2\\\\-6&-3&3\\end{bmatrix}\\begin{bmatrix}x_{n-1}\\\\y_{n-1}\\\\z_{n-1}\\end{bmatrix},$$\n得矩阵 $A=\\begin{bmatrix}-2&0&2\\\\0&-2&-2\\\\-6&-3&3\\end{bmatrix}$ 满足 $\\alpha_n=A\\alpha_{n-1}$．\n\n由\n$$|\\lambda E-A|=\\begin{vmatrix}\\lambda+2&0&-2\\\\0&\\lambda+2&2\\\\6&3&\\lambda-3\\end{vmatrix}=\\lambda(\\lambda-1)(\\lambda+2),$$\n所以矩阵 $A$ 的特征值为 $\\lambda_1=0$，$\\lambda_2=1$，$\\lambda_3=-2$．\n\n当 $\\lambda_1=0$ 时，解方程组 $(0E-A)x=0$，得特征向量 $\\xi_1=\\begin{bmatrix}1\\\\-1\\\\1\\end{bmatrix}$；\n\n当 $\\lambda_2=1$ 时，解方程组 $(E-A)x=0$，得特征向量 $\\xi_2=\\begin{bmatrix}2\\\\-2\\\\3\\end{bmatrix}$；\n\n当 $\\lambda_3=-2$ 时，解方程组 $(-2E-A)x=0$，得特征向量 $\\xi_3=\\begin{bmatrix}-1\\\\2\\\\0\\end{bmatrix}$．\n\n令 $P=[\\xi_1,\\xi_2,\\xi_3]=\\begin{bmatrix}1&2&-1\\\\-1&-2&2\\\\1&3&0\\end{bmatrix}$，则 $P^{-1}AP=\\begin{bmatrix}0&0&0\\\\0&1&0\\\\0&0&-2\\end{bmatrix}$，即 $A=P\\begin{bmatrix}0&0&0\\\\0&1&0\\\\0&0&-2\\end{bmatrix}P^{-1}$，从而得\n$$A^{n}=P\\begin{bmatrix}0&0&0\\\\0&1&0\\\\0&0&-2\\end{bmatrix}^{n}P^{-1}=\\begin{bmatrix}1&2&-1\\\\-1&-2&2\\\\1&3&0\\end{bmatrix}\\begin{bmatrix}0&0&0\\\\0&1&0\\\\0&0&(-2)^{n}\\end{bmatrix}\\begin{bmatrix}6&3&-2\\\\-2&-1&1\\\\1&1&0\\end{bmatrix}$$\n$$=\\begin{bmatrix}-4-(-2)^{n}&-2-(-2)^{n}&2\\\\4-(-2)^{n+1}&2-(-2)^{n+1}&-2\\\\-6&-3&3\\end{bmatrix}.$$\n\n由递推式 $\\alpha_n=A\\alpha_{n-1}$ 知 $\\alpha_n=A^{n}\\alpha_0$，其中 $\\alpha_0=\\begin{bmatrix}-1\\\\0\\\\2\\end{bmatrix}$，所以\n$$\\alpha_n=A^{n}\\alpha_0=\\begin{bmatrix}-4-(-2)^{n}&-2-(-2)^{n}&2\\\\4-(-2)^{n+1}&2-(-2)^{n+1}&-2\\\\-6&-3&3\\end{bmatrix}\\begin{bmatrix}-1\\\\0\\\\2\\end{bmatrix}=\\begin{bmatrix}8+(-2)^{n}\\\\-8+(-2)^{n+1}\\\\12\\end{bmatrix},$$\n故 $x_n=8+(-2)^{n}$，$y_n=-8+(-2)^{n+1}$，$z_n=12$（$n=1,2,\\cdots$）．"
+        },
+        {
+          "id": "ky302-linear-ch8-ex09",
+          "type": "fill",
+          "sectionTitle": "例题·六、正交矩阵及其使用",
+          "no": 9,
+          "stem": "设 $A$ 为 3 阶正交矩阵，它的第 1 行、第 1 列位置的元素是 1，又设 $\\beta=[1,0,0]^{\\mathrm{T}}$，则方程组 $Ax=\\beta$ 的解为 ______．",
+          "answer": "$x=\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $[1,0,0]^{\\mathrm{T}}$．\n\n当 $(i,j)\\neq(1,1)$ 时，设 $A$ 的元素为 $a_{ij}$．由 $A$ 为正交矩阵知，$A$ 的每一行、每一列均为单位向量，且两两正交．因 $a_{11}=1$，故 $A$ 的第 1 行其余元素全为 0，第 1 列其余元素也全为 0，即\n$$A=\\begin{bmatrix}1&0&0\\\\0&a_{22}&a_{23}\\\\0&a_{32}&a_{33}\\end{bmatrix}.$$\n又 $A$ 为正交矩阵，$A^{\\mathrm{T}}A=E$，故 $A^{-1}=A^{\\mathrm{T}}$，于是\n$$x=A^{-1}\\beta=A^{\\mathrm{T}}\\beta=\\begin{bmatrix}1&0&0\\\\0&a_{22}&a_{32}\\\\0&a_{23}&a_{33}\\end{bmatrix}\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}=\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}.$$"
+        }
+      ]
     }
   ]
 }

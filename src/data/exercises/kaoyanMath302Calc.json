@@ -4371,6 +4371,290 @@
           "explanation": "注　用到分部积分法的推广公式 $\\displaystyle\\int uv^{(n+1)}\\mathrm{d}x=uv^{(n)}-u'v^{(n-1)}+u''v^{(n-2)}-\\cdots+(-1)^{n}u^{(n)}v+(-1)^{n+1}\\int u^{(n+1)}v\\,\\mathrm{d}x$，其计算可用“作起点左上、右下错位相乘，各项符号‘+’‘−’相间，最后一项为 $\\int u^{(4)}v\\,\\mathrm{d}x$”的表格完成（$u=x^{3}+2x+6$ 逐阶求导至 $0$，$v^{(4)}=\\mathrm{e}^{2x}$ 逐阶积分得 $\\dfrac{1}{2}\\mathrm{e}^{2x},\\dfrac{1}{4}\\mathrm{e}^{2x},\\dfrac{1}{8}\\mathrm{e}^{2x},\\dfrac{1}{16}\\mathrm{e}^{2x}$）．利用上述表格，可得\n\n$$\\text{原式}=(x^{3}+2x+6)\\left(\\frac{1}{2}\\mathrm{e}^{2x}\\right)-(3x^{2}+2)\\left(\\frac{1}{4}\\mathrm{e}^{2x}\\right)+6x\\left(\\frac{1}{8}\\mathrm{e}^{2x}\\right)-6\\left(\\frac{1}{16}\\mathrm{e}^{2x}\\right)+\\int 0\\cdot\\left(\\frac{1}{16}\\mathrm{e}^{2x}\\right)\\mathrm{d}x$$\n\n$$=\\left(\\frac{1}{2}x^{3}-\\frac{3}{4}x^{2}+\\frac{7}{4}x+\\frac{17}{8}\\right)\\mathrm{e}^{2x}+C .$$"
         }
       ]
+    },
+    {
+      "id": "ky302-calc-ch11",
+      "no": 11,
+      "title": "第11讲 一元函数积分学的应用（二）——积分等式与积分不等式",
+      "shortTitle": "第11讲 积分等式不等式",
+      "pdfPages": "288-299",
+      "questions": [
+        {
+          "id": "ky302-calc-ch11-ex01",
+          "type": "proof",
+          "sectionTitle": "例题·一、积分等式·①用中值定理",
+          "no": 1,
+          "stem": "(1) 设 $f(x)$，$g(x)$ 在 $[a,b]$ 上连续，且 $g(x)$ 在 $[a,b]$ 上不变号，证明：存在 $\\xi\\in(a,b)$，使得 $\\displaystyle\\int_{a}^{b}f(x)g(x)\\,\\mathrm{d}x=f(\\xi)\\int_{a}^{b}g(x)\\,\\mathrm{d}x$；\n\n(2) 设 $f(x)$ 在 $[1,2]$ 上连续，计算 $\\displaystyle\\lim_{n\\to\\infty}\\int_{1}^{2}f(x)\\mathrm{e}^{-x^{n}}\\,\\mathrm{d}x$ ．",
+          "answer": "（1）证明见解析；（2）$0$",
+          "answerSource": "appendix",
+          "explanation": "（1）证　若 $g(x)\\equiv 0$，结论显然成立；\n\n若 $g(x)\\not\\equiv 0$，由于不变号，不妨设 $g(x)>0$．令\n\n$$F(x)=\\int_{a}^{x}f(t)g(t)\\,\\mathrm{d}t,\\quad G(x)=\\int_{a}^{x}g(t)\\,\\mathrm{d}t,$$\n\n在 $[a,b]$ 上应用柯西中值定理，有 $\\dfrac{F(b)-F(a)}{G(b)-G(a)}=\\dfrac{F'(\\xi)}{G'(\\xi)}$，即\n\n$$\\frac{\\int_{a}^{b}f(x)g(x)\\,\\mathrm{d}x-0}{\\int_{a}^{b}g(x)\\,\\mathrm{d}x-0}=\\frac{f(\\xi)g(\\xi)}{g(\\xi)}=f(\\xi),$$\n\n$$\\int_{a}^{b}f(x)g(x)\\,\\mathrm{d}x=f(\\xi)\\int_{a}^{b}g(x)\\,\\mathrm{d}x,\\quad \\xi\\in(a,b),$$\n\n其中 $\\displaystyle\\int_{a}^{b}g(x)\\,\\mathrm{d}x>0$．同理可得 $g(x)<0$ 时成立．得证．\n\n（2）解　由（1）知，$\\displaystyle\\int_{1}^{2}f(x)\\mathrm{e}^{-x^{n}}\\,\\mathrm{d}x=f(\\xi_{n})\\int_{1}^{2}\\mathrm{e}^{-x^{n}}\\,\\mathrm{d}x$，$1<\\xi_{n}<2$．因 $f(x)$ 在 $[1,2]$ 上连续，则 $f(\\xi_{n})$ 有界；\n\n又在 $(1,2)$ 内，$\\mathrm{e}^{x^{n}}>x^{n}+1>0$，即 $\\dfrac{1}{\\mathrm{e}^{x^{n}}}<\\dfrac{1}{x^{n}+1}<\\dfrac{1}{x^{n}}$．于是\n\n$$0<\\int_{1}^{2}\\mathrm{e}^{-x^{n}}\\,\\mathrm{d}x<\\int_{1}^{2}x^{-n}\\,\\mathrm{d}x=\\frac{1}{1-n}x^{1-n}\\bigg|_{1}^{2}=\\frac{1}{1-n}\\left(2^{1-n}-1\\right),$$\n\n$$\\lim_{n\\to\\infty}\\frac{1}{1-n}\\left(2^{1-n}-1\\right)=0,$$\n\n由夹逼准则得 $\\displaystyle\\lim_{n\\to\\infty}\\int_{1}^{2}\\mathrm{e}^{-x^{n}}\\,\\mathrm{d}x=0$．故 $\\displaystyle\\lim_{n\\to\\infty}\\int_{1}^{2}f(x)\\mathrm{e}^{-x^{n}}\\,\\mathrm{d}x=\\lim_{n\\to\\infty}f(\\xi_{n})\\lim_{n\\to\\infty}\\int_{1}^{2}\\mathrm{e}^{-x^{n}}\\,\\mathrm{d}x=0$．\n\n注　（1）由于 $\\xi\\in(a,b)\\subset[a,b]$，故闭区间上结论亦成立，即设 $f(x)$，$g(x)$ 在 $[a,b]$ 上连续且 $g(x)$ 不变号，则至少存在一点 $\\xi\\in[a,b]$，使得 $\\displaystyle\\int_{a}^{b}f(x)g(x)\\,\\mathrm{d}x=f(\\xi)\\int_{a}^{b}g(x)\\,\\mathrm{d}x$．\n\n（2）对于 $\\displaystyle\\int_{1}^{2}f(x)\\mathrm{e}^{-x^{n}}\\,\\mathrm{d}x$，虽然上下限为常数，但被积函数 $f(x)\\mathrm{e}^{-x^{n}}$ 与 $n$ 有关，故中值 $\\xi_{n}$ 与 $n$ 有关．同理，对于 $\\displaystyle\\int_{1}^{2}\\mathrm{e}^{-x^{n}}\\,\\mathrm{d}x$，若写成 $\\displaystyle\\int_{1}^{2}\\mathrm{e}^{-x^{n}}\\,\\mathrm{d}x=\\mathrm{e}^{-\\eta_{n}^{n}}$，$\\eta_{n}\\in(1,2)$，$\\eta_{n}$ 亦与 $n$ 有关，考生需注意，此时不能用 $\\lim_{n\\to\\infty}\\mathrm{e}^{-\\eta_{n}^{n}}=0$．\n\n拓展：对于 $\\displaystyle\\int_{a}^{b}f(x)\\,\\mathrm{d}x=f(\\xi)(b-a)$，当改变区间 $[a,b]\\to[a,x]$ 时，$\\xi=\\xi(x)$；当改变被积函数 $f(x)\\to f(x,n)$ 或 $f_{n}(x)$（函数列）时，$\\xi=\\xi(n)$．"
+        },
+        {
+          "id": "ky302-calc-ch11-ex02",
+          "type": "proof",
+          "sectionTitle": "例题·一、积分等式·①用中值定理",
+          "no": 2,
+          "stem": "设 $f(x)$ 在 $\\left[0,\\dfrac{\\pi}{2}\\right]$ 上有二阶导数，且 $f(0)=2$，$f\\left(\\dfrac{\\pi}{2}\\right)=1$，$\\displaystyle\\int_{0}^{\\frac{\\pi}{2}}f(x)\\mathrm{e}^{\\sin x}\\cos x\\,\\mathrm{d}x=2(\\mathrm{e}-1)$．证明：存在 $\\xi\\in\\left(0,\\dfrac{\\pi}{2}\\right)$，使 $f''(\\xi)<0$ ．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "证　由推广的积分中值定理知，存在 $\\eta\\in\\left(0,\\dfrac{\\pi}{2}\\right)$，使得 $f(\\eta)\\displaystyle\\int_{0}^{\\frac{\\pi}{2}}\\mathrm{e}^{\\sin x}\\cos x\\,\\mathrm{d}x=2(\\mathrm{e}-1)$．\n\n又 $\\displaystyle\\int_{0}^{\\frac{\\pi}{2}}\\mathrm{e}^{\\sin x}\\cos x\\,\\mathrm{d}x=\\mathrm{e}^{\\sin x}\\bigg|_{0}^{\\frac{\\pi}{2}}=\\mathrm{e}-1$，于是 $f(\\eta)\\cdot(\\mathrm{e}-1)=2(\\mathrm{e}-1)$，即存在 $\\eta\\in\\left(0,\\dfrac{\\pi}{2}\\right)$，使得 $f(\\eta)=2$．\n\n因 $f(0)=f(\\eta)=2$．由罗尔定理知，存在 $\\xi_{1}\\in(0,\\eta)$，使得 $f'(\\xi_{1})=0$．又因为 $f\\left(\\dfrac{\\pi}{2}\\right)=1$，$f(\\eta)\\neq f\\left(\\dfrac{\\pi}{2}\\right)$，由拉格朗日中值定理知，存在 $\\xi_{2}\\in\\left(\\eta,\\dfrac{\\pi}{2}\\right)$，使得\n\n$$f'(\\xi_{2})=\\frac{f\\left(\\frac{\\pi}{2}\\right)-f(\\eta)}{\\frac{\\pi}{2}-\\eta}=\\frac{1-2}{\\frac{\\pi}{2}-\\eta}<0,$$\n\n再由拉格朗日中值定理知，存在 $\\xi\\in(\\xi_{1},\\xi_{2})\\subset\\left(0,\\dfrac{\\pi}{2}\\right)$，使得 $f''(\\xi)=\\dfrac{f'(\\xi_{2})-f'(\\xi_{1})}{\\xi_{2}-\\xi_{1}}<0$ ．"
+        },
+        {
+          "id": "ky302-calc-ch11-ex03",
+          "type": "choice",
+          "sectionTitle": "例题·一、积分等式·②用夹逼准则",
+          "no": 3,
+          "stem": "$\\displaystyle\\lim_{n\\to\\infty}\\int_{0}^{1}(n+1)x^{n}\\ln(1+x)\\,\\mathrm{d}x=$（　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (A)．\n\n$$\\int_{0}^{1}(n+1)x^{n}\\ln(1+x)\\,\\mathrm{d}x=\\int_{0}^{1}\\ln(1+x)\\,\\mathrm{d}\\left(x^{n+1}\\right)$$\n\n$$=x^{n+1}\\ln(1+x)\\bigg|_{0}^{1}-\\int_{0}^{1}\\frac{x^{n+1}}{1+x}\\,\\mathrm{d}x=\\ln 2-\\int_{0}^{1}\\frac{x^{n+1}}{1+x}\\,\\mathrm{d}x,$$\n\n对于 $\\displaystyle\\lim_{n\\to\\infty}\\int_{0}^{1}\\frac{x^{n+1}}{1+x}\\,\\mathrm{d}x$，利用放缩法．由于 $0\\leqslant\\dfrac{x^{n+1}}{1+x}\\leqslant x^{n+1}$，$0\\leqslant x\\leqslant 1$，故\n\n$$0\\leqslant\\int_{0}^{1}\\frac{x^{n+1}}{1+x}\\,\\mathrm{d}x\\leqslant\\int_{0}^{1}x^{n+1}\\,\\mathrm{d}x=\\frac{1}{n+2},$$\n\n当 $n\\to\\infty$ 时，由夹逼准则，有 $\\displaystyle\\lim_{n\\to\\infty}\\int_{0}^{1}\\frac{x^{n+1}}{1+x}\\,\\mathrm{d}x=0$．于是原式 $=\\ln 2$ ．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\ln 2$"
+            },
+            {
+              "key": "B",
+              "text": "$1$"
+            },
+            {
+              "key": "C",
+              "text": "$\\mathrm{e}^{2}$"
+            },
+            {
+              "key": "D",
+              "text": "$+\\infty$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch11-ex04",
+          "type": "solve",
+          "sectionTitle": "例题·一、积分等式·②用夹逼准则",
+          "no": 4,
+          "stem": "(1) 比较 $\\displaystyle\\int_{0}^{1}|\\ln t|[\\ln(1+t)]^{n}\\,\\mathrm{d}t$ 与 $\\displaystyle\\int_{0}^{1}t^{n}|\\ln t|\\,\\mathrm{d}t\\ (n=1,2,\\cdots)$ 的大小，说明理由；\n\n(2) 记 $u_{n}=\\displaystyle\\int_{0}^{1}|\\ln t|[\\ln(1+t)]^{n}\\,\\mathrm{d}t\\ (n=1,2,\\cdots)$，求 $\\displaystyle\\lim_{n\\to\\infty}u_{n}$ ．",
+          "answer": "（1）$\\displaystyle\\int_{0}^{1}|\\ln t|[\\ln(1+t)]^{n}\\,\\mathrm{d}t\\leqslant\\int_{0}^{1}t^{n}|\\ln t|\\,\\mathrm{d}t$；（2）$0$",
+          "answerSource": "appendix",
+          "explanation": "解　（1）当 $0\\leqslant t\\leqslant 1$ 时，$0\\leqslant\\ln(1+t)\\leqslant t$，则 $0\\leqslant[\\ln(1+t)]^{n}\\leqslant t^{n}$，两边同时乘以 $|\\ln t|$，有\n\n$$0\\leqslant|\\ln t|[\\ln(1+t)]^{n}\\leqslant t^{n}|\\ln t|,$$\n\n根据积分的保号性，得\n\n$$\\int_{0}^{1}|\\ln t|[\\ln(1+t)]^{n}\\,\\mathrm{d}t\\leqslant\\int_{0}^{1}t^{n}|\\ln t|\\,\\mathrm{d}t.$$\n\n（2）由（1）知，\n\n$$0\\leqslant u_{n}=\\int_{0}^{1}|\\ln t|[\\ln(1+t)]^{n}\\,\\mathrm{d}t\\leqslant\\int_{0}^{1}t^{n}|\\ln t|\\,\\mathrm{d}t.$$\n\n因为\n\n$$\\int_{0}^{1}t^{n}|\\ln t|\\,\\mathrm{d}t=-\\int_{0}^{1}t^{n}\\ln t\\,\\mathrm{d}t=-\\frac{t^{n+1}}{n+1}\\ln t\\bigg|_{0}^{1}+\\frac{1}{n+1}\\int_{0}^{1}t^{n}\\,\\mathrm{d}t=0+\\frac{1}{n+1}\\left[\\lim_{t\\to 0^{+}}t^{n+1}\\ln t+\\frac{t^{n+1}}{(n+1)^{2}}\\bigg|_{0}^{1}\\right]=\\frac{1}{(n+1)^{2}},$$\n\n所以 $\\displaystyle\\lim_{n\\to\\infty}\\int_{0}^{1}t^{n}|\\ln t|\\,\\mathrm{d}t=0$，于是由夹逼准则得 $\\displaystyle\\lim_{n\\to\\infty}u_{n}=0$ ．\n\n注　更为一般的结论：设 $f(x)$ 在 $[0,1]$ 上连续，则 $\\displaystyle\\lim_{n\\to\\infty}\\int_{0}^{1}x^{n}f(x)\\,\\mathrm{d}x=0$ ．\n\n证　由 $f(x)$ 在 $[0,1]$ 上连续，则 $f(x)$ 在 $[0,1]$ 上有最大值 $M$ 和最小值 $m$，即 $m\\leqslant f(x)\\leqslant M$，于是 $mx^{n}\\leqslant x^{n}f(x)\\leqslant Mx^{n}$．根据积分的保号性，有 $\\displaystyle\\int_{0}^{1}mx^{n}\\,\\mathrm{d}x\\leqslant\\int_{0}^{1}x^{n}f(x)\\,\\mathrm{d}x\\leqslant\\int_{0}^{1}Mx^{n}\\,\\mathrm{d}x$，即 $\\dfrac{m}{n+1}\\leqslant\\displaystyle\\int_{0}^{1}x^{n}f(x)\\,\\mathrm{d}x\\leqslant\\dfrac{M}{n+1}$．根据夹逼准则，有 $\\displaystyle\\lim_{n\\to\\infty}\\int_{0}^{1}x^{n}f(x)\\,\\mathrm{d}x=0$ ．\n\n如例 11.4 中所取的 $f(x)=\\begin{cases}x|\\ln x|,&0<x\\leqslant 1,\\\\ 0,&x=0,\\end{cases}$ 则有 $\\displaystyle\\lim_{n\\to\\infty}\\int_{0}^{1}x^{n-1}x|\\ln x|\\,\\mathrm{d}x=\\lim_{n\\to\\infty}\\int_{0}^{1}x^{n}|\\ln x|\\,\\mathrm{d}x=0$ ．"
+        },
+        {
+          "id": "ky302-calc-ch11-ex05",
+          "type": "fill",
+          "sectionTitle": "例题·一、积分等式·②用夹逼准则",
+          "no": 5,
+          "stem": "设函数 $f(x)=x-[x]$，其中 $[x]$ 表示不超过 $x$ 的最大整数，则 $\\displaystyle\\lim_{x\\to+\\infty}\\frac{1}{x}\\int_{0}^{x}f(t)\\,\\mathrm{d}t=$ ______．",
+          "answer": "$\\dfrac{1}{2}$",
+          "answerSource": "appendix",
+          "explanation": "分析　$\\displaystyle\\lim_{x\\to+\\infty}\\frac{\\int_{0}^{x}f(t)\\,\\mathrm{d}t}{x}\\left(\\frac{\\infty}{\\infty}\\right)$ 不能用洛必达法则，因为包含跳跃间断点的函数 $f(x)$ 无原函数．\n\n解　应填 $\\dfrac{1}{2}$ ．\n\n由例 1.13 可知 $f(x)$ 是周期为 $1$ 的周期函数，其图像如图 11-1 所示（配图见教材第 286 页）．\n\n$\\displaystyle\\int_{0}^{n}f(t)\\,\\mathrm{d}t=n\\int_{0}^{1}f(t)\\,\\mathrm{d}t$，表示 $n$ 个三角形的面积，每个三角形的面积为 $\\dfrac{1}{2}$，故为 $\\dfrac{n}{2}$ ．\n\n当 $n\\leqslant x<n+1$，即 $\\dfrac{1}{n+1}<\\dfrac{1}{x}\\leqslant\\dfrac{1}{n}$ 时，$\\dfrac{n}{2}=\\displaystyle\\int_{0}^{n}f(t)\\,\\mathrm{d}t\\leqslant\\int_{0}^{x}f(t)\\,\\mathrm{d}t<\\int_{0}^{n+1}f(t)\\,\\mathrm{d}t=\\dfrac{n+1}{2}$，于是\n\n$$\\frac{n}{2(n+1)}=\\frac{1}{n+1}\\int_{0}^{n}f(t)\\,\\mathrm{d}t<\\frac{1}{x}\\int_{0}^{x}f(t)\\,\\mathrm{d}t<\\frac{1}{n}\\int_{0}^{n+1}f(t)\\,\\mathrm{d}t=\\frac{n+1}{2n}.$$\n\n当 $x\\to+\\infty$ 时，$n\\to\\infty$，由夹逼准则，有 $\\displaystyle\\lim_{x\\to+\\infty}\\frac{1}{x}\\int_{0}^{x}f(t)\\,\\mathrm{d}t=\\frac{1}{2}$ ．"
+        },
+        {
+          "id": "ky302-calc-ch11-ex06",
+          "type": "proof",
+          "sectionTitle": "例题·一、积分等式·③用积分法",
+          "no": 6,
+          "stem": "设 $f(x)$ 的二阶导数 $f''(x)$ 在 $[0,1]$ 上连续，且 $f(0)=f(1)=0$，证明：\n\n(1) $\\displaystyle\\int_{0}^{1}f(x)\\,\\mathrm{d}x=\\frac{1}{2}\\int_{0}^{1}x(x-1)f''(x)\\,\\mathrm{d}x$；\n\n(2) $\\left|\\displaystyle\\int_{0}^{1}f(x)\\,\\mathrm{d}x\\right|\\leqslant\\frac{1}{12}\\max_{0\\leqslant x\\leqslant 1}\\left\\{|f''(x)|\\right\\}$ ．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "分析　第（1）问出现函数和函数的二阶导数，用两次分部积分法．\n\n证　（1）\n\n$$\\frac{1}{2}\\int_{0}^{1}x(x-1)f''(x)\\,\\mathrm{d}x=\\frac{1}{2}\\int_{0}^{1}x(x-1)\\,\\mathrm{d}\\left[f'(x)\\right]$$\n\n$$=\\frac{1}{2}x(x-1)f'(x)\\bigg|_{0}^{1}-\\frac{1}{2}\\int_{0}^{1}f'(x)(2x-1)\\,\\mathrm{d}x=-\\frac{1}{2}\\int_{0}^{1}(2x-1)\\,\\mathrm{d}\\left[f(x)\\right]$$\n\n$$=-\\frac{1}{2}(2x-1)f(x)\\bigg|_{0}^{1}+\\int_{0}^{1}f(x)\\,\\mathrm{d}x,$$\n\n由条件 $f(0)=f(1)=0$，知结论成立．\n\n（2）记 $M=\\max\\limits_{0\\leqslant x\\leqslant 1}\\left\\{|f''(x)|\\right\\}$，则由（1）有\n\n$$\\left|\\int_{0}^{1}f(x)\\,\\mathrm{d}x\\right|=\\left|\\frac{1}{2}\\int_{0}^{1}x(x-1)f''(x)\\,\\mathrm{d}x\\right|\\leqslant\\frac{1}{2}\\int_{0}^{1}|x(x-1)||f''(x)|\\,\\mathrm{d}x$$\n\n$$\\leqslant\\frac{M}{2}\\int_{0}^{1}x(1-x)\\,\\mathrm{d}x=\\frac{M}{2}\\left(\\frac{1}{2}-\\frac{1}{3}\\right)=\\frac{M}{12}.$$\n\n得证．"
+        },
+        {
+          "id": "ky302-calc-ch11-ex07",
+          "type": "proof",
+          "sectionTitle": "例题·二、积分不等式·①用函数的单调性",
+          "no": 7,
+          "stem": "设函数 $f(x)$，$g(x)$ 在区间 $[a,b]$ 上连续，且 $f(x)$ 单调增加，$0\\leqslant g(x)\\leqslant 1$．证明：\n\n(1) $0\\leqslant\\displaystyle\\int_{a}^{x}g(t)\\,\\mathrm{d}t\\leqslant x-a$，$x\\in[a,b]$；\n\n(2) $\\displaystyle\\int_{a}^{a+\\int_{a}^{b}g(t)\\,\\mathrm{d}t}f(x)\\,\\mathrm{d}x\\leqslant\\int_{a}^{b}f(x)g(x)\\,\\mathrm{d}x$ ．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "分析　（1）中，因为 $a\\leqslant x$，所以 $\\displaystyle\\int_{a}^{x}g(t)\\,\\mathrm{d}t$ 是正向的积分，可直接用积分的保号性；\n\n（2）中，该题是考研以来上限较复杂的定积分，做题时要注意形式的复杂性．\n\n证　（1）因为 $0\\leqslant g(x)\\leqslant 1$，所以当 $x\\in[a,b]$ 时，有 $\\displaystyle\\int_{a}^{x}0\\,\\mathrm{d}t\\leqslant\\int_{a}^{x}g(t)\\,\\mathrm{d}t\\leqslant\\int_{a}^{x}1\\,\\mathrm{d}t$，即\n\n$$0\\leqslant\\int_{a}^{x}g(t)\\,\\mathrm{d}t\\leqslant x-a.$$\n\n（2）令 $F(x)=\\displaystyle\\int_{a}^{a+\\int_{a}^{x}g(u)\\,\\mathrm{d}u}f(t)\\,\\mathrm{d}t-\\int_{a}^{x}f(t)g(t)\\,\\mathrm{d}t$，$x\\in[a,b]$．\n\n因为 $f(x)$，$g(x)$ 在区间 $[a,b]$ 上连续，所以 $F(x)$ 在区间 $[a,b]$ 上可导，且\n\n$$F'(x)=f\\left[a+\\int_{a}^{x}g(u)\\,\\mathrm{d}u\\right]g(x)-f(x)g(x)=\\left\\{f\\left[a+\\int_{a}^{x}g(u)\\,\\mathrm{d}u\\right]-f(x)\\right\\}g(x).$$\n\n由（1）知，$\\displaystyle\\int_{a}^{x}g(u)\\,\\mathrm{d}u\\leqslant x-a$，即 $a+\\int_{a}^{x}g(u)\\,\\mathrm{d}u\\leqslant x$，$x\\in[a,b]$．又因为 $f(x)$ 单调增加，且 $g(x)\\geqslant 0$，所以 $F'(x)\\leqslant 0$，从而 $F(x)$ 在区间 $[a,b]$ 上单调减少．\n\n又 $F(a)=0$，故 $F(b)\\leqslant 0$，即 $\\displaystyle\\int_{a}^{a+\\int_{a}^{b}g(t)\\,\\mathrm{d}t}f(x)\\,\\mathrm{d}x\\leqslant\\int_{a}^{b}f(x)g(x)\\,\\mathrm{d}x$ ．"
+        },
+        {
+          "id": "ky302-calc-ch11-ex08",
+          "type": "proof",
+          "sectionTitle": "例题·二、积分不等式·②用拉格朗日中值定理",
+          "no": 8,
+          "stem": "设 $f(x)$ 在 $[0,1]$ 上具有一阶连续导数，且 $f(0)=f(1)=0$．记 $M=\\max_{x\\in[0,1]}\\left\\{|f'(x)|\\right\\}$．证明：$\\left|\\displaystyle\\int_{0}^{1}f(x)\\,\\mathrm{d}x\\right|\\leqslant\\frac{1}{4}M$ ．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "证　将大区间 $[0,1]$ 分成两个小区间 $[0,x]$ 和 $[x,1]$．\n\n在 $[0,x]$ 上对 $f(x)$ 使用拉格朗日中值定理，得 $f(x)-f(0)=f(x)=f'(\\xi_{1})x$，其中 $\\xi_{1}\\in(0,x)$，于是\n\n$$|f(x)|=|f'(\\xi_{1})|x.$$\n\n在 $[x,1]$ 上对 $f(x)$ 使用拉格朗日中值定理，得 $f(1)-f(x)=-f(x)=f'(\\xi_{2})(1-x)$，其中 $\\xi_{2}\\in(x,1)$，于是\n\n$$|f(x)|=|f'(\\xi_{2})|(1-x).$$\n\n当 $x\\in[0,1]$ 时，因为 $M=\\max\\left\\{|f'(x)|\\right\\}$，所以\n\n$$|f(x)|\\leqslant Mx,\\quad |f(x)|\\leqslant M(1-x),$$\n\n于是\n\n$$\\left|\\int_{0}^{1}f(x)\\,\\mathrm{d}x\\right|=\\left|\\int_{0}^{x}f(t)\\,\\mathrm{d}t+\\int_{x}^{1}f(t)\\,\\mathrm{d}t\\right|\\leqslant\\left|\\int_{0}^{x}f(t)\\,\\mathrm{d}t\\right|+\\left|\\int_{x}^{1}f(t)\\,\\mathrm{d}t\\right|\\leqslant\\int_{0}^{x}|f(t)|\\,\\mathrm{d}t+\\int_{x}^{1}|f(t)|\\,\\mathrm{d}t$$\n\n$$\\leqslant M\\int_{0}^{x}t\\,\\mathrm{d}t+M\\int_{x}^{1}(1-t)\\,\\mathrm{d}t=M\\left[\\frac{x^{2}}{2}+\\frac{(1-x)^{2}}{2}\\right],$$\n\n其中，$\\dfrac{x^{2}}{2}+\\dfrac{(1-x)^{2}}{2}=x^{2}-x+\\dfrac{1}{2}=\\left(x-\\dfrac{1}{2}\\right)^{2}+\\dfrac{1}{4}\\geqslant\\dfrac{1}{4}$，故得证．"
+        },
+        {
+          "id": "ky302-calc-ch11-ex09",
+          "type": "proof",
+          "sectionTitle": "例题·二、积分不等式·③用泰勒公式",
+          "no": 9,
+          "stem": "设 $f(x)$ 在 $[0,2]$ 上二阶导数连续，且 $f(1)=0$．当 $x\\in[0,2]$ 时，记 $M=\\max\\left\\{|f''(x)|\\right\\}$，证明：$\\left|\\displaystyle\\int_{0}^{2}f(x)\\,\\mathrm{d}x\\right|\\leqslant\\frac{1}{3}M$ ．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "分析　当无法用牛顿-莱布尼茨公式时，可考虑用泰勒公式将被积函数 $f(x)$ 展开成多项式再做．\n\n证　根据题设，选取点 $x_{0}=1$ 展开成泰勒公式，则\n\n$$f(x)=f(1)+f'(1)(x-1)+\\frac{f''(\\xi)}{2}(x-1)^{2}\\quad\\left(\\xi\\ \\text{是介于}\\ x,1\\ \\text{之间的关于}\\ x\\ \\text{的函数}\\right),$$\n\n$$\\int_{0}^{2}f(x)\\,\\mathrm{d}x=f'(1)\\int_{0}^{2}(x-1)\\,\\mathrm{d}x+\\int_{0}^{2}\\frac{f''(\\xi)}{2}(x-1)^{2}\\,\\mathrm{d}x=\\frac{1}{2}\\int_{0}^{2}f''(\\xi)(x-1)^{2}\\,\\mathrm{d}x,$$\n\n$$\\left|\\int_{0}^{2}f(x)\\,\\mathrm{d}x\\right|\\leqslant\\frac{1}{2}\\int_{0}^{2}|f''(\\xi)|(x-1)^{2}\\,\\mathrm{d}x\\leqslant\\frac{1}{2}M\\int_{0}^{2}(x-1)^{2}\\,\\mathrm{d}x=\\frac{1}{3}M,$$\n\n故得证．"
+        },
+        {
+          "id": "ky302-calc-ch11-ex10",
+          "type": "proof",
+          "sectionTitle": "例题·二、积分不等式·④用积分法",
+          "no": 10,
+          "stem": "设 $f(x)$ 在 $[0,2\\pi]$ 上具有一阶连续导数，且 $f'(x)\\geqslant 0$，证明：对任意正整数 $n$ 有\n\n$$\\left|\\int_{0}^{2\\pi}f(x)\\sin nx\\,\\mathrm{d}x\\right|\\leqslant\\frac{2}{n}[f(2\\pi)-f(0)].$$",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "分析　被积函数是两项相乘的形式，故用分部积分法去做．\n\n证\n\n$$\\left|\\int_{0}^{2\\pi}f(x)\\sin nx\\,\\mathrm{d}x\\right|=\\left|\\frac{1}{n}\\int_{0}^{2\\pi}f(x)\\,\\mathrm{d}(\\cos nx)\\right|=\\left|\\frac{1}{n}f(x)\\cos nx\\bigg|_{0}^{2\\pi}-\\frac{1}{n}\\int_{0}^{2\\pi}f'(x)\\cos nx\\,\\mathrm{d}x\\right|$$\n\n$$\\leqslant\\left|\\frac{1}{n}f(x)\\cos nx\\bigg|_{0}^{2\\pi}\\right|+\\left|\\frac{1}{n}\\int_{0}^{2\\pi}f'(x)\\cos nx\\,\\mathrm{d}x\\right|$$\n\n$$\\leqslant\\frac{1}{n}[f(2\\pi)-f(0)]+\\frac{1}{n}\\int_{0}^{2\\pi}|f'(x)\\cos nx\\,\\mathrm{d}x|$$\n\n$$\\leqslant\\frac{1}{n}[f(2\\pi)-f(0)]+\\frac{1}{n}\\int_{0}^{2\\pi}f'(x)\\,\\mathrm{d}x=\\frac{2}{n}[f(2\\pi)-f(0)].$$\n\n其中，由于 $f'(x)\\geqslant 0$，故 $f(2\\pi)\\geqslant f(0)$，$f(2\\pi)-f(0)\\geqslant 0$ ．"
+        },
+        {
+          "id": "ky302-calc-ch11-ex11",
+          "type": "proof",
+          "sectionTitle": "例题·二、积分不等式·⑤用牛顿-莱布尼茨公式",
+          "no": 11,
+          "stem": "设 $f'(x)$ 在 $[a,b]$ 上连续，且 $f(a)=f(b)=0$．证明：\n\n$$|f(x)|\\leqslant\\frac{1}{2}\\int_{a}^{b}|f'(x)|\\,\\mathrm{d}x.$$",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "分析　证明 $f(x)$ 与 $\\displaystyle\\int_{a}^{b}f'(x)\\,\\mathrm{d}x$ 的关系用牛顿-莱布尼茨公式．\n\n证　由 $f(x)=f(x)-f(a)=\\displaystyle\\int_{a}^{x}f'(t)\\,\\mathrm{d}t$，得\n\n$$|f(x)|=\\left|\\int_{a}^{x}f'(t)\\,\\mathrm{d}t\\right|\\leqslant\\int_{a}^{x}|f'(t)|\\,\\mathrm{d}t,$$\n\n由 $f(x)=f(x)-f(b)=\\displaystyle\\int_{b}^{x}f'(t)\\,\\mathrm{d}t$，得\n\n$$|f(x)|=\\left|\\int_{b}^{x}f'(t)\\,\\mathrm{d}t\\right|=\\left|\\int_{x}^{b}f'(t)\\,\\mathrm{d}t\\right|\\leqslant\\int_{x}^{b}|f'(t)|\\,\\mathrm{d}t.$$\n\n两式相加，得 $2|f(x)|\\leqslant\\displaystyle\\int_{a}^{x}|f'(t)|\\,\\mathrm{d}t+\\int_{x}^{b}|f'(t)|\\,\\mathrm{d}t=\\int_{a}^{b}|f'(t)|\\,\\mathrm{d}t$，即\n\n$$|f(x)|\\leqslant\\frac{1}{2}\\int_{a}^{b}|f'(x)|\\,\\mathrm{d}x.$$"
+        },
+        {
+          "id": "ky302-calc-ch11-q01",
+          "type": "proof",
+          "sectionTitle": "基础习题精练",
+          "no": 1,
+          "stem": "若函数 $\\varphi(x)$ 具有二阶导数，且满足 $\\varphi(2)>\\varphi(1)$，$\\varphi(2)>\\displaystyle\\int_{2}^{3}\\varphi(x)\\,\\mathrm{d}x$，证明：至少存在一点 $\\xi\\in(1,3)$，使得 $\\varphi''(\\xi)<0$ ．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "证明　由积分中值定理，可知至少存在一点 $\\eta\\in(2,3)$，使得\n\n$$\\int_{2}^{3}\\varphi(x)\\,\\mathrm{d}x=\\varphi(\\eta)(3-2)=\\varphi(\\eta).$$\n\n对 $\\varphi(x)$ 在 $[1,2]$ 和 $[2,\\eta]$ 上分别应用拉格朗日中值定理，并注意到 $\\varphi(1)<\\varphi(2)$，$\\varphi(\\eta)<\\varphi(2)$，得\n\n$$\\varphi'(\\xi_{1})=\\frac{\\varphi(2)-\\varphi(1)}{2-1}>0,\\quad 1<\\xi_{1}<2,$$\n\n$$\\varphi'(\\xi_{2})=\\frac{\\varphi(\\eta)-\\varphi(2)}{\\eta-2}<0,\\quad 2<\\xi_{2}<\\eta\\leqslant 3.$$\n\n在 $[\\xi_{1},\\xi_{2}]$ 上对导函数 $\\varphi'(x)$ 应用拉格朗日中值定理，有\n\n$$\\varphi''(\\xi)=\\frac{\\varphi'(\\xi_{2})-\\varphi'(\\xi_{1})}{\\xi_{2}-\\xi_{1}}<0,\\quad \\xi\\in(\\xi_{1},\\xi_{2})\\subset(1,3).$$"
+        },
+        {
+          "id": "ky302-calc-ch11-q02",
+          "type": "proof",
+          "sectionTitle": "基础习题精练",
+          "no": 2,
+          "stem": "证明：$\\displaystyle\\int_{0}^{\\frac{\\pi}{2}}\\frac{\\cos x}{1+x^{2}}\\,\\mathrm{d}x\\geqslant\\int_{0}^{\\frac{\\pi}{2}}\\frac{\\sin x}{1+x^{2}}\\,\\mathrm{d}x$ ．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "证明　要证原不等式成立，只需证 $\\displaystyle\\int_{0}^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^{2}}\\,\\mathrm{d}x\\geqslant 0$ ．\n\n方法一\n\n$$\\int_{0}^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^{2}}\\,\\mathrm{d}x=\\int_{0}^{\\frac{\\pi}{4}}\\frac{\\cos x-\\sin x}{1+x^{2}}\\,\\mathrm{d}x+\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^{2}}\\,\\mathrm{d}x.$$\n\n在上式右边第二项积分中，令 $x=\\dfrac{\\pi}{2}-t$，得\n\n$$\\int_{0}^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^{2}}\\,\\mathrm{d}x=\\int_{0}^{\\frac{\\pi}{4}}\\frac{\\cos x-\\sin x}{1+x^{2}}\\,\\mathrm{d}x+\\int_{0}^{\\frac{\\pi}{4}}\\frac{\\sin t-\\cos t}{1+\\left(\\frac{\\pi}{2}-t\\right)^{2}}\\,\\mathrm{d}t$$\n\n$$=\\int_{0}^{\\frac{\\pi}{4}}(\\cos x-\\sin x)\\left[\\frac{1}{1+x^{2}}-\\frac{1}{1+\\left(\\frac{\\pi}{2}-x\\right)^{2}}\\right]\\mathrm{d}x\\geqslant 0,$$\n\n故原式得证．\n\n方法二\n\n$$\\int_{0}^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^{2}}\\,\\mathrm{d}x=\\int_{0}^{\\frac{\\pi}{4}}\\frac{\\cos x-\\sin x}{1+x^{2}}\\,\\mathrm{d}x+\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^{2}}\\,\\mathrm{d}x$$\n\n$$=\\frac{1}{1+\\xi^{2}}\\int_{0}^{\\frac{\\pi}{4}}(\\cos x-\\sin x)\\,\\mathrm{d}x+\\frac{1}{1+\\eta^{2}}\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}(\\cos x-\\sin x)\\,\\mathrm{d}x$$\n\n$$=(\\sqrt{2}-1)\\left(\\frac{1}{1+\\xi^{2}}-\\frac{1}{1+\\eta^{2}}\\right),$$\n\n其中 $0\\leqslant\\xi\\leqslant\\dfrac{\\pi}{4}$，$\\dfrac{\\pi}{4}\\leqslant\\eta\\leqslant\\dfrac{\\pi}{2}$，从而有\n\n$$\\int_{0}^{\\frac{\\pi}{2}}\\frac{\\cos x-\\sin x}{1+x^{2}}\\,\\mathrm{d}x\\geqslant 0,$$\n\n故原式得证．"
+        },
+        {
+          "id": "ky302-calc-ch11-q03",
+          "type": "proof",
+          "sectionTitle": "基础习题精练",
+          "no": 3,
+          "stem": "设 $\\varphi(x)$ 是可微函数 $f(x)$ 的反函数，且 $f(1)=0$，证明：\n\n$$\\int_{0}^{1}\\left[\\int_{0}^{f(x)}\\varphi(t)\\,\\mathrm{d}t\\right]\\mathrm{d}x=2\\int_{0}^{1}xf(x)\\,\\mathrm{d}x.$$",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "分析　左端定积分的被积函数为变限积分，考虑分部积分法．\n\n证明\n\n$$\\int_{0}^{1}\\left[\\int_{0}^{f(x)}\\varphi(t)\\,\\mathrm{d}t\\right]\\mathrm{d}x=x\\int_{0}^{f(x)}\\varphi(t)\\,\\mathrm{d}t\\bigg|_{0}^{1}-\\int_{0}^{1}x\\varphi[f(x)]\\cdot f'(x)\\,\\mathrm{d}x$$\n\n$$=-\\int_{0}^{1}x^{2}\\cdot f'(x)\\,\\mathrm{d}x=-\\int_{0}^{1}x^{2}\\,\\mathrm{d}[f(x)]=-x^{2}f(x)\\bigg|_{0}^{1}+2\\int_{0}^{1}xf(x)\\,\\mathrm{d}x=2\\int_{0}^{1}xf(x)\\,\\mathrm{d}x.$$"
+        },
+        {
+          "id": "ky302-calc-ch11-q04",
+          "type": "proof",
+          "sectionTitle": "基础习题精练",
+          "no": 4,
+          "stem": "设 $f(x)$ 在 $[a,b]$ 上连续且严格单调增加，证明：\n\n$$(a+b)\\int_{a}^{b}f(x)\\,\\mathrm{d}x<2\\int_{a}^{b}xf(x)\\,\\mathrm{d}x.$$",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "分析　$(a+b)\\displaystyle\\int_{a}^{b}f(x)\\,\\mathrm{d}x<2\\int_{a}^{b}xf(x)\\,\\mathrm{d}x\\iff(a+b)\\int_{a}^{b}f(x)\\,\\mathrm{d}x-2\\int_{a}^{b}xf(x)\\,\\mathrm{d}x<0$，可构造辅助函数，用单调性证明．\n\n证明　令 $F(t)=(a+t)\\displaystyle\\int_{a}^{t}f(x)\\,\\mathrm{d}x-2\\int_{a}^{t}xf(x)\\,\\mathrm{d}x$，$t\\in[a,b]$，则\n\n$$F'(t)=\\int_{a}^{t}f(x)\\,\\mathrm{d}x+(a+t)f(t)-2tf(t)=\\int_{a}^{t}f(x)\\,\\mathrm{d}x-(t-a)f(t)$$\n\n$$=\\int_{a}^{t}f(x)\\,\\mathrm{d}x-\\int_{a}^{t}f(t)\\,\\mathrm{d}x=\\int_{a}^{t}[f(x)-f(t)]\\,\\mathrm{d}x.$$\n\n因为 $f(x)$ 在 $[a,b]$ 上严格单调增加，所以 $f(x)-f(t)<0$，于是有\n\n$$F'(t)=\\int_{a}^{t}[f(x)-f(t)]\\,\\mathrm{d}x<0,$$\n\n即 $F(t)$ 严格单调减少，又 $F(a)=0$，所以 $F(b)<0$，即\n\n$$(a+b)\\int_{a}^{b}f(x)\\,\\mathrm{d}x-2\\int_{a}^{b}xf(x)\\,\\mathrm{d}x<0,$$\n\n即\n\n$$(a+b)\\int_{a}^{b}f(x)\\,\\mathrm{d}x<2\\int_{a}^{b}xf(x)\\,\\mathrm{d}x.$$"
+        },
+        {
+          "id": "ky302-calc-ch11-q05",
+          "type": "proof",
+          "sectionTitle": "基础习题精练",
+          "no": 5,
+          "stem": "设 $f'(x)$ 在 $[0,a]$ 上连续，且 $f(0)=0$，证明：\n\n$$\\left|\\int_{0}^{a}f(x)\\,\\mathrm{d}x\\right|\\leqslant\\frac{Ma^{2}}{2},$$\n\n其中 $M=\\max_{0\\leqslant x\\leqslant a}\\left\\{|f'(x)|\\right\\}$ ．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "证明　方法一　任取 $x\\in(0,a]$，由微分中值定理有\n\n$$f(x)-f(0)=f'(\\xi)x,\\quad \\xi\\in(0,x).$$\n\n又因 $f(0)=0$，故 $f(x)=f'(\\xi)x$，$x\\in(0,a]$，于是\n\n$$\\left|\\int_{0}^{a}f(x)\\,\\mathrm{d}x\\right|=\\left|\\int_{0}^{a}f'(\\xi)x\\,\\mathrm{d}x\\right|\\leqslant\\int_{0}^{a}|f'(\\xi)|x\\,\\mathrm{d}x\\leqslant M\\int_{0}^{a}x\\,\\mathrm{d}x=\\frac{M}{2}a^{2}.$$\n\n方法二　设 $x\\in[0,a]$，由 $f(0)=0$ 知\n\n$$\\int_{0}^{x}f'(t)\\,\\mathrm{d}t=f(x)-f(0)=f(x),$$\n\n于是\n\n$$|f(x)|=\\left|\\int_{0}^{x}f'(t)\\,\\mathrm{d}t\\right|\\leqslant\\int_{0}^{x}|f'(t)|\\,\\mathrm{d}t\\leqslant\\int_{0}^{x}M\\,\\mathrm{d}t=Mx,$$\n\n故\n\n$$\\left|\\int_{0}^{a}f(x)\\,\\mathrm{d}x\\right|\\leqslant\\int_{0}^{a}|f(x)|\\,\\mathrm{d}x\\leqslant\\int_{0}^{a}Mx\\,\\mathrm{d}x=\\frac{Ma^{2}}{2}.$$\n\n注　对积分 $\\displaystyle\\int_{0}^{a}f(x)\\,\\mathrm{d}x$ 作估计，只要对被积函数 $f(x)$ 作估计即可．条件中给出导数 $f'(x)$ 及 $f(0)=0$ 的信息，自然想办法把 $f(x)$ 和 $f'(x)$ 联系起来．在高等数学中，联系 $f(x)$ 和 $f'(x)$ 有两种常用的办法，一是微分学中的拉格朗日中值定理（方法一），二是积分学中的牛顿-莱布尼茨公式（方法二）．"
+        },
+        {
+          "id": "ky302-calc-ch11-q06",
+          "type": "proof",
+          "sectionTitle": "基础习题精练",
+          "no": 6,
+          "stem": "设 $f(x)$ 在区间 $[0,1]$ 上有二阶导数，且 $f\\left(\\dfrac{1}{2}\\right)=1$，$f''(x)>0$，证明：$\\displaystyle\\int_{0}^{1}f(x)\\,\\mathrm{d}x\\geqslant 1$ ．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "证明\n\n$$f(x)=f\\left(\\frac{1}{2}\\right)+f'\\left(\\frac{1}{2}\\right)\\left(x-\\frac{1}{2}\\right)+\\frac{f''(\\xi)}{2!}\\left(x-\\frac{1}{2}\\right)^{2},$$\n\n其中 $\\xi$ 介于 $x$ 与 $\\dfrac{1}{2}$ 之间．又由 $f''(x)>0$，则 $f''(\\xi)>0$，于是\n\n$$f(x)\\geqslant f\\left(\\frac{1}{2}\\right)+f'\\left(\\frac{1}{2}\\right)\\left(x-\\frac{1}{2}\\right).$$\n\n两边在区间 $[0,1]$ 上对 $x$ 积分，得\n\n$$\\int_{0}^{1}f(x)\\,\\mathrm{d}x\\geqslant\\int_{0}^{1}\\left[f\\left(\\frac{1}{2}\\right)+f'\\left(\\frac{1}{2}\\right)\\left(x-\\frac{1}{2}\\right)\\right]\\mathrm{d}x$$\n\n$$=f\\left(\\frac{1}{2}\\right)+f'\\left(\\frac{1}{2}\\right)\\int_{0}^{1}\\left(x-\\frac{1}{2}\\right)\\mathrm{d}x=f\\left(\\frac{1}{2}\\right)=1.$$"
+        }
+      ]
+    },
+    {
+      "id": "ky302-calc-ch12",
+      "no": 12,
+      "title": "第12讲 一元函数积分学的应用（三）——物理应用与经济应用",
+      "shortTitle": "第12讲 积分物理经济",
+      "pdfPages": "300-309",
+      "questions": [
+        {
+          "id": "ky302-calc-ch12-ex01",
+          "type": "fill",
+          "sectionTitle": "例题·一、物理应用（仅数学一、数学二）·①变力沿直线做功",
+          "no": 1,
+          "stem": "用铁锤将一铁钉击入木板，设木板对铁钉的阻力与铁钉击入木板的深度成正比，在击第一次时，将铁钉击入木板 $1\\,\\mathrm{cm}$．如果铁锤每次打击做功相等，则第二锤可将铁钉又击入 ______．（配图见教材第 295 页）",
+          "answer": "$(\\sqrt{2}-1)\\,\\mathrm{cm}$",
+          "answerSource": "appendix",
+          "explanation": "分析　①翻译成数学语言：成正比 $f=kx$；阻力 $f$；深度 $x$；功相等 $W_{1}=W_{2}$；第一次做的功 $W_{1}$；第二次做的功 $W_{2}$．\n\n②取微元：$\\mathrm{d}W_{1}=kx\\,\\mathrm{d}x$，$\\mathrm{d}W_{2}=kx\\,\\mathrm{d}x$．\n\n③积分：$W_{1}=\\displaystyle\\int_{0}^{x_{1}}kx\\,\\mathrm{d}x$，$W_{2}=\\int_{x_{1}}^{x_{2}}kx\\,\\mathrm{d}x$．\n\n解　应填 $(\\sqrt{2}-1)\\,\\mathrm{cm}$．\n\n设第 $n$ 次击打后，铁钉击入木板的深度为 $x_{n}\\,\\mathrm{cm}$，第 $n$ 次击打时，铁锤所做的功为 $W_{n}\\ (n=1,2)$，由题设，当铁钉击入木板的深度为 $x\\,\\mathrm{cm}$ 时，木板对铁钉的阻力的大小为 $kx$（$k$ 为常数），所以\n\n$$W_{1}=\\int_{0}^{x_{1}}kx\\,\\mathrm{d}x=\\frac{k}{2}x_{1}^{2},\\quad x_{1}=1;$$\n\n$$W_{2}=\\int_{x_{1}}^{x_{2}}kx\\,\\mathrm{d}x=\\frac{k}{2}x_{2}^{2}-\\frac{k}{2}x_{1}^{2},$$\n\n又 $W_{2}=W_{1}$，从而\n\n$$\\frac{k}{2}x_{2}^{2}=2W_{1}=k,$$\n\n于是\n\n$$x_{2}=\\sqrt{2},$$\n\n所以第二锤可将铁钉又击入 $(\\sqrt{2}-1)\\,\\mathrm{cm}$ ．"
+        },
+        {
+          "id": "ky302-calc-ch12-ex02",
+          "type": "fill",
+          "sectionTitle": "例题·一、物理应用（仅数学一、数学二）·②抽水做功",
+          "no": 2,
+          "stem": "有一倒圆锥形容器，高为 $a$，上底半径为 $b$，装满水．记水的密度为 $\\rho$，重力加速度为 $g$，则将容器中的水全部从容器顶部抽出所做的功为 ______．",
+          "answer": "$\\dfrac{1}{12}\\rho ga^{2}b^{2}\\pi$",
+          "answerSource": "appendix",
+          "explanation": "分析　①建立坐标系（对称、高为正）；\n\n②取微元 $\\mathrm{d}W=\\rho gA(x)x\\,\\mathrm{d}x$，其中 $A(x)=\\pi\\cdot\\dfrac{(a-x)^{2}b^{2}}{a^{2}}$；\n\n③积分 $W=\\displaystyle\\int_{0}^{a}\\rho gx\\frac{(a-x)^{2}b^{2}}{a^{2}}\\,\\mathrm{d}x$ ．\n\n解　应填 $\\dfrac{1}{12}\\rho ga^{2}b^{2}\\pi$ ．\n\n如图 12-3 所示（配图见教材第 296 页），建立坐标系．在 $x$ 处的水平截面的半径 $r$ 满足 $\\dfrac{r}{b}=\\dfrac{a-x}{a}$，即\n\n$$r=\\frac{b(a-x)}{a}.$$\n\n截面积\n\n$$A(x)=\\pi r^{2}=\\pi\\cdot\\left[\\frac{b(a-x)}{a}\\right]^{2}=\\frac{b^{2}(a-x)^{2}\\pi}{a^{2}}.$$\n\n所以将水全部抽出所做的功\n\n$$W=\\rho g\\int_{0}^{a}xA(x)\\,\\mathrm{d}x=\\rho g\\int_{0}^{a}x\\frac{b^{2}(a-x)^{2}\\pi}{a^{2}}\\,\\mathrm{d}x$$\n\n$$=\\frac{1}{12}\\rho ga^{2}b^{2}\\pi.$$"
+        },
+        {
+          "id": "ky302-calc-ch12-ex03",
+          "type": "fill",
+          "sectionTitle": "例题·一、物理应用（仅数学一、数学二）·③静水压力（水压力）",
+          "no": 3,
+          "stem": "斜边长为 $2a$ 的等腰直角三角形平板铅直地沉没在水中，且斜边与水面相齐．记重力加速度为 $g$，水的密度为 $\\rho$，则该平板一侧所受的水压力为 ______．",
+          "answer": "$\\dfrac{1}{3}a^{3}\\rho g$",
+          "answerSource": "appendix",
+          "explanation": "分析　建系、取微元、再积分即可．\n\n解　应填 $\\dfrac{1}{3}a^{3}\\rho g$ ．\n\n如图 12-5 所示（配图见教材第 297 页），该平板一侧所受的水压力为\n\n$$P=\\int_{0}^{a}2\\rho g(a-y)y\\,\\mathrm{d}y=2\\rho g\\int_{0}^{a}(ay-y^{2})\\,\\mathrm{d}y=2\\rho g\\left(\\frac{a^{3}}{2}-\\frac{a^{3}}{3}\\right)=\\frac{1}{3}a^{3}\\rho g.$$"
+        },
+        {
+          "id": "ky302-calc-ch12-q01",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 1,
+          "stem": "（仅数学一、数学二）由曲线 $y=f_{1}(x)$，$y=f_{2}(x)$ 及直线 $x=a$，$x=b\\ (a<b)$ 所围成的平面板铅直地没入容重为 $r\\ (r=\\rho g$，表示单位体积液体的重力）的液体中，$x$ 轴铅直向下，液面与 $y$ 轴重合，如图 12-11 所示，平面板所受液压力为（　）．（配图见教材第 302 页）",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "解　由图 12-12 可知，在 $[x,x+\\mathrm{d}x]$ 上液体对阴影部分的压力微元为\n\n$$rx[f_{2}(x)-f_{1}(x)]\\,\\mathrm{d}x.$$\n\n因此平面板所受液压力为\n\n$$F=\\int_{a}^{b}rx[f_{2}(x)-f_{1}(x)]\\,\\mathrm{d}x.$$\n\n故选 (D)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\displaystyle\\int_{a}^{b}x[f_{2}(x)-f_{1}(x)]\\,\\mathrm{d}x$"
+            },
+            {
+              "key": "B",
+              "text": "$\\displaystyle\\int_{a}^{b}rx[f_{1}(x)-f_{2}(x)]\\,\\mathrm{d}x$"
+            },
+            {
+              "key": "C",
+              "text": "$\\displaystyle\\int_{a}^{b}r[f_{2}(x)-f_{1}(x)]\\,\\mathrm{d}x$"
+            },
+            {
+              "key": "D",
+              "text": "$\\displaystyle\\int_{a}^{b}rx[f_{2}(x)-f_{1}(x)]\\,\\mathrm{d}x$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch12-q03",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 3,
+          "stem": "（仅数学一、数学二）有一半径为 $4\\,\\mathrm{m}$ 的半球形水池蓄满了水，现在要将水全部抽到距水池原水面 $6\\,\\mathrm{m}$ 高的水箱中，求需做多少功．（水的密度 $\\rho=1000\\ \\mathrm{kg/m^{3}}$，重力加速度 $g=9.8\\ \\mathrm{m/s^{2}}$，$\\pi=3.14$）",
+          "answer": "$W=320\\pi\\rho g\\approx 9847\\ (\\mathrm{kJ})$",
+          "answerSource": "appendix",
+          "explanation": "解　如图 12-13 所示（配图见教材第 303 页），建立坐标系．在 $y$ 处的水面面积为\n\n$$\\pi(4^{2}-y^{2})=\\pi(16-y^{2}),$$\n\n在区间 $[y,y+\\mathrm{d}y]$ 上的体积微元为\n\n$$\\pi(16-y^{2})\\,\\mathrm{d}y,$$\n\n提升此体积微元的水所需要的力的微元为\n\n$$\\rho g\\pi(16-y^{2})\\,\\mathrm{d}y,$$\n\n其中 $\\rho=1000\\ \\mathrm{kg/m^{3}}$，$g=9.8\\ \\mathrm{m/s^{2}}$，$\\pi=3.14$．提升到距原水面 $6\\,\\mathrm{m}$ 高处等于提升距离为 $(6-y)\\,\\mathrm{m}$，从而提升此微元的水需做功的微元为\n\n$$(6-y)\\rho g\\pi(16-y^{2})\\,\\mathrm{d}y,$$\n\n所以将水全部提升至原水面上方 $6\\,\\mathrm{m}$ 处需做功为\n\n$$W=\\int_{-4}^{0}(6-y)\\rho g\\pi(16-y^{2})\\,\\mathrm{d}y=320\\pi\\rho g\\approx 9847\\ (\\mathrm{kJ}).$$"
+        },
+        {
+          "id": "ky302-calc-ch12-nx01",
+          "type": "fill",
+          "sectionTitle": "例题·二、古鲁金第一定理及其应用（仅数学一、数学二）·③古鲁金第一定理",
+          "no": 1,
+          "stem": "[注例] 曲线 $x^{2}+y^{2}=1$ 绕直线 $x=2$ 旋转一周所成的旋转体的表面积为 ______．",
+          "answer": "$8\\pi^{2}$",
+          "answerSource": "appendix",
+          "explanation": "解　由古鲁金第一定理，有\n\n$$A=2\\pi\\cdot l\\cdot r(\\bar{x},\\bar{y})$$\n\n$$=2\\pi\\cdot 2\\pi\\cdot 2=8\\pi^{2}.$$\n\n其中 $l$ 为曲线段 $L$ 的长度（此处为单位圆周长 $2\\pi$），$r(\\bar{x},\\bar{y})$ 为形心 $(\\bar{x},\\bar{y})$ 到旋转轴的距离（此处形心为原点，到直线 $x=2$ 的距离为 $2$）．"
+        }
+      ]
     }
   ]
 }
