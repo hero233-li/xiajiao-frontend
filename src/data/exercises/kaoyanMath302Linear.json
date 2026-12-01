@@ -825,62 +825,6 @@
           "answer": "（1）证明见解析；（2）$a=1$",
           "answerSource": "appendix",
           "explanation": "（1）对 $Ax=\\alpha$ 的增广矩阵施以初等行变换，有 $$[A,\\alpha]=\\begin{bmatrix}1&-1&0&-1&\\vdots&0\\\\1&1&0&3&\\vdots&2\\\\2&1&2&6&\\vdots&3\\end{bmatrix}\\to\\begin{bmatrix}1&0&0&1&\\vdots&1\\\\0&1&0&2&\\vdots&1\\\\0&0&1&1&\\vdots&0\\end{bmatrix},$$ 得 $Ax=\\alpha$ 的通解为 $$x=\\begin{bmatrix}1\\\\1\\\\0\\\\0\\end{bmatrix}+k\\begin{bmatrix}-1\\\\-2\\\\-1\\\\1\\end{bmatrix}=\\begin{bmatrix}1-k\\\\1-2k\\\\-k\\\\k\\end{bmatrix},$$ 其中 $k$ 为任意常数．将 $Ax=\\alpha$ 的通解代入 $Bx$ 得 $$Bx=\\begin{bmatrix}1&0&1&2\\\\1&-1&a&a-1\\\\2&-3&2&-2\\end{bmatrix}\\begin{bmatrix}1-k\\\\1-2k\\\\-k\\\\k\\end{bmatrix}=\\begin{bmatrix}1\\\\0\\\\-1\\end{bmatrix}=\\beta,$$ 所以方程组 $Ax=\\alpha$ 的解均为方程组 $Bx=\\beta$ 的解．（2）对 $Bx=\\beta$ 的增广矩阵施以初等行变换，有 $$[B,\\beta]=\\begin{bmatrix}1&0&1&2&\\vdots&1\\\\1&-1&a&a-1&\\vdots&0\\\\2&-3&2&-2&\\vdots&-1\\end{bmatrix}\\to\\begin{bmatrix}1&0&1&2&\\vdots&1\\\\0&1&1-a&3-a&\\vdots&1\\\\0&0&a-1&a-1&\\vdots&0\\end{bmatrix}.$$ 当 $a\\neq 1$ 时，再经初等行变换，有 $$[B,\\beta]\\to\\begin{bmatrix}1&0&0&1&\\vdots&1\\\\0&1&0&2&\\vdots&1\\\\0&0&1&1&\\vdots&0\\end{bmatrix},$$ 得方程组 $Bx=\\beta$ 的通解为 $$x=\\begin{bmatrix}1\\\\1\\\\0\\\\0\\end{bmatrix}+k\\begin{bmatrix}-1\\\\-2\\\\-1\\\\1\\end{bmatrix},$$ 其中 $k$ 为任意常数，所以方程组 $Ax=\\alpha$ 与方程组 $Bx=\\beta$ 同解．当 $a=1$ 时，经初等行变换，有 $$[B,\\beta]\\to\\begin{bmatrix}1&0&1&2&\\vdots&1\\\\0&1&0&2&\\vdots&1\\\\0&0&0&0&\\vdots&0\\end{bmatrix},$$ 知 $r([A,\\alpha])\\neq r([B,\\beta])$．所以方程组 $Ax=\\alpha$ 与方程组 $Bx=\\beta$ 不同解．综上可知，$a=1$．"
-        },
-        {
-          "id": "ky302-linear-ch5-ex09",
-          "type": "choice",
-          "sectionTitle": "例题·三、线性方程组的几何意义（仅数学一）",
-          "no": 9,
-          "stem": "在空间直角坐标系 $O-xyz$ 中，三张平面 $\\Pi_1:ax+y-z=1$，$\\Pi_2:x+y+bz=a$，$\\Pi_3:x+ay-z=1$ 的位置关系如图所示，则（　）．（配图见教材第 61 页）",
-          "answer": "D",
-          "answerSource": "appendix",
-          "explanation": "由于三张平面相交于一条直线，记 $$\\alpha_1=\\begin{bmatrix}a\\\\1\\\\-1\\end{bmatrix},\\alpha_2=\\begin{bmatrix}1\\\\1\\\\b\\end{bmatrix},\\alpha_3=\\begin{bmatrix}1\\\\a\\\\-1\\end{bmatrix},\\beta_1=\\begin{bmatrix}a\\\\1\\\\-1\\\\1\\end{bmatrix},\\beta_2=\\begin{bmatrix}1\\\\1\\\\b\\\\a\\end{bmatrix},\\beta_3=\\begin{bmatrix}1\\\\a\\\\-1\\\\1\\end{bmatrix},$$ 则 $r(\\alpha_1,\\alpha_2,\\alpha_3)=r(\\beta_1,\\beta_2,\\beta_3)=2$，且 $\\beta_1,\\beta_2,\\beta_3$ 任意两个向量均线性无关．$$[\\beta_1,\\beta_2,\\beta_3]=\\begin{bmatrix}a&1&1\\\\1&1&a\\\\-1&b&-1\\\\1&a&1\\end{bmatrix}\\to\\begin{bmatrix}1&1&a\\\\0&1-a&1-a^2\\\\0&b+1&a-1\\\\0&a-1&1-a\\end{bmatrix}\\to\\begin{bmatrix}1&1&a\\\\0&1-a&1-a^2\\\\0&b+1&a-1\\\\0&0&2-a^2-a\\end{bmatrix}.$$ ①当 $a=1$ 时，$\\beta_1$ 与 $\\beta_3$ 线性相关，不满足题意；②当 $a\\neq 1$ 时，$$[\\beta_1,\\beta_2,\\beta_3]\\to\\begin{bmatrix}1&1&a\\\\0&1&1+a\\\\0&b+1&a-1\\\\0&0&a+2\\end{bmatrix}\\to\\begin{bmatrix}1&1&a\\\\0&1&1+a\\\\0&0&-b(a+1)-2\\\\0&0&a+2\\end{bmatrix},$$ 要满足题意，则 $a+2=0$ 且 $-b(a+1)-2=0$，故 $\\begin{cases}a=-2,\\\\b=2.\\end{cases}$",
-          "options": [
-            {
-              "key": "A",
-              "text": "$a=1$，$b\\neq -1$"
-            },
-            {
-              "key": "B",
-              "text": "$a=1$，$b=-1$"
-            },
-            {
-              "key": "C",
-              "text": "$a\\neq -2$，$b=2$"
-            },
-            {
-              "key": "D",
-              "text": "$a=-2$，$b=2$"
-            }
-          ]
-        },
-        {
-          "id": "ky302-linear-ch5-ex10",
-          "type": "choice",
-          "sectionTitle": "例题·三、线性方程组的几何意义（仅数学一）",
-          "no": 10,
-          "stem": "设 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 是 $n$ 维列向量，$\\alpha_1,\\alpha_2$ 线性无关，$\\alpha_1,\\alpha_2,\\alpha_3$ 线性相关，且 $\\alpha_1+\\alpha_2+\\alpha_4=0$．在空间直角坐标系 $O-xyz$ 中，关于 $x,y,z$ 的方程组 $x\\alpha_1+y\\alpha_2+z\\alpha_3=\\alpha_4$ 的几何图形是（　）．",
-          "answer": "D",
-          "answerSource": "appendix",
-          "explanation": "记 $A=[\\alpha_1,\\alpha_2,\\alpha_3]$，由 $\\alpha_1,\\alpha_2$ 线性无关，$\\alpha_1,\\alpha_2,\\alpha_3$ 线性相关，可得 $r(A)=2$．记 $\\overline{A}=[A,\\alpha_4]=[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]$，再由 $\\alpha_1+\\alpha_2+\\alpha_4=0$，得 $r(\\overline{A})=2$．于是 $Ax=\\alpha_4$ 有无穷多解，若过原点，则 $\\alpha_4=0$，进而可知 $\\alpha_1+\\alpha_2=0$，与 $\\alpha_1,\\alpha_2$ 线性无关矛盾，故不过原点．由上述分析可知 $r(A)=r(\\overline{A})=2$，则 $x\\alpha_1+y\\alpha_2+z\\alpha_3=\\alpha_4$ 不妨设为 $$\\begin{cases}a_{11}x+a_{12}y+a_{13}z=a_{14},\\\\a_{21}x+a_{22}y+a_{23}z=a_{24},\\end{cases}$$ 两平面交于一条直线，且不过原点．故选 (D)．",
-          "options": [
-            {
-              "key": "A",
-              "text": "过原点的一个平面"
-            },
-            {
-              "key": "B",
-              "text": "过原点的一条直线"
-            },
-            {
-              "key": "C",
-              "text": "不过原点的一个平面"
-            },
-            {
-              "key": "D",
-              "text": "不过原点的一条直线"
-            }
-          ]
         }
       ]
     },
@@ -986,16 +930,6 @@
           "answer": "$a=1$",
           "answerSource": "appendix",
           "explanation": "$\\alpha_1,\\alpha_2,\\alpha_3$ 能由 $\\beta_1,\\beta_2,\\beta_3$ 线性表示，则 $r(\\alpha_1,\\alpha_2,\\alpha_3)\\leqslant r(\\beta_1,\\beta_2,\\beta_3)$．又 $\\beta_1,\\beta_2,\\beta_3$ 不能由 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性表示，故 $r(\\alpha_1,\\alpha_2,\\alpha_3)<r(\\beta_1,\\beta_2,\\beta_3)$．而 $r(\\beta_1,\\beta_2,\\beta_3)\\leqslant 3$，于是 $r(\\alpha_1,\\alpha_2,\\alpha_3)<3$，从而 $|\\alpha_1,\\alpha_2,\\alpha_3|=0$，解得 $a=1$ 或 $a=-2$．当 $a=1$ 时，$\\alpha_1=\\alpha_2=\\alpha_3=\\beta_1=[1,1,1]^{\\mathrm{T}}$，显然 $\\alpha_1,\\alpha_2,\\alpha_3$ 可由 $\\beta_1,\\beta_2,\\beta_3$ 线性表示，而此时 $\\beta_2=[-2,1,4]^{\\mathrm{T}}$ 不能由 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性表示，即 $a=1$ 符合题意．当 $a=-2$ 时，有 $$[\\beta_1,\\beta_2,\\beta_3,\\alpha_1,\\alpha_2,\\alpha_3]=\\begin{bmatrix}1&-2&-2&\\vdots&1&1&-2\\\\1&-2&-2&\\vdots&1&-2&1\\\\-2&4&-2&\\vdots&-2&1&1\\end{bmatrix}\\to\\begin{bmatrix}1&-2&-2&\\vdots&1&1&-2\\\\0&0&0&\\vdots&0&-3&3\\\\0&0&-6&\\vdots&0&3&-3\\end{bmatrix}\\to\\begin{bmatrix}1&-2&-2&\\vdots&1&1&-2\\\\0&0&-6&\\vdots&0&3&-3\\\\0&0&0&\\vdots&0&-3&3\\end{bmatrix},$$ 可知 $r(\\beta_1,\\beta_2,\\beta_3)=2$，而 $r(\\beta_1,\\beta_2,\\beta_3,\\alpha_2)=3$，故 $\\alpha_2$ 不能由向量组 $\\beta_1,\\beta_2,\\beta_3$ 线性表示，所以 $a=-2$ 不符合题意．综上所述，$a=1$．"
-        },
-        {
-          "id": "ky302-linear-ch6-ex07",
-          "type": "calc",
-          "sectionTitle": "例题·四、向量空间（仅数学一）",
-          "no": 7,
-          "stem": "设 $\\mathbf{R}^3$ 中的基（Ⅰ）$\\beta_1=[1,0,0]^{\\mathrm{T}}$，$\\beta_2=[1,1,0]^{\\mathrm{T}}$，$\\beta_3=[1,1,1]^{\\mathrm{T}}$ 到基（Ⅱ）$\\alpha_1=[1,a,0]^{\\mathrm{T}}$，$\\alpha_2=[0,1,b]^{\\mathrm{T}}$，$\\alpha_3=[1,0,1]^{\\mathrm{T}}$ 的过渡矩阵为 $\\begin{bmatrix}0&-1&1\\\\1&0&-1\\\\0&1&1\\end{bmatrix}$．（1）求 $a,b$ 的值；（2）已知 $\\xi$ 在基（Ⅰ）$\\beta_1,\\beta_2,\\beta_3$ 下的坐标为 $[1,0,2]^{\\mathrm{T}}$，求 $\\xi$ 在基（Ⅱ）$\\alpha_1,\\alpha_2,\\alpha_3$ 下的坐标．",
-          "answer": "（1）$a=b=1$；（2）$\\left[\\dfrac{3}{2},\\dfrac{1}{2},\\dfrac{3}{2}\\right]^{\\mathrm{T}}$",
-          "answerSource": "appendix",
-          "explanation": "（1）设 $[\\alpha_1,\\alpha_2,\\alpha_3]=[\\beta_1,\\beta_2,\\beta_3]C$，其中 $C$ 是过渡矩阵，则 $$C=[\\beta_1,\\beta_2,\\beta_3]^{-1}[\\alpha_1,\\alpha_2,\\alpha_3]=\\begin{bmatrix}1&1&1\\\\0&1&1\\\\0&0&1\\end{bmatrix}^{-1}\\begin{bmatrix}1&0&1\\\\a&1&0\\\\0&b&1\\end{bmatrix}$$ $$=\\begin{bmatrix}1&-1&0\\\\0&1&-1\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}1&0&1\\\\a&1&0\\\\0&b&1\\end{bmatrix}=\\begin{bmatrix}1-a&-1&1\\\\a&1-b&-1\\\\0&b&1\\end{bmatrix}=\\begin{bmatrix}0&-1&1\\\\1&0&-1\\\\0&1&1\\end{bmatrix},$$ 故 $a=b=1$．（2）设 $\\xi=[\\alpha_1,\\alpha_2,\\alpha_3]\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}=[\\beta_1,\\beta_2,\\beta_3]\\begin{bmatrix}1\\\\0\\\\2\\end{bmatrix}$，则 $$\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}=[\\alpha_1,\\alpha_2,\\alpha_3]^{-1}[\\beta_1,\\beta_2,\\beta_3]\\begin{bmatrix}1\\\\0\\\\2\\end{bmatrix}=\\begin{bmatrix}1&0&1\\\\1&1&0\\\\0&1&1\\end{bmatrix}^{-1}\\begin{bmatrix}1&1&1\\\\0&1&1\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}1\\\\0\\\\2\\end{bmatrix}$$ $$=\\frac{1}{2}\\begin{bmatrix}1&1&-1\\\\-1&1&1\\\\1&-1&1\\end{bmatrix}\\begin{bmatrix}1&1&1\\\\0&1&1\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}1\\\\0\\\\2\\end{bmatrix}=\\frac{1}{2}\\begin{bmatrix}3\\\\1\\\\3\\end{bmatrix},$$ 得 $\\xi$ 在基（Ⅱ）$\\alpha_1,\\alpha_2,\\alpha_3$ 下的坐标为 $\\left[\\dfrac{3}{2},\\dfrac{1}{2},\\dfrac{3}{2}\\right]^{\\mathrm{T}}$．"
         }
       ]
     },
@@ -1335,34 +1269,6 @@
             {
               "key": "D",
               "text": "0"
-            }
-          ]
-        },
-        {
-          "id": "ky302-linear-ch9-ex05",
-          "type": "choice",
-          "sectionTitle": "例题·二、配方法与正交变换法的异同",
-          "no": 5,
-          "stem": "（仅数学一）$f(x_1,x_2,x_3)=x_1x_2+x_1x_3-3x_2x_3=1$ 表示（　）．",
-          "answer": "D",
-          "answerSource": "appendix",
-          "explanation": "【解】应选(D)．\n\n法一　令 $y_1=x_2+x_3$，$y_2=x_2-x_3$，$y_3=x_1$，则\n$$f(x_1,x_2,x_3)=y_3y_1-3\\cdot\\frac{y_1+y_2}{2}\\cdot\\frac{y_1-y_2}{2}=-\\frac{3}{4}\\left(y_1^2-y_2^2\\right)+y_1y_3$$\n$$=\\frac{3}{4}y_2^2-\\frac{3}{4}\\left(y_1^2-\\frac{4}{3}y_1y_3\\right)=\\frac{3}{4}y_2^2-\\frac{3}{4}\\left(y_1-\\frac{2}{3}y_3\\right)^2+\\frac{1}{3}y_3^2=1,$$\n即两个正平方项、一个负平方项，故表示单叶双曲面．\n\n法二　二次型的矩阵为\n$$A=\\begin{bmatrix}0&\\frac{1}{2}&\\frac{1}{2}\\\\\\frac{1}{2}&0&-\\frac{3}{2}\\\\\\frac{1}{2}&-\\frac{3}{2}&0\\end{bmatrix},$$\n由\n$$|\\lambda E-A|=\\begin{vmatrix}\\lambda&-\\frac{1}{2}&-\\frac{1}{2}\\\\-\\frac{1}{2}&\\lambda&\\frac{3}{2}\\\\-\\frac{1}{2}&\\frac{3}{2}&\\lambda\\end{vmatrix}=0$$\n得 $A$ 的特征值为 $\\lambda_1=\\dfrac{3}{2}$，$\\lambda_2=\\dfrac{-3+\\sqrt{17}}{4}$，$\\lambda_3=\\dfrac{-3-\\sqrt{17}}{4}$，即 $\\lambda_1>0$，$\\lambda_2>0$，$\\lambda_3<0$，故\n$$f(x_1,x_2,x_3)=\\frac{3}{2}y_1^2+\\frac{-3+\\sqrt{17}}{4}y_2^2+\\frac{-3-\\sqrt{17}}{4}y_3^2=1$$\n表示的是单叶双曲面．",
-          "options": [
-            {
-              "key": "A",
-              "text": "椭球面"
-            },
-            {
-              "key": "B",
-              "text": "双曲柱面"
-            },
-            {
-              "key": "C",
-              "text": "双叶双曲面"
-            },
-            {
-              "key": "D",
-              "text": "单叶双曲面"
             }
           ]
         },

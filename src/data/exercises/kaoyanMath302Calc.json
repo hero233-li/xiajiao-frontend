@@ -3119,64 +3119,6 @@
           "explanation": "由于 $y=x^{3}$，故 $l=\\sqrt{x^{2}+y^{2}}=\\sqrt{x^{2}+x^{6}}$，则\n\n$$\\frac{\\mathrm{d}l}{\\mathrm{d}t}=\\frac{\\mathrm{d}l}{\\mathrm{d}x}\\cdot\\frac{\\mathrm{d}x}{\\mathrm{d}t}=\\frac{2x+6x^{5}}{2\\sqrt{x^{2}+x^{6}}}\\cdot v_{0},$$\n\n$$\\left.\\frac{\\mathrm{d}l}{\\mathrm{d}t}\\right|_{x=1}=\\frac{8}{2\\sqrt{2}}v_{0}=2\\sqrt{2}v_{0}.$$\n\n方法总结　涉及相关变化率问题：①建立相关变量方程；②求导找出相关变化率，进而通过已知变化率求未知变化率．\n\n注　更为综合的物理应用会涉及微分方程，将在第 15 讲学习．"
         },
         {
-          "id": "ky302-calc-ch7-ex02",
-          "type": "fill",
-          "sectionTitle": "例题·二、复利与连续复利（仅数学三）",
-          "no": 2,
-          "stem": "设某酒厂有一批新酿的好酒，如果现在（假定 $t=0$）就售出，总收入为 $R_{0}$ 元；如果窖藏起来，待来日按陈酒价格出售，$t$ 年末总收入为 $R=R_{0}\\mathrm{e}^{\\frac{2}{5}\\sqrt{t}}$．假定银行的年利率 $r$ 为 $6\\%$，并以连续复利计息，若 $t_{0}$ 年末售出可使总收入的现值最大，则窖藏的时间 $t_{0}=$ ______．",
-          "answer": "$11$（年）",
-          "answerSource": "appendix",
-          "explanation": "分析　碰到应用题，找到关系式、定义式、约束式，先写定义式（现值），再代入关系式 $R=R_{0}\\mathrm{e}^{\\frac{2}{5}\\sqrt{t}}$，最后按照一元函数求最值的方法，找到驻点即为所求．\n\n解　应填 11．根据连续复利公式，这批酒在窖藏 $t$ 年末售出时总收入 $R$ 的现值为 $A(t)=R\\mathrm{e}^{-rt}$，而 $R=R_{0}\\mathrm{e}^{\\frac{2}{5}\\sqrt{t}}$，故 $A(t)=R_{0}\\mathrm{e}^{\\frac{2}{5}\\sqrt{t}-rt}$．令\n\n$$\\frac{\\mathrm{d}A}{\\mathrm{d}t}=R_{0}\\mathrm{e}^{\\frac{2}{5}\\sqrt{t}-rt}\\left(\\frac{1}{5\\sqrt{t}}-r\\right)=0,$$\n\n得驻点 $t_{0}=\\dfrac{1}{25r^{2}}$．当 $0<t_{0}<\\dfrac{1}{25r^{2}}$ 时，$\\dfrac{\\mathrm{d}A}{\\mathrm{d}t}>0$；当 $t_{0}>\\dfrac{1}{25r^{2}}$ 时，$\\dfrac{\\mathrm{d}A}{\\mathrm{d}t}<0$．于是，$t_{0}=\\dfrac{1}{25r^{2}}$ 是极大值点亦是最大值点，故窖藏 $t_{0}=\\dfrac{1}{25r^{2}}$ 年售出可使总收入的现值最大．当 $r=6\\%$ 时，$t_{0}=\\dfrac{100}{9}\\approx11$（年）．\n\n方法总结　用好定义式与关系式，利用求导工具找最值即可．"
-        },
-        {
-          "id": "ky302-calc-ch7-ex03",
-          "type": "solve",
-          "sectionTitle": "例题·三、导数的经济应用（仅数学三）",
-          "no": 3,
-          "stem": "设生产某商品的固定成本为 $60\\,000$ 元，可变成本为 $20$ 元/件，价格函数为 $p=60-\\dfrac{Q}{1000}$（$p$ 是单价，单位：元；$Q$ 是销量，单位：件）．已知产销平衡，求：\n\n(1) 该商品的边际利润函数；\n\n(2) 当 $p=50$ 元时的边际利润，并解释其经济意义；\n\n(3) 使得利润最大的单价 $p$．",
-          "answer": "(1) $L'(Q)=-\\dfrac{Q}{500}+40$；(2) $20$ 元；(3) $p=40$ 元",
-          "answerSource": "appendix",
-          "explanation": "分析　①先写利润函数，再对 $Q$ 求偏导数得到边际利润；②代入价格函数求 $Q$，再代入 $L'(Q)$；③令 $L'(Q)=0$，解出 $Q$ 再代入价格函数，求 $p$．\n\n解　(1) 成本函数 $C(Q)=60\\,000+20Q$，收益函数 $R(Q)=pQ=60Q-\\dfrac{Q^{2}}{1000}$，利润函数\n\n$$L(Q)=R(Q)-C(Q)=-\\frac{Q^{2}}{1000}+40Q-60\\,000,$$\n\n故该商品的边际利润函数 $L'(Q)=-\\dfrac{Q}{500}+40$．\n\n(2) 当 $p=50$ 元时，销量 $Q=10\\,000$ 件，$L'(10\\,000)=20$ 元．其经济意义：销售第 $10\\,001$ 件商品所得利润为 $20$ 元．\n\n(3) 令 $L'(Q)=-\\dfrac{Q}{500}+40=0$，得 $Q=20\\,000$ 件，且 $L''(20\\,000)<0$，故当 $Q=20\\,000$ 件时利润最大，此时 $p=40$ 元．"
-        },
-        {
-          "id": "ky302-calc-ch7-ex04",
-          "type": "solve",
-          "sectionTitle": "例题·三、导数的经济应用（仅数学三）",
-          "no": 4,
-          "stem": "设某商品需求量 $Q$ 是价格 $p$ 的单调减少函数：$Q=Q(p)$，其中需求弹性 $\\eta=\\dfrac{2p^{2}}{192-p^{2}}>0$．\n\n(1) 设 $R=R(p)$ 为总收益函数，证明 $\\dfrac{\\mathrm{d}R}{\\mathrm{d}p}=Q(1-\\eta)$；\n\n(2) 当 $p=6$ 时，求总收益对价格的弹性，并说明其经济意义．",
-          "answer": "(1) 证明见解析；(2) $\\left.\\dfrac{ER}{Ep}\\right|_{p=6}=\\dfrac{7}{13}\\approx0.54$，经济意义：当 $p=6$ 时，若价格上涨 $1\\%$，则总收益将增加 $0.54\\%$",
-          "answerSource": "appendix",
-          "explanation": "分析　①写出 $R(p)$，再对 $p$ 求导，代入 $\\eta$ 即可；②写出 $\\dfrac{ER}{Ep}$，代入 $\\left.\\eta=\\dfrac{2p^{2}}{192-p^{2}}\\right|_{p=6}$ 即可．\n\n(1) 证　由题设得 $R(p)=pQ(p)$，两边对 $p$ 求导，得\n\n$$\\frac{\\mathrm{d}R}{\\mathrm{d}p}=Q+p\\frac{\\mathrm{d}Q}{\\mathrm{d}p}=Q\\left(1+\\frac{p}{Q}\\frac{\\mathrm{d}Q}{\\mathrm{d}p}\\right)=Q(1-\\eta).$$\n\n(2) 解　\n\n$$\\frac{ER}{Ep}=\\frac{p}{R}\\frac{\\mathrm{d}R}{\\mathrm{d}p}=\\frac{p}{pQ}Q(1-\\eta)=1-\\eta=1-\\frac{2p^{2}}{192-p^{2}}=\\frac{192-3p^{2}}{192-p^{2}},$$\n\n$$\\left.\\frac{ER}{Ep}\\right|_{p=6}=\\frac{192-3\\times6^{2}}{192-6^{2}}=\\frac{7}{13}\\approx0.54.$$\n\n其经济意义：当 $p=6$ 时，若价格上涨 $1\\%$，则总收益将增加 $0.54\\%$．"
-        },
-        {
-          "id": "ky302-calc-ch7-ex05",
-          "type": "choice",
-          "sectionTitle": "例题·三、导数的经济应用（仅数学三）",
-          "no": 5,
-          "stem": "设某商品需求量 $Q$ 对价格 $P$ 的弹性为 $\\eta(\\eta>0)$，$R$ 为收益，则（　）．",
-          "answer": "A",
-          "answerSource": "appendix",
-          "explanation": "分析　利用结论 $\\dfrac{\\mathrm{d}R}{\\mathrm{d}P}=Q(1-\\eta)$ 进行分析．\n\n解　应选 (A)．\n\n$$\\frac{\\mathrm{d}R}{\\mathrm{d}P}=\\frac{\\mathrm{d}(PQ)}{\\mathrm{d}P}=Q+P\\frac{\\mathrm{d}Q}{\\mathrm{d}P}=Q+Q\\cdot\\frac{P}{Q}\\frac{\\mathrm{d}Q}{\\mathrm{d}P}=Q(1-\\eta).$$\n\n当 $\\eta<1$ 时，$\\dfrac{\\mathrm{d}R}{\\mathrm{d}P}>0$，即 $\\Delta P>0$ 时，$\\Delta R>0$．\n\n当 $\\eta>1$ 时，$\\dfrac{\\mathrm{d}R}{\\mathrm{d}P}<0$，即 $\\Delta P>0$ 时，$\\Delta R<0$．故选 (A)．",
-          "options": [
-            {
-              "key": "A",
-              "text": "当 $\\eta<1$，$\\Delta P>0$ 时，$\\Delta R>0$"
-            },
-            {
-              "key": "B",
-              "text": "当 $\\eta<1$，$\\Delta P<0$ 时，$\\Delta R>0$"
-            },
-            {
-              "key": "C",
-              "text": "当 $\\eta>1$，$\\Delta P>0$ 时，$\\Delta R>0$"
-            },
-            {
-              "key": "D",
-              "text": "当 $\\eta>1$，$\\Delta P<0$ 时，$\\Delta R<0$"
-            }
-          ]
-        },
-        {
           "id": "ky302-calc-ch7-q01",
           "type": "fill",
           "sectionTitle": "基础习题精练",
@@ -3187,16 +3129,6 @@
           "explanation": "解　点 $P$ 到原点 $O$ 的距离 $s=\\sqrt{x^{2}+y^{2}}$，于是\n\n$$\\frac{\\mathrm{d}s}{\\mathrm{d}t}=\\frac{\\mathrm{d}}{\\mathrm{d}t}\\sqrt{x^{2}+y^{2}}=\\frac{\\mathrm{d}}{\\mathrm{d}x}\\sqrt{x^{2}+x}\\cdot\\frac{\\mathrm{d}x}{\\mathrm{d}t}=\\frac{5(2x+1)}{2\\sqrt{x^{2}+x}},$$\n\n当 $x=9$ 时，\n\n$$\\left.\\frac{\\mathrm{d}}{\\mathrm{d}t}\\sqrt{x^{2}+y^{2}}\\right|_{x=9}=\\left.\\frac{5(2x+1)}{2\\sqrt{x^{2}+x}}\\right|_{x=9}=\\frac{95}{6\\sqrt{10}}\\ (\\mathrm{cm/s}).$$"
         },
         {
-          "id": "ky302-calc-ch7-q02",
-          "type": "fill",
-          "sectionTitle": "基础习题精练",
-          "no": 2,
-          "stem": "（仅数学三）设某产品的需求函数为 $Q=Q(P)$，需求的价格弹性为 $\\varepsilon$，$0<\\varepsilon<1$．已知产品收益 $R$ 对价格的边际为 $s$，且产销平衡，则产品的产量应是 ______（用 $\\varepsilon,s$ 的函数表示）．",
-          "answer": "$\\dfrac{s}{1-\\varepsilon}$",
-          "answerSource": "appendix",
-          "explanation": "解　需求的价格弹性为 $-\\dfrac{Q'}{Q}P=\\varepsilon$，即\n\n$$PQ'=-\\varepsilon Q.$$\n\n收益函数 $R=PQ$，它对价格的边际为 $\\dfrac{\\mathrm{d}R}{\\mathrm{d}P}$，由题意，\n\n$$s=\\frac{\\mathrm{d}R}{\\mathrm{d}P}=Q+PQ'=(1-\\varepsilon)Q,$$\n\n所以 $Q=\\dfrac{s}{1-\\varepsilon}$．"
-        },
-        {
           "id": "ky302-calc-ch7-q03",
           "type": "solve",
           "sectionTitle": "基础习题精练",
@@ -3205,16 +3137,6 @@
           "answer": "$\\dfrac{196}{\\sqrt{41}}\\approx30.6\\ (\\mathrm{km/h})$",
           "answerSource": "appendix",
           "explanation": "解　设甲车最初在原点 $O$ 处，乙车在 $C$ 处，$OC=10\\ \\mathrm{km}$，在 $t$ 小时后，甲在 $A$ 点，乙在 $B$ 点，如图 7-1 所示．设 $AB=s$，$OA=x$，$CB=y$，则 $s=\\sqrt{x^{2}+(y+10)^{2}}$，其中 $s=s(t)$，$x=x(t)$，$y=y(t)$ 都是关于 $t$ 的函数．写成\n\n$$s^{2}=x^{2}+(y+10)^{2},$$\n\n两边对 $t$ 求导，得 $2s\\cdot\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}=2x\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}+2(y+10)\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$，即\n\n$$\\frac{\\mathrm{d}s}{\\mathrm{d}t}=\\frac{x\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}+(y+10)\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}}{\\sqrt{x^{2}+(y+10)^{2}}}.$$\n\n上式表达了三个变化率 $\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}$，$\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$，$\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$ 之间的关系．已知 $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=24$，$\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=20$．当 $t=1$ 时，$x=24$，$y=20$，代入上式，得 $\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}=\\dfrac{196}{\\sqrt{41}}\\approx30.6\\ (\\mathrm{km/h})$．"
-        },
-        {
-          "id": "ky302-calc-ch7-q04",
-          "type": "solve",
-          "sectionTitle": "基础习题精练",
-          "no": 4,
-          "stem": "（仅数学三）已知某企业的总收入函数为 $R=26x-2x^{2}-4x^{3}$，总成本函数为 $C=8x+x^{2}$，其中 $x$ 表示产品的产量，求利润函数、边际收入函数、边际成本函数以及企业获得最大利润时的产量和最大利润．",
-          "answer": "利润函数 $L=18x-3x^{2}-4x^{3}$；边际收入函数 $MR=26-4x-12x^{2}$；边际成本函数 $MC=8+2x$；产量为 $1$ 时利润最大，最大利润为 $11$",
-          "answerSource": "appendix",
-          "explanation": "解　利润函数 $L=R-C=18x-3x^{2}-4x^{3}$，边际收入函数 $MR=\\dfrac{\\mathrm{d}R}{\\mathrm{d}x}=26-4x-12x^{2}$，边际成本函数 $MC=\\dfrac{\\mathrm{d}C}{\\mathrm{d}x}=8+2x$．\n\n令 $\\dfrac{\\mathrm{d}L}{\\mathrm{d}x}=18-6x-12x^{2}=0$ 得 $x=1$，$x=-\\dfrac{3}{2}$（舍去）．又 $\\left.\\dfrac{\\mathrm{d}^{2}L}{\\mathrm{d}x^{2}}\\right|_{x=1}=(-6-24x)\\Big|_{x=1}=-30<0$，可知当 $x=1$ 时，$L$ 取得极大值，为 $L\\Big|_{x=1}=(18x-3x^{2}-4x^{3})\\Big|_{x=1}=11$．因为 $x>0$ 时，$L(x)$ 只有一个极大值，故此极大值就是最大值．所以当产量为 $1$ 时利润最大，最大利润为 $11$．"
         }
       ]
     },
@@ -4846,16 +4768,6 @@
           "explanation": "分析　建系、取微元、再积分即可．\n\n解　应填 $\\dfrac{1}{3}a^{3}\\rho g$ ．\n\n如图 12-5 所示（配图见教材第 297 页），该平板一侧所受的水压力为\n\n$$P=\\int_{0}^{a}2\\rho g(a-y)y\\,\\mathrm{d}y=2\\rho g\\int_{0}^{a}(ay-y^{2})\\,\\mathrm{d}y=2\\rho g\\left(\\frac{a^{3}}{2}-\\frac{a^{3}}{3}\\right)=\\frac{1}{3}a^{3}\\rho g.$$"
         },
         {
-          "id": "ky302-calc-ch12-ex04",
-          "type": "solve",
-          "sectionTitle": "例题·三、经济应用（仅数学三）",
-          "no": 4,
-          "stem": "已知某产品的边际成本为 $4+\\dfrac{x}{4}$（万元/单位），固定成本为 $1$ 万元，产品对价格的需求弹性为 $\\dfrac{p}{8-p}$，$p>0$，产品最大需求量为 $8$，其中 $x$ 表示产量，$p$ 表示价格，求使产品取最大利润时的产量和价格．",
-          "answer": "$x=\\dfrac{16}{9}$，$p=\\dfrac{56}{9}$（万元）",
-          "answerSource": "appendix",
-          "explanation": "分析　翻译成数学语言 + 引入记号：$C'(x)=4+\\dfrac{x}{4}$，$C(0)=1$；$-\\dfrac{\\mathrm{d}x}{\\mathrm{d}p}\\cdot\\dfrac{p}{x}=\\dfrac{p}{8-p}$，$x(0)=8$．\n\n解　由 $C'(x)=4+\\dfrac{x}{4}$，$C(0)=1$，可得\n\n$$C(x)=\\int_{0}^{x}C'(t)\\,\\mathrm{d}t+C(0)=4x+\\frac{x^{2}}{8}+1.$$\n\n又 $\\eta_{0}=\\dfrac{-p\\,\\mathrm{d}x}{x\\,\\mathrm{d}p}=\\dfrac{p}{8-p}$（注意：由经济意义知 $\\dfrac{p}{8-p}>0$ ），故 $\\dfrac{\\mathrm{d}x}{x}=\\dfrac{\\mathrm{d}p}{p-8}$，可得\n\n$$\\ln|x|=\\ln|p-8|+\\ln c.$$\n\n由 $x(0)=8$ 可得 $c=1$．所以 $x=8-p$，$R(x)=8x-x^{2}$．故\n\n$$L(x)=R(x)-C(x)=(8x-x^{2})-\\left(4x+\\frac{x^{2}}{8}+1\\right)$$\n\n$$=-\\frac{9}{8}x^{2}+4x-1.$$\n\n令 $L'(x)=4-\\dfrac{9}{4}x=0$，可得 $x_{0}=\\dfrac{16}{9}$．\n\n因为 $L''(x)=-\\dfrac{9}{4}<0$，所以 $x_{0}=\\dfrac{16}{9}$ 为最大值点，这时 $p=8-x_{0}=\\dfrac{56}{9}$．故当产量为 $\\dfrac{16}{9}$ 个单位，价格为 $\\dfrac{56}{9}$ 万元时，利润最大．"
-        },
-        {
           "id": "ky302-calc-ch12-q01",
           "type": "choice",
           "sectionTitle": "基础习题精练",
@@ -4884,16 +4796,6 @@
           ]
         },
         {
-          "id": "ky302-calc-ch12-q02",
-          "type": "fill",
-          "sectionTitle": "基础习题精练",
-          "no": 2,
-          "stem": "（仅数学三）当某商品销售量为 $a$ 时，边际收入为 $R'(a)=200-\\dfrac{a}{50}$，则销售量为 $2\\,000$ 时的平均单位收入为 ______．",
-          "answer": "$180$",
-          "answerSource": "appendix",
-          "explanation": "解　由题意可得，\n\n$$\\bar{R}=\\frac{1}{2000}\\int_{0}^{2000}\\left(200-\\frac{a}{50}\\right)\\mathrm{d}a=\\frac{1}{2000}\\left(200a-\\frac{a^{2}}{100}\\right)\\bigg|_{0}^{2000}=180.$$"
-        },
-        {
           "id": "ky302-calc-ch12-q03",
           "type": "calc",
           "sectionTitle": "基础习题精练",
@@ -4902,16 +4804,6 @@
           "answer": "$W=320\\pi\\rho g\\approx 9847\\ (\\mathrm{kJ})$",
           "answerSource": "appendix",
           "explanation": "解　如图 12-13 所示（配图见教材第 303 页），建立坐标系．在 $y$ 处的水面面积为\n\n$$\\pi(4^{2}-y^{2})=\\pi(16-y^{2}),$$\n\n在区间 $[y,y+\\mathrm{d}y]$ 上的体积微元为\n\n$$\\pi(16-y^{2})\\,\\mathrm{d}y,$$\n\n提升此体积微元的水所需要的力的微元为\n\n$$\\rho g\\pi(16-y^{2})\\,\\mathrm{d}y,$$\n\n其中 $\\rho=1000\\ \\mathrm{kg/m^{3}}$，$g=9.8\\ \\mathrm{m/s^{2}}$，$\\pi=3.14$．提升到距原水面 $6\\,\\mathrm{m}$ 高处等于提升距离为 $(6-y)\\,\\mathrm{m}$，从而提升此微元的水需做功的微元为\n\n$$(6-y)\\rho g\\pi(16-y^{2})\\,\\mathrm{d}y,$$\n\n所以将水全部提升至原水面上方 $6\\,\\mathrm{m}$ 处需做功为\n\n$$W=\\int_{-4}^{0}(6-y)\\rho g\\pi(16-y^{2})\\,\\mathrm{d}y=320\\pi\\rho g\\approx 9847\\ (\\mathrm{kJ}).$$"
-        },
-        {
-          "id": "ky302-calc-ch12-q04",
-          "type": "solve",
-          "sectionTitle": "基础习题精练",
-          "no": 4,
-          "stem": "（仅数学三）设某商品的最大需求量为 $1200$ 件，该商品的需求函数 $Q=Q(p)$，需求弹性 $\\eta=\\dfrac{p}{120-p}\\ (\\eta>0)$，$p$ 为单价（单位：万元）．\n\n(1) 求需求函数的表达式；\n\n(2) 求 $p=100$ 万元时的边际收益，并说明其经济意义．",
-          "answer": "（1）$Q=1200-10p$；（2）$R'(200)=80$．经济意义：当销售量为 $200$ 时，再增加一个单位的销售量，商品所得收益增加 $80$ 万元．",
-          "answerSource": "appendix",
-          "explanation": "解　（1）由题设\n\n$$-\\frac{p}{Q}Q'=\\frac{p}{120-p},$$\n\n所以 $\\displaystyle\\int\\frac{\\mathrm{d}Q}{Q}=-\\int\\frac{1}{120-p}\\,\\mathrm{d}p$，可得 $\\ln Q=\\ln(120-p)+\\ln C$，即 $Q=C(120-p)$．\n\n又最大需求量为 $1200$ 件，故 $C=10$，所以需求函数 $Q=1200-10p$．\n\n（2）由 (1) 知，收益函数 $R=120Q-\\dfrac{1}{10}Q^{2}$，边际收益 $R'(Q)=120-\\dfrac{1}{5}Q$．\n\n当 $p=100$ 时，$Q=200$，故当 $p=100$ 万元时的边际收益 $R'(200)=80$．其经济意义：当销售量为 $200$ 时，再增加一个单位的销售量，商品所得收益增加 $80$ 万元．"
         },
         {
           "id": "ky302-calc-ch12-nx01",
@@ -5471,16 +5363,6 @@
               "text": "是 $z_1$ 的极小值点，也是 $z_2$ 的极小值点"
             }
           ]
-        },
-        {
-          "id": "ky302-calc-ch13-q06",
-          "type": "fill",
-          "sectionTitle": "基础习题精练",
-          "no": 6,
-          "stem": "（仅数学三）以 $p_A$，$p_B$ 分别表示 $A$，$B$ 两种商品的价格，设商品 $A$ 的需求函数为\n\n$$Q_A=500-p_A^{2}-p_Ap_B+2p_B^{2},$$\n\n则当 $p_A=10$，$p_B=20$ 时，商品 $A$ 的需求量对自身价格的弹性 $\\eta_{AA}(\\eta_{AA}>0)$ 为 ______．",
-          "answer": "$0.4$",
-          "answerSource": "appendix",
-          "explanation": "解　根据弹性的定义，有\n\n$$\\eta_{AA}=-\\dfrac{p_A}{Q_A}\\cdot\\dfrac{\\partial Q_A}{\\partial p_A}=-\\dfrac{p_A}{Q_A}\\cdot(-2p_A-p_B)=\\dfrac{p_A(2p_A+p_B)}{500-p_A^{2}-p_Ap_B+2p_B^{2}},$$\n\n故当 $p_A=10$，$p_B=20$ 时，$\\eta_{AA}=0.4$．"
         },
         {
           "id": "ky302-calc-ch13-q07",
