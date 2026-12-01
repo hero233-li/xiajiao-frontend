@@ -2254,6 +2254,427 @@
       ]
     },
     {
+      "id": "ky302-calc-ch5",
+      "no": 5,
+      "title": "第5讲 一元函数微分学的应用（一）——几何应用",
+      "shortTitle": "第5讲 几何应用",
+      "pdfPages": "145-169",
+      "questions": [
+        {
+          "id": "ky302-calc-ch5-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·二、单调性与极值的判别",
+          "no": 1,
+          "stem": "设函数 $f(x)$ 可导，且 $f(x)f'(x)>0$，则（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "应选 (C)．\n\n由 $f(x)f'(x)>0$ 知 $\\left[\\dfrac{1}{2}f^{2}(x)\\right]'=f(x)f'(x)>0$，则 $\\dfrac{1}{2}f^{2}(x)$ 单调增加，从而 $f^{2}(x)$ 单调增加，由此可知 $f^{2}(1)>f^{2}(-1)$，两端开方得 $|f(1)|>|f(-1)|$，故排除 (D)，选 (C)．\n\n取 $f(x)=-\\mathrm{e}^{x}$，$f(x)f'(x)>0$，有 $f(1)<f(-1)$；取 $f(x)=\\mathrm{e}^{x}$，$f(x)f'(x)>0$，有 $f(1)>f(-1)$．故排除 (A)，(B)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$f(1)>f(-1)$"
+            },
+            {
+              "key": "B",
+              "text": "$f(1)<f(-1)$"
+            },
+            {
+              "key": "C",
+              "text": "$|f(1)|>|f(-1)|$"
+            },
+            {
+              "key": "D",
+              "text": "$|f(1)|<|f(-1)|$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch5-ex02",
+          "type": "choice",
+          "sectionTitle": "例题·二、单调性与极值的判别",
+          "no": 2,
+          "stem": "设函数 $f(x)$ 二阶可导，且在 $x=x_0$ 处取极大值，则有（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "应选 (B)．\n\n因 $f(x)$ 二阶可导，且 $f(x)$ 在 $x=x_0$ 处取得极值，故 $f'(x_0)=0$．根据判别极值的第二充分条件，当 $f''(x_0)>0$ 时，$f(x)$ 在 $x_0$ 处取得极小值，与已知矛盾．取 $f(x)=-x^{4}$，可知 $f(x)$ 在 $x=0$ 处取极大值，此时 $f''(0)=0$，因此 $f''(x_0)$ 可取 $0$，故 $f''(x_0)\\leqslant 0$．故选 (B)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$f''(x_0)<0$"
+            },
+            {
+              "key": "B",
+              "text": "$f''(x_0)\\leqslant 0$"
+            },
+            {
+              "key": "C",
+              "text": "$f''(x_0)>0$"
+            },
+            {
+              "key": "D",
+              "text": "$f''(x_0)\\geqslant 0$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch5-ex03",
+          "type": "calc",
+          "sectionTitle": "例题·二、单调性与极值的判别",
+          "no": 3,
+          "stem": "设函数 $y=y(x)$ 由方程 $y^{3}+xy^{2}+x^{2}y+6=0$ 确定，求 $y(x)$ 的极值．",
+          "answer": "$x=1$ 为极小值点，极小值 $y(1)=-2$",
+          "answerSource": "appendix",
+          "explanation": "在方程 $y^{3}+xy^{2}+x^{2}y+6=0$ 两边关于 $x$ 求导，得\n\n$$3y^{2}y'+y^{2}+2xyy'+2xy+x^{2}y'=0.\\qquad (*)$$\n\n令 $y'=0$，得 $y^{2}+2xy=0$，即 $y=0$ 或 $y=-2x$．显然 $y=0$ 时不满足已知方程，故 $y=-2x$，将其代入原方程，得 $-6x^{3}+6=0$，解得 $x=1$，$y(1)=-2$．\n\n在 $(*)$ 式两边关于 $x$ 求导，得\n\n$$(3y^{2}+2xy+x^{2})y''+2(3y+x)(y')^{2}+4(y+x)y'+2y=0,$$\n\n代入 $x=1$，$y(1)=-2$，$y'(1)=0$，解得 $y''(1)=\\dfrac{4}{9}>0$．根据判断极值的第二充分条件可知，$x=1$ 为 $y(x)$ 的极小值点，极小值为 $y(1)=-2$．"
+        },
+        {
+          "id": "ky302-calc-ch5-ex04",
+          "type": "calc",
+          "sectionTitle": "例题·二、单调性与极值的判别",
+          "no": 4,
+          "stem": "设 $f(x)=x\\mathrm{e}^{x}$，求 $f^{(n)}(x)$ 的极值点和极值．",
+          "answer": "极小值点 $x=-(n+1)$，极小值 $f^{(n)}[-(n+1)]=-\\mathrm{e}^{-(n+1)}$",
+          "answerSource": "appendix",
+          "explanation": "由例 4.17 知\n\n$$f^{(n)}(x)=(n+x)\\mathrm{e}^{x},\\quad f^{(n+1)}(x)=(n+1+x)\\mathrm{e}^{x},\\quad f^{(n+2)}(x)=(n+2+x)\\mathrm{e}^{x}.$$\n\n令 $f^{(n+1)}(x)=(n+1+x)\\mathrm{e}^{x}=0$，得函数 $f^{(n)}(x)=(n+x)\\mathrm{e}^{x}$ 的驻点\n\n$$x=-(n+1).$$\n\n又\n\n$$f^{(n+2)}[-(n+1)]=\\mathrm{e}^{-(n+1)}>0,$$\n\n所以 $x=-(n+1)$ 是函数 $f^{(n)}(x)=(n+x)\\mathrm{e}^{x}$ 的极小值点，极小值为\n\n$$f^{(n)}[-(n+1)]=-\\mathrm{e}^{-(n+1)}.$$"
+        },
+        {
+          "id": "ky302-calc-ch5-ex05",
+          "type": "choice",
+          "sectionTitle": "例题·四、凹凸性与拐点的判别",
+          "no": 5,
+          "stem": "设函数 $f(x)$ 满足关系式 $f''(x)+[f'(x)]^{2}=\\sin x$，且 $f'(0)=0$，则（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "应选 (C)．\n\n在等式 $f''(x)+[f'(x)]^{2}=\\sin x$ 中，令 $x=0$，得 $f''(0)=0$．\n\n在等式 $f''(x)+[f'(x)]^{2}=\\sin x$ 两端对 $x$ 求导，得\n\n$$f'''(x)+2f'(x)f''(x)=\\cos x,$$\n\n（注：$f''(x)=-[f'(x)]^{2}+\\sin x$，$f'(x)$ 和 $\\sin x$ 均可导，故 $f''(x)$ 可导．）\n\n在上式中令 $x=0$，得 $f'''(0)=1>0$，则点 $(0,f(0))$ 是曲线 $y=f(x)$ 的拐点，由“五、①”知 (A)，(B) 错误．故选 (C)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$f(0)$ 是 $f(x)$ 的极大值"
+            },
+            {
+              "key": "B",
+              "text": "$f(0)$ 是 $f(x)$ 的极小值"
+            },
+            {
+              "key": "C",
+              "text": "点 $(0,f(0))$ 是曲线 $y=f(x)$ 的拐点"
+            },
+            {
+              "key": "D",
+              "text": "$f(0)$ 不是 $f(x)$ 的极值，点 $(0,f(0))$ 也不是曲线 $y=f(x)$ 的拐点"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch5-ex06",
+          "type": "choice",
+          "sectionTitle": "例题·五、极值点与拐点的重要结论",
+          "no": 6,
+          "stem": "设函数 $y=|x\\mathrm{e}^{-x}|$，则（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "应选 (D)．\n\n注意到 $y\\big|_{x=0}=0$，当 $x\\neq 0$ 时，$y=|x\\mathrm{e}^{-x}|>0$，由极值的定义可知 $x=0$ 为 $y$ 的极小值点．\n\n由例 4.6 知\n\n$$y''=\\begin{cases}\\mathrm{e}^{-x}(2-x), & x<0,\\\\[4pt] \\mathrm{e}^{-x}(x-2), & x>0,\\end{cases}$$\n\n令 $y''=0$，得 $x=2$．\n\n当 $x<0$ 时，$y''=\\mathrm{e}^{-x}(2-x)>0$；当 $0<x<2$ 时，$y''=\\mathrm{e}^{-x}(x-2)<0$，可知 $y''$ 在 $x=0$ 的左、右邻域内符号不同．因此点 $(0,0)$ 为曲线 $y$ 的拐点．\n\n故选 (D)．\n\n注：实际上，$(2,y(2))$ 也是拐点，只是选项没有涉及而已．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$x=0$ 是 $y$ 的极大值点，点 $(0,0)$ 不是曲线 $y$ 的拐点"
+            },
+            {
+              "key": "B",
+              "text": "$x=0$ 是 $y$ 的极小值点，点 $(0,0)$ 不是曲线 $y$ 的拐点"
+            },
+            {
+              "key": "C",
+              "text": "$x=0$ 是 $y$ 的极大值点，点 $(0,0)$ 是曲线 $y$ 的拐点"
+            },
+            {
+              "key": "D",
+              "text": "$x=0$ 是 $y$ 的极小值点，点 $(0,0)$ 是曲线 $y$ 的拐点"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch5-ex07",
+          "type": "choice",
+          "sectionTitle": "例题·五、极值点与拐点的重要结论",
+          "no": 7,
+          "stem": "曲线 $y=(x-1)(x-2)^{2}(x-3)^{3}(x-4)^{4}$ 的一个拐点是（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "应选 (C)．\n\n由“五、③”知 $k_1=1$，$k_2=2$，$k_3=1$，而拐点只可能与 $x=2$，$x=3$，$x=4$ 有关，且 $(3,0)$ 两侧 $f''(x)$ 变号，故点 $(3,0)$ 是曲线 $y$ 的拐点．\n\n注 (1) 也可以借助常规方法进行分析，但计算量更大．本题的常规解法：由\n\n$$f'(x)=2(x-1)(x-3)^{3}+3(x-1)^{2}(x-3)^{2}=(x-1)(x-3)^{2}(5x-9),$$\n\n易知 $f''(x)$ 中必含一次因式 $x-3$．另由 $f'(1)=f'\\left(\\dfrac{9}{5}\\right)=f'(3)=0$，知必存在 $x_1\\in\\left(1,\\dfrac{9}{5}\\right)$，$x_2\\in\\left(\\dfrac{9}{5},3\\right)$，使得 $f''(x_1)=f''(x_2)=0$，故可令\n\n$$f''(x)=k(x-x_1)(x-x_2)(x-3),$$\n\n其中 $k$ 是不为 $0$ 的常数．由于 $f''(x)$ 在 $x=x_1$，$x=x_2$，$x=3$ 两侧都异号，因此该曲线共有 $3$ 个拐点．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$(1,0)$"
+            },
+            {
+              "key": "B",
+              "text": "$(2,0)$"
+            },
+            {
+              "key": "C",
+              "text": "$(3,0)$"
+            },
+            {
+              "key": "D",
+              "text": "$(4,0)$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch5-ex08",
+          "type": "choice",
+          "sectionTitle": "例题·五、极值点与拐点的重要结论",
+          "no": 8,
+          "stem": "曲线 $f(x)=(x-1)^{2}(x-3)^{3}$ 的拐点个数为（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "应选 (D)．\n\n由“五、③”可知，$k_1=0$，$k_2=1$，$k_3=1$，则拐点个数为\n\n$$k_1+2k_2+3k_3-2=2\\times1+3\\times1-2=3.$$",
+          "options": [
+            {
+              "key": "A",
+              "text": "$0$"
+            },
+            {
+              "key": "B",
+              "text": "$1$"
+            },
+            {
+              "key": "C",
+              "text": "$2$"
+            },
+            {
+              "key": "D",
+              "text": "$3$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch5-ex09",
+          "type": "calc",
+          "sectionTitle": "例题·六、渐近线",
+          "no": 9,
+          "stem": "求曲线 $y=\\dfrac{1}{x}+\\ln(1+\\mathrm{e}^{x})$ 的渐近线．",
+          "answer": "铅直渐近线 $x=0$，水平渐近线 $y=0$（$x\\to -\\infty$），斜渐近线 $y=x$（$x\\to +\\infty$）",
+          "answerSource": "appendix",
+          "explanation": "因为\n\n$$\\lim_{x\\to 0}\\left[\\dfrac{1}{x}+\\ln(1+\\mathrm{e}^{x})\\right]=\\infty,$$\n\n所以 $x=0$ 是曲线的一条铅直渐近线．\n\n又因为\n\n$$\\lim_{x\\to -\\infty}y=\\lim_{x\\to -\\infty}\\left[\\dfrac{1}{x}+\\ln(1+\\mathrm{e}^{x})\\right]=0,$$\n\n所以 $y=0$ 是曲线的一条水平渐近线．\n\n因为\n\n$$a=\\lim_{x\\to +\\infty}\\dfrac{y}{x}=1,\\qquad b=\\lim_{x\\to +\\infty}(y-x)=0,$$\n\n所以 $y=x$ 是曲线的一条斜渐近线．"
+        },
+        {
+          "id": "ky302-calc-ch5-ex10",
+          "type": "calc",
+          "sectionTitle": "例题·七、最值或取值范围",
+          "no": 10,
+          "stem": "求数列 $\\left\\{\\sqrt[n]{n}\\right\\}$ 的最大项．",
+          "answer": "$\\sqrt[3]{3}$",
+          "answerSource": "appendix",
+          "explanation": "设 $f(x)=x^{\\frac{1}{x}}\\ (x>0)$，则\n\n$$f'(x)=x^{\\frac{1}{x}}\\cdot\\dfrac{1-\\ln x}{x^{2}},$$\n\n令 $f'(x)=0$，得唯一驻点 $x=\\mathrm{e}$．当 $x\\in(0,\\mathrm{e})$ 时，$f'(x)>0$，当 $x\\in(\\mathrm{e},+\\infty)$ 时，$f'(x)<0$，所以 $f(x)$ 在 $x=\\mathrm{e}$ 处取得极大值，即最大值为 $f(\\mathrm{e})=\\mathrm{e}^{\\frac{1}{\\mathrm{e}}}$．又因为 $\\sqrt{2}<\\sqrt[3]{3}$（利用 $(\\sqrt{2})^{6}<(\\sqrt[3]{3})^{6}$ 得出），故 $\\sqrt[3]{3}$ 是数列的最大项．"
+        },
+        {
+          "id": "ky302-calc-ch5-ex11",
+          "type": "calc",
+          "sectionTitle": "例题·八、作函数图像",
+          "no": 11,
+          "stem": "画出 $y^{2}=(1-x^{2})^{3}$ 的图像．",
+          "answer": "图像为关于 $x$ 轴对称的“菱形”状曲线，位于 $|x|\\leqslant 1$，$y\\geqslant 0$ 部分从 $(0,1)$ 递减到 $(1,0)$，在 $\\left(\\dfrac{\\sqrt{2}}{2},\\left(\\dfrac{1}{2}\\right)^{\\frac{3}{2}}\\right)$ 处有拐点（配图见教材第 157 页）",
+          "answerSource": "appendix",
+          "explanation": "首先，由表达式得自变量范围为 $-1\\leqslant x\\leqslant 1$（无需讨论对称性），且 $y$ 有正有负，所以图形分布在四个象限内，而且 $y\\geqslant 0$ 和 $y\\leqslant 0$ 的图像关于 $x$ 轴对称，故只需画出 $y\\geqslant 0$ 的部分图形，再关于 $x$ 轴对称即可．\n\n其次，用导数工具，$y=(1-x^{2})^{\\frac{3}{2}}$（$0\\leqslant x\\leqslant 1$），$y'=\\dfrac{3}{2}(1-x^{2})^{\\frac{1}{2}}\\cdot(-2x)\\overset{\\text{令}}{=}0$，当 $x\\geqslant 0$，$y\\geqslant 0$ 时，$x=0$，$x=1$；又\n\n$$y''=3\\cdot\\dfrac{2x^{2}-1}{\\sqrt{1-x^{2}}}\\overset{\\text{令}}{=}0,$$\n\n解得 $x=\\dfrac{\\sqrt{2}}{2}$（拐点横坐标），代入得，拐点 $\\left(\\dfrac{\\sqrt{2}}{2},\\left(\\dfrac{1}{2}\\right)^{\\frac{3}{2}}\\right)$．列表：\n\n| $x$ | $0$ | $\\left(0,\\dfrac{\\sqrt{2}}{2}\\right)$ | $\\dfrac{\\sqrt{2}}{2}$ | $\\left(\\dfrac{\\sqrt{2}}{2},1\\right)$ | $1$ |\n\n| --- | --- | --- | --- | --- | --- |\n\n| $y'$ | $0$ | $-$ | | $-$ | $0$ |\n\n| $y''$ | $-3$ | $-$ | $0$ | $+$ | |\n\n| $y$ | $1$ | $\\searrow$ | 拐点 | $\\searrow$ | $0$ |\n\n最后，画出 $y\\geqslant 0$ 的图像，再关于 $x$ 轴对称，得图 5-8．"
+        },
+        {
+          "id": "ky302-calc-ch5-ex12",
+          "type": "calc",
+          "sectionTitle": "例题·八、作函数图像",
+          "no": 12,
+          "stem": "画出 $y=x^{x}\\ (x>0)$ 的图像．",
+          "answer": "在 $x=\\dfrac{1}{\\mathrm{e}}$ 处取极小值 $\\left(\\dfrac{1}{\\mathrm{e}}\\right)^{\\frac{1}{\\mathrm{e}}}$，$x\\to 0^{+}$ 时 $y\\to 1$，曲线在 $(0,+\\infty)$ 上凹（配图见教材第 158 页）",
+          "answerSource": "appendix",
+          "explanation": "$y=x^{x}=\\mathrm{e}^{x\\ln x}\\ (x>0)$，令 $g(x)=x\\ln x$，则 $g'(x)=1+\\ln x$，$g''(x)=\\dfrac{1}{x}$，$y'=x^{x}(1+\\ln x)$，\n\n$$y''=x^{x}\\left[(1+\\ln x)^{2}+\\dfrac{1}{x}\\right]>0,$$\n\n令 $y'=0$，得 $x=\\dfrac{1}{\\mathrm{e}}$，且当 $x\\to 0^{+}$ 时，$y\\to 1$，当 $x\\to +\\infty$ 时，$y\\to +\\infty$．\n\n于是，$y=x^{x}$ 在 $x=\\dfrac{1}{\\mathrm{e}}$ 处取得极小值 $\\left(\\dfrac{1}{\\mathrm{e}}\\right)^{\\frac{1}{\\mathrm{e}}}$，曲线无拐点（$x>0$），图像如图 5-9．"
+        },
+        {
+          "id": "ky302-calc-ch5-ex13",
+          "type": "calc",
+          "sectionTitle": "例题·八、作函数图像",
+          "no": 13,
+          "stem": "画出 $y=\\dfrac{\\mathrm{e}^{x}}{x}$ 的图像．",
+          "answer": "极小值 $y(1)=\\mathrm{e}$；铅直渐近线 $x=0$，水平渐近线 $y=0$（$x\\to -\\infty$）；$x<0$ 时凹，$x>0$ 时凹（配图见教材第 158 页）",
+          "answerSource": "appendix",
+          "explanation": "由表达式首先确定定义域为 $(-\\infty,0)\\cup(0,+\\infty)$，无对称性．\n\n$$y'=\\dfrac{\\mathrm{e}^{x}(x-1)}{x^{2}},\\qquad y''=\\dfrac{\\mathrm{e}^{x}(x^{2}-2x+2)}{x^{3}}=\\dfrac{\\mathrm{e}^{x}\\left[(x-1)^{2}+1\\right]}{x^{3}},$$\n\n$y'=0$ 得驻点 $x=1$，且当 $x=0$ 时，$y'$ 不存在；当 $x>0$ 时，$y''>0$；当 $x<0$ 时，$y''<0$；当 $x=0$ 时，$y''$ 不存在．列表：\n\n| $x$ | $(-\\infty,0)$ | $0$ | $(0,1)$ | $1$ | $(1,+\\infty)$ |\n\n| --- | --- | --- | --- | --- | --- |\n\n| $y'$ | $-$ | | $-$ | $0$ | $+$ |\n\n| $y''$ | $-$ | | $+$ | $+$ | $+$ |\n\n| $y$ | $\\searrow$ 凹 | | $\\searrow$ 凹 | 极小值 $\\mathrm{e}$ | $\\nearrow$ 凹 |\n\n注意到 $\\lim_{x\\to 0^{+}}\\dfrac{\\mathrm{e}^{x}}{x}=+\\infty$，$\\lim_{x\\to 0^{-}}\\dfrac{\\mathrm{e}^{x}}{x}=-\\infty$，故 $x=0$ 是铅直渐近线；又 $\\lim_{x\\to -\\infty}\\dfrac{\\mathrm{e}^{x}}{x}=0$，故 $y=0$ 是水平渐近线，曲线无斜渐近线．图像如图 5-10．"
+        },
+        {
+          "id": "ky302-calc-ch5-ex14",
+          "type": "calc",
+          "sectionTitle": "例题·八、作函数图像",
+          "no": 14,
+          "stem": "画出 $r=\\sin^{2}\\theta\\ (0\\leqslant\\theta\\leqslant\\pi)$ 在直角坐标系下和极坐标系下的图像．",
+          "answer": "直角坐标系下为 $y=\\dfrac{1-\\cos 2\\theta}{2}$（$0\\leqslant\\theta\\leqslant\\pi$）的一段曲线；极坐标系下为以极轴为对称轴的“花瓣”状曲线，$\\theta=\\dfrac{\\pi}{2}$ 时 $r=1$ 取最大值（配图见教材第 159 页）",
+          "answerSource": "appendix",
+          "explanation": "由 $r=\\sin^{2}\\theta\\ (0\\leqslant\\theta\\leqslant\\pi)$ 得 $r=\\dfrac{1-\\cos 2\\theta}{2}$，在直角坐标系中，令 $\\theta$ 为自变量，则 $y=r(\\theta)$ 的图像与 $y=\\dfrac{1-\\cos 2\\theta}{2}$ 相同，只是在极坐标系中，$r$ 不能取负值而已．\n\n用导数工具，$r'=\\sin 2\\theta$，$r''=2\\cos 2\\theta$，在 $\\left(0,\\dfrac{\\pi}{2}\\right)$ 内，$r'>0$，$r''>0$，$r(\\theta)$ 单调增加且为凹的；在 $\\left(\\dfrac{\\pi}{2},\\pi\\right)$ 内，$r'<0$，$r''<0$，$r(\\theta)$ 单调减少且为凹的（凸的）．\n\n由 $r\\left(\\dfrac{\\pi}{4}\\right)=r\\left(\\dfrac{3\\pi}{4}\\right)=\\dfrac{1}{2}$，$\\theta=\\dfrac{\\pi}{2}$ 时 $r=1$，$\\theta=0$，$\\pi$ 时 $r=0$，用描点法，可画出其在极坐标下的图像（图 5-11）．"
+        },
+        {
+          "id": "ky302-calc-ch5-ex15",
+          "type": "fill",
+          "sectionTitle": "例题·九、曲率及曲率半径（仅数学一、数学二）",
+          "no": 15,
+          "stem": "曲线 $\\begin{cases}x=\\cos^{3}t,\\\\ y=\\sin^{3}t\\end{cases}$ 在 $t=\\dfrac{\\pi}{4}$ 对应点处的曲率为 ______．",
+          "answer": "$\\dfrac{2}{3}$",
+          "answerSource": "appendix",
+          "explanation": "$$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{y'_t}{x'_t}=\\dfrac{3\\sin^{2}t\\cdot\\cos t}{-3\\cos^{2}t\\cdot\\sin t}=-\\tan t,$$\n\n$$\\dfrac{\\mathrm{d}^{2}y}{\\mathrm{d}x^{2}}=\\dfrac{\\dfrac{\\mathrm{d}}{\\mathrm{d}t}(-\\tan t)}{x'_t}=\\dfrac{-\\sec^{2}t}{-3\\cos^{2}t\\cdot\\sin t}=\\dfrac{1}{3\\sin t\\cdot\\cos^{4}t},$$\n\n当 $t=\\dfrac{\\pi}{4}$ 时，$y'=-1$，$y''=\\dfrac{1}{3\\cdot\\dfrac{\\sqrt{2}}{2}\\cdot\\left(\\dfrac{\\sqrt{2}}{2}\\right)^{4}}=\\dfrac{8}{3\\sqrt{2}}=\\dfrac{4\\sqrt{2}}{3}$，代入曲率公式，得\n\n$$k=\\dfrac{|y''|}{\\left[1+(y')^{2}\\right]^{\\frac{3}{2}}}=\\dfrac{\\dfrac{4\\sqrt{2}}{3}}{(1+1)^{\\frac{3}{2}}}=\\dfrac{2}{3}.$$"
+        },
+        {
+          "id": "ky302-calc-ch5-q01",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 1,
+          "stem": "设函数 $f(x)$，$g(x)$ 具有二阶导数，且 $g''(x)<0$．若 $g(x_0)=a$ 是 $g(x)$ 的极值，则 $f[g(x)]$ 在 $x_0$ 取极大值的一个充分条件是（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "由于 $g(x_0)$ 是 $g(x)$ 的极值，故由题设知 $g'(x_0)=0$．记 $y=f[g(x)]$，则\n\n$$\\left.\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right|_{x=x_0}=f'(a)g'(x_0)=0,$$\n\n从而 $x=x_0$ 是函数 $y=f[g(x)]$ 的驻点．由于\n\n$$\\dfrac{\\mathrm{d}^{2}y}{\\mathrm{d}x^{2}}=\\left\\{f'[g(x)]g'(x)\\right\\}'=f''[g(x)][g'(x)]^{2}+f'[g(x)]g''(x),$$\n\n则\n\n$$\\left.\\dfrac{\\mathrm{d}^{2}y}{\\mathrm{d}x^{2}}\\right|_{x=x_0}=f'(a)g''(x_0).$$\n\n由题设知 $g''(x_0)<0$，所以，若 $f'(a)>0$，则可得到 $\\left.\\dfrac{\\mathrm{d}^{2}y}{\\mathrm{d}x^{2}}\\right|_{x=x_0}<0$，这正是函数 $y=f[g(x)]$ 在驻点 $x=x_0$ 处取得极大值的充分条件，从而可知选项 (B) 正确．\n\n若 $f'(a)<0$，则可推出函数 $f[g(x)]$ 在 $x_0$ 处取得极小值，故选项 (A) 不正确．\n\n$f[g(x)]$ 在 $x_0$ 处取得极大值，与 $f''(a)$ 的取值无关，即当 $f''(a)>0$ 和 $f''(a)<0$ 时都可能使 $f[g(x)]$ 在 $x_0$ 处取得极大值．\n\n例如，取 $g(x)=-x^{2}$，$f(x)=\\mathrm{e}^{x}$，$x_0=0$，则 $g'(x)=-2x$，$g''(x)=-2<0$，$g(0)=0$ 是 $g(x)$ 的极大值，$f[g(x)]=\\mathrm{e}^{-x^{2}}$ 在 $x=0$ 处取极大值，但 $f''(0)=\\mathrm{e}^{0}=1>0$，故选项 (C) 不是充分条件．\n\n又例如，取 $g(x)=-x^{2}$，$f(x)=\\ln(1+x)$，$x_0=0$，则 $f[g(x)]=\\ln(1-x^{2})$ 在 $x=0$ 处显然取得极大值，但此时 $f''(0)=\\left.-\\dfrac{1}{(1+x)^{2}}\\right|_{x=x_0}=-1<0$，故选项 (D) 不是充分条件．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$f'(a)<0$"
+            },
+            {
+              "key": "B",
+              "text": "$f'(a)>0$"
+            },
+            {
+              "key": "C",
+              "text": "$f''(a)<0$"
+            },
+            {
+              "key": "D",
+              "text": "$f''(a)>0$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch5-q02",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 2,
+          "stem": "设 $f(x)$ 在 $[a,b]$ 上可导，且在点 $x=a$ 处取最小值，在点 $x=b$ 处取最大值，则（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "因为 $f(a)$ 是最小值，所以 $f(x)\\geqslant f(a)$，$x\\in(a,b]$，又 $f'_+(a)$ 存在，故\n\n$$f'_+(a)=\\lim_{x\\to a^{+}}\\dfrac{f(x)-f(a)}{x-a}\\geqslant 0.$$\n\n因为 $f(b)$ 是最大值，所以 $f(x)\\leqslant f(b)$，$x\\in[a,b)$，又 $f'_-(b)$ 存在，故\n\n$$f'_-(b)=\\lim_{x\\to b^{-}}\\dfrac{f(x)-f(b)}{x-b}\\geqslant 0.$$\n\n注 (1) 本题考查可导函数在端点处取最值的必要条件，总结如下：设 $f(x)$ 在 $[a,b]$ 上可导，则 $f(x)$ 在 $[a,b]$ 上必存在最大（小）值，且\n\n① 若 $f(x)$ 在 $x=a$ 处取 $[a,b]$ 上的最大（小）值，则 $f'_+(a)\\leqslant 0\\ (\\geqslant 0)$；\n\n② 若 $f(x)$ 在 $x=b$ 处取 $[a,b]$ 上的最大（小）值，则 $f'_-(b)\\geqslant 0\\ (\\leqslant 0)$．\n\n(2) 若 $f(x)$ 在 $[a,b]$ 上可导，且在点 $x=c\\in(a,b)$ 处取最小或最大值，则必有 $f'(c)=0$，此为费马定理．\n\n(3) 在考研中，要习惯函数 $f(x)$ 的“升阶”或“降阶”．若本题命制成 $F(x)=\\int_a^{x}f(t)\\mathrm{d}t$，$x\\in[a,b]$，此谓“升阶”，则 $F(x)$ 是 $f(x)$ 在 $[a,b]$ 上的一个原函数，于是\n\n① 若 $f(x)$ 在 $[a,b]$ 上可导，且当 $f(x)$ 在 $x=a$ 处取得最大（小）值时，有 $F'_+(a)\\leqslant 0\\ (\\geqslant 0)$；\n\n② 若 $f(x)$ 在 $[a,b]$ 上可导，且当 $f(x)$ 在 $x=b$ 处取得最大（小）值时，有 $F'_-(b)\\geqslant 0\\ (\\leqslant 0)$；\n\n③ 若 $f(x)$ 在 $[a,b]$ 上可导，且当 $f(x)$ 在 $x=c\\in(a,b)$ 处取得最大或最小值时，有 $F''(c)=0$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$f'_+(a)\\leqslant 0$，$f'_-(b)\\leqslant 0$"
+            },
+            {
+              "key": "B",
+              "text": "$f'_+(a)\\leqslant 0$，$f'_-(b)\\geqslant 0$"
+            },
+            {
+              "key": "C",
+              "text": "$f'_+(a)\\geqslant 0$，$f'_-(b)\\leqslant 0$"
+            },
+            {
+              "key": "D",
+              "text": "$f'_+(a)\\geqslant 0$，$f'_-(b)\\geqslant 0$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch5-q03",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 3,
+          "stem": "曲线 $y=\\dfrac{x^{2}+x}{x^{2}-1}$ 有 ______ 条渐近线．",
+          "answer": "2",
+          "answerSource": "appendix",
+          "explanation": "因为 $y=\\dfrac{x^{2}+x}{x^{2}-1}=\\dfrac{x(x+1)}{(x-1)(x+1)}$，所以\n\n$$\\lim_{x\\to 1}y=\\lim_{x\\to 1}\\dfrac{x(x+1)}{(x-1)(x+1)}=\\lim_{x\\to 1}\\dfrac{x}{x-1}=\\infty,$$\n\n故 $x=1$ 是曲线 $y=\\dfrac{x^{2}+x}{x^{2}-1}$ 的铅直渐近线，且是唯一的铅直渐近线．\n\n又因为\n\n$$\\lim_{x\\to \\infty}y=\\lim_{x\\to \\infty}\\dfrac{x^{2}+x}{x^{2}-1}=1,$$\n\n所以 $y=1$ 是曲线 $y=\\dfrac{x^{2}+x}{x^{2}-1}$ 的一条水平渐近线．同时该曲线无斜渐近线．综上可知，曲线 $y=\\dfrac{x^{2}+x}{x^{2}-1}$ 有 $2$ 条渐近线．"
+        },
+        {
+          "id": "ky302-calc-ch5-q04",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 4,
+          "stem": "曲线 $\\tan\\left(x+y+\\dfrac{\\pi}{4}\\right)=\\mathrm{e}^{y}$ 在点 $(0,0)$ 处的切线方程为 ______．",
+          "answer": "$y=-2x$",
+          "answerSource": "appendix",
+          "explanation": "方程变形为 $x+y+\\dfrac{\\pi}{4}=\\arctan \\mathrm{e}^{y}$，方程两边对 $x$ 求导得\n\n$$1+y'=\\dfrac{\\mathrm{e}^{y}}{1+\\mathrm{e}^{2y}}y'.$$\n\n将点 $(0,0)$ 代入上式得 $\\left.y'\\right|_{(0,0)}=-2$，从而得到曲线在点 $(0,0)$ 处的切线方程为 $y=-2x$．"
+        },
+        {
+          "id": "ky302-calc-ch5-q05",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 5,
+          "stem": "曲线 $y=(x-5)x^{\\frac{2}{3}}$ 的拐点坐标为 ______．",
+          "answer": "$(-1,-6)$",
+          "answerSource": "appendix",
+          "explanation": "$$y=x^{\\frac{5}{3}}-5x^{\\frac{2}{3}},\\quad y'=\\dfrac{5}{3}x^{\\frac{2}{3}}-\\dfrac{10}{3}x^{-\\frac{1}{3}},\\quad y''=\\dfrac{10}{9}x^{-\\frac{1}{3}}+\\dfrac{10}{9}x^{-\\frac{4}{3}}=\\dfrac{10(x+1)}{9\\sqrt[3]{x^{4}}}.$$\n\n令 $y''=0$，得 $x=-1$，又 $x\\to 0$ 时，$y''\\to +\\infty$．由于在 $x=-1$ 的左、右邻域内 $y''$ 变号，在 $x=0$ 的左、右邻域内 $y''$ 不变号，故拐点为 $(-1,-6)$．"
+        },
+        {
+          "id": "ky302-calc-ch5-q06",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 6,
+          "stem": "函数 $y=x+2\\cos x$ 在 $\\left[0,\\dfrac{\\pi}{2}\\right]$ 上的最大值为 ______．",
+          "answer": "$\\sqrt{3}+\\dfrac{\\pi}{6}$",
+          "answerSource": "appendix",
+          "explanation": "$$y'=1-2\\sin x,\\quad y''=-2\\cos x,$$\n\n令 $y'=0$ 得 $x=\\dfrac{\\pi}{6}$，$y''\\left(\\dfrac{\\pi}{6}\\right)=-\\sqrt{3}<0$，则 $y=x+2\\cos x$ 在 $x=\\dfrac{\\pi}{6}$ 处取得极大值，又该函数在 $\\left(0,\\dfrac{\\pi}{2}\\right)$ 上极值点唯一，则该极大值点为函数在 $\\left(0,\\dfrac{\\pi}{2}\\right)$ 上的最大值点，又 $y(0)=2$，$y\\left(\\dfrac{\\pi}{2}\\right)=\\dfrac{\\pi}{2}$，比较得函数在 $\\left[0,\\dfrac{\\pi}{2}\\right]$ 上的最大值为 $y\\left(\\dfrac{\\pi}{6}\\right)=\\sqrt{3}+\\dfrac{\\pi}{6}$．"
+        },
+        {
+          "id": "ky302-calc-ch5-q07",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 7,
+          "stem": "曲线 $y=(2x-1)\\mathrm{e}^{\\frac{1}{x}}$ 的斜渐近线方程为 ______．",
+          "answer": "$y=2x+1$",
+          "answerSource": "appendix",
+          "explanation": "$$a=\\lim_{x\\to \\infty}\\dfrac{y}{x}=\\lim_{x\\to \\infty}\\left(2-\\dfrac{1}{x}\\right)\\mathrm{e}^{\\frac{1}{x}}=2,$$\n\n$$b=\\lim_{x\\to \\infty}(y-ax)=\\lim_{x\\to \\infty}\\left[2x\\left(\\mathrm{e}^{\\frac{1}{x}}-1\\right)-\\mathrm{e}^{\\frac{1}{x}}\\right]=\\lim_{x\\to \\infty}\\left[\\dfrac{2\\left(\\mathrm{e}^{\\frac{1}{x}}-1\\right)}{\\dfrac{1}{x}}-\\mathrm{e}^{\\frac{1}{x}}\\right]=1,$$\n\n所以斜渐近线方程为 $y=2x+1$．"
+        },
+        {
+          "id": "ky302-calc-ch5-q08",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 8,
+          "stem": "（仅数学一、数学二）曲线 $y=x^{2}+x\\ (x<0)$ 上曲率为 $\\dfrac{\\sqrt{2}}{2}$ 的点的坐标是 ______．",
+          "answer": "$(-1,0)$",
+          "answerSource": "appendix",
+          "explanation": "将 $y'=2x+1$，$y''=2$ 代入曲率公式 $k=\\dfrac{|y''|}{\\left[1+(y')^{2}\\right]^{\\frac{3}{2}}}$，得\n\n$$\\dfrac{2}{\\left[1+(2x+1)^{2}\\right]^{\\frac{3}{2}}}=\\dfrac{\\sqrt{2}}{2},$$\n\n整理后有 $x^{2}+x=0$，由于 $x<0$，因此得 $x=-1$，又有 $\\left.y\\right|_{x=-1}=0$，故所求点的坐标为 $(-1,0)$．"
+        },
+        {
+          "id": "ky302-calc-ch5-q09",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 9,
+          "stem": "设函数 $y=y(x)$ 由方程 $2y^{3}-2y^{2}+2xy-x^{2}=1$ 所确定，试求 $y=y(x)$ 的驻点，并判别它是否为极值点．",
+          "answer": "唯一驻点 $x=1$，且 $x=1$ 是 $y=y(x)$ 的极小值点",
+          "answerSource": "appendix",
+          "explanation": "方程两边对 $x$ 求导可得\n\n$$3y^{2}y'-2yy'+xy'+y-x=0,\\qquad (*)$$\n\n令 $y'=0$，由 $(*)$ 得 $y=x$，将其代入原方程有\n\n$$2x^{3}-x^{2}-1=0,$$\n\n从而可得唯一驻点 $x=1$．$(*)$ 式两边再对 $x$ 求导，得\n\n$$(3y^{2}-2y+x)y''+2(3y-1)(y')^{2}+2y'-1=0,$$\n\n因此 $\\left.y''\\right|_{x=1}=\\dfrac{1}{2}>0$，故 $x=1$ 是 $y=y(x)$ 的极小值点．"
+        },
+        {
+          "id": "ky302-calc-ch5-nx01",
+          "type": "choice",
+          "sectionTitle": "例题·五、极值点与拐点的重要结论",
+          "no": 2,
+          "stem": "曲线 $y=(x-1)^{2}(x-3)^{2}$ 的极值点个数与拐点个数分别为（　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "应选 (A)．\n\n由“五、③”可知，$k_1=0$，$k_2=2$，$k_3=0$，于是极值点个数为 $0+2\\times2+0-1=3$，拐点个数为 $0+2\\times2+3\\times0-2=2$．可直接得出答案．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$3$，$2$"
+            },
+            {
+              "key": "B",
+              "text": "$2$，$3$"
+            },
+            {
+              "key": "C",
+              "text": "$3$，$4$"
+            },
+            {
+              "key": "D",
+              "text": "$4$，$3$"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "ky302-calc-ch6",
       "no": 6,
       "title": "第6讲 一元函数微分学的应用（二）——中值定理、微分等式与微分不等式",
