@@ -4373,6 +4373,245 @@
       ]
     },
     {
+      "id": "ky302-calc-ch10",
+      "no": 10,
+      "title": "第10讲 一元函数积分学的应用（一）——几何应用",
+      "shortTitle": "第10讲 积分几何应用",
+      "pdfPages": "269-287",
+      "questions": [
+        {
+          "id": "ky302-calc-ch10-ex01",
+          "type": "fill",
+          "sectionTitle": "例题·①用定积分表达和计算平面图形的面积",
+          "no": 1,
+          "stem": "设 $A_{n}$ 是曲线 $y=x^{n}$ 与 $y=x^{n+1}\\ (n=1,2,\\cdots)$ 所围区域的面积，则 $\\displaystyle\\lim_{n\\to\\infty}\\left(2\\sum_{k=1}^{n}A_{k}\\right)^{n}=$ ______．",
+          "answer": "$\\mathrm{e}^{-2}$",
+          "answerSource": "appendix",
+          "explanation": "分析　①求交点；②画图（见图 10-1）；③套公式，做计算，得到 $A_{n}$ 的具体表达式；④代入 $A_{n}$，求极限．\n\n解　应填 $\\mathrm{e}^{-2}$．\n\n由 $y=x^{n}$ 与 $y=x^{n+1}$ 联立，即 $x^{n}=x^{n+1}$，得 $x=0$ 或 $x=1$，故交点为 $(0,0)$，$(1,1)$，于是\n\n$$A_{n}=\\int_{0}^{1}\\left(x^{n}-x^{n+1}\\right)\\mathrm{d}x=\\left.\\left(\\frac{1}{n+1}x^{n+1}-\\frac{1}{n+2}x^{n+2}\\right)\\right|_{0}^{1}=\\frac{1}{n+1}-\\frac{1}{n+2},$$\n\n则\n\n$$\\lim_{n\\to\\infty}\\left(2\\sum_{k=1}^{n}A_{k}\\right)^{n}=\\lim_{n\\to\\infty}\\left[\\sum_{k=1}^{n}\\left(\\frac{2}{k+1}-\\frac{2}{k+2}\\right)\\right]^{n}=\\lim_{n\\to\\infty}\\left(1-\\frac{2}{n+2}\\right)^{n}=\\mathrm{e}^{-2}.$$\n\n注　求 $\\displaystyle\\lim_{n\\to\\infty}\\left(1-\\dfrac{2}{n+2}\\right)^{n}$ 时可以把 $n$ 当作 $x$，无须用归结原则化为函数极限．"
+        },
+        {
+          "id": "ky302-calc-ch10-ex02",
+          "type": "calc",
+          "sectionTitle": "例题·①用定积分表达和计算平面图形的面积",
+          "no": 2,
+          "stem": "求由摆线 $\\begin{cases}x=a(t-\\sin t),\\\\ y=a(1-\\cos t)\\end{cases}(a>0)$ 的一拱（见图 10-2）与 $x$ 轴所围平面图形的面积．（配图见教材第 265 页图 10-2）",
+          "answer": "$3a^{2}\\pi$",
+          "answerSource": "appendix",
+          "explanation": "分析　①摆线的一拱对应 $t\\in[0,2\\pi]$；②套参数方程下的面积公式；③做计算．\n\n解　当 $t=0$ 或 $t=2\\pi$ 时，$y=0$．故当 $t$ 由 $0$ 变到 $2\\pi$ 时，曲线正好成一拱，所以\n\n$$S=\\int_{0}^{2a\\pi}y(x)\\,\\mathrm{d}x=\\int_{0}^{2\\pi}a(1-\\cos t)\\left[a(t-\\sin t)\\right]'\\mathrm{d}t$$\n\n$$=\\int_{0}^{2\\pi}a^{2}(1-\\cos t)^{2}\\,\\mathrm{d}t=a^{2}\\int_{0}^{2\\pi}\\left(1-2\\cos t+\\cos^{2}t\\right)\\mathrm{d}t$$\n\n$$=a^{2}\\int_{0}^{2\\pi}\\mathrm{d}t-2a^{2}\\int_{0}^{2\\pi}\\cos t\\,\\mathrm{d}t+a^{2}\\int_{0}^{2\\pi}\\cos^{2}t\\,\\mathrm{d}t$$\n\n$$=2a^{2}\\pi+4a^{2}\\int_{0}^{\\frac{\\pi}{2}}\\cos^{2}t\\,\\mathrm{d}t=3a^{2}\\pi.$$\n\n方法总结　参数方程下面积公式的本质：直角坐标系下的面积公式的换元法形式．"
+        },
+        {
+          "id": "ky302-calc-ch10-ex03",
+          "type": "fill",
+          "sectionTitle": "例题·①用定积分表达和计算平面图形的面积",
+          "no": 3,
+          "stem": "伯努利双纽线 $r^{2}=a^{2}\\cos 2\\theta$ 围成的图形的面积为 ______．（配图见教材第 266 页图 10-3）",
+          "answer": "$a^{2}$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $a^{2}$．\n\n如图 10-3 所示，利用对称性，所求图形面积是阴影部分面积的 4 倍，而阴影部分的图形由射线 $\\theta=0$，$\\theta=\\dfrac{\\pi}{4}$ 与伯努利双纽线 $r^{2}=a^{2}\\cos 2\\theta$ 围成，于是所求的平面图形面积为\n\n$$S=4\\int_{0}^{\\frac{\\pi}{4}}\\frac{1}{2}a^{2}\\cos 2\\theta\\,\\mathrm{d}\\theta=\\left.a^{2}\\sin 2\\theta\\right|_{0}^{\\frac{\\pi}{4}}=a^{2}.$$"
+        },
+        {
+          "id": "ky302-calc-ch10-ex04",
+          "type": "calc",
+          "sectionTitle": "例题·①用定积分表达和计算平面图形的面积",
+          "no": 4,
+          "stem": "求曲线 $y=\\mathrm{e}^{-x}\\sin x\\ (x\\geqslant 0)$ 与 $x$ 轴所围平面图形的面积．（配图见教材第 266 页图 10-4）",
+          "answer": "$\\dfrac{\\mathrm{e}^{-\\pi}+1}{2\\left(1-\\mathrm{e}^{-\\pi}\\right)}$",
+          "answerSource": "appendix",
+          "explanation": "分析　①画图；②套公式 $S=\\displaystyle\\int_{a}^{b}\\left|f(x)\\right|\\mathrm{d}x$；③做计算（难度在于处理绝对值）．\n\n解　1° 画图；2° 套公式\n\n$$S=\\int_{0}^{+\\infty}\\mathrm{e}^{-x}\\left|\\sin x\\right|\\mathrm{d}x$$\n\n（保持非负，对应图形在 $x$ 轴下方的部分向上翻折）；3° 做计算：\n\n$$S=\\int_{0}^{\\pi}\\mathrm{e}^{-x}\\sin x\\,\\mathrm{d}x+\\int_{\\pi}^{2\\pi}\\left(-\\mathrm{e}^{-x}\\sin x\\right)\\mathrm{d}x+\\int_{2\\pi}^{3\\pi}\\mathrm{e}^{-x}\\sin x\\,\\mathrm{d}x+\\cdots=\\lim_{n\\to\\infty}\\sum_{k=0}^{n}\\left|\\int_{k\\pi}^{(k+1)\\pi}\\mathrm{e}^{-x}\\sin x\\,\\mathrm{d}x\\right|,$$\n\n其中\n\n$$\\int_{k\\pi}^{(k+1)\\pi}\\mathrm{e}^{-x}\\sin x\\,\\mathrm{d}x=\\frac{1}{2}\\left|\\begin{matrix}\\left(\\mathrm{e}^{-x}\\right)'&\\left(\\sin x\\right)'\\\\ \\mathrm{e}^{-x}&\\sin x\\end{matrix}\\right|\\Bigg|_{k\\pi}^{(k+1)\\pi}=-\\frac{1}{2}\\mathrm{e}^{-x}\\left(\\cos x+\\sin x\\right)\\Bigg|_{k\\pi}^{(k+1)\\pi}$$\n\n$$=-\\frac{1}{2}\\mathrm{e}^{-(k+1)\\pi}\\cdot(-1)^{k+1}+\\frac{1}{2}\\mathrm{e}^{-k\\pi}\\cdot(-1)^{k}=\\frac{(-1)^{k}}{2}\\mathrm{e}^{-k\\pi}\\left(\\mathrm{e}^{-\\pi}+1\\right),$$\n\n故\n\n$$S=\\frac{\\mathrm{e}^{-\\pi}+1}{2}\\lim_{n\\to\\infty}\\sum_{k=0}^{n}\\left(\\mathrm{e}^{-\\pi}\\right)^{k}=\\frac{\\mathrm{e}^{-\\pi}+1}{2}\\cdot\\frac{1}{1-\\mathrm{e}^{-\\pi}}=\\frac{\\mathrm{e}^{-\\pi}+1}{2\\left(1-\\mathrm{e}^{-\\pi}\\right)}.$$"
+        },
+        {
+          "id": "ky302-calc-ch10-ex05",
+          "type": "calc",
+          "sectionTitle": "例题·②用定积分表达和计算旋转体的体积",
+          "no": 5,
+          "stem": "求曲线 $y=\\mathrm{e}^{\\frac{x}{2}}\\sqrt{\\sin x}$ 在 $[0,2\\pi]$ 部分与 $x$ 轴围成的平面图形绕 $x$ 轴旋转一周所成的旋转体的体积．",
+          "answer": "$\\dfrac{\\pi}{2}\\left(1+\\mathrm{e}^{-\\pi}\\right)$",
+          "answerSource": "appendix",
+          "explanation": "分析　旋转体的体积 $V_{x}=\\displaystyle\\int_{a}^{b}\\pi y^{2}(x)\\,\\mathrm{d}x$．\n\n①画图，注意 $y=\\mathrm{e}^{\\frac{x}{2}}\\sqrt{\\sin x}$，需要 $y\\geqslant 0$；②套公式，做计算．\n\n解　由 $\\sqrt{\\sin x}$ 知 $\\sin x\\geqslant 0$，故 $x\\in[0,\\pi]$，即 $a=0$，$b=\\pi$．于是\n\n$$V=\\int_{0}^{\\pi}\\pi y^{2}(x)\\,\\mathrm{d}x=\\int_{0}^{\\pi}\\pi\\mathrm{e}^{-x}\\sin x\\,\\mathrm{d}x\\overset{\\text{见注}}{=}\\frac{\\pi}{2}\\left(1+\\mathrm{e}^{-\\pi}\\right).$$\n\n注\n\n$$\\int_{0}^{\\pi}\\pi\\mathrm{e}^{-x}\\sin x\\,\\mathrm{d}x=\\frac{\\pi}{2}\\left|\\begin{matrix}\\left(\\mathrm{e}^{-x}\\right)'&\\left(\\sin x\\right)'\\\\ \\mathrm{e}^{-x}&\\sin x\\end{matrix}\\right|\\Bigg|_{0}^{\\pi}=-\\frac{\\pi}{2}(\\cos x+\\sin x)\\mathrm{e}^{-x}\\Bigg|_{0}^{\\pi}=\\frac{\\pi}{2}\\left(\\mathrm{e}^{-\\pi}+1\\right).$$"
+        },
+        {
+          "id": "ky302-calc-ch10-ex06",
+          "type": "calc",
+          "sectionTitle": "例题·②用定积分表达和计算旋转体的体积",
+          "no": 6,
+          "stem": "设函数 $f(x)$ 的定义域为 $(0,+\\infty)$，且满足 $2f(x)+x^{2}f\\left(\\dfrac{1}{x}\\right)=\\dfrac{x^{2}+2x}{\\sqrt{1+x^{2}}}$，求 $f(x)$，并求曲线 $y=f(x)$，直线 $y=\\dfrac{1}{2}$，$y=\\dfrac{\\sqrt{3}}{2}$ 及 $y$ 轴所围图形绕 $x$ 轴旋转一周所成旋转体的体积．",
+          "answer": "$f(x)=\\dfrac{x}{\\sqrt{1+x^{2}}}\\ (x>0)$，$V=\\dfrac{\\pi^{2}}{6}$",
+          "answerSource": "appendix",
+          "explanation": "分析　①$x$ 与 $y$ 地位交换，求出 $y=f(x)\\Rightarrow x=\\varphi(y)$；②套 $V_{y}$ 体积公式，$y$ 作自变量，$x$ 作因变量，有 $V_{y}=\\displaystyle\\int_{\\frac{1}{2}}^{\\frac{\\sqrt{3}}{2}}2\\pi y\\cdot\\varphi(y)\\,\\mathrm{d}y$．\n\n解　由例 1.2 知\n\n$$f(x)=\\frac{x}{\\sqrt{1+x^{2}}}\\ (x>0).$$\n\n由 $y=\\dfrac{x}{\\sqrt{1+x^{2}}}$ 得 $x=\\dfrac{y}{\\sqrt{1-y^{2}}}\\ (0<y<1)$，从而 $y=f(x)$，$y=\\dfrac{1}{2}$，$y=\\dfrac{\\sqrt{3}}{2}$ 及 $y$ 轴所围图形绕 $x$ 轴旋转一周所成旋转体的体积为\n\n$$V=2\\pi\\int_{\\frac{1}{2}}^{\\frac{\\sqrt{3}}{2}}xy\\,\\mathrm{d}y=2\\pi\\int_{\\frac{1}{2}}^{\\frac{\\sqrt{3}}{2}}\\frac{y^{2}}{\\sqrt{1-y^{2}}}\\,\\mathrm{d}y\\overset{y=\\sin t}{=}2\\pi\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{3}}\\sin^{2}t\\,\\mathrm{d}t$$\n\n$$=2\\pi\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{3}}\\frac{1-\\cos 2t}{2}\\,\\mathrm{d}t=\\frac{\\pi^{2}}{6}.$$\n\n方法总结　学会利用反函数，将绕 $x$ 轴旋转用 $V_{y}$ 的体积公式表示出来．\n\n注　此题增加了 2 个综合性考查：①要把 $f(x)$ 求出来；②$x$，$y$ 地位交换，先反解，再套公式计算．"
+        },
+        {
+          "id": "ky302-calc-ch10-ex07",
+          "type": "calc",
+          "sectionTitle": "例题·②用定积分表达和计算旋转体的体积",
+          "no": 7,
+          "stem": "过坐标原点作曲线 $y=\\mathrm{e}^{x}$ 的切线，该切线与曲线 $y=\\mathrm{e}^{x}$ 以及 $x$ 轴围成的向 $x$ 轴负向无限伸展的平面图形记为 $D$．求：(1) $D$ 的面积 $A$；(2) $D$ 绕直线 $x=1$ 旋转一周所成的旋转体的体积 $V$．（配图见教材第 270 页图 10-8）",
+          "answer": "(1) $A=\\dfrac{\\mathrm{e}}{2}$；(2) $V=\\dfrac{5}{3}\\pi\\mathrm{e}$",
+          "answerSource": "appendix",
+          "explanation": "解　设切点坐标为 $P(x_{0},y_{0})$，于是曲线 $y=\\mathrm{e}^{x}$ 在点 $P$ 的切线斜率为 $y'(x_{0})=\\mathrm{e}^{x_{0}}$，切线方程为\n\n$$y-y_{0}=\\mathrm{e}^{x_{0}}(x-x_{0}).$$\n\n因为该切线经过点 $(0,0)$，所以 $-y_{0}=-x_{0}\\mathrm{e}^{x_{0}}$．又因为 $y_{0}=\\mathrm{e}^{x_{0}}$，代入求得 $x_{0}=1$，从而 $y_{0}=\\mathrm{e}^{x_{0}}=\\mathrm{e}$，切线方程为 $y=\\mathrm{e}x$，如图 10-8 所示．\n\n(1) 取水平条面积微元，则 $D$ 的面积\n\n$$A=\\int_{0}^{\\mathrm{e}}\\left(\\frac{y}{\\mathrm{e}}-\\ln y\\right)\\mathrm{d}y=\\left.\\frac{1}{\\mathrm{e}}\\cdot\\frac{y^{2}}{2}\\right|_{0}^{\\mathrm{e}}-\\left.(y\\ln y-y)\\right|_{0}^{\\mathrm{e}}=\\frac{\\mathrm{e}}{2}+\\lim_{y\\to 0^{+}}y\\ln y=\\frac{\\mathrm{e}}{2}.$$\n\n(2) $D$ 绕直线 $x=1$ 旋转一周所成的旋转体的体积微元为\n\n$$\\mathrm{d}V=\\left[\\pi(1-\\ln y)^{2}-\\pi\\left(1-\\frac{y}{\\mathrm{e}}\\right)^{2}\\right]\\mathrm{d}y,$$\n\n则\n\n$$V=\\pi\\int_{0}^{\\mathrm{e}}\\left[(1-\\ln y)^{2}-\\left(1-\\frac{y}{\\mathrm{e}}\\right)^{2}\\right]\\mathrm{d}y=\\pi\\int_{0}^{\\mathrm{e}}\\left(\\ln^{2}y-2\\ln y+\\frac{2y}{\\mathrm{e}}-\\frac{y^{2}}{\\mathrm{e}^{2}}\\right)\\mathrm{d}y$$\n\n$$=\\pi\\left.\\left(y\\ln^{2}y-4y\\ln y+4y+\\frac{y^{2}}{\\mathrm{e}}-\\frac{y^{3}}{3\\mathrm{e}^{2}}\\right)\\right|_{0}^{\\mathrm{e}}=\\frac{5}{3}\\pi\\mathrm{e}.$$"
+        },
+        {
+          "id": "ky302-calc-ch10-ex08",
+          "type": "fill",
+          "sectionTitle": "例题·③用定积分表达和计算函数的平均值",
+          "no": 8,
+          "stem": "设 $f(x)$ 连续，且 $f(x+2)-f(x)=x$，$\\displaystyle\\int_{0}^{2}f(x)\\,\\mathrm{d}x=0$，则 $f(x)$ 在 $[1,3]$ 上的平均值为 ______．",
+          "answer": "$\\dfrac{1}{4}$",
+          "answerSource": "appendix",
+          "explanation": "分析　若 $f(x)$ 是周期为 $T$ 的周期函数，则 $\\displaystyle\\int_{a}^{a+T}f(x)\\mathrm{d}x=\\int_{0}^{T}f(x)\\mathrm{d}x\\ \\left(f(x+T)=f(x)\\right)$．设 $F(x)=\\displaystyle\\int_{x}^{x+2}f(t)\\mathrm{d}t$，则 $\\bar{f}=\\dfrac{F(1)}{2}$．\n\nb. 反写一至两步，联想经典形式 $\\left[\\displaystyle\\int_{\\varphi_{1}(x)}^{\\varphi_{2}(x)}f(t)\\mathrm{d}t\\right]'$，则 $\\left[\\displaystyle\\int_{x}^{x+2}f(t)\\mathrm{d}t\\right]'=f(x+2)-f(x)$．\n\n由 a. 或者 b. 都可以想到，令 $F(x)=\\displaystyle\\int_{x}^{x+2}f(t)\\mathrm{d}t$．\n\n解　应填 $\\dfrac{1}{4}$．\n\n记 $F(x)=\\displaystyle\\int_{x}^{x+2}f(t)\\mathrm{d}t$（变限积分函数），则\n\n$$F'(x)=f(x+2)-f(x)=x,$$\n\n故\n\n$$F(x)=\\int x\\,\\mathrm{d}x=\\frac{1}{2}x^{2}+C.$$\n\n由 $F(0)=\\displaystyle\\int_{0}^{2}f(x)\\mathrm{d}x=0=C$，得 $F(x)=\\dfrac{1}{2}x^{2}$，则 $\\displaystyle\\int_{1}^{3}f(x)\\mathrm{d}x=F(1)=\\dfrac{1}{2}$，故\n\n$$\\bar{f}=\\frac{1}{3-1}\\int_{1}^{3}f(x)\\mathrm{d}x=\\frac{1}{2}F(1)=\\frac{1}{4}.$$\n\n方法总结　学会观察条件，得到有效信息，产生联想，进而快速解题．"
+        },
+        {
+          "id": "ky302-calc-ch10-ex09",
+          "type": "fill",
+          "sectionTitle": "例题·④其他几何应用（仅数学一、数学二）",
+          "no": 9,
+          "stem": "设曲线 $L$ 的方程为 $y=\\dfrac{1}{4}x^{2}-\\dfrac{1}{2}\\ln x$，$1\\leqslant x\\leqslant \\mathrm{e}$，$D$ 是由曲线 $L$ 和直线 $x=1$，$x=\\mathrm{e}$ 及 $x$ 轴围成的平面图形，则 $D$ 的形心的横坐标为 ______．",
+          "answer": "$\\dfrac{3\\left(\\mathrm{e}^{2}+1\\right)\\left(\\mathrm{e}^{2}-3\\right)}{4\\left(\\mathrm{e}^{3}-7\\right)}$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $\\dfrac{3\\left(\\mathrm{e}^{2}+1\\right)\\left(\\mathrm{e}^{2}-3\\right)}{4\\left(\\mathrm{e}^{3}-7\\right)}$．（教材此处只给出结果，未列计算过程）"
+        },
+        {
+          "id": "ky302-calc-ch10-ex10",
+          "type": "fill",
+          "sectionTitle": "例题·④其他几何应用（仅数学一、数学二）",
+          "no": 10,
+          "stem": "曲线 $y=\\ln\\left(1-x^{2}\\right)$ 上相应于 $0\\leqslant x\\leqslant \\dfrac{1}{2}$ 的一段弧的长度为 ______．",
+          "answer": "$\\ln 3-\\dfrac{1}{2}$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $\\ln 3-\\dfrac{1}{2}$．\n\n$$s=\\int_{0}^{\\frac{1}{2}}\\sqrt{1+\\left(y'\\right)^{2}}\\,\\mathrm{d}x=\\int_{0}^{\\frac{1}{2}}\\sqrt{1+\\left(\\frac{-2x}{1-x^{2}}\\right)^{2}}\\,\\mathrm{d}x=\\int_{0}^{\\frac{1}{2}}\\frac{1+x^{2}}{1-x^{2}}\\,\\mathrm{d}x$$\n\n$$=\\int_{0}^{\\frac{1}{2}}\\frac{x^{2}-1+2}{1-x^{2}}\\,\\mathrm{d}x=\\int_{0}^{\\frac{1}{2}}\\left(\\frac{2}{1-x^{2}}-1\\right)\\mathrm{d}x=-\\frac{1}{2}+\\left.\\ln\\frac{1+x}{1-x}\\right|_{0}^{\\frac{1}{2}}=\\ln 3-\\frac{1}{2}.$$"
+        },
+        {
+          "id": "ky302-calc-ch10-ex11",
+          "type": "fill",
+          "sectionTitle": "例题·④其他几何应用（仅数学一、数学二）",
+          "no": 11,
+          "stem": "阿基米德螺线 $r=\\theta$ 上相应于 $\\theta$ 从 $0$ 到 $2\\pi$ 一段的弧长为 ______．",
+          "answer": "$\\pi\\sqrt{1+4\\pi^{2}}+\\dfrac{1}{2}\\ln\\left(2\\pi+\\sqrt{1+4\\pi^{2}}\\right)$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $\\pi\\sqrt{1+4\\pi^{2}}+\\dfrac{1}{2}\\ln\\left(2\\pi+\\sqrt{1+4\\pi^{2}}\\right)$．\n\n$$s=\\int_{0}^{2\\pi}\\sqrt{\\left[r(\\theta)\\right]^{2}+\\left[r'(\\theta)\\right]^{2}}\\,\\mathrm{d}\\theta=\\int_{0}^{2\\pi}\\sqrt{\\theta^{2}+1^{2}}\\,\\mathrm{d}\\theta=\\int_{0}^{2\\pi}\\sqrt{1+\\theta^{2}}\\,\\mathrm{d}\\theta$$\n\n$$=\\left.\\left[\\frac{\\theta}{2}\\sqrt{1+\\theta^{2}}+\\frac{1}{2}\\ln\\left(\\theta+\\sqrt{1+\\theta^{2}}\\right)\\right]\\right|_{0}^{2\\pi}=\\pi\\sqrt{1+4\\pi^{2}}+\\frac{1}{2}\\ln\\left(2\\pi+\\sqrt{1+4\\pi^{2}}\\right).$$"
+        },
+        {
+          "id": "ky302-calc-ch10-ex12",
+          "type": "fill",
+          "sectionTitle": "例题·④其他几何应用（仅数学一、数学二）",
+          "no": 12,
+          "stem": "曲线 $y=\\sqrt{x-1}\\ (1\\leqslant x\\leqslant 2)$ 绕 $x$ 轴旋转一周所得到的旋转体的表面积为 ______．",
+          "answer": "$\\dfrac{\\pi}{6}\\left(5\\sqrt{5}-1\\right)$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $\\dfrac{\\pi}{6}\\left(5\\sqrt{5}-1\\right)$．\n\n曲线 $y=\\sqrt{x-1}\\ (1\\leqslant x\\leqslant 2)$ 绕 $x$ 轴旋转一周所得到的旋转体的表面积为\n\n$$S=\\int_{1}^{2}2\\pi y\\sqrt{1+\\left(y'\\right)^{2}}\\,\\mathrm{d}x=\\pi\\int_{1}^{2}\\sqrt{4x-3}\\,\\mathrm{d}x=\\frac{\\pi}{6}\\left(5\\sqrt{5}-1\\right).$$"
+        },
+        {
+          "id": "ky302-calc-ch10-ex13",
+          "type": "fill",
+          "sectionTitle": "例题·④其他几何应用（仅数学一、数学二）",
+          "no": 13,
+          "stem": "已知星形线的方程为 $\\begin{cases}x=2\\cos^{3}t,\\\\ y=2\\sin^{3}t,\\end{cases}$ 则它绕 $x$ 轴旋转一周而成的旋转体的表面积为 ______．（配图见教材第 275 页图 10-10）",
+          "answer": "$\\dfrac{48}{5}\\pi$",
+          "answerSource": "appendix",
+          "explanation": "分析　利用对称性算出 $y$ 轴右侧的表面积，再乘以 2 即可．套公式 $S=\\displaystyle\\int_{\\alpha}^{\\beta}2\\pi\\left|y(t)\\right|\\sqrt{\\left(x_{t}'\\right)^{2}+\\left(y_{t}'\\right)^{2}}\\,\\mathrm{d}t$，再做计算．\n\n解　应填 $\\dfrac{48}{5}\\pi$．旋转体的表面积为\n\n$$S=2\\int_{0}^{\\frac{\\pi}{2}}2\\pi y\\sqrt{\\left(x_{t}'\\right)^{2}+\\left(y_{t}'\\right)^{2}}\\,\\mathrm{d}t=4\\pi\\int_{0}^{\\frac{\\pi}{2}}2\\sin^{3}t\\cdot 6\\sin t\\cos t\\,\\mathrm{d}t$$\n\n$$=48\\pi\\int_{0}^{\\frac{\\pi}{2}}\\sin^{4}t\\,\\mathrm{d}\\left(\\sin t\\right)=48\\pi\\cdot\\left.\\frac{\\sin^{5}t}{5}\\right|_{0}^{\\frac{\\pi}{2}}=\\frac{48}{5}\\pi,$$\n\n其中 $\\sqrt{\\left(x_{t}'\\right)^{2}+\\left(y_{t}'\\right)^{2}}=\\sqrt{\\left[6\\cos^{2}t(-\\sin t)\\right]^{2}+\\left(6\\sin^{2}t\\cos t\\right)^{2}}=\\sqrt{36\\sin^{2}t\\cos^{2}t\\left(\\cos^{2}t+\\sin^{2}t\\right)}=6\\sin t\\cos t$．"
+        },
+        {
+          "id": "ky302-calc-ch10-ex14",
+          "type": "fill",
+          "sectionTitle": "例题·④其他几何应用（仅数学一、数学二）",
+          "no": 14,
+          "stem": "曲线 $y=\\sqrt{x}$ 与 $y=x$ 所围平面有界区域绕直线 $y=x$ 旋转一周所得旋转体的体积为 ______．（配图见教材第 276 页图 10-12）",
+          "answer": "$\\dfrac{\\sqrt{2}}{60}\\pi$",
+          "answerSource": "appendix",
+          "explanation": "分析　$r=\\dfrac{\\sqrt{x}-x}{\\sqrt{2}}$．取微元：$\\mathrm{d}V=\\pi\\cdot\\left(\\dfrac{\\sqrt{x}-x}{\\sqrt{2}}\\right)^{2}\\cdot\\sqrt{2}\\,\\mathrm{d}x$．\n\n解　应填 $\\dfrac{\\sqrt{2}}{60}\\pi$．\n\n$y=\\sqrt{x}$ 与 $y=x$ 交于点 $(0,0)$，$(1,1)$，如图 10-12 所示，曲线 $y=\\sqrt{x}$ 上的点到 $y=x$ 的距离为 $r=\\dfrac{\\sqrt{x}-x}{\\sqrt{2}}$，故垂直于 $x$ 轴的平面截“该旋转体”所得的截面面积为\n\n$$A(x)=\\sqrt{2}\\pi\\left(\\frac{\\sqrt{x}-x}{\\sqrt{2}}\\right)^{2},$$\n\n因此，旋转体的体积为\n\n$$V=\\int_{0}^{1}\\sqrt{2}\\pi\\left(\\frac{\\sqrt{x}-x}{\\sqrt{2}}\\right)^{2}\\mathrm{d}x=\\int_{0}^{1}\\frac{\\pi}{\\sqrt{2}}\\left(x-2x^{\\frac{3}{2}}+x^{2}\\right)\\mathrm{d}x=\\frac{\\sqrt{2}}{60}\\pi.$$"
+        },
+        {
+          "id": "ky302-calc-ch10-q01",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 1,
+          "stem": "位于曲线 $y=\\dfrac{1}{\\sqrt{1+x^{2}}}\\ (0\\leqslant x<+\\infty)$ 下方，$x$ 轴上方的无界区域绕 $x$ 轴旋转一周所得旋转体的体积为 ______．",
+          "answer": "$\\dfrac{\\pi^{2}}{2}$",
+          "answerSource": "appendix",
+          "explanation": "解　所求体积为\n\n$$\\int_{0}^{+\\infty}\\pi\\left(\\frac{1}{\\sqrt{1+x^{2}}}\\right)^{2}\\mathrm{d}x=\\lim_{b\\to+\\infty}\\pi\\int_{0}^{b}\\frac{1}{1+x^{2}}\\,\\mathrm{d}x=\\pi\\lim_{b\\to+\\infty}\\left.\\arctan x\\right|_{0}^{b}=\\frac{\\pi^{2}}{2}.$$"
+        },
+        {
+          "id": "ky302-calc-ch10-q02",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 2,
+          "stem": "圆域 $x^{2}+(y-b)^{2}\\leqslant k^{2}\\ (0<k<b)$ 绕 $x$ 轴旋转一周所得旋转体的体积 $V=$ ______．（配图见教材第 278 页图 10-15）",
+          "answer": "$2\\pi^{2}k^{2}b$",
+          "answerSource": "appendix",
+          "explanation": "解　如图 10-15 所示，上半圆周为 $y_{2}=b+\\sqrt{k^{2}-x^{2}}$，下半圆周为 $y_{1}=b-\\sqrt{k^{2}-x^{2}}$．其体积微元为\n\n$$\\mathrm{d}V=\\left(\\pi y_{2}^{2}-\\pi y_{1}^{2}\\right)\\mathrm{d}x=\\pi\\left[\\left(b+\\sqrt{k^{2}-x^{2}}\\right)^{2}-\\left(b-\\sqrt{k^{2}-x^{2}}\\right)^{2}\\right]\\mathrm{d}x=4\\pi b\\sqrt{k^{2}-x^{2}}\\,\\mathrm{d}x,$$\n\n则所求旋转体的体积为\n\n$$V=4\\pi b\\int_{-k}^{k}\\sqrt{k^{2}-x^{2}}\\,\\mathrm{d}x=8\\pi b\\int_{0}^{k}\\sqrt{k^{2}-x^{2}}\\,\\mathrm{d}x=8\\pi b\\cdot\\frac{\\pi k^{2}}{4}=2\\pi^{2}k^{2}b.$$\n\n注　采用对 $y$ 积分，即取微元 $[y,y+\\mathrm{d}y]$ 亦可算出 $V$．"
+        },
+        {
+          "id": "ky302-calc-ch10-q03",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 3,
+          "stem": "（仅数学一、数学二）曲线 $x=\\dfrac{1}{4}y^{2}-\\dfrac{1}{2}\\ln y$ 相应于 $1\\leqslant y\\leqslant \\mathrm{e}$ 的一段弧的长度为 ______．",
+          "answer": "$\\dfrac{1}{4}\\left(\\mathrm{e}^{2}+1\\right)$",
+          "answerSource": "appendix",
+          "explanation": "解　以 $y$ 作为参数，则\n\n$$\\mathrm{d}s=\\sqrt{\\left(\\frac{\\mathrm{d}x}{\\mathrm{d}y}\\right)^{2}+1}\\,\\mathrm{d}y=\\sqrt{\\left(\\frac{y}{2}-\\frac{1}{2y}\\right)^{2}+1}\\,\\mathrm{d}y=\\frac{1}{2}\\left(y+\\frac{1}{y}\\right)\\mathrm{d}y,$$\n\n故弧长为\n\n$$s=\\int_{1}^{\\mathrm{e}}\\frac{1}{2}\\left(y+\\frac{1}{y}\\right)\\mathrm{d}y=\\frac{1}{4}\\left(\\mathrm{e}^{2}+1\\right).$$"
+        },
+        {
+          "id": "ky302-calc-ch10-q04",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 4,
+          "stem": "（仅数学一、数学二）星形线 $x=\\cos^{3}t$，$y=\\sin^{3}t\\ (0\\leqslant t\\leqslant 2\\pi)$ 的弧长为 ______．（配图见教材第 279 页图 10-16）",
+          "answer": "$6$",
+          "answerSource": "appendix",
+          "explanation": "解　如图 10-16 所示，曲线具有对称性，我们只需计算在第一象限的弧段，即 $t\\in\\left[0,\\dfrac{\\pi}{2}\\right]$ 对应部分的弧长．故\n\n$$s=4\\int_{0}^{\\frac{\\pi}{2}}\\sqrt{\\left[x'(t)\\right]^{2}+\\left[y'(t)\\right]^{2}}\\,\\mathrm{d}t=4\\int_{0}^{\\frac{\\pi}{2}}\\sqrt{\\left(-3\\cos^{2}t\\sin t\\right)^{2}+\\left(3\\sin^{2}t\\cos t\\right)^{2}}\\,\\mathrm{d}t$$\n\n$$=4\\int_{0}^{\\frac{\\pi}{2}}3\\left|\\sin t\\cos t\\right|\\mathrm{d}t=12\\int_{0}^{\\frac{\\pi}{2}}\\sin t\\cos t\\,\\mathrm{d}t=6.$$"
+        },
+        {
+          "id": "ky302-calc-ch10-q05",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 5,
+          "stem": "函数 $y=\\dfrac{x^{2}}{\\sqrt{1-x^{2}}}$ 在区间 $\\left[\\dfrac{1}{2},\\dfrac{\\sqrt{3}}{2}\\right]$ 上的平均值为 ______．",
+          "answer": "$\\dfrac{\\sqrt{3}+1}{12}\\pi$",
+          "answerSource": "appendix",
+          "explanation": "解　函数 $y=f(x)$ 在区间 $[a,b]$ 上的平均值是指 $\\dfrac{1}{b-a}\\displaystyle\\int_{a}^{b}f(x)\\mathrm{d}x$，故所求的平均值为\n\n$$\\frac{2}{\\sqrt{3}-1}\\int_{\\frac{1}{2}}^{\\frac{\\sqrt{3}}{2}}\\frac{x^{2}}{\\sqrt{1-x^{2}}}\\,\\mathrm{d}x.$$\n\n令 $x=\\sin\\theta$，则\n\n$$\\text{上式}=\\frac{2}{\\sqrt{3}-1}\\int_{\\frac{\\pi}{6}}^{\\frac{\\pi}{3}}\\sin^{2}\\theta\\,\\mathrm{d}\\theta=\\frac{2}{\\sqrt{3}-1}\\left.\\left(\\frac{1}{2}\\theta-\\frac{1}{4}\\sin 2\\theta\\right)\\right|_{\\frac{\\pi}{6}}^{\\frac{\\pi}{3}}=\\frac{\\sqrt{3}+1}{12}\\pi.$$"
+        },
+        {
+          "id": "ky302-calc-ch10-q06",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 6,
+          "stem": "求曲线 $y=\\sqrt{x}$ 的一条切线 $l$，使该曲线与切线 $l$ 及直线 $x=0$，$x=2$ 所围成图形的面积最小．",
+          "answer": "$l:y=\\dfrac{x}{2}+\\dfrac{1}{2}$",
+          "answerSource": "appendix",
+          "explanation": "解　因为 $y'=\\dfrac{1}{2\\sqrt{x}}$，所以 $y=\\sqrt{x}$ 在点 $\\left(t,\\sqrt{t}\\right)$ 处的切线 $l$ 的方程为\n\n$$y-\\sqrt{t}=\\frac{1}{2\\sqrt{t}}(x-t),\\ \\text{即}\\ y=\\frac{1}{2\\sqrt{t}}x+\\frac{\\sqrt{t}}{2}.$$\n\n所围面积为\n\n$$S(t)=\\int_{0}^{2}\\left[\\left(\\frac{1}{2\\sqrt{t}}x+\\frac{\\sqrt{t}}{2}\\right)-\\sqrt{x}\\right]\\mathrm{d}x=\\frac{1}{\\sqrt{t}}+\\sqrt{t}-\\frac{4\\sqrt{2}}{3}.$$\n\n令 $S'(t)=-\\dfrac{1}{2}t^{-\\frac{3}{2}}+\\dfrac{1}{2}t^{-\\frac{1}{2}}=0$，得 $t=1$．\n\n又 $S''(1)>0$，故当 $t=1$ 时，$S$ 取最小值，此时 $l$ 的方程为 $y=\\dfrac{x}{2}+\\dfrac{1}{2}$．"
+        },
+        {
+          "id": "ky302-calc-ch10-q07",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 7,
+          "stem": "设 $D_{1}$ 是由抛物线 $y=2x^{2}$ 和直线 $x=a$，$x=2$ 及 $y=0$ 所围成的平面区域，$D_{2}$ 是由抛物线 $y=2x^{2}$ 和直线 $y=0$，$x=a$ 所围成的平面区域，其中 $0<a<2$．\n\n(1) 求 $D_{1}$ 绕 $x$ 轴旋转一周而成的旋转体体积 $V_{1}$，$D_{2}$ 绕 $y$ 轴旋转一周而成的旋转体体积 $V_{2}$；\n\n(2) 问当 $a$ 为何值时，$V_{1}+V_{2}$ 取得最大值？并求此最大值．",
+          "answer": "(1) $V_{1}=\\dfrac{4}{5}\\pi\\left(32-a^{5}\\right)$，$V_{2}=\\pi a^{4}$；(2) $a=1$ 时 $V_{1}+V_{2}$ 取得最大值 $V_{\\max}=\\dfrac{129}{5}\\pi$",
+          "answerSource": "appendix",
+          "explanation": "解　(1) 由题意得\n\n$$V_{1}=\\pi\\int_{a}^{2}\\left(2x^{2}\\right)^{2}\\mathrm{d}x=\\frac{4}{5}\\pi\\left(32-a^{5}\\right),$$\n\n$$V_{2}=\\pi a^{2}\\cdot 2a^{2}-\\pi\\int_{0}^{2a^{2}}\\frac{y}{2}\\,\\mathrm{d}y=\\pi a^{4}.$$\n\n(2) 由 (1) 得\n\n$$V=V_{1}+V_{2}=\\frac{4}{5}\\pi\\left(32-a^{5}\\right)+\\pi a^{4}.$$\n\n令\n\n$$V'=4\\pi a^{3}(1-a)=0,$$\n\n得区间 $(0,2)$ 内唯一的驻点 $a=1$，且 $V''(1)=-4\\pi<0$，因此 $a=1$ 是极大值点，即最大值点，此时\n\n$$V_{\\max}=\\frac{129}{5}\\pi.$$"
+        },
+        {
+          "id": "ky302-calc-ch10-q08",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 8,
+          "stem": "计算由摆线 $\\begin{cases}x=a(t-\\sin t),\\\\ y=a(1-\\cos t)\\end{cases}(a>0,\\ 0\\leqslant t\\leqslant 2\\pi)$ 与 $x$ 轴所围平面图形绕 $y$ 轴旋转一周所得旋转体的体积．（配图见教材第 280 页图 10-17）",
+          "answer": "$6\\pi^{3}a^{3}$",
+          "answerSource": "appendix",
+          "explanation": "解　作平面图形，如图 10-17 所示．\n\n方法一　平面图形绕 $y$ 轴旋转一周所得旋转体体积为\n\n$$V_{y}=\\pi\\left[\\int_{0}^{2a}x_{2}^{2}(y)\\,\\mathrm{d}y-\\int_{0}^{2a}x_{1}^{2}(y)\\,\\mathrm{d}y\\right]$$\n\n$$=\\pi\\left[\\int_{2\\pi}^{\\pi}a^{2}(t-\\sin t)^{2}a\\sin t\\,\\mathrm{d}t-\\int_{0}^{\\pi}a^{2}(t-\\sin t)^{2}a\\sin t\\,\\mathrm{d}t\\right]$$\n\n$$=\\pi a^{3}\\left[-\\int_{\\pi}^{2\\pi}(t-\\sin t)^{2}\\sin t\\,\\mathrm{d}t-\\int_{0}^{\\pi}(t-\\sin t)^{2}\\sin t\\,\\mathrm{d}t\\right]=-\\pi a^{3}\\int_{0}^{2\\pi}(t-\\sin t)^{2}\\sin t\\,\\mathrm{d}t,$$\n\n其中\n\n$$\\int_{0}^{2\\pi}(t-\\sin t)^{2}\\sin t\\,\\mathrm{d}t=\\int_{0}^{2\\pi}\\left(t^{2}\\sin t+\\sin^{3}t-2t\\sin^{2}t\\right)\\mathrm{d}t=\\int_{0}^{2\\pi}t^{2}\\sin t\\,\\mathrm{d}t-\\int_{0}^{2\\pi}2t\\sin^{2}t\\,\\mathrm{d}t.$$\n\n因为\n\n$$\\int_{0}^{2\\pi}t^{2}\\sin t\\,\\mathrm{d}t=\\left.-t^{2}\\cos t\\right|_{0}^{2\\pi}+\\int_{0}^{2\\pi}2t\\cos t\\,\\mathrm{d}t=-4\\pi^{2}+\\left.2t\\sin t\\right|_{0}^{2\\pi}-\\int_{0}^{2\\pi}2\\sin t\\,\\mathrm{d}t=-4\\pi^{2},$$\n\n$$\\int_{0}^{2\\pi}2t\\sin^{2}t\\,\\mathrm{d}t=\\int_{0}^{2\\pi}2t\\cdot\\frac{1-\\cos 2t}{2}\\,\\mathrm{d}t=\\int_{0}^{2\\pi}\\left(t-t\\cos 2t\\right)\\mathrm{d}t$$\n\n$$=\\left.\\left(\\frac{1}{2}t^{2}-\\frac{t\\sin 2t}{2}\\right)\\right|_{0}^{2\\pi}+\\int_{0}^{2\\pi}\\frac{\\sin 2t}{2}\\,\\mathrm{d}t=2\\pi^{2}-\\left.\\frac{\\cos 2t}{4}\\right|_{0}^{2\\pi}=2\\pi^{2},$$\n\n所以\n\n$$\\int_{0}^{2\\pi}(t-\\sin t)^{2}\\sin t\\,\\mathrm{d}t=-4\\pi^{2}-2\\pi^{2}=-6\\pi^{2},$$\n\n则\n\n$$V_{y}=-\\pi a^{3}\\cdot\\left(-6\\pi^{2}\\right)=6\\pi^{3}a^{3}.$$\n\n方法二　平面图形绕 $y$ 轴旋转一周所得旋转体的体积为\n\n$$V_{y}=2\\pi\\int_{0}^{2a}xy(x)\\,\\mathrm{d}x=2\\pi\\int_{0}^{2\\pi}a(t-\\sin t)a(1-\\cos t)a(1-\\cos t)\\,\\mathrm{d}t$$\n\n$$=2\\pi a^{3}\\int_{0}^{2\\pi}\\left(t-2t\\cos t+t\\cos^{2}t-\\sin t+2\\sin t\\cos t-\\sin t\\cos^{2}t\\right)\\mathrm{d}t=6\\pi^{3}a^{3}.$$"
+        },
+        {
+          "id": "ky302-calc-ch10-q09",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 9,
+          "stem": "求曲线 $y=3-\\left|x^{2}-1\\right|$ 与 $x$ 轴围成的封闭图形绕直线 $y=3$ 旋转一周所得旋转体的体积．（配图见教材第 281 页图 10-18）",
+          "answer": "$\\dfrac{448}{15}\\pi$",
+          "answerSource": "appendix",
+          "explanation": "解　作出图形，如图 10-18 所示．\n\n$\\overset{\\frown}{AB}$ 的方程为 $y=x^{2}+2\\ (0\\leqslant x\\leqslant 1)$，$\\overset{\\frown}{BC}$ 的方程为 $y=4-x^{2}\\ (1\\leqslant x\\leqslant 2)$．\n\n设旋转体在区间 $[0,1]$ 上的体积为 $V_{1}$，在区间 $[1,2]$ 上的体积为 $V_{2}$，则它们的体积微元分别为\n\n$$\\mathrm{d}V_{1}=\\pi\\left\\{3^{2}-\\left[3-\\left(x^{2}+2\\right)\\right]^{2}\\right\\}\\mathrm{d}x=\\pi\\left(8+2x^{2}-x^{4}\\right)\\mathrm{d}x,$$\n\n$$\\mathrm{d}V_{2}=\\pi\\left\\{3^{2}-\\left[3-\\left(4-x^{2}\\right)\\right]^{2}\\right\\}\\mathrm{d}x=\\pi\\left(8+2x^{2}-x^{4}\\right)\\mathrm{d}x.$$\n\n由对称性得\n\n$$V=2\\left(V_{1}+V_{2}\\right)=2\\pi\\int_{0}^{1}\\left(8+2x^{2}-x^{4}\\right)\\mathrm{d}x+2\\pi\\int_{1}^{2}\\left(8+2x^{2}-x^{4}\\right)\\mathrm{d}x$$\n\n$$=2\\pi\\int_{0}^{2}\\left(8+2x^{2}-x^{4}\\right)\\mathrm{d}x=\\frac{448}{15}\\pi.$$"
+        }
+      ]
+    },
+    {
       "id": "ky302-calc-ch11",
       "no": 11,
       "title": "第11讲 一元函数积分学的应用（二）——积分等式与积分不等式",
@@ -4687,6 +4926,645 @@
       ]
     },
     {
+      "id": "ky302-calc-ch13",
+      "no": 13,
+      "title": "第13讲 多元函数微分学",
+      "shortTitle": "第13讲 多元微分",
+      "pdfPages": "310-343",
+      "questions": [
+        {
+          "id": "ky302-calc-ch13-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·②极限",
+          "no": 1,
+          "stem": "设 $I_1=\\lim_{\\substack{x\\to 0\\\\ y\\to 0}}\\dfrac{|xy|}{\\sqrt{x^{2}+y^{2}}}$，$I_2=\\lim_{\\substack{x\\to 0\\\\ y\\to 0}}\\dfrac{x|y|}{x^{2}+y^{2}}$，则（　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "分析　$I_1$：分子次数为 2，分母次数为 1．可用均值不等式 $|xy|\\leqslant\\dfrac{x^{2}+y^{2}}{2}$ 及夹逼准则．\n\n$I_2$：分子、分母次数均为 2．可举反例 $L_1:y=x$．\n\n解　应选 (A)．\n\n$$0\\leqslant I_1=\\lim_{\\substack{x\\to 0\\\\ y\\to 0}}\\dfrac{|xy|}{\\sqrt{x^{2}+y^{2}}}\\leqslant\\lim_{\\substack{x\\to 0\\\\ y\\to 0}}\\dfrac{\\dfrac{1}{2}(x^{2}+y^{2})}{\\sqrt{x^{2}+y^{2}}}=0,$$\n\n由夹逼准则，得 $I_1=0$，故 $I_1$ 存在．\n\n取路径 $y=x$，则 $I_2=\\lim_{\\substack{x\\to 0\\\\ y=x}}\\dfrac{x|y|}{x^{2}+y^{2}}=\\lim_{x\\to 0^{+}}\\dfrac{x|x|}{2x^{2}}=\\dfrac{1}{2}$，又 $\\lim_{x\\to 0^{-}}\\dfrac{x|x|}{2x^{2}}=-\\dfrac{1}{2}$，极限不存在，故 $I_2$ 不存在．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$I_1$ 存在，$I_2$ 不存在"
+            },
+            {
+              "key": "B",
+              "text": "$I_1$ 存在，$I_2$ 存在"
+            },
+            {
+              "key": "C",
+              "text": "$I_1$ 不存在，$I_2$ 存在"
+            },
+            {
+              "key": "D",
+              "text": "$I_1$ 不存在，$I_2$ 不存在"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-ex02",
+          "type": "fill",
+          "sectionTitle": "例题·③连续",
+          "no": 2,
+          "stem": "设\n\n$$f(x,y)=\\begin{cases}\\dfrac{\\sqrt[3]{1-(x^{2}+y^{2})}-1}{\\mathrm{e}^{x^{2}+y^{2}}-1},&x^{2}+y^{2}\\neq 0,\\\\ a,&x^{2}+y^{2}=0\\end{cases}$$\n\n为连续函数，则 $a=$ ______．",
+          "answer": "$-\\dfrac{1}{3}$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $-\\dfrac{1}{3}$．\n\n二元初等函数在定义区域上是连续的．\n\n$$\\lim_{\\substack{x\\to 0\\\\ y\\to 0}}\\dfrac{\\sqrt[3]{1-(x^{2}+y^{2})}-1}{\\mathrm{e}^{x^{2}+y^{2}}-1}=\\lim_{\\substack{x\\to 0\\\\ y\\to 0}}\\dfrac{\\dfrac{1}{3}\\left[-(x^{2}+y^{2})\\right]}{x^{2}+y^{2}}=-\\dfrac{1}{3}.$$\n\n故 $a=-\\dfrac{1}{3}$．类比，$\\lim_{t\\to 0}\\dfrac{\\sqrt[3]{1-t}-1}{\\mathrm{e}^{t}-1}=-\\dfrac{1}{3}$．\n\n（利用等价无穷小：$(1+x)^{a}-1\\sim ax$，$\\mathrm{e}^{x}-1\\sim x$，$x\\to 0$．）"
+        },
+        {
+          "id": "ky302-calc-ch13-ex03",
+          "type": "choice",
+          "sectionTitle": "例题·④偏导数",
+          "no": 3,
+          "stem": "已知函数 $f(x,y)=\\ln\\left(y+|x\\sin y|\\right)$，则（　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "分析　$$\\left.\\dfrac{\\partial f}{\\partial x}\\right|_{(0,1)}=\\lim_{\\Delta x\\to 0}\\dfrac{f(0+\\Delta x,1)-f(0,1)}{\\Delta x}=\\lim_{\\Delta x\\to 0}\\dfrac{\\ln\\left[1+|\\Delta x\\cdot\\sin 1|\\right]-0}{\\Delta x},$$\n\n$$\\left.\\dfrac{\\partial f}{\\partial y}\\right|_{(0,1)}=\\lim_{\\Delta y\\to 0}\\dfrac{f(0,1+\\Delta y)-f(0,1)}{\\Delta y}=\\lim_{\\Delta y\\to 0}\\dfrac{\\ln(1+\\Delta y)-0}{\\Delta y}.$$\n\n（利用当 $x\\to 0$ 时，$\\ln(1+x)\\sim x$．）\n\n解　应选 (A)．\n\n因为 $f(x,y)=\\ln\\left(y+|x\\sin y|\\right)$，所以\n\n$$f(0,1)=\\ln(1+0)=0,\\quad f(x,1)=\\ln\\left(1+|x\\sin 1|\\right),\\quad f(0,y)=\\ln(y+0)=\\ln y,$$\n\n因此\n\n$$\\left.\\dfrac{\\partial f}{\\partial x}\\right|_{(0,1)}=\\lim_{x\\to 0}\\dfrac{f(x,1)-f(0,1)}{x-0}=\\lim_{x\\to 0}\\dfrac{\\ln\\left(1+|x\\sin 1|\\right)}{x}=\\lim_{x\\to 0}\\dfrac{|x\\sin 1|}{x},$$\n\n$$\\left.\\dfrac{\\partial f}{\\partial y}\\right|_{(0,1)}=\\lim_{y\\to 1}\\dfrac{f(0,y)-f(0,1)}{y-1}=\\lim_{y\\to 1}\\dfrac{\\ln y}{y-1}=\\lim_{y\\to 1}\\dfrac{1}{y}=1,$$\n\n所以 $\\left.\\dfrac{\\partial f}{\\partial x}\\right|_{(0,1)}$ 不存在，$\\left.\\dfrac{\\partial f}{\\partial y}\\right|_{(0,1)}$ 存在．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\left.\\dfrac{\\partial f}{\\partial x}\\right|_{(0,1)}$ 不存在，$\\left.\\dfrac{\\partial f}{\\partial y}\\right|_{(0,1)}$ 存在"
+            },
+            {
+              "key": "B",
+              "text": "$\\left.\\dfrac{\\partial f}{\\partial x}\\right|_{(0,1)}$ 存在，$\\left.\\dfrac{\\partial f}{\\partial y}\\right|_{(0,1)}$ 不存在"
+            },
+            {
+              "key": "C",
+              "text": "$\\left.\\dfrac{\\partial f}{\\partial x}\\right|_{(0,1)}$，$\\left.\\dfrac{\\partial f}{\\partial y}\\right|_{(0,1)}$ 均存在"
+            },
+            {
+              "key": "D",
+              "text": "$\\left.\\dfrac{\\partial f}{\\partial x}\\right|_{(0,1)}$，$\\left.\\dfrac{\\partial f}{\\partial y}\\right|_{(0,1)}$ 均不存在"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-ex04",
+          "type": "choice",
+          "sectionTitle": "例题·④偏导数",
+          "no": 4,
+          "stem": "设函数 $f(t)$ 连续，令 $F(x,y)=\\int_{0}^{x-y}(x-y-t)f(t)\\mathrm{d}t$，则（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (C)．\n\n由题知，$F(x,y)=x\\int_{0}^{x-y}f(t)\\mathrm{d}t-y\\int_{0}^{x-y}f(t)\\mathrm{d}t-\\int_{0}^{x-y}tf(t)\\mathrm{d}t$，则\n\n$$\\dfrac{\\partial F}{\\partial x}=\\int_{0}^{x-y}f(t)\\mathrm{d}t+xf(x-y)-yf(x-y)-(x-y)f(x-y)=\\int_{0}^{x-y}f(t)\\mathrm{d}t,$$\n\n$$\\dfrac{\\partial^{2}F}{\\partial x^{2}}=f(x-y),$$\n\n$$\\dfrac{\\partial F}{\\partial y}=-xf(x-y)-\\int_{0}^{x-y}f(t)\\mathrm{d}t+yf(x-y)+(x-y)f(x-y)=-\\int_{0}^{x-y}f(t)\\mathrm{d}t,$$\n\n$$\\dfrac{\\partial^{2}F}{\\partial y^{2}}=f(x-y),$$\n\n所以 $\\dfrac{\\partial F}{\\partial x}=-\\dfrac{\\partial F}{\\partial y}$，$\\dfrac{\\partial^{2}F}{\\partial x^{2}}=\\dfrac{\\partial^{2}F}{\\partial y^{2}}$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\dfrac{\\partial F}{\\partial x}=\\dfrac{\\partial F}{\\partial y}$，$\\dfrac{\\partial^{2}F}{\\partial x^{2}}=\\dfrac{\\partial^{2}F}{\\partial y^{2}}$"
+            },
+            {
+              "key": "B",
+              "text": "$\\dfrac{\\partial F}{\\partial x}=\\dfrac{\\partial F}{\\partial y}$，$\\dfrac{\\partial^{2}F}{\\partial x^{2}}=-\\dfrac{\\partial^{2}F}{\\partial y^{2}}$"
+            },
+            {
+              "key": "C",
+              "text": "$\\dfrac{\\partial F}{\\partial x}=-\\dfrac{\\partial F}{\\partial y}$，$\\dfrac{\\partial^{2}F}{\\partial x^{2}}=\\dfrac{\\partial^{2}F}{\\partial y^{2}}$"
+            },
+            {
+              "key": "D",
+              "text": "$\\dfrac{\\partial F}{\\partial x}=-\\dfrac{\\partial F}{\\partial y}$，$\\dfrac{\\partial^{2}F}{\\partial x^{2}}=-\\dfrac{\\partial^{2}F}{\\partial y^{2}}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-ex05",
+          "type": "fill",
+          "sectionTitle": "例题·④偏导数",
+          "no": 5,
+          "stem": "设函数 $f(x,y)=\\int_{0}^{xy}\\mathrm{e}^{-xt^{2}}\\mathrm{d}t$，则 $f_x'(1,+\\infty)=$ ______．",
+          "answer": "$-\\dfrac{\\sqrt{\\pi}}{4}$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $-\\dfrac{\\sqrt{\\pi}}{4}$．\n\n当 $x>0$ 时，\n\n$$f(x,y)=\\int_{0}^{xy}\\mathrm{e}^{-xt^{2}}\\mathrm{d}t\\xrightarrow[u=\\sqrt{x}t]{\\text{令}\\ \\dfrac{u}{\\sqrt{x}}=t}\\dfrac{1}{\\sqrt{x}}\\int_{0}^{x^{\\frac{3}{2}}y}\\mathrm{e}^{-u^{2}}\\mathrm{d}u,$$\n\n于是 $f(x,+\\infty)=\\lim_{y\\to+\\infty}f(x,y)=\\dfrac{1}{\\sqrt{x}}\\int_{0}^{+\\infty}\\mathrm{e}^{-u^{2}}\\mathrm{d}u=\\dfrac{\\sqrt{\\pi}}{2}\\cdot\\dfrac{1}{\\sqrt{x}}$，故\n\n$$f_x'(1,+\\infty)=\\left.\\dfrac{\\sqrt{\\pi}}{2}\\left(\\dfrac{1}{\\sqrt{x}}\\right)'\\right|_{x=1}=\\left.\\dfrac{\\sqrt{\\pi}}{2}\\left(-\\dfrac{1}{2}\\right)\\dfrac{1}{x^{\\frac{3}{2}}}\\right|_{x=1}=-\\dfrac{\\sqrt{\\pi}}{4}.$$\n\n（用到 $\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=\\dfrac{\\sqrt{\\pi}}{2}$．）\n\n注　此题先计算 $f(x,+\\infty)$，再计算 $f_x'(1,+\\infty)$ 是简便的．若先计算 $f_x'(x,y)$，再代入 $(1,+\\infty)$，过程如下：\n\n$$f_x'(x,y)=-\\dfrac{1}{2}x^{-\\frac{3}{2}}\\int_{0}^{x^{\\frac{3}{2}}y}\\mathrm{e}^{-u^{2}}\\mathrm{d}u+\\dfrac{1}{\\sqrt{x}}\\mathrm{e}^{-x^{3}y^{2}}\\cdot\\dfrac{3}{2}\\sqrt{x}y,$$\n\n于是 $f_x'(1,+\\infty)=-\\dfrac{1}{2}\\int_{0}^{+\\infty}\\mathrm{e}^{-u^{2}}\\mathrm{d}u=-\\dfrac{\\sqrt{\\pi}}{4}$．略复杂．"
+        },
+        {
+          "id": "ky302-calc-ch13-ex06",
+          "type": "calc",
+          "sectionTitle": "例题·④偏导数",
+          "no": 6,
+          "stem": "设函数 $f(x,y)$ 可微，$f(0,0)=0$，$\\dfrac{\\partial f}{\\partial x}=-f(x,y)$，$\\dfrac{\\partial f}{\\partial y}=\\mathrm{e}^{-x}\\cos y$，求 $f(x,y)$．",
+          "answer": "$f(x,y)=\\mathrm{e}^{-x}\\sin y$",
+          "answerSource": "appendix",
+          "explanation": "分析　反问题：告诉 $f_x'$，$f_y'$，反求 $f(x,y)$．保证后面表达式运算有意义．\n\n例如在一元函数中 $F'(x)=\\dfrac{\\mathrm{d}[F(x)]}{\\mathrm{d}x}=\\cos x$，则 $F(x)=\\int\\cos x\\mathrm{d}x=\\sin x+C$．\n\n$$\\begin{cases}\\varphi'(x)=\\varphi(x)\\Rightarrow\\varphi(x)=C\\mathrm{e}^{x},\\\\ \\varphi'(x)=-\\varphi(x)\\Rightarrow\\varphi(x)=C\\mathrm{e}^{-x}.\\end{cases}\\quad(C\\text{ 为任意常数})$$\n\n解　由 $\\dfrac{\\partial f}{\\partial y}=\\mathrm{e}^{-x}\\cos y$，得 $f(x,y)=\\mathrm{e}^{-x}\\sin y+\\varphi(x)$，于是 $\\dfrac{\\partial f}{\\partial x}=-\\mathrm{e}^{-x}\\sin y+\\varphi'(x)$．\n\n又 $\\dfrac{\\partial f}{\\partial x}=-f(x,y)$，故\n\n$$-\\mathrm{e}^{-x}\\sin y+\\varphi'(x)=-\\mathrm{e}^{-x}\\sin y-\\varphi(x),$$\n\n于是有 $\\varphi'(x)+\\varphi(x)=0$，解得 $\\varphi(x)=C\\mathrm{e}^{-x}$，即 $f(x,y)=\\mathrm{e}^{-x}\\sin y+C\\mathrm{e}^{-x}$．\n\n由 $f(0,0)=0$，得 $C=0$，所以 $f(x,y)=\\mathrm{e}^{-x}\\sin y$．\n\n注　本题进一步可求 $f(x,x)=\\mathrm{e}^{-x}\\sin x$ 在 $[0,+\\infty)$ 的部分与 $x$ 轴围成的图形绕 $x$ 轴旋转一周所成的旋转体体积，步骤以下：\n\n$$V=\\int_{0}^{+\\infty}\\pi[f(x,x)]^{2}\\mathrm{d}x=\\int_{0}^{+\\infty}\\pi\\mathrm{e}^{-2x}\\sin^{2}x\\mathrm{d}x=\\int_{0}^{+\\infty}\\pi\\mathrm{e}^{-2x}\\dfrac{1-\\cos 2x}{2}\\mathrm{d}x$$\n\n$$=\\dfrac{\\pi}{2}\\int_{0}^{+\\infty}\\mathrm{e}^{-2x}(1-\\cos 2x)\\mathrm{d}x=\\dfrac{\\pi}{2}\\int_{0}^{+\\infty}\\mathrm{e}^{-2x}\\mathrm{d}x-\\dfrac{\\pi}{2}\\int_{0}^{+\\infty}\\mathrm{e}^{-2x}\\cos 2x\\mathrm{d}x=\\dfrac{\\pi}{4}-\\dfrac{\\pi}{4}\\int_{0}^{+\\infty}\\mathrm{e}^{-u}\\cos u\\mathrm{d}u$$\n\n（令 $u=2x$．）其中\n\n$$\\int_{0}^{+\\infty}\\mathrm{e}^{-u}\\cos u\\mathrm{d}u=\\dfrac{1}{2}\\left(-\\mathrm{e}^{-u}\\cos u+\\mathrm{e}^{-u}\\sin u\\right)\\Big|_{0}^{+\\infty}=\\dfrac{1}{2}[0-(-1)]=\\dfrac{1}{2},$$\n\n故 $V=\\dfrac{\\pi}{4}-\\dfrac{\\pi}{4}\\cdot\\dfrac{1}{2}=\\dfrac{\\pi}{8}$．"
+        },
+        {
+          "id": "ky302-calc-ch13-ex07",
+          "type": "choice",
+          "sectionTitle": "例题·⑤可微",
+          "no": 7,
+          "stem": "已知 $(axy^{3}-y^{2}\\cos x)\\mathrm{d}x+(1+by\\sin x+3x^{2}y^{2})\\mathrm{d}y$ 为某一函数 $u(x,y)$ 的全微分，则 $(a,b)=$（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "分析　$\\mathrm{d}u=\\dfrac{\\partial u}{\\partial x}\\mathrm{d}x+\\dfrac{\\partial u}{\\partial y}\\mathrm{d}y$．由初等函数在定义域上一定连续，知偏导函数连续 $\\Rightarrow u_{xy}''=u_{yx}''$．\n\n解　应选 (B)．依题意，有\n\n$$\\dfrac{\\partial u}{\\partial x}=axy^{3}-y^{2}\\cos x,\\quad \\dfrac{\\partial u}{\\partial y}=1+by\\sin x+3x^{2}y^{2},$$\n\n则\n\n$$\\dfrac{\\partial^{2}u}{\\partial x\\partial y}=3axy^{2}-2y\\cos x,\\quad \\dfrac{\\partial^{2}u}{\\partial y\\partial x}=by\\cos x+6xy^{2}.$$\n\n显然 $\\dfrac{\\partial^{2}u}{\\partial x\\partial y}$ 和 $\\dfrac{\\partial^{2}u}{\\partial y\\partial x}$ 连续，于是 $\\dfrac{\\partial^{2}u}{\\partial x\\partial y}=\\dfrac{\\partial^{2}u}{\\partial y\\partial x}$，从而 $a=2$，$b=-2$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$(2,2)$"
+            },
+            {
+              "key": "B",
+              "text": "$(2,-2)$"
+            },
+            {
+              "key": "C",
+              "text": "$(-2,2)$"
+            },
+            {
+              "key": "D",
+              "text": "$(-2,-2)$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-ex08",
+          "type": "choice",
+          "sectionTitle": "例题·⑤可微",
+          "no": 8,
+          "stem": "设 $z_1=|xy|$，$z_2=\\begin{cases}\\dfrac{x|y|}{\\sqrt{x^{2}+y^{2}}},&(x,y)\\neq(0,0),\\\\ 0,&(x,y)=(0,0),\\end{cases}$ 则（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "分析　$$\\Delta z_1=z_1(0+\\Delta x,\\,0+\\Delta y)-z_1(0,0)=|\\Delta x\\Delta y|,$$\n\n$$\\mathrm{d}z_1=z_{1x}'(0,0)\\cdot\\Delta x+z_{1y}'(0,0)\\cdot\\Delta y,$$\n\n其中 $z_{1x}'(0,0)=\\lim_{\\Delta x\\to 0}\\dfrac{z_1(0+\\Delta x,0)-z_1(0,0)}{\\Delta x}=0$，同理 $z_{1y}'(0,0)=0$．\n\n$$\\Delta z_2=\\dfrac{\\Delta x\\cdot|\\Delta y|}{\\sqrt{(\\Delta x)^{2}+(\\Delta y)^{2}}},\\qquad \\mathrm{d}z_2=z_{2x}'(0,0)\\Delta x+z_{2y}'(0,0)\\Delta y,$$\n\n其中 $z_{2x}'(0,0)=\\lim_{\\Delta x\\to 0}\\dfrac{z_2(0+\\Delta x,0)-z_2(0,0)}{\\Delta x}=0$，同理 $z_{2y}'(0,0)=0$．\n\n解　应选 (C)．\n\n$$\\left.\\dfrac{\\partial z_1}{\\partial x}\\right|_{(0,0)}=\\lim_{x\\to 0}\\dfrac{z_1(x,0)-z_1(0,0)}{x-0}=0,$$\n\n$$\\left.\\dfrac{\\partial z_1}{\\partial y}\\right|_{(0,0)}=\\lim_{y\\to 0}\\dfrac{z_1(0,y)-z_1(0,0)}{y-0}=0,$$\n\n$$\\dfrac{z_1(x,y)-z_1(0,0)-\\left.\\dfrac{\\partial z_1}{\\partial x}\\right|_{(0,0)}\\cdot x-\\left.\\dfrac{\\partial z_1}{\\partial y}\\right|_{(0,0)}\\cdot y}{\\sqrt{x^{2}+y^{2}}}=\\dfrac{|xy|}{\\sqrt{x^{2}+y^{2}}},$$\n\n由例 13.1 结合可微的判别步骤可知，$z_1$ 在点 $(0,0)$ 处可微．\n\n$$\\left.\\dfrac{\\partial z_2}{\\partial x}\\right|_{(0,0)}=\\lim_{x\\to 0}\\dfrac{z_2(x,0)-z_2(0,0)}{x-0}=0,$$\n\n$$\\left.\\dfrac{\\partial z_2}{\\partial y}\\right|_{(0,0)}=\\lim_{y\\to 0}\\dfrac{z_2(0,y)-z_2(0,0)}{y-0}=0,$$\n\n$$\\dfrac{z_2(x,y)-z_2(0,0)-\\left.\\dfrac{\\partial z_2}{\\partial x}\\right|_{(0,0)}\\cdot x-\\left.\\dfrac{\\partial z_2}{\\partial y}\\right|_{(0,0)}\\cdot y}{\\sqrt{x^{2}+y^{2}}}=\\dfrac{x|y|}{x^{2}+y^{2}},$$\n\n由例 13.1 结合可微的判别步骤可知，$z_2$ 在点 $(0,0)$ 处不可微．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$z_1$ 在点 $(0,0)$ 处不可微，$z_2$ 在点 $(0,0)$ 处不可微"
+            },
+            {
+              "key": "B",
+              "text": "$z_1$ 在点 $(0,0)$ 处不可微，$z_2$ 在点 $(0,0)$ 处可微"
+            },
+            {
+              "key": "C",
+              "text": "$z_1$ 在点 $(0,0)$ 处可微，$z_2$ 在点 $(0,0)$ 处不可微"
+            },
+            {
+              "key": "D",
+              "text": "$z_1$ 在点 $(0,0)$ 处可微，$z_2$ 在点 $(0,0)$ 处可微"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-ex09",
+          "type": "choice",
+          "sectionTitle": "例题·①链式求导规则",
+          "no": 9,
+          "stem": "设 $z=f(\\mathrm{e}^{x}\\sin y,\\,x^{2}+y^{2})$，其中 $f$ 具有二阶连续偏导数，$f_1'(0,0)=1$，$f_2'(0,0)=-1$，则 $\\left.\\dfrac{\\partial^{2}z}{\\partial x\\partial y}\\right|_{(0,0)}=$（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "分析　没有复合函数的情况下求导，如 $z=f(x,y)$ 的偏导数可以写成 $f_x'(x,y)$，$f_y'(x,y)$．如果是复合函数，一般用 $1,2$ 来表示（数字写起来方便），即 $\\dfrac{\\partial z}{\\partial u}=z_u'=z_1'$．\n\n解　应选 (B)．\n\n$$\\dfrac{\\partial z}{\\partial x}=\\mathrm{e}^{x}\\sin y\\,f_1'+2xf_2',$$\n\n$$\\dfrac{\\partial^{2}z}{\\partial x\\partial y}=\\dfrac{\\partial}{\\partial y}\\left(\\dfrac{\\partial z}{\\partial x}\\right)=\\dfrac{\\partial\\left(f_1'\\cdot\\mathrm{e}^{x}\\sin y\\right)}{\\partial y}+\\dfrac{\\partial\\left(f_2'\\cdot 2x\\right)}{\\partial y}$$\n\n$$=\\dfrac{\\partial f_1'}{\\partial y}\\cdot\\mathrm{e}^{x}\\sin y+f_1'\\cdot\\mathrm{e}^{x}\\cos y+2x\\cdot\\dfrac{\\partial f_2'}{\\partial y}$$\n\n$$=\\left(f_{11}''\\cdot\\mathrm{e}^{x}\\cos y+f_{12}''\\cdot 2y\\right)\\mathrm{e}^{x}\\sin y+f_1'\\mathrm{e}^{x}\\cos y+2x\\left(f_{21}''\\cdot\\mathrm{e}^{x}\\cos y+f_{22}''\\cdot 2y\\right)$$\n\n$$=\\mathrm{e}^{2x}\\sin y\\cos y\\,f_{11}''+2\\mathrm{e}^{x}(y\\sin y+x\\cos y)f_{12}''+4xyf_{22}''+\\mathrm{e}^{x}\\cos y\\,f_1'.$$\n\n于是 $\\left.\\dfrac{\\partial^{2}z}{\\partial x\\partial y}\\right|_{(0,0)}=f_1'(0,0)=1$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$0$"
+            },
+            {
+              "key": "B",
+              "text": "$1$"
+            },
+            {
+              "key": "C",
+              "text": "$2$"
+            },
+            {
+              "key": "D",
+              "text": "$-1$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-ex10",
+          "type": "fill",
+          "sectionTitle": "例题·①链式求导规则",
+          "no": 10,
+          "stem": "设函数 $f(x,\\mathrm{e}^{x})=x+\\mathrm{e}^{x}$，且 $\\left.f_x'(x,y)\\right|_{y=\\mathrm{e}^{x}}=1+2\\mathrm{e}^{x}$，则 $\\left.f_y'(x,y)\\right|_{y=\\mathrm{e}^{x}}=$ ______．",
+          "answer": "$-1$",
+          "answerSource": "appendix",
+          "explanation": "分析　$\\dfrac{\\mathrm{d}\\left[f(x,\\mathrm{e}^{x})\\right]}{\\mathrm{d}x}=f_1'(x,\\mathrm{e}^{x})\\cdot 1+f_2'(x,\\mathrm{e}^{x})\\cdot\\mathrm{e}^{x}$．$f_1'$ 只表示对第 1 个位置求导，与第 1 个位置是什么无关．如 $f\\left(\\begin{smallmatrix}x^{2}\\\\ \\cos x\\end{smallmatrix}\\right)x$ 中，$f_1'$ 表示的是 $f$ 对 $u=x^{2}$ 求导．有时用 $f_x'$ 表示 $f_1'$，$f_y'$ 表示 $f_2'$，但更多的是用 $f_1',f_2'$ 这种记号．\n\n解　应填 $-1$．\n\n$$\\dfrac{\\mathrm{d}\\left[f(x,\\mathrm{e}^{x})\\right]}{\\mathrm{d}x}=\\left.f_x'(x,y)\\right|_{y=\\mathrm{e}^{x}}+\\left.f_y'(x,y)\\right|_{y=\\mathrm{e}^{x}}\\cdot\\mathrm{e}^{x},$$\n\n即\n\n$$1+\\mathrm{e}^{x}=1+2\\mathrm{e}^{x}+\\left.f_y'(x,y)\\right|_{y=\\mathrm{e}^{x}}\\cdot\\mathrm{e}^{x},$$\n\n故 $\\left.f_y'(x,y)\\right|_{y=\\mathrm{e}^{x}}=-1$．\n\n注　事实上，$f_y'(x,\\square)$ 是 $f(x,\\square)$ 对第二个位置求导，故有 $\\left.f_y'(x,y)\\right|_{y=\\mathrm{e}^{x}}=f_y'(x,\\mathrm{e}^{x})$，同理 $\\left.f_x'(x,y)\\right|_{y=\\mathrm{e}^{x}}=f_x'(x,\\mathrm{e}^{x})$．"
+        },
+        {
+          "id": "ky302-calc-ch13-ex11",
+          "type": "calc",
+          "sectionTitle": "例题·①链式求导规则",
+          "no": 11,
+          "stem": "设对任意的 $x,y$ 有 $\\left(\\dfrac{\\partial f}{\\partial x}\\right)^{2}+\\left(\\dfrac{\\partial f}{\\partial y}\\right)^{2}=4$，用变量代换 $x=uv$，$y=\\dfrac{u^{2}-v^{2}}{2}$ 将函数 $f(x,y)$ 变换成函数 $g(u,v)$，且满足关系式 $a\\left(\\dfrac{\\partial g}{\\partial u}\\right)^{2}-b\\left(\\dfrac{\\partial g}{\\partial v}\\right)^{2}=u^{2}+v^{2}$，求 $a$，$b$．",
+          "answer": "$a=\\dfrac{1}{4}$，$b=-\\dfrac{1}{4}$",
+          "answerSource": "appendix",
+          "explanation": "解　$g(u,v)=f\\left(uv,\\dfrac{u^{2}-v^{2}}{2}\\right)$，于是\n\n$$\\dfrac{\\partial g}{\\partial u}=\\dfrac{\\partial f}{\\partial x}v+\\dfrac{\\partial f}{\\partial y}u,\\qquad \\dfrac{\\partial g}{\\partial v}=\\dfrac{\\partial f}{\\partial x}u-\\dfrac{\\partial f}{\\partial y}v,$$\n\n代入到 $a\\left(\\dfrac{\\partial g}{\\partial u}\\right)^{2}-b\\left(\\dfrac{\\partial g}{\\partial v}\\right)^{2}=u^{2}+v^{2}$ 中，整理得\n\n$$(av^{2}-bu^{2})\\left(\\dfrac{\\partial f}{\\partial x}\\right)^{2}+2(a+b)uv\\dfrac{\\partial f}{\\partial x}\\cdot\\dfrac{\\partial f}{\\partial y}+(au^{2}-bv^{2})\\left(\\dfrac{\\partial f}{\\partial y}\\right)^{2}=u^{2}+v^{2},$$\n\n将 $\\left(\\dfrac{\\partial f}{\\partial y}\\right)^{2}=4-\\left(\\dfrac{\\partial f}{\\partial x}\\right)^{2}$ 代入上式，并整理得\n\n$$(a+b)(v^{2}-u^{2})\\left(\\dfrac{\\partial f}{\\partial x}\\right)^{2}+2(a+b)uv\\dfrac{\\partial f}{\\partial x}\\dfrac{\\partial f}{\\partial y}+4(au^{2}-bv^{2})=u^{2}+v^{2},$$\n\n所以有 $a+b=0$，且 $4a=1$，$-4b=1$，于是 $a=\\dfrac{1}{4}$，$b=-\\dfrac{1}{4}$．"
+        },
+        {
+          "id": "ky302-calc-ch13-ex12",
+          "type": "fill",
+          "sectionTitle": "例题·②全微分形式不变性",
+          "no": 12,
+          "stem": "若函数 $z=z(x,y)$ 由方程 $\\mathrm{e}^{x+2y+3z}+xyz=1$ 确定，则 $\\left.\\mathrm{d}z\\right|_{(0,0)}=$ ______．",
+          "answer": "$-\\dfrac{1}{3}\\mathrm{d}x-\\dfrac{2}{3}\\mathrm{d}y$",
+          "answerSource": "appendix",
+          "explanation": "分析　令 $x+2y+3z=u$，$xyz=v\\Rightarrow\\mathrm{e}^{u}+v=1\\Rightarrow\\mathrm{d}(\\mathrm{e}^{u}+v)=0$．\n\n解　应填 $-\\dfrac{1}{3}\\mathrm{d}x-\\dfrac{2}{3}\\mathrm{d}y$．\n\n先求 $z(0,0)$．在原方程中令 $x=0$，$y=0$ 得 $\\mathrm{e}^{3z(0,0)}=1$，故 $z(0,0)=0$．\n\n利用全微分形式不变性，将原方程两端求全微分得\n\n$$\\mathrm{e}^{x+2y+3z}\\mathrm{d}(x+2y+3z)+\\mathrm{d}(xyz)=0,$$\n\n即\n\n$$\\mathrm{e}^{x+2y+3z}(\\mathrm{d}x+2\\mathrm{d}y+3\\mathrm{d}z)+yz\\mathrm{d}x+xz\\mathrm{d}y+xy\\mathrm{d}z=0,$$\n\n令 $x=0$，$y=0$，$z=0$ 可得 $\\left.\\mathrm{d}x+2\\mathrm{d}y+3\\mathrm{d}z\\right|_{(0,0)}=0$，则\n\n$$\\left.\\mathrm{d}z\\right|_{(0,0)}=-\\dfrac{1}{3}\\mathrm{d}x-\\dfrac{2}{3}\\mathrm{d}y.$$"
+        },
+        {
+          "id": "ky302-calc-ch13-ex13",
+          "type": "choice",
+          "sectionTitle": "例题·③隐函数存在定理（公式法）",
+          "no": 13,
+          "stem": "设有三元方程 $xy-z\\ln y+\\mathrm{e}^{xz}=1$，根据隐函数存在定理，存在点 $(0,1,1)$ 的一个邻域，在此邻域内该方程（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (D)．\n\n令\n\n$$F(x,y,z)=xy-z\\ln y+\\mathrm{e}^{xz}-1,$$\n\n则 $F_x'(x,y,z)=y+\\mathrm{e}^{xz}z$，$F_y'(x,y,z)=x-\\dfrac{z}{y}$，$F_z'(x,y,z)=-\\ln y+\\mathrm{e}^{xz}x$．于是，\n\n$$F_x'(0,1,1)=2\\neq 0,\\quad F_y'(0,1,1)=-1\\neq 0,\\quad F_z'(0,1,1)=0.$$\n\n因此，在点 $(0,1,1)$ 的某一个邻域 $U_1$ 内，存在一个连续且具有连续偏导数的隐函数 $x=x(y,z)$；在点 $(0,1,1)$ 的某一个邻域 $U_2$ 内，也存在一个连续且具有连续偏导数的隐函数 $y=y(x,z)$．于是，在邻域 $U=U_1\\cap U_2$ 内，就存在两个连续且具有连续偏导数的隐函数 $x=x(y,z)$ 和 $y=y(x,z)$，故应选 (D)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "只能确定一个具有连续偏导数的隐函数 $z=z(x,y)$"
+            },
+            {
+              "key": "B",
+              "text": "可确定两个具有连续偏导数的隐函数 $y=y(x,z)$ 和 $z=z(x,y)$"
+            },
+            {
+              "key": "C",
+              "text": "可确定两个具有连续偏导数的隐函数 $x=x(y,z)$ 和 $z=z(x,y)$"
+            },
+            {
+              "key": "D",
+              "text": "可确定两个具有连续偏导数的隐函数 $x=x(y,z)$ 和 $y=y(x,z)$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-ex14",
+          "type": "choice",
+          "sectionTitle": "例题·③隐函数存在定理（公式法）",
+          "no": 14,
+          "stem": "设 $F(x,y)$ 在点 $(x_0,y_0)$ 的某邻域内有连续的偏导数，且 $F(x_0,y_0)=0$，则 $F_y'(x_0,y_0)\\neq 0$ 是 $F(x,y)=0$ 在点 $(x_0,y_0)$ 的某邻域内能确定一个连续函数 $y=y(x)$，且满足 $y_0=y(x_0)$，并有连续导数的（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "分析　充分性显然，必要性可举出反例．\n\n解　应选 (B)．\n\n由隐函数存在定理 1 知，在题设条件下，$F_y'(x_0,y_0)\\neq 0$ 是方程 $F(x,y)=0$ 在点 $(x_0,y_0)$ 的某邻域内能确定一个连续函数 $y=y(x)$，且满足 $y_0=y(x_0)$，并有连续导数的充分条件，但不是必要条件．如反例也可举 $F(x,y)=(y-x)^{2}$．有 $F(0,0)=0$，且 $F_y'=2(y-x)$，有 $F_y'(0,0)=0$，但 $F(x,y)=0$ 可以确定隐函数 $y=x$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "必要非充分条件"
+            },
+            {
+              "key": "B",
+              "text": "充分非必要条件"
+            },
+            {
+              "key": "C",
+              "text": "充要条件"
+            },
+            {
+              "key": "D",
+              "text": "既不充分又不必要条件"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-ex15",
+          "type": "fill",
+          "sectionTitle": "例题·③隐函数存在定理（公式法）",
+          "no": 15,
+          "stem": "若函数 $z=z(x,y)$ 由方程 $\\mathrm{e}^{x+2y+3z}+xyz=1$ 确定，则 $\\left.\\mathrm{d}z\\right|_{(0,0)}=$ ______．",
+          "answer": "$-\\dfrac{1}{3}\\mathrm{d}x-\\dfrac{2}{3}\\mathrm{d}y$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $-\\dfrac{1}{3}\\mathrm{d}x-\\dfrac{2}{3}\\mathrm{d}y$．\n\n在例 13.12 中，已利用全微分形式不变性做过本题，在此利用公式法再做一遍．\n\n先求 $z(0,0)$．在原方程中令 $x=0$，$y=0$ 得 $\\mathrm{e}^{3z(0,0)}=1$，故 $z(0,0)=0$．\n\n令 $F(x,y,z)=\\mathrm{e}^{x+2y+3z}+xyz-1$，则由公式法，知\n\n$$\\dfrac{\\partial z}{\\partial x}=-\\dfrac{F_x'}{F_z'}=-\\dfrac{\\mathrm{e}^{x+2y+3z}\\cdot 1+yz}{\\mathrm{e}^{x+2y+3z}\\cdot 3+xy},\\qquad \\dfrac{\\partial z}{\\partial y}=-\\dfrac{F_y'}{F_z'}=-\\dfrac{\\mathrm{e}^{x+2y+3z}\\cdot 2+xz}{\\mathrm{e}^{x+2y+3z}\\cdot 3+xy},$$\n\n当 $x=0$，$y=0$，$z=0$ 时，$\\dfrac{\\partial z}{\\partial x}=-\\dfrac{1}{3}$，$\\dfrac{\\partial z}{\\partial y}=-\\dfrac{2}{3}$，则\n\n$$\\left.\\mathrm{d}z\\right|_{(0,0)}=-\\dfrac{1}{3}\\mathrm{d}x-\\dfrac{2}{3}\\mathrm{d}y.$$"
+        },
+        {
+          "id": "ky302-calc-ch13-ex16",
+          "type": "fill",
+          "sectionTitle": "例题·③隐函数存在定理（公式法）",
+          "no": 16,
+          "stem": "设函数 $z=z(x,y)$ 由方程 $F\\left(x+\\dfrac{z}{y},\\,y+\\dfrac{z}{x}\\right)=0$ 所确定，其中 $F$ 具有连续偏导数，且 $xF_1'+yF_2'\\neq 0$，则 $x\\dfrac{\\partial z}{\\partial x}+y\\dfrac{\\partial z}{\\partial y}=$ ______．",
+          "answer": "$z-xy$",
+          "answerSource": "appendix",
+          "explanation": "分析　将 $x,y,z$ 当作独立变量．\n\n解　应填 $z-xy$．\n\n令 $G(x,y,z)=F\\left(x+\\dfrac{z}{y},\\,y+\\dfrac{z}{x}\\right)$，则由公式法得\n\n$$\\dfrac{\\partial z}{\\partial x}=-\\dfrac{G_x'}{G_z'}=-\\dfrac{F_1'-\\dfrac{z}{x^{2}}F_2'}{\\dfrac{1}{y}F_1'+\\dfrac{1}{x}F_2'},\\qquad \\dfrac{\\partial z}{\\partial y}=-\\dfrac{G_y'}{G_z'}=-\\dfrac{-\\dfrac{z}{y^{2}}F_1'+F_2'}{\\dfrac{1}{y}F_1'+\\dfrac{1}{x}F_2'},$$\n\n所以\n\n$$x\\dfrac{\\partial z}{\\partial x}+y\\dfrac{\\partial z}{\\partial y}=\\dfrac{\\left(-xF_1'+\\dfrac{z}{x}F_2'\\right)+\\left(\\dfrac{z}{y}F_1'-yF_2'\\right)}{\\dfrac{1}{y}F_1'+\\dfrac{1}{x}F_2'}$$\n\n$$=\\dfrac{(-x^{2}y+xz)F_1'+(yz-xy^{2})F_2'}{xF_1'+yF_2'}=\\dfrac{xF_1'(-xy+z)+yF_2'(z-xy)}{xF_1'+yF_2'}=z-xy.$$\n\n注　此题还有以下两种解法，一是复合函数求导法，二是利用全微分形式不变性．\n\n复合函数求导法　在等式 $F\\left(x+\\dfrac{z}{y},\\,y+\\dfrac{z}{x}\\right)=0$ 两边对 $x$ 求偏导，并注意到 $x,y$ 是自变量，$z$ 是因变量，有\n\n$$F_1'\\left(1+\\dfrac{1}{y}\\dfrac{\\partial z}{\\partial x}\\right)+F_2'\\left(\\dfrac{x\\dfrac{\\partial z}{\\partial x}-z}{x^{2}}\\right)=0,$$\n\n解得 $\\dfrac{\\partial z}{\\partial x}=\\dfrac{-F_1'+\\dfrac{z}{x}F_2'}{\\dfrac{1}{y}F_1'+\\dfrac{1}{x}F_2'}$，同理可得 $\\dfrac{\\partial z}{\\partial y}=\\dfrac{\\dfrac{z}{y}F_1'-F_2'}{\\dfrac{1}{y}F_1'+\\dfrac{1}{x}F_2'}$．余下步骤同上．\n\n利用全微分形式不变性　对方程 $F\\left(x+\\dfrac{z}{y},\\,y+\\dfrac{z}{x}\\right)=0$ 两边求全微分，利用全微分的形式不变性，有\n\n$$F_1'\\mathrm{d}\\left(x+\\dfrac{z}{y}\\right)+F_2'\\mathrm{d}\\left(y+\\dfrac{z}{x}\\right)=F_1'\\left(\\mathrm{d}x+\\dfrac{y\\mathrm{d}z-z\\mathrm{d}y}{y^{2}}\\right)+F_2'\\left(\\mathrm{d}y+\\dfrac{x\\mathrm{d}z-z\\mathrm{d}x}{x^{2}}\\right)=0,$$\n\n解得\n\n$$\\mathrm{d}z=\\dfrac{-F_1'+\\dfrac{z}{x}F_2'}{\\dfrac{1}{y}F_1'+\\dfrac{1}{x}F_2'}\\mathrm{d}x+\\dfrac{\\dfrac{z}{y}F_1'-F_2'}{\\dfrac{1}{y}F_1'+\\dfrac{1}{x}F_2'}\\mathrm{d}y,$$\n\n即有 $\\dfrac{\\partial z}{\\partial x}=\\dfrac{-F_1'+\\dfrac{z}{x}F_2'}{\\dfrac{1}{y}F_1'+\\dfrac{1}{x}F_2'}$，$\\dfrac{\\partial z}{\\partial y}=\\dfrac{\\dfrac{z}{y}F_1'-F_2'}{\\dfrac{1}{y}F_1'+\\dfrac{1}{x}F_2'}$．余下步骤同上．"
+        },
+        {
+          "id": "ky302-calc-ch13-ex17",
+          "type": "choice",
+          "sectionTitle": "例题·①概念",
+          "no": 17,
+          "stem": "二元函数 $f(x,y)$ 在点 $(x_0,y_0)$ 处取得极值是一元函数 $f(x,y_0)$ 和 $f(x_0,y)$ 分别在 $x_0$ 和 $y_0$ 处取得极值的（　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (A)．\n\n不妨设二元函数 $f(x,y)$ 在点 $(x_0,y_0)$ 处取得极小值，则在点 $(x_0,y_0)$ 的某邻域内处处有 $f(x,y)\\geqslant f(x_0,y_0)$，显然在此邻域内固定 $y=y_0$ 时有 $f(x,y_0)\\geqslant f(x_0,y_0)$，这表明一元函数 $f(x,y_0)$ 在点 $x_0$ 处取得极小值，同理，固定 $x=x_0$ 时有 $f(x_0,y)\\geqslant f(x_0,y_0)$，这表明一元函数 $f(x_0,y)$ 在点 $y_0$ 处取得极小值．\n\n反之，若一元函数 $f(x,y_0)$ 和 $f(x_0,y)$ 分别在 $x_0$ 和 $y_0$ 处取得极值，此时未必有二元函数 $f(x,y)$ 在点 $(x_0,y_0)$ 处取得极值，比如二元函数 $f(x,y)=x^{4}+y^{4}-(x+y)^{2}$ 在点 $(0,0)$ 处不取极值（取 $y=-x$ 路径有 $f(x,-x)=2x^{4}>0$，取 $y=x$ 路径有 $f(x,x)=2x^{4}-4x^{2}<0$，而 $f(0,0)=0$，于是 $f(x,y)$ 在点 $(0,0)$ 处不取极值），但是一元函数 $f(x,0)=x^{4}-x^{2}<0=f(0,0)$，即一元函数 $f(x,0)$ 在 $x=0$ 处取得极大值，$f(0,y)=y^{4}-y^{2}<0=f(0,0)$，即一元函数 $f(0,y)$ 在 $y=0$ 处取得极大值．",
+          "options": [
+            {
+              "key": "A",
+              "text": "充分条件"
+            },
+            {
+              "key": "B",
+              "text": "必要条件"
+            },
+            {
+              "key": "C",
+              "text": "充要条件"
+            },
+            {
+              "key": "D",
+              "text": "既非充分也非必要条件"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-ex18",
+          "type": "choice",
+          "sectionTitle": "例题·①概念",
+          "no": 18,
+          "stem": "设函数 $f(x,y)$ 具有二阶连续偏导数，且在点 $(x_0,y_0)$ 处取得极大值，记 $a=\\left.\\dfrac{\\partial^{2}f}{\\partial x^{2}}\\right|_{(x_0,y_0)}$，$b=\\left.\\dfrac{\\partial^{2}f}{\\partial y^{2}}\\right|_{(x_0,y_0)}$，则（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (D)．此题用举特例的方法比较简便．\n\n①取 $f(x,y)=-(x^{2}+y^{2})$，则点 $(0,0)$ 为极大值点．\n\n此时，$$a=\\left.f_{xx}''(x,y)\\right|_{(0,0)}=-2<0,\\qquad b=\\left.f_{yy}''(x,y)\\right|_{(0,0)}=-2<0,$$\n\n排除 (A)，(B)．\n\n②再取 $f(x,y)=-(x^{4}+y^{4})$，则点 $(0,0)$ 为极大值点．\n\n此时，$$a=\\left.f_{xx}''(x,y)\\right|_{(0,0)}=\\left.-12x^{2}\\right|_{(0,0)}=0,\\qquad b=\\left.f_{yy}''(x,y)\\right|_{(0,0)}=\\left.-12y^{2}\\right|_{(0,0)}=0,$$\n\n排除 (C)，选 (D)．\n\n事实上，$a=\\left.\\dfrac{\\partial^{2}f}{\\partial x^{2}}\\right|_{(x_0,y_0)}=\\left.\\dfrac{\\mathrm{d}^{2}[f(x,y_0)]}{\\mathrm{d}x^{2}}\\right|_{x=x_0}$，记 $g(x)=f(x,y_0)$，按题设，即 $g(x)$ 在 $x=x_0$ 处取极大值，故由例 5.2 知，有 $g'(x_0)=0$，$g''(x_0)\\leqslant 0$，即 $g''(x_0)=\\left.\\dfrac{\\mathrm{d}^{2}[f(x,y_0)]}{\\mathrm{d}x^{2}}\\right|_{x=x_0}=a\\leqslant 0$，同理，$b\\leqslant 0$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$a>0$，$b>0$"
+            },
+            {
+              "key": "B",
+              "text": "$a\\geqslant 0$，$b\\geqslant 0$"
+            },
+            {
+              "key": "C",
+              "text": "$a<0$，$b<0$"
+            },
+            {
+              "key": "D",
+              "text": "$a\\leqslant 0$，$b\\leqslant 0$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-ex19",
+          "type": "calc",
+          "sectionTitle": "例题·②无条件极值",
+          "no": 19,
+          "stem": "已知函数 $z=z(x,y)$ 由方程 $(x^{2}+y^{2})z+\\ln z+2(x+y+1)=0$ 确定，求 $z(x,y)$ 的极值．",
+          "answer": "$z(-1,-1)=1$ 为 $z(x,y)$ 的极大值",
+          "answerSource": "appendix",
+          "explanation": "解　在 $(x^{2}+y^{2})z+\\ln z+2(x+y+1)=0$ 两端分别对 $x$ 和 $y$ 求偏导数，得\n\n$$\\begin{cases}2xz+(x^{2}+y^{2})\\dfrac{\\partial z}{\\partial x}+\\dfrac{1}{z}\\dfrac{\\partial z}{\\partial x}+2=0,\\\\ 2yz+(x^{2}+y^{2})\\dfrac{\\partial z}{\\partial y}+\\dfrac{1}{z}\\dfrac{\\partial z}{\\partial y}+2=0,\\end{cases}\\qquad(*)$$\n\n令 $\\dfrac{\\partial z}{\\partial x}=0$，$\\dfrac{\\partial z}{\\partial y}=0$，得 $\\begin{cases}x=-\\dfrac{1}{z},\\\\ y=-\\dfrac{1}{z}.\\end{cases}$\n\n将 $\\begin{cases}x=-\\dfrac{1}{z},\\\\ y=-\\dfrac{1}{z}\\end{cases}$ 代入方程 $(x^{2}+y^{2})z+\\ln z+2(x+y+1)=0$，得 $\\ln z-\\dfrac{2}{z}+2=0$，可知 $z=1$，从而 $\\begin{cases}x=-1,\\\\ y=-1.\\end{cases}$\n\n方程组 $(*)$ 中两式的两端分别再对 $x$，$y$ 求偏导数，得\n\n$$\\begin{cases}2z+4x\\dfrac{\\partial z}{\\partial x}+(x^{2}+y^{2})\\dfrac{\\partial^{2}z}{\\partial x^{2}}-\\dfrac{1}{z^{2}}\\left(\\dfrac{\\partial z}{\\partial x}\\right)^{2}+\\dfrac{1}{z}\\dfrac{\\partial^{2}z}{\\partial x^{2}}=0,\\\\ 2x\\dfrac{\\partial z}{\\partial y}+2y\\dfrac{\\partial z}{\\partial x}+(x^{2}+y^{2})\\dfrac{\\partial^{2}z}{\\partial x\\partial y}-\\dfrac{1}{z^{2}}\\dfrac{\\partial z}{\\partial x}\\dfrac{\\partial z}{\\partial y}+\\dfrac{1}{z}\\dfrac{\\partial^{2}z}{\\partial x\\partial y}=0,\\\\ 2z+4y\\dfrac{\\partial z}{\\partial y}+(x^{2}+y^{2})\\dfrac{\\partial^{2}z}{\\partial y^{2}}-\\dfrac{1}{z^{2}}\\left(\\dfrac{\\partial z}{\\partial y}\\right)^{2}+\\dfrac{1}{z}\\dfrac{\\partial^{2}z}{\\partial y^{2}}=0,\\end{cases}$$\n\n从而得 $A=\\left.\\dfrac{\\partial^{2}z}{\\partial x^{2}}\\right|_{(-1,-1)}=-\\dfrac{2}{3}$，$B=\\left.\\dfrac{\\partial^{2}z}{\\partial x\\partial y}\\right|_{(-1,-1)}=0$，$C=\\left.\\dfrac{\\partial^{2}z}{\\partial y^{2}}\\right|_{(-1,-1)}=-\\dfrac{2}{3}$．\n\n由于 $AC-B^{2}>0$，$A<0$，因此 $z(-1,-1)=1$ 是 $z(x,y)$ 的极大值．"
+        },
+        {
+          "id": "ky302-calc-ch13-ex20",
+          "type": "solve",
+          "sectionTitle": "例题·③条件最值与拉格朗日乘数法",
+          "no": 20,
+          "stem": "设 $a$，$b$ 满足 $\\int_{a}^{b}|x|\\mathrm{d}x=\\dfrac{1}{2}(a\\leqslant 0,\\ b\\geqslant 0)$，求曲线 $y=x^{2}+ax$ 与直线 $y=bx$ 所围区域面积的最大值和最小值．",
+          "answer": "最大值 $\\dfrac{\\sqrt{2}}{3}$，最小值 $\\dfrac{1}{6}$",
+          "answerSource": "appendix",
+          "explanation": "解　$$\\int_{a}^{b}|x|\\mathrm{d}x=\\int_{a}^{0}(-x)\\mathrm{d}x+\\int_{0}^{b}x\\mathrm{d}x=\\dfrac{1}{2}(a^{2}+b^{2})=\\dfrac{1}{2},$$\n\n故\n\n$$a^{2}+b^{2}=1\\ (a\\leqslant 0,\\ b\\geqslant 0),$$\n\n曲线 $y=x^{2}+ax$ 与直线 $y=bx$ 的交点的横坐标分别为\n\n$$x_1=0,\\quad x_2=b-a,$$\n\n于是面积\n\n$$S=\\int_{0}^{b-a}\\left[bx-(x^{2}+ax)\\right]\\mathrm{d}x=\\dfrac{1}{6}(b-a)^{3}.$$\n\n（其中 $bx-(x^{2}+ax)\\geqslant 0$．）注意到 $\\dfrac{1}{6}(b-a)^{3}$ 的最值点与 $b-a$ 的最值点是一样的，故转化成求 $S^{*}=b-a$ 在条件 $a^{2}+b^{2}=1(a\\leqslant 0,\\ b\\geqslant 0)$ 下的最值点，利用拉格朗日乘数法，令 $F(a,b,\\lambda)=b-a+\\lambda(a^{2}+b^{2}-1)$，由\n\n$$F_a'=-1+2\\lambda a=0,\\quad F_b'=1+2\\lambda b=0,\\quad F_\\lambda'=a^{2}+b^{2}-1=0,$$\n\n解得驻点 $(a,b)=\\left(-\\dfrac{\\sqrt{2}}{2},\\dfrac{\\sqrt{2}}{2}\\right)$，此时 $S=\\dfrac{\\sqrt{2}}{3}$．又当 $a=0$，$b=1$ 时，$S=\\dfrac{1}{6}$；当 $a=-1$，$b=0$ 时，$S=\\dfrac{1}{6}$．\n\n比较以上函数值，知所求区域面积的最大值是 $\\dfrac{\\sqrt{2}}{3}$，最小值是 $\\dfrac{1}{6}$．\n\n注　本题的约束条件 $a^{2}+b^{2}=1(a\\leqslant 0,\\ b\\geqslant 0)$ 不是封闭的整个圆，而只是第二象限的部分，是不封闭曲线，对不封闭曲线在用拉格朗日乘数法时要注意比较端点处的函数值．"
+        },
+        {
+          "id": "ky302-calc-ch13-ex21",
+          "type": "solve",
+          "sectionTitle": "例题·④最远（近）点的垂线原理",
+          "no": 21,
+          "stem": "求曲线 $x^{2}+4y^{2}=4$ 上到直线 $2x+3y-6=0$ 的距离最近的点．",
+          "answer": "$\\left(\\dfrac{8}{5},\\dfrac{3}{5}\\right)$",
+          "answerSource": "appendix",
+          "explanation": "方法一　设 $P(x,y)$ 为曲线 $x^{2}+4y^{2}=4$ 上任意一点，则点 $P$ 到直线 $2x+3y-6=0$ 的距离\n\n$$d=\\dfrac{|2x+3y-6|}{\\sqrt{13}}.$$\n\n因为求函数 $d$ 的最小值点即求 $d^{2}$ 的最小值点，所以问题可抽象为如下数学模型：求目标函数 $d^{2}=\\dfrac{1}{13}(2x+3y-6)^{2}$ 在约束条件 $x^{2}+4y^{2}=4$ 下的最小值．\n\n作拉格朗日函数 $F(x,y,\\lambda)=\\dfrac{1}{13}(2x+3y-6)^{2}+\\lambda(x^{2}+4y^{2}-4)$，令\n\n$$\\begin{cases}F_x'=\\dfrac{4}{13}(2x+3y-6)+2\\lambda x=0,&\\text{①}\\\\ F_y'=\\dfrac{6}{13}(2x+3y-6)+8\\lambda y=0,&\\text{②}\\\\ F_\\lambda'=x^{2}+4y^{2}-4=0.&\\text{③}\\end{cases}$$\n\n若 $\\lambda=0$，则上述方程组转化为 $\\begin{cases}2x+3y-6=0,\\\\ x^{2}+4y^{2}-4=0,\\end{cases}$ 即求曲线与直线的交点．事实上，二者并不相交，此时方程组无解．\n\n若 $\\lambda\\neq 0$，由 ①，② 式得 $\\dfrac{\\dfrac{4}{13}}{\\dfrac{6}{13}}=\\dfrac{-2x}{-8y}$，$x=\\dfrac{8}{3}y$，代入 ③ 式，解得 $x_1=\\dfrac{8}{5}$，$y_1=\\dfrac{3}{5}$；$x_2=-\\dfrac{8}{5}$，$y_2=-\\dfrac{3}{5}$，且\n\n$$d\\big|_{(x_1,y_1)}=\\dfrac{1}{\\sqrt{13}},\\quad d\\big|_{(x_2,y_2)}=\\dfrac{11}{\\sqrt{13}}.$$\n\n根据问题的实际意义可知，最近距离一定存在，因此 $\\left(\\dfrac{8}{5},\\dfrac{3}{5}\\right)$ 即为所求点．\n\n方法二　设 $P(x,y)$ 为所求点，因曲线 $x^{2}+4y^{2}=4$ 可写成参数方程 $\\begin{cases}x=x,\\\\ y^{2}=1-\\dfrac{1}{4}x^{2},\\end{cases}$ 故其在点 $P(x,y)$ 处的切向量可表示为 $\\boldsymbol{\\tau}=\\left(1,-\\dfrac{x}{4y}\\right)$．\n\n又直线 $2x+3y-6=0$ 的法向量 $\\boldsymbol{n}=(2,3)$，根据最远（近）点的垂线原理，有 $\\boldsymbol{n}\\perp\\boldsymbol{\\tau}$，即 $\\boldsymbol{n}\\cdot\\boldsymbol{\\tau}=0$，\n\n$$2\\cdot 1+3\\cdot\\left(-\\dfrac{x}{4y}\\right)=0,$$\n\n即有 $x=\\dfrac{8}{3}y$，代入 $x^{2}+4y^{2}=4$，得 $\\begin{cases}x_1=\\dfrac{8}{5},\\\\ y_1=\\dfrac{3}{5},\\end{cases}\\begin{cases}x_2=-\\dfrac{8}{5},\\\\ y_2=-\\dfrac{3}{5}.\\end{cases}$\n\n又由点到直线的距离公式知，$\\left(\\dfrac{8}{5},\\dfrac{3}{5}\\right)$ 即为所求点．"
+        },
+        {
+          "id": "ky302-calc-ch13-ex22",
+          "type": "solve",
+          "sectionTitle": "例题·⑤有界闭区域上连续函数的最值问题",
+          "no": 22,
+          "stem": "已知函数 $z=f(x,y)$ 的全微分 $\\mathrm{d}z=2x\\mathrm{d}x-2y\\mathrm{d}y$，并且 $f(1,1)=2$．求 $f(x,y)$ 在椭圆域 $D=\\left\\{(x,y)\\left|x^{2}+\\dfrac{y^{2}}{4}\\leqslant 1\\right.\\right\\}$ 上的最大值和最小值．",
+          "answer": "最大值 $3$，最小值 $-2$",
+          "answerSource": "appendix",
+          "explanation": "解　由 $\\mathrm{d}z=2x\\mathrm{d}x-2y\\mathrm{d}y$ 可知\n\n$$z=f(x,y)=x^{2}-y^{2}+C,$$\n\n再由 $f(1,1)=2$，得 $C=2$，故\n\n$$z=f(x,y)=x^{2}-y^{2}+2.$$\n\n令 $\\dfrac{\\partial f}{\\partial x}=2x=0$，$\\dfrac{\\partial f}{\\partial y}=-2y=0$，解得驻点 $(0,0)$．在椭圆 $x^{2}+\\dfrac{y^{2}}{4}=1$ 上，$z=x^{2}-(4-4x^{2})+2$，即\n\n$$z=5x^{2}-2\\ (-1\\leqslant x\\leqslant 1),$$\n\n其最大值为 $z\\big|_{x=\\pm 1}=3$，最小值为 $z\\big|_{x=0}=-2$，再与 $f(0,0)=2$ 比较，可知 $f(x,y)$ 在椭圆域 $D$ 上的最大值为 $3$，最小值为 $-2$．\n\n注　在边界 $x^{2}+\\dfrac{y^{2}}{4}=1$ 上的最值也可以直接利用拉格朗日乘数法，令\n\n$$F(x,y,\\lambda)=x^{2}-y^{2}+2+\\lambda\\left(x^{2}+\\dfrac{y^{2}}{4}-1\\right).$$\n\n$$\\begin{cases}\\dfrac{\\partial F}{\\partial x}=2x+2\\lambda x=0,\\\\ \\dfrac{\\partial F}{\\partial y}=-2y+\\dfrac{\\lambda}{2}y=0,\\\\ \\dfrac{\\partial F}{\\partial \\lambda}=x^{2}+\\dfrac{y^{2}}{4}-1=0,\\end{cases}$$\n\n解得 $M_1(0,2)$，$M_2(0,-2)$，$M_3(1,0)$，$M_4(-1,0)$．此时\n\n$$f(M_1)=f(M_2)=-2,\\quad f(M_3)=f(M_4)=3,$$\n\n故在边界 $x^{2}+\\dfrac{y^{2}}{4}=1$ 上的最大值是 $3$，最小值是 $-2$．"
+        },
+        {
+          "id": "ky302-calc-ch13-q01",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 1,
+          "stem": "设 $f(0,0)=0$，$f(x,y)$ 在 $(0,0)$ 点连续，则当 $(x,y)\\neq(0,0)$ 时，$f(x,y)$ 可能为（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "解　对于 (C)，由基本不等式：\n\n$$\\left|\\dfrac{x^{2}y}{x^{2}+y^{2}}\\right|\\leqslant\\dfrac{1}{2}|x|\\leqslant\\dfrac{1}{2}\\sqrt{x^{2}+y^{2}}.$$\n\n对于任给的 $\\varepsilon>0$，取 $\\delta=2\\varepsilon$，当 $0<\\sqrt{x^{2}+y^{2}}<\\delta$ 时，$\\left|\\dfrac{x^{2}y}{x^{2}+y^{2}}\\right|<\\varepsilon$．由定义，可得\n\n$$\\lim_{(x,y)\\to(0,0)}f(x,y)=0=f(0,0).$$\n\n对于 (A)，取 $y=kx$，则 $f(x,y)=f(x,kx)=\\dfrac{k}{1+k^{2}}\\ ((x,y)\\neq(0,0))$，从而 $\\lim_{\\substack{y=kx\\\\ x\\to 0}}f(x,y)=\\dfrac{k}{1+k^{2}}$，随 $k$ 而异．\n\n(B) 与 (A) 同理．对于 (D)，取 $y=kx^{2}$，$\\lim_{\\substack{y=kx^{2}\\\\ x\\to 0}}f(x,y)=\\dfrac{k}{1+k^{2}}$，随 $k$ 而异．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\dfrac{xy}{x^{2}+y^{2}}$"
+            },
+            {
+              "key": "B",
+              "text": "$\\dfrac{x^{2}-y^{2}}{x^{2}+y^{2}}$"
+            },
+            {
+              "key": "C",
+              "text": "$\\dfrac{x^{2}y}{x^{2}+y^{2}}$"
+            },
+            {
+              "key": "D",
+              "text": "$\\dfrac{x^{2}y}{x^{4}+y^{2}}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-q02",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 2,
+          "stem": "设 $f(x,y)$ 具有一阶连续偏导数，且对任意 $(x,y)$ 都有 $\\dfrac{\\partial[f(x,y)]}{\\partial x}>0$，$\\dfrac{\\partial[f(x,y)]}{\\partial y}<0$，则（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "解　因为 $\\dfrac{\\partial[f(x,y)]}{\\partial x}>0$，所以 $f(x,y)$ 关于 $x$ 是单调递增函数（此时 $y$ 固定），故 $f(0,1)<f(1,1)$．\n\n又因为 $\\dfrac{\\partial[f(x,y)]}{\\partial y}<0$，所以 $f(x,y)$ 关于 $y$ 是单调递减函数（此时 $x$ 固定），故 $f(1,1)<f(1,0)$．\n\n因此 $f(0,1)<f(1,0)$，(C) 不正确，故选 (D)．\n\n对于选项 (A)，(B)，举反例，$f(x,y)=x-y$，符合题干条件，但 $f(0,0)=f(1,1)$，故 (A)，(B) 均不正确．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$f(0,0)>f(1,1)$"
+            },
+            {
+              "key": "B",
+              "text": "$f(0,0)<f(1,1)$"
+            },
+            {
+              "key": "C",
+              "text": "$f(0,1)>f(1,0)$"
+            },
+            {
+              "key": "D",
+              "text": "$f(0,1)<f(1,0)$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-q03",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 3,
+          "stem": "函数 $f(x,y)=\\sqrt{|xy|}$ 在点 $(0,0)$ 处（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "解　$$f_x'(0,0)=\\lim_{\\Delta x\\to 0}\\dfrac{f(0+\\Delta x,0)-f(0,0)}{\\Delta x}=\\lim_{\\Delta x\\to 0}\\dfrac{\\sqrt{|\\Delta x\\cdot 0|}-0}{\\Delta x}=0=A,$$\n\n$$f_y'(0,0)=\\lim_{\\Delta y\\to 0}\\dfrac{f(0,0+\\Delta y)-f(0,0)}{\\Delta y}=\\lim_{\\Delta y\\to 0}\\dfrac{\\sqrt{|0\\cdot\\Delta y|}-0}{\\Delta y}=0=B,$$\n\n故 $f(x,y)$ 在点 $(0,0)$ 处偏导数存在．又\n\n$$\\Delta z=f(0+\\Delta x,0+\\Delta y)-f(0,0)=\\sqrt{|\\Delta x\\cdot\\Delta y|}-0=\\sqrt{|\\Delta x\\cdot\\Delta y|},$$\n\n故 $\\lim_{\\substack{\\Delta x\\to 0\\\\ \\Delta y\\to 0}}\\dfrac{\\Delta z-A\\Delta x-B\\Delta y}{\\sqrt{(\\Delta x)^{2}+(\\Delta y)^{2}}}=\\lim_{\\substack{\\Delta x\\to 0\\\\ \\Delta y\\to 0}}\\dfrac{\\sqrt{|\\Delta x\\cdot\\Delta y|}}{\\sqrt{(\\Delta x)^{2}+(\\Delta y)^{2}}}$ 不存在．从而 $f(x,y)$ 在点 $(0,0)$ 处不可微．",
+          "options": [
+            {
+              "key": "A",
+              "text": "偏导数不存在"
+            },
+            {
+              "key": "B",
+              "text": "偏导数存在，但不可微"
+            },
+            {
+              "key": "C",
+              "text": "可微，但偏导数不连续"
+            },
+            {
+              "key": "D",
+              "text": "偏导数连续"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-q04",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 4,
+          "stem": "设函数 $f$ 与 $g$ 均可微，$z=f[xy,\\ \\ln x+g(xy)]$，则 $x\\dfrac{\\partial z}{\\partial x}-y\\dfrac{\\partial z}{\\partial y}=$（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "解　$$\\dfrac{\\partial z}{\\partial x}=f_1'\\cdot y+f_2'\\cdot\\left(\\dfrac{1}{x}+g'\\cdot y\\right),$$\n\n$$\\dfrac{\\partial z}{\\partial y}=f_1'\\cdot x+f_2'\\cdot g'\\cdot x,$$\n\n故 $x\\dfrac{\\partial z}{\\partial x}-y\\dfrac{\\partial z}{\\partial y}=f_2'$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$f_1'$"
+            },
+            {
+              "key": "B",
+              "text": "$f_2'$"
+            },
+            {
+              "key": "C",
+              "text": "$f_1'+f_2'$"
+            },
+            {
+              "key": "D",
+              "text": "$f_1'-f_2'$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-q05",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 5,
+          "stem": "设 $z_1=|x+y|$，$\\mathrm{d}z_2=(3x^{2}+6x)\\mathrm{d}x-(3y^{2}-6y)\\mathrm{d}y$，则点 $(0,0)$（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "解　由于 $\\left.\\dfrac{\\partial z_1}{\\partial x}\\right|_{(0,0)}=\\lim_{x\\to 0}\\dfrac{f(x,0)-f(0,0)}{x-0}=\\lim_{x\\to 0}\\dfrac{|x|-0}{x-0}$ 不存在，即其在点 $(0,0)$ 处偏导数不存在，只能利用极值的定义来考虑．\n\n因 $z_1(0,0)=0$，又当 $(x,y)\\neq(0,0)$ 时，总有 $z_1(x,y)\\geqslant 0$，可知点 $(0,0)$ 为 $z_1$ 的极小值点．\n\n由于 $\\mathrm{d}z_2=(3x^{2}+6x)\\mathrm{d}x-(3y^{2}-6y)\\mathrm{d}y$，可知 $\\dfrac{\\partial z_2}{\\partial x}=3x^{2}+6x$，$\\dfrac{\\partial z_2}{\\partial y}=-(3y^{2}-6y)$，且 $\\left.\\dfrac{\\partial z_2}{\\partial x}\\right|_{(0,0)}=0$，$\\left.\\dfrac{\\partial z_2}{\\partial y}\\right|_{(0,0)}=0$．又\n\n$$\\dfrac{\\partial^{2}z_2}{\\partial x^{2}}=6x+6,\\quad \\dfrac{\\partial^{2}z_2}{\\partial x\\partial y}=0,\\quad \\dfrac{\\partial^{2}z_2}{\\partial y^{2}}=-6y+6,$$\n\n则 $A=\\left.\\dfrac{\\partial^{2}z_2}{\\partial x^{2}}\\right|_{(0,0)}=6$，$B=\\left.\\dfrac{\\partial^{2}z_2}{\\partial x\\partial y}\\right|_{(0,0)}=0$，$C=\\left.\\dfrac{\\partial^{2}z_2}{\\partial y^{2}}\\right|_{(0,0)}=6$，$AC-B^{2}=36>0$，$A>0$，可知点 $(0,0)$ 为 $z_2$ 的极小值点．\n\n故选 (D)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "不是 $z_1$ 的极值点，也不是 $z_2$ 的极值点"
+            },
+            {
+              "key": "B",
+              "text": "是 $z_1$ 的极大值点，也是 $z_2$ 的极大值点"
+            },
+            {
+              "key": "C",
+              "text": "是 $z_1$ 的极小值点，是 $z_2$ 的极大值点"
+            },
+            {
+              "key": "D",
+              "text": "是 $z_1$ 的极小值点，也是 $z_2$ 的极小值点"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch13-q06",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 6,
+          "stem": "（仅数学三）以 $p_A$，$p_B$ 分别表示 $A$，$B$ 两种商品的价格，设商品 $A$ 的需求函数为\n\n$$Q_A=500-p_A^{2}-p_Ap_B+2p_B^{2},$$\n\n则当 $p_A=10$，$p_B=20$ 时，商品 $A$ 的需求量对自身价格的弹性 $\\eta_{AA}(\\eta_{AA}>0)$ 为 ______．",
+          "answer": "$0.4$",
+          "answerSource": "appendix",
+          "explanation": "解　根据弹性的定义，有\n\n$$\\eta_{AA}=-\\dfrac{p_A}{Q_A}\\cdot\\dfrac{\\partial Q_A}{\\partial p_A}=-\\dfrac{p_A}{Q_A}\\cdot(-2p_A-p_B)=\\dfrac{p_A(2p_A+p_B)}{500-p_A^{2}-p_Ap_B+2p_B^{2}},$$\n\n故当 $p_A=10$，$p_B=20$ 时，$\\eta_{AA}=0.4$．"
+        },
+        {
+          "id": "ky302-calc-ch13-q07",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 7,
+          "stem": "设函数 $z=\\left(1+\\dfrac{x}{y}\\right)^{2}$，则 $\\left.\\mathrm{d}z\\right|_{(1,1)}=$ ______．",
+          "answer": "$4(\\mathrm{d}x-\\mathrm{d}y)$",
+          "answerSource": "appendix",
+          "explanation": "解　设 $u=\\dfrac{x}{y}$，则\n\n$$z=\\left(1+\\dfrac{x}{y}\\right)^{2}=(1+u)^{2},$$\n\n$$\\dfrac{\\mathrm{d}z}{\\mathrm{d}u}=2(1+u),\\quad \\dfrac{\\partial u}{\\partial x}=\\dfrac{1}{y},\\quad \\dfrac{\\partial u}{\\partial y}=-\\dfrac{x}{y^{2}},$$\n\n故\n\n$$\\dfrac{\\partial z}{\\partial x}=\\dfrac{\\mathrm{d}z}{\\mathrm{d}u}\\cdot\\dfrac{\\partial u}{\\partial x}=2(1+u)\\cdot\\dfrac{1}{y}=\\dfrac{2}{y}\\left(1+\\dfrac{x}{y}\\right),$$\n\n$$\\dfrac{\\partial z}{\\partial y}=\\dfrac{\\mathrm{d}z}{\\mathrm{d}u}\\cdot\\dfrac{\\partial u}{\\partial y}=2(1+u)\\cdot\\left(-\\dfrac{x}{y^{2}}\\right)=-\\dfrac{2x}{y^{2}}\\left(1+\\dfrac{x}{y}\\right),$$\n\n因此\n\n$$\\mathrm{d}z=\\dfrac{\\partial z}{\\partial x}\\mathrm{d}x+\\dfrac{\\partial z}{\\partial y}\\mathrm{d}y=\\dfrac{2}{y}\\left(1+\\dfrac{x}{y}\\right)\\left(\\mathrm{d}x-\\dfrac{x}{y}\\mathrm{d}y\\right),$$\n\n故 $\\left.\\mathrm{d}z\\right|_{(1,1)}=4(\\mathrm{d}x-\\mathrm{d}y)$．"
+        },
+        {
+          "id": "ky302-calc-ch13-q08",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 8,
+          "stem": "设函数 $f(x)$ 可微，且 $f'(0)=\\dfrac{1}{2}$，则 $z=f(4x^{2}-y^{2})$ 在点 $(1,2)$ 处的全微分 $\\left.\\mathrm{d}z\\right|_{(1,2)}=$ ______．",
+          "answer": "$4\\mathrm{d}x-2\\mathrm{d}y$",
+          "answerSource": "appendix",
+          "explanation": "解　令 $u=4x^{2}-y^{2}$，则 $z=f(u)$，于是\n\n$$\\dfrac{\\partial z}{\\partial x}=f'(u)(4x^{2}-y^{2})'_x=8xf'(u),\\quad \\left.\\dfrac{\\partial z}{\\partial x}\\right|_{(1,2)}=8f'(0)=4,$$\n\n$$\\dfrac{\\partial z}{\\partial y}=f'(u)(4x^{2}-y^{2})'_y=-2yf'(u),\\quad \\left.\\dfrac{\\partial z}{\\partial y}\\right|_{(1,2)}=-4f'(0)=-2,$$\n\n所以 $\\left.\\mathrm{d}z\\right|_{(1,2)}=4\\mathrm{d}x-2\\mathrm{d}y$．"
+        },
+        {
+          "id": "ky302-calc-ch13-q09",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 9,
+          "stem": "设 $z=z(x,y)$ 由 $(z+y)^{x}=x^{2}$ 确定，则 $\\left.\\dfrac{\\partial z}{\\partial x}\\right|_{(1,1)}=$ ______．",
+          "answer": "$2$",
+          "answerSource": "appendix",
+          "explanation": "解　将所给方程变形为 $(z+y)^{x}-x^{2}=0$，令 $F(x,y,z)=(z+y)^{x}-x^{2}$，则\n\n$$F_x'=(z+y)^{x}\\ln(z+y)-2x,$$\n\n$$F_z'=x(z+y)^{x-1}.$$\n\n将 $x=0$ 代入所给方程，不成立，故 $x\\neq 0$，$F_z'\\neq 0$，则有\n\n$$\\dfrac{\\partial z}{\\partial x}=-\\dfrac{F_x'}{F_z'}=-\\dfrac{(z+y)^{x}\\ln(z+y)-2x}{x(z+y)^{x-1}}.$$\n\n当 $x=1$，$y=1$ 时，由原方程可得 $z=0$，代入上式可得 $\\left.\\dfrac{\\partial z}{\\partial x}\\right|_{(1,1)}=2$．"
+        },
+        {
+          "id": "ky302-calc-ch13-q10",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 10,
+          "stem": "设 $z=f(x^{2}y^{2},\\ \\mathrm{e}^{xy})$，其中 $f(u,v)$ 有二阶连续偏导数，求 $z_{xx}''$，$z_{yy}''$，$z_{xy}''$．",
+          "answer": "$z_{xx}''=4x^{2}y^{4}f_{11}''+4xy^{3}\\mathrm{e}^{xy}f_{12}''+y^{2}\\mathrm{e}^{2xy}f_{22}''+2y^{2}f_1'+y^{2}\\mathrm{e}^{xy}f_2'$；$z_{yy}''=4x^{4}y^{2}f_{11}''+4x^{3}y\\mathrm{e}^{xy}f_{12}''+x^{2}\\mathrm{e}^{2xy}f_{22}''+2x^{2}f_1'+x^{2}\\mathrm{e}^{xy}f_2'$；$z_{xy}''=4x^{3}y^{3}f_{11}''+4x^{2}y^{2}\\mathrm{e}^{xy}f_{12}''+xy\\mathrm{e}^{2xy}f_{22}''+4xyf_1'+(1+xy)\\mathrm{e}^{xy}f_2'$",
+          "answerSource": "appendix",
+          "explanation": "解　$$z_x'=f_1'\\cdot 2xy^{2}+f_2'\\cdot y\\mathrm{e}^{xy},\\quad z_y'=f_1'\\cdot 2x^{2}y+f_2'\\cdot x\\mathrm{e}^{xy},$$\n\n$$z_{xx}''=f_{11}''\\cdot(2xy^{2})^{2}+f_{12}''\\cdot y\\mathrm{e}^{xy}\\cdot 2xy^{2}+f_1'\\cdot 2y^{2}+f_{21}''\\cdot 2xy^{2}\\cdot y\\mathrm{e}^{xy}+f_{22}''\\cdot(y\\mathrm{e}^{xy})^{2}+f_2'\\cdot y^{2}\\mathrm{e}^{xy}$$\n\n$$=f_{11}''\\cdot 4x^{2}y^{4}+f_{22}''\\cdot y^{2}\\mathrm{e}^{2xy}+f_{12}''\\cdot 4xy^{3}\\mathrm{e}^{xy}+f_1'\\cdot 2y^{2}+f_2'\\cdot y^{2}\\mathrm{e}^{xy}.$$\n\n同理可得\n\n$$z_{yy}''=f_{11}''\\cdot 4x^{4}y^{2}+f_{22}''\\cdot x^{2}\\mathrm{e}^{2xy}+f_{12}''\\cdot 4x^{3}y\\mathrm{e}^{xy}+f_1'\\cdot 2x^{2}+f_2'\\cdot x^{2}\\mathrm{e}^{xy},$$\n\n$$z_{xy}''=f_{11}''\\cdot 2x^{2}y\\cdot 2xy^{2}+f_{12}''\\cdot x\\mathrm{e}^{xy}\\cdot 2xy^{2}+f_1'\\cdot 4xy+f_{21}''\\cdot 2x^{2}y\\cdot y\\mathrm{e}^{xy}+f_{22}''\\cdot x\\mathrm{e}^{xy}\\cdot y\\mathrm{e}^{xy}+f_2'\\cdot(\\mathrm{e}^{xy}+xy\\mathrm{e}^{xy})$$\n\n$$=f_{11}''\\cdot 4x^{3}y^{3}+f_{22}''\\cdot xy\\mathrm{e}^{2xy}+f_{12}''\\cdot 4x^{2}y^{2}\\mathrm{e}^{xy}+f_1'\\cdot 4xy+f_2'\\cdot(1+xy)\\mathrm{e}^{xy}.$$"
+        },
+        {
+          "id": "ky302-calc-ch13-q11",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 11,
+          "stem": "设函数 $u=f(x^{2},\\ xy,\\ xz)$ 具有一阶连续偏导数，又函数 $y=y(x)$，$z=z(x)$ 分别由\n\n$$\\sin xy=y,\\qquad \\mathrm{e}^{z}=\\int_{0}^{x}\\sin t\\,\\mathrm{d}t$$\n\n确定，求 $\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}$．",
+          "answer": "$\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=2xf_1'+f_2'\\left(y+x\\dfrac{y\\cos xy}{1-x\\cos xy}\\right)+f_3'\\left(z+x\\dfrac{z\\sin xz}{\\mathrm{e}^{z}-x\\sin xz}\\right)$",
+          "answerSource": "appendix",
+          "explanation": "解　复合函数 $u=f(x^{2},xy,xz)$ 两边对 $x$ 求导数得\n\n$$\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=f_1'\\cdot 2x+f_2'\\cdot\\left(y+x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right)+f_3'\\cdot\\left(z+x\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}\\right).\\qquad\\text{①}$$\n\n由隐函数 $\\sin xy=y$ 求 $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$．等式 $\\sin xy=y$ 两边对 $x$ 求导数得\n\n$$(\\cos xy)\\cdot\\left(y+x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right)=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x},$$\n\n解得\n\n$$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{y\\cos xy}{1-x\\cos xy}.\\qquad\\text{②}$$\n\n由隐函数 $\\mathrm{e}^{z}=\\int_{0}^{x}\\sin t\\,\\mathrm{d}t$ 求 $\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}$．等式 $\\mathrm{e}^{z}=\\int_{0}^{x}\\sin t\\,\\mathrm{d}t$ 两边对 $x$ 求导数得\n\n$$\\mathrm{e}^{z}\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}=(\\sin xz)\\cdot\\left(z+x\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}\\right),$$\n\n解得\n\n$$\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}=\\dfrac{z\\sin xz}{\\mathrm{e}^{z}-x\\sin xz}.\\qquad\\text{③}$$\n\n将 ②，③ 式代入 ① 式，得\n\n$$\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=f_1'\\cdot 2x+f_2'\\cdot\\left(y+x\\dfrac{y\\cos xy}{1-x\\cos xy}\\right)+f_3'\\cdot\\left(z+x\\dfrac{z\\sin xz}{\\mathrm{e}^{z}-x\\sin xz}\\right).$$"
+        },
+        {
+          "id": "ky302-calc-ch13-q12",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 12,
+          "stem": "求二元函数 $f(x,y)=x^{2}y^{2}+x\\ln x$ 的极值．",
+          "answer": "极小值点 $\\left(\\dfrac{1}{\\mathrm{e}},0\\right)$，极小值 $-\\dfrac{1}{\\mathrm{e}}$",
+          "answerSource": "appendix",
+          "explanation": "解　$$f_x'(x,y)=2xy^{2}+1+\\ln x,\\quad f_y'(x,y)=2x^{2}y.$$\n\n令 $\\begin{cases}f_x'(x,y)=0,\\\\ f_y'(x,y)=0,\\end{cases}$ 解得唯一驻点 $\\left(\\dfrac{1}{\\mathrm{e}},0\\right)$．由\n\n$$f_{xx}''=2y^{2}+\\dfrac{1}{x},\\quad f_{xy}''=4xy,\\quad f_{yy}''=2x^{2},$$\n\n得\n\n$$A=f_{xx}''\\left(\\dfrac{1}{\\mathrm{e}},0\\right)=\\mathrm{e},\\quad B=f_{xy}''\\left(\\dfrac{1}{\\mathrm{e}},0\\right)=0,\\quad C=f_{yy}''\\left(\\dfrac{1}{\\mathrm{e}},0\\right)=\\dfrac{2}{\\mathrm{e}^{2}},$$\n\n故 $AC-B^{2}=\\dfrac{2}{\\mathrm{e}}>0$，$A=\\mathrm{e}>0$，可知点 $\\left(\\dfrac{1}{\\mathrm{e}},0\\right)$ 为 $f(x,y)$ 的极小值点，极小值为 $-\\dfrac{1}{\\mathrm{e}}$．"
+        },
+        {
+          "id": "ky302-calc-ch13-q13",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 13,
+          "stem": "已知函数 $f(x,y)$ 满足 $f_{xy}''(x,y)=2(y+1)\\mathrm{e}^{x}$，$f_x'(x,0)=(x+1)\\mathrm{e}^{x}$，$f(0,y)=y^{2}+2y$，求 $f(x,y)$ 的极值．",
+          "answer": "极小值 $f(0,-1)=-1$",
+          "answerSource": "appendix",
+          "explanation": "解　由 $f_{xy}''(x,y)=2(y+1)\\mathrm{e}^{x}$，得\n\n$$f_x'(x,y)=(y^{2}+2y)\\mathrm{e}^{x}+\\varphi(x).$$\n\n因为 $f_x'(x,0)=(x+1)\\mathrm{e}^{x}$，所以 $\\varphi(x)=(x+1)\\mathrm{e}^{x}$，从而\n\n$$f_x'(x,y)=(y^{2}+2y)\\mathrm{e}^{x}+(x+1)\\mathrm{e}^{x},$$\n\n将上式两端对 $x$ 积分得\n\n$$f(x,y)=(y^{2}+2y)\\mathrm{e}^{x}+x\\mathrm{e}^{x}+\\phi(y).$$\n\n因为 $f(0,y)=y^{2}+2y$，所以 $\\phi(y)=0$，从而\n\n$$f(x,y)=(x+y^{2}+2y)\\mathrm{e}^{x},$$\n\n于是 $f_y'(x,y)=(2y+2)\\mathrm{e}^{x}$，$f_{xx}''(x,y)=(x+y^{2}+2y+2)\\mathrm{e}^{x}$，$f_{yy}''(x,y)=2\\mathrm{e}^{x}$，$f_{xy}''=f_{yx}''=(2y+2)\\mathrm{e}^{x}$．\n\n令 $f_x'(x,y)=0$，$f_y'(x,y)=0$，得驻点 $(0,-1)$，所以\n\n$$A=f_{xx}''(0,-1)=1,\\quad B=f_{xy}''(0,-1)=0,\\quad C=f_{yy}''(0,-1)=2,$$\n\n由于 $AC-B^{2}>0$，$A>0$，因此函数 $f(x,y)$ 的极小值为 $f(0,-1)=-1$．"
+        },
+        {
+          "id": "ky302-calc-ch13-q14",
+          "type": "solve",
+          "sectionTitle": "基础习题精练",
+          "no": 14,
+          "stem": "求曲线 $x^{3}-xy+y^{3}=1(x\\geqslant 0,\\ y\\geqslant 0)$ 上的点到坐标原点的最长距离与最短距离．",
+          "answer": "最长距离 $\\sqrt{2}$，最短距离 $1$",
+          "answerSource": "appendix",
+          "explanation": "解　方法一　设 $(x,y)$ 为曲线上的任意一点，目标函数为距离的平方，即 $f(x,y)=x^{2}+y^{2}$，构造拉格朗日函数\n\n$$F(x,y,\\lambda)=x^{2}+y^{2}+\\lambda(x^{3}-xy+y^{3}-1).$$\n\n令\n\n$$\\begin{cases}\\dfrac{\\partial F}{\\partial x}=2x+(3x^{2}-y)\\lambda=0,&\\text{①}\\\\ \\dfrac{\\partial F}{\\partial y}=2y+(3y^{2}-x)\\lambda=0,&\\text{②}\\\\ \\dfrac{\\partial F}{\\partial \\lambda}=x^{3}-xy+y^{3}-1=0,&\\text{③}\\end{cases}$$\n\n当 $x>0$，$y>0$ 时，由 ①，② 式得\n\n$$\\dfrac{x}{y}=\\dfrac{3x^{2}-y}{3y^{2}-x},\\quad\\text{即 }3xy(y-x)=(x+y)(x-y),$$\n\n得 $y=x$ 或 $3xy=-(x+y)$（由于 $x>0$，$y>0$，因此舍去）．\n\n将 $y=x$ 代入 ③ 式得\n\n$$2x^{3}-x^{2}-1=0,\\quad\\text{即 }(x-1)(2x^{2}+x+1)=0,$$\n\n解得 $x=1$，从而点 $(1,1)$ 为唯一可能的极值点．\n\n又当 $x=0$ 时，$y=1$；当 $y=0$ 时，$x=1$．分别计算点 $(1,1)$，$(0,1)$ 及 $(1,0)$ 处的目标函数值，有\n\n$$f(1,1)=2,\\quad f(0,1)=f(1,0)=1,$$\n\n故所求最长距离为 $\\sqrt{2}$，最短距离为 $1$．\n\n方法二　由导数的几何意义知，平面曲线上任意一点 $(x_0,y_0)$ 的切向量为 $(1,y_{x_0}')$．\n\n对曲线 $x^{3}-xy+y^{3}=1$ 两边关于 $x$ 求导得 $3x^{2}-y-xy'+3y^{2}y'=0$，解得 $y'=\\dfrac{y-3x^{2}}{3y^{2}-x}$．\n\n由最远（近）点的垂线原理知，坐标原点到曲线 $C$ 距离的最值点 $(x,y)$ 满足 $(x,y)\\cdot(1,y_x')=0$，即\n\n$$x+\\dfrac{y-3x^{2}}{3y^{2}-x}\\cdot y=0,$$\n\n整理得 $(3xy+x+y)(y-x)=0$，解得 $y=x$ 或 $3xy=-(x+y)$（不符合题意，舍去）．\n\n余下步骤同方法一．"
+        }
+      ]
+    },
+    {
       "id": "ky302-calc-ch14",
       "no": 14,
       "title": "第14讲 二重积分",
@@ -4824,6 +5702,56 @@
           "answer": "$-\\dfrac{1}{2}$",
           "answerSource": "appendix",
           "explanation": "分析　$\\sin\\dfrac{y}{x}$ 若对 $x$ 积分，则没有初等函数形式的原函数表达，若对 $y$ 积分，可用初等函数形式表示，所以先积 $y$ 后积 $x$，本题属于交换积分顺序的题目．\n\n又因为 $0\\leqslant y\\leqslant x^{2}$，所以 $\\sqrt{y}\\leqslant x$，故 $\\displaystyle\\int_{0}^{x^{2}}\\mathrm{d}y\\int_{x}^{\\sqrt{y}}\\sin\\dfrac{y}{t}\\,\\mathrm{d}t$ 先添一个负号变为 $-\\displaystyle\\int_{0}^{x^{2}}\\mathrm{d}y\\int_{\\sqrt{y}}^{x}\\sin\\dfrac{y}{t}\\,\\mathrm{d}t$，变为二重积分后，画出积分区域图，再交换积分顺序．\n\n解　应填 $-\\dfrac{1}{2}$．\n\n$$f(x)=\\int_{0}^{x^{2}}\\mathrm{d}y\\int_{x}^{\\sqrt{y}}\\sin\\frac{y}{t}\\,\\mathrm{d}t=-\\int_{0}^{x^{2}}\\mathrm{d}y\\int_{\\sqrt{y}}^{x}\\sin\\frac{y}{t}\\,\\mathrm{d}t$$\n\n$$=-\\iint_{D}\\sin\\frac{y}{t}\\,\\mathrm{d}\\sigma=-\\int_{0}^{x}\\mathrm{d}t\\int_{0}^{t^{2}}\\sin\\frac{y}{t}\\,\\mathrm{d}y$$\n\n$$=\\int_{0}^{x}t\\cdot\\left.\\left(\\cos\\frac{y}{t}\\right)\\right|_{y=0}^{y=t^{2}}\\mathrm{d}t=\\int_{0}^{x}t(\\cos t-1)\\mathrm{d}t ,$$\n\n于是 $\\displaystyle\\lim_{x\\to 0^{+}}\\frac{f(x)}{g(x)}=\\lim_{x\\to 0^{+}}\\frac{x(\\cos x-1)}{abx^{b-1}}=\\lim_{x\\to 0^{+}}\\frac{-\\frac{1}{2}x^{3}}{abx^{b-1}}=1$，故 $ab=-\\dfrac{1}{2}$．\n\n注　(1) $\\dfrac{\\sin x}{x}$，$\\dfrac{\\cos x}{x}$，$\\dfrac{\\ln(1+x)}{x}$，$\\dfrac{1}{\\ln x}$，$\\sin x^{2}$，$\\cos x^{2}$，$\\sin\\dfrac{1}{x}$，$\\cos\\dfrac{1}{x}$，$\\dfrac{\\tan x}{x}$，$\\dfrac{\\mathrm{e}^{x}}{x}$，$\\tan x^{2}$，$\\mathrm{e}^{ax^{2}+bx+c}(a\\neq 0)$ 均没有初等函数形式的原函数，见到它们，一般都要交换积分次序，避免先对 $x$ 求积分．\n\n(2) 事实上，$a=-\\dfrac{1}{8}$，$b=4$．"
+        },
+        {
+          "id": "ky302-calc-ch14-ex07",
+          "type": "calc",
+          "sectionTitle": "例题·①直角坐标系下的计算方法",
+          "no": 7,
+          "stem": "计算 $\\displaystyle\\int_{0}^{1}\\mathrm{d}y\\int_{y}^{1}\\arcsin\\sqrt{4x-4x^{2}}\\,\\mathrm{d}x$．",
+          "answer": "$\\dfrac{1}{2}$",
+          "answerSource": "appendix",
+          "explanation": "分析　被积函数只含有 $x$，而且先对 $x$ 积分较困难，所以考虑交换积分顺序．\n\n解　先对 $x$ 积分较困难，交换积分次序．\n\n$$\\text{原式}=\\int_{0}^{1}\\mathrm{d}x\\int_{0}^{x}\\arcsin\\sqrt{4x-4x^{2}}\\,\\mathrm{d}y$$\n\n$$=\\int_{0}^{1}x\\arcsin\\sqrt{4x-4x^{2}}\\,\\mathrm{d}x=\\frac{1}{2}\\ (\\text{由例 9.15 知}) .$$\n\n方法总结　$\\displaystyle\\int_{c}^{d}\\mathrm{d}y\\int_{\\psi_{1}(y)}^{\\psi_{2}(y)}f(x)\\mathrm{d}x$ 对 $x$ 积分比较困难时，可转化为先积 $y$，即 $\\displaystyle\\int_{a}^{b}\\mathrm{d}x\\int_{\\eta_{1}(x)}^{\\eta_{2}(x)}f(x)\\mathrm{d}y$．\n\n公式　$\\displaystyle\\int_{0}^{1}\\arcsin\\sqrt{1-x^{2}}\\,\\mathrm{d}x=1$，$\\displaystyle\\int_{0}^{1}x\\arcsin\\sqrt{4x-4x^{2}}\\,\\mathrm{d}x=\\frac{1}{2}$．"
+        },
+        {
+          "id": "ky302-calc-ch14-ex08",
+          "type": "fill",
+          "sectionTitle": "例题·②极坐标系下的计算方法",
+          "no": 8,
+          "stem": "设区域 $D=\\{(x,y)|x^{2}+y^{2}\\leqslant\\sqrt{2}\\}$，则 $\\displaystyle\\iint_{D}\\left(x^{2}+\\dfrac{y^{2}}{2}\\right)\\mathrm{d}x\\mathrm{d}y=$ ______．",
+          "answer": "$\\dfrac{3\\pi}{4}$",
+          "answerSource": "appendix",
+          "explanation": "分析　积分区域是圆，但被积函数不是平方和，这里注意到 $x$ 与 $y$ 互换时，积分区域 $D$ 不变，说明 $D$ 关于 $y=x$ 对称，此时考虑轮换对称性，最后在极坐标系下计算此二重积分．\n\n解　应填 $\\dfrac{3\\pi}{4}$．\n\n$$\\iint_{D}\\left(x^{2}+\\frac{y^{2}}{2}\\right)\\mathrm{d}x\\mathrm{d}y=\\iint_{D}\\left(y^{2}+\\frac{x^{2}}{2}\\right)\\mathrm{d}x\\mathrm{d}y=\\frac{1}{2}\\left(1+\\frac{1}{2}\\right)\\iint_{D}(x^{2}+y^{2})\\mathrm{d}x\\mathrm{d}y$$\n\n$$=\\frac{1}{2}\\left(1+\\frac{1}{2}\\right)\\int_{0}^{2\\pi}\\mathrm{d}\\theta\\int_{0}^{\\sqrt[4]{2}}(r^{2}\\cos^{2}\\theta+r^{2}\\sin^{2}\\theta)r\\,\\mathrm{d}r=\\frac{3\\pi}{4} .$$\n\n方法总结　积分区域 $D$ 关于 $y=x$ 对称，考虑轮换对称性，即利用 $\\displaystyle\\iint_{D}f(x,y)\\mathrm{d}\\sigma=\\frac{1}{2}\\iint_{D}[f(x,y)+f(y,x)]\\mathrm{d}\\sigma$．"
+        },
+        {
+          "id": "ky302-calc-ch14-ex09",
+          "type": "calc",
+          "sectionTitle": "例题·②极坐标系下的计算方法",
+          "no": 9,
+          "stem": "设平面有界区域 $D$ 位于第一象限，由曲线 $x^{2}+y^{2}-xy=1$，$x^{2}+y^{2}-xy=2$ 与直线 $y=\\sqrt{3}x$，$y=0$ 围成，计算 $\\displaystyle\\iint_{D}\\dfrac{1}{3x^{2}+y^{2}}\\,\\mathrm{d}x\\mathrm{d}y$．",
+          "answer": "$\\dfrac{\\sqrt{3}\\ln 2}{24}\\pi$",
+          "answerSource": "appendix",
+          "explanation": "分析　对于 $x^{2}+y^{2}-xy=1$，$x^{2}+y^{2}-xy=2$，将 $x$，$y$ 互换，式子不变，所以图像关于 $y=x$ 对称，根据一些特殊的点及 $y'(0)=\\dfrac{1}{2}>0$，$y'(1)=-1<0$ 确定单调性，最后将积分区域草图确定下来，根据积分区域来确定 $\\theta$，而且曲线含有 $x^{2}+y^{2}$，被积函数分母有平方，则考虑极坐标系下计算．\n\n在考试时，有些 $D$ 的边界图形不易画出，考生可根据 $D$ 的表达式来确定上下限．\n\n解　由 $x^{2}+y^{2}-xy=1$，得 $r^{2}-r^{2}\\sin\\theta\\cos\\theta=1$，故 $r=\\sqrt{\\dfrac{1}{1-\\cos\\theta\\sin\\theta}}$；由 $x^{2}+y^{2}-xy=2$ 得 $r^{2}-r^{2}\\sin\\theta\\cos\\theta=2$，故 $r=\\sqrt{\\dfrac{2}{1-\\cos\\theta\\sin\\theta}}$．又 $y=\\sqrt{3}x$，得 $r\\sin\\theta=\\sqrt{3}r\\cos\\theta$，有 $\\tan\\theta=\\sqrt{3}$，则 $\\theta=\\dfrac{\\pi}{3}$．\n\n$$\\iint_{D}\\frac{1}{3x^{2}+y^{2}}\\mathrm{d}x\\mathrm{d}y=\\int_{0}^{\\frac{\\pi}{3}}\\mathrm{d}\\theta\\int_{\\sqrt{\\frac{1}{1-\\cos\\theta\\sin\\theta}}}^{\\sqrt{\\frac{2}{1-\\cos\\theta\\sin\\theta}}}\\cdot\\frac{1}{r^{2}(3\\cos^{2}\\theta+\\sin^{2}\\theta)}r\\,\\mathrm{d}r$$\n\n$$=\\int_{0}^{\\frac{\\pi}{3}}\\mathrm{d}\\theta\\int_{\\sqrt{\\frac{1}{1-\\cos\\theta\\sin\\theta}}}^{\\sqrt{\\frac{2}{1-\\cos\\theta\\sin\\theta}}}\\cdot\\frac{1}{3\\cos^{2}\\theta+\\sin^{2}\\theta}\\cdot\\frac{1}{r}\\,\\mathrm{d}r$$\n\n$$=\\frac{\\ln 2}{2}\\int_{0}^{\\frac{\\pi}{3}}\\frac{1}{3\\cos^{2}\\theta+\\sin^{2}\\theta}\\,\\mathrm{d}\\theta=\\frac{\\ln 2}{2}\\int_{0}^{\\frac{\\pi}{3}}\\frac{1}{3+\\tan^{2}\\theta}\\,\\mathrm{d}(\\tan\\theta)$$\n\n$$=\\frac{\\ln 2}{2}\\left(\\frac{1}{\\sqrt{3}}\\arctan\\frac{\\tan\\theta}{\\sqrt{3}}\\right)\\Bigg|_{0}^{\\frac{\\pi}{3}}$$\n\n$$=\\frac{\\sqrt{3}\\ln 2}{24}\\pi .$$\n\n注　本题有两个办法画出 $D$ 的边界图形．\n\n第一，描点法．显然，$x^{2}+y^{2}-xy=1$ 与 $x^{2}+y^{2}-xy=2$ 分别与 $x$ 轴、$y$ 轴和 $y=x$ 交于 $(1,0)$ 与 $(\\sqrt{2},0)$，$(0,1)$ 与 $(0,\\sqrt{2})$，$(1,1)$ 与 $(\\sqrt{2},\\sqrt{2})$，将这些点连起来即可得到其大致图形．\n\n第二，事实上，$x^{2}+y^{2}-xy=[x,y]\\begin{bmatrix}1 & -\\dfrac{1}{2}\\\\ -\\dfrac{1}{2} & 1\\end{bmatrix}\\begin{bmatrix}x\\\\ y\\end{bmatrix}$，其二次型矩阵为 $\\boldsymbol{A}=\\begin{bmatrix}1 & -\\dfrac{1}{2}\\\\ -\\dfrac{1}{2} & 1\\end{bmatrix}$，$|\\lambda\\boldsymbol{E}-\\boldsymbol{A}|=\\begin{vmatrix}\\lambda-1 & \\dfrac{1}{2}\\\\ \\dfrac{1}{2} & \\lambda-1\\end{vmatrix}=0$，得 $\\lambda_1=\\dfrac{1}{2}$，$\\lambda_2=\\dfrac{3}{2}$（或用配方法 $x^{2}+y^{2}-xy=\\left(x-\\dfrac{1}{2}y\\right)^{2}+\\dfrac{3}{4}y^{2}$）．故 $x^{2}+y^{2}-xy$ 可经正交变换化为 $\\dfrac{1}{2}y_1^{2}+\\dfrac{3}{2}y_2^{2}$，于是 $\\dfrac{1}{2}y_1^{2}+\\dfrac{3}{2}y_2^{2}=1$ 与 $\\dfrac{1}{2}y_1^{2}+\\dfrac{3}{2}y_2^{2}=2$ 均为椭圆，即可画出图形．\n\n方法总结　当积分区域给出的不是常见曲线时，可考虑描点法画积分区域图．\n\n公式　$\\displaystyle\\int\\frac{1}{3\\cos^{2}\\theta+\\sin^{2}\\theta}\\mathrm{d}\\theta=\\int\\frac{\\mathrm{d}(\\tan\\theta)}{3+\\tan^{2}\\theta}=\\frac{1}{\\sqrt{3}}\\arctan\\frac{\\tan\\theta}{\\sqrt{3}}+C$．"
+        },
+        {
+          "id": "ky302-calc-ch14-ex10",
+          "type": "calc",
+          "sectionTitle": "例题·②极坐标系下的计算方法",
+          "no": 10,
+          "stem": "设 $f(x)=\\displaystyle\\iint_{D(x)}\\dfrac{v\\ln\\sqrt{u^{2}+v^{2}}}{u+v}\\,\\mathrm{d}u\\mathrm{d}v$，$D(x)=\\left\\{(u,v)\\left|\\dfrac{1}{4}\\leqslant u^{2}+v^{2}\\leqslant x^{2},u>0,v>0\\right\\}\\right.$，求曲线 $y(x)=\\displaystyle\\int_{1}^{x}f(t)\\mathrm{d}t\\ \\left(x>\\dfrac{1}{2}\\right)$ 的拐点．",
+          "answer": "拐点为 $(1,0)$",
+          "answerSource": "appendix",
+          "explanation": "分析　积分区域关于 $y=x$ 对称，同时观察被积函数的特点，所以考虑轮换对称性．又因为积分区域是 $\\dfrac{1}{4}$ 个圆环，且被积函数含有平方和，所以考虑极坐标计算．\n\n因为本题最终求的是 $y(x)$ 的二阶导数，即 $f(x)$ 的一阶导数，所以不必要真正计算出二重积分，只转化为变限积分即可．\n\n解　由轮换对称性，根据例 14.4 知，有\n\n$$f(x)=\\frac{1}{4}\\iint_{D(x)}\\ln(u^{2}+v^{2})\\,\\mathrm{d}u\\mathrm{d}v$$\n\n$$=\\frac{1}{4}\\int_{0}^{\\frac{\\pi}{2}}\\mathrm{d}\\theta\\int_{\\frac{1}{2}}^{x}\\ln r^{2}\\cdot r\\,\\mathrm{d}r$$\n\n$$=\\frac{\\pi}{4}\\int_{\\frac{1}{2}}^{x}r\\ln r\\,\\mathrm{d}r ,$$\n\n故 $y'(x)=f(x)$，$y''(x)=f'(x)=\\dfrac{\\pi}{4}x\\ln x\\overset{\\text{令}}{=}0$，得 $x=1$．当 $\\dfrac{1}{2}<x<1$ 时，$y''(x)<0$，当 $x>1$ 时，$y''(x)>0$，于是 $(1,0)$ 为 $y(x)$ 的拐点．\n\n方法总结　积分区域 $D$ 关于 $y=x$ 对称，考虑轮换对称性，即利用 $\\displaystyle\\iint_{D}f(x,y)\\mathrm{d}\\sigma=\\frac{1}{2}\\iint_{D}[f(x,y)+f(y,x)]\\mathrm{d}\\sigma$．"
+        },
+        {
+          "id": "ky302-calc-ch14-ex11",
+          "type": "calc",
+          "sectionTitle": "例题·②极坐标系下的计算方法",
+          "no": 11,
+          "stem": "计算 $\\displaystyle\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\,\\mathrm{d}x$．",
+          "answer": "$\\dfrac{\\sqrt{\\pi}}{2}$",
+          "answerSource": "appendix",
+          "explanation": "分析　因为 $\\mathrm{e}^{ax^{2}+bx+c}(a\\neq 0)$ 没有初等函数形式下的原函数，积分与字母无关，所以 $I=\\displaystyle\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=\\int_{0}^{+\\infty}\\mathrm{e}^{-y^{2}}\\mathrm{d}y$．又因为 $\\displaystyle\\iint_{D}\\mathrm{e}^{-(x^{2}+y^{2})}\\mathrm{d}\\sigma$ 易计算，所以计算 $I^{2}$．根据被积函数为 $x^{2}+y^{2}$ 的表达式，选择极坐标计算，将第一象限看成广义的 $\\dfrac{1}{4}$ 个圆，其半径 $r\\to+\\infty$．\n\n解　设 $I=\\displaystyle\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x$，则\n\n$$I^{2}=\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x\\cdot\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x\\cdot\\int_{0}^{+\\infty}\\mathrm{e}^{-y^{2}}\\mathrm{d}y$$\n\n$$=\\int_{0}^{+\\infty}\\mathrm{d}x\\int_{0}^{+\\infty}\\mathrm{e}^{-(x^{2}+y^{2})}\\mathrm{d}y=\\iint_{0\\leqslant x<+\\infty,\\ 0\\leqslant y<+\\infty}\\mathrm{e}^{-(x^{2}+y^{2})}\\mathrm{d}x\\mathrm{d}y$$\n\n$$=\\int_{0}^{\\frac{\\pi}{2}}\\mathrm{d}\\theta\\cdot\\int_{0}^{+\\infty}\\mathrm{e}^{-r^{2}}\\cdot r\\,\\mathrm{d}r=\\frac{\\pi}{2}\\cdot\\left(-\\frac{1}{2}\\right)\\int_{0}^{+\\infty}\\mathrm{e}^{-r^{2}}\\mathrm{d}(-r^{2})$$\n\n$$=-\\frac{\\pi}{4}\\left.\\mathrm{e}^{-r^{2}}\\right|_{0}^{+\\infty}=\\frac{\\pi}{4} ,$$\n\n由积分的保号性知 $I>0$，故 $I=\\displaystyle\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=\\frac{\\sqrt{\\pi}}{2}$．\n\n注　应记住这一结果，它经常被用到，如例 14.12．\n\n（旁注：$\\displaystyle\\int_{-\\infty}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=\\sqrt{\\pi}$，这叫高斯积分，如同欧拉公式 $\\mathrm{e}^{\\mathrm{i}\\pi}+1=0$ 一样美妙，它们都同时包含 $\\mathrm{e}$，$\\pi$．）"
         }
       ]
     }
