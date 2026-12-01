@@ -29,11 +29,17 @@ export const KAOYAN_EXERCISE_COURSES: ExerciseCourseMeta[] = [
     examType: 'kaoyan',
     code: '302',
     name: '数学二',
-    subtitle: '高等数学（第 1–15 讲）+ 线性代数',
-    sourceNote: '张宇《考研数学基础 30 讲》高数分册（数学二范围）：正文例题与每讲基础习题精练，公式按 LaTeX 渲染',
+    subtitle: '高等数学（第 1–15 讲）+ 线性代数 9 讲',
+    sourceNote:
+      '张宇《考研数学基础 30 讲》高数分册 + 《线性代数 9 讲》（数学二范围）：正文例题与每讲基础习题精练，公式按 LaTeX 渲染',
     loader: async () => {
-      const mod = await import('./kaoyanMath302Calc.json');
-      return mod.default as ExerciseCourseBank;
+      const [calc, linear] = await Promise.all([
+        import('./kaoyanMath302Calc.json'),
+        import('./kaoyanMath302Linear.json'),
+      ]);
+      const calcBank = calc.default as ExerciseCourseBank;
+      const linearBank = linear.default as ExerciseCourseBank;
+      return { ...calcBank, chapters: [...calcBank.chapters, ...linearBank.chapters] };
     },
   },
   {
