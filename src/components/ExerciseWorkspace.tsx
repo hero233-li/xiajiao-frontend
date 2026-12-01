@@ -70,6 +70,7 @@ function QuestionCard({
   attempt,
   disabled,
   highlighted,
+  paperMode = false,
   onGrade,
   onReset,
   onDraft,
@@ -79,6 +80,7 @@ function QuestionCard({
   attempt: ExerciseAttempt | undefined;
   disabled: boolean;
   highlighted: boolean;
+  paperMode?: boolean;
   onGrade: (qid: string, grade: 'correct' | 'wrong', userAnswer?: string) => void;
   onReset: (qid: string) => void;
   onDraft: (qid: string, val: string) => void;
@@ -89,6 +91,7 @@ function QuestionCard({
 
   const isMathQuestion =
     question.type === 'calc' || question.type === 'proof' || question.type === 'solve';
+  const isPaperOnly = paperMode || isMathQuestion;
   const isChoice = question.type === 'choice' && Boolean(question.options?.length);
   const status = attempt?.status;
   const hasNote = Boolean(attempt?.note && attempt.note.length > 0);
@@ -244,7 +247,11 @@ function QuestionCard({
         </div>
       ) : (
         <div className="mt-3.5 flex flex-col gap-3">
-          {question.type === 'fill' ? (
+          {isPaperOnly ? (
+            <p className="text-muted text-[12px]">
+              草稿纸手算完成后核对参考答案；算错点「做错 · 入错题本」只记一句错因即可。
+            </p>
+          ) : question.type === 'fill' ? (
             <input
               type="text"
               disabled={disabled}
@@ -255,7 +262,7 @@ function QuestionCard({
             />
           ) : (
             <textarea
-              rows={question.type === 'coding' ? 6 : isMathQuestion ? 5 : 3}
+              rows={question.type === 'coding' ? 6 : 3}
               disabled={disabled}
               value={attempt?.userAnswer ?? ''}
               onChange={(e) => onDraft(question.id, e.target.value)}
@@ -264,15 +271,9 @@ function QuestionCard({
                   ? '写下各空要填写的语句（自动云端保存草稿）'
                   : question.type === 'analysis'
                     ? '写下你推导的程序输出结果…'
-                    : isMathQuestion
-                      ? '写下解题思路与关键步骤（草稿自动同步云端）'
-                      : '写下核心类定义、函数思路或完整 C++ 代码…'
+                    : '写下核心类定义、函数思路或完整 C++ 代码…'
               }
-              className={
-                isMathQuestion
-                  ? 'field resize-y !text-[13px] leading-relaxed'
-                  : 'field resize-y font-mono !text-[13px] leading-relaxed'
-              }
+              className="field resize-y font-mono !text-[13px] leading-relaxed"
             />
           )}
 
@@ -961,6 +962,7 @@ export function ExerciseWorkspace({ title, subtitle, courses }: ExerciseWorkspac
                     attempt={attempts[q.id]}
                     disabled={writeDisabled}
                     highlighted={highlightedQid === q.id}
+                    paperMode={currentBank.courseId.startsWith('ky-math')}
                     onGrade={recordGrade}
                     onReset={resetAttempt}
                     onDraft={setDraft}
