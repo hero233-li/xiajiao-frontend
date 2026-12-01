@@ -4581,7 +4581,7 @@
           "type": "fill",
           "sectionTitle": "例题·一、物理应用（仅数学一、数学二）·①变力沿直线做功",
           "no": 1,
-          "stem": "用铁锤将一铁钉击入木板，设木板对铁钉的阻力与铁钉击入木板的深度成正比，在击第一次时，将铁钉击入木板 $1\\,\\mathrm{cm}$．如果铁锤每次打击做功相等，则第二锤可将铁钉又击入 ______．（配图见教材第 295 页）",
+          "stem": "用铁锤将一铁钉击入木板，设木板对铁钉的阻力与铁钉击入木板的深度成正比，在击第一次时，将铁钉击入木板 $1\\,\\mathrm{cm}$．如果铁锤每次打击做功相等，则第二锤可将铁钉又击入 ______．",
           "answer": "$(\\sqrt{2}-1)\\,\\mathrm{cm}$",
           "answerSource": "appendix",
           "explanation": "分析　①翻译成数学语言：成正比 $f=kx$；阻力 $f$；深度 $x$；功相等 $W_{1}=W_{2}$；第一次做的功 $W_{1}$；第二次做的功 $W_{2}$．\n\n②取微元：$\\mathrm{d}W_{1}=kx\\,\\mathrm{d}x$，$\\mathrm{d}W_{2}=kx\\,\\mathrm{d}x$．\n\n③积分：$W_{1}=\\displaystyle\\int_{0}^{x_{1}}kx\\,\\mathrm{d}x$，$W_{2}=\\int_{x_{1}}^{x_{2}}kx\\,\\mathrm{d}x$．\n\n解　应填 $(\\sqrt{2}-1)\\,\\mathrm{cm}$．\n\n设第 $n$ 次击打后，铁钉击入木板的深度为 $x_{n}\\,\\mathrm{cm}$，第 $n$ 次击打时，铁锤所做的功为 $W_{n}\\ (n=1,2)$，由题设，当铁钉击入木板的深度为 $x\\,\\mathrm{cm}$ 时，木板对铁钉的阻力的大小为 $kx$（$k$ 为常数），所以\n\n$$W_{1}=\\int_{0}^{x_{1}}kx\\,\\mathrm{d}x=\\frac{k}{2}x_{1}^{2},\\quad x_{1}=1;$$\n\n$$W_{2}=\\int_{x_{1}}^{x_{2}}kx\\,\\mathrm{d}x=\\frac{k}{2}x_{2}^{2}-\\frac{k}{2}x_{1}^{2},$$\n\n又 $W_{2}=W_{1}$，从而\n\n$$\\frac{k}{2}x_{2}^{2}=2W_{1}=k,$$\n\n于是\n\n$$x_{2}=\\sqrt{2},$$\n\n所以第二锤可将铁钉又击入 $(\\sqrt{2}-1)\\,\\mathrm{cm}$ ．"
@@ -4605,6 +4605,16 @@
           "answer": "$\\dfrac{1}{3}a^{3}\\rho g$",
           "answerSource": "appendix",
           "explanation": "分析　建系、取微元、再积分即可．\n\n解　应填 $\\dfrac{1}{3}a^{3}\\rho g$ ．\n\n如图 12-5 所示（配图见教材第 297 页），该平板一侧所受的水压力为\n\n$$P=\\int_{0}^{a}2\\rho g(a-y)y\\,\\mathrm{d}y=2\\rho g\\int_{0}^{a}(ay-y^{2})\\,\\mathrm{d}y=2\\rho g\\left(\\frac{a^{3}}{2}-\\frac{a^{3}}{3}\\right)=\\frac{1}{3}a^{3}\\rho g.$$"
+        },
+        {
+          "id": "ky302-calc-ch12-ex04",
+          "type": "solve",
+          "sectionTitle": "例题·三、经济应用（仅数学三）",
+          "no": 4,
+          "stem": "已知某产品的边际成本为 $4+\\dfrac{x}{4}$（万元/单位），固定成本为 $1$ 万元，产品对价格的需求弹性为 $\\dfrac{p}{8-p}$，$p>0$，产品最大需求量为 $8$，其中 $x$ 表示产量，$p$ 表示价格，求使产品取最大利润时的产量和价格．",
+          "answer": "$x=\\dfrac{16}{9}$，$p=\\dfrac{56}{9}$（万元）",
+          "answerSource": "appendix",
+          "explanation": "分析　翻译成数学语言 + 引入记号：$C'(x)=4+\\dfrac{x}{4}$，$C(0)=1$；$-\\dfrac{\\mathrm{d}x}{\\mathrm{d}p}\\cdot\\dfrac{p}{x}=\\dfrac{p}{8-p}$，$x(0)=8$．\n\n解　由 $C'(x)=4+\\dfrac{x}{4}$，$C(0)=1$，可得\n\n$$C(x)=\\int_{0}^{x}C'(t)\\,\\mathrm{d}t+C(0)=4x+\\frac{x^{2}}{8}+1.$$\n\n又 $\\eta_{0}=\\dfrac{-p\\,\\mathrm{d}x}{x\\,\\mathrm{d}p}=\\dfrac{p}{8-p}$（注意：由经济意义知 $\\dfrac{p}{8-p}>0$ ），故 $\\dfrac{\\mathrm{d}x}{x}=\\dfrac{\\mathrm{d}p}{p-8}$，可得\n\n$$\\ln|x|=\\ln|p-8|+\\ln c.$$\n\n由 $x(0)=8$ 可得 $c=1$．所以 $x=8-p$，$R(x)=8x-x^{2}$．故\n\n$$L(x)=R(x)-C(x)=(8x-x^{2})-\\left(4x+\\frac{x^{2}}{8}+1\\right)$$\n\n$$=-\\frac{9}{8}x^{2}+4x-1.$$\n\n令 $L'(x)=4-\\dfrac{9}{4}x=0$，可得 $x_{0}=\\dfrac{16}{9}$．\n\n因为 $L''(x)=-\\dfrac{9}{4}<0$，所以 $x_{0}=\\dfrac{16}{9}$ 为最大值点，这时 $p=8-x_{0}=\\dfrac{56}{9}$．故当产量为 $\\dfrac{16}{9}$ 个单位，价格为 $\\dfrac{56}{9}$ 万元时，利润最大．"
         },
         {
           "id": "ky302-calc-ch12-q01",
@@ -4635,6 +4645,16 @@
           ]
         },
         {
+          "id": "ky302-calc-ch12-q02",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 2,
+          "stem": "（仅数学三）当某商品销售量为 $a$ 时，边际收入为 $R'(a)=200-\\dfrac{a}{50}$，则销售量为 $2\\,000$ 时的平均单位收入为 ______．",
+          "answer": "$180$",
+          "answerSource": "appendix",
+          "explanation": "解　由题意可得，\n\n$$\\bar{R}=\\frac{1}{2000}\\int_{0}^{2000}\\left(200-\\frac{a}{50}\\right)\\mathrm{d}a=\\frac{1}{2000}\\left(200a-\\frac{a^{2}}{100}\\right)\\bigg|_{0}^{2000}=180.$$"
+        },
+        {
           "id": "ky302-calc-ch12-q03",
           "type": "calc",
           "sectionTitle": "基础习题精练",
@@ -4645,6 +4665,16 @@
           "explanation": "解　如图 12-13 所示（配图见教材第 303 页），建立坐标系．在 $y$ 处的水面面积为\n\n$$\\pi(4^{2}-y^{2})=\\pi(16-y^{2}),$$\n\n在区间 $[y,y+\\mathrm{d}y]$ 上的体积微元为\n\n$$\\pi(16-y^{2})\\,\\mathrm{d}y,$$\n\n提升此体积微元的水所需要的力的微元为\n\n$$\\rho g\\pi(16-y^{2})\\,\\mathrm{d}y,$$\n\n其中 $\\rho=1000\\ \\mathrm{kg/m^{3}}$，$g=9.8\\ \\mathrm{m/s^{2}}$，$\\pi=3.14$．提升到距原水面 $6\\,\\mathrm{m}$ 高处等于提升距离为 $(6-y)\\,\\mathrm{m}$，从而提升此微元的水需做功的微元为\n\n$$(6-y)\\rho g\\pi(16-y^{2})\\,\\mathrm{d}y,$$\n\n所以将水全部提升至原水面上方 $6\\,\\mathrm{m}$ 处需做功为\n\n$$W=\\int_{-4}^{0}(6-y)\\rho g\\pi(16-y^{2})\\,\\mathrm{d}y=320\\pi\\rho g\\approx 9847\\ (\\mathrm{kJ}).$$"
         },
         {
+          "id": "ky302-calc-ch12-q04",
+          "type": "solve",
+          "sectionTitle": "基础习题精练",
+          "no": 4,
+          "stem": "（仅数学三）设某商品的最大需求量为 $1200$ 件，该商品的需求函数 $Q=Q(p)$，需求弹性 $\\eta=\\dfrac{p}{120-p}\\ (\\eta>0)$，$p$ 为单价（单位：万元）．\n\n(1) 求需求函数的表达式；\n\n(2) 求 $p=100$ 万元时的边际收益，并说明其经济意义．",
+          "answer": "（1）$Q=1200-10p$；（2）$R'(200)=80$．经济意义：当销售量为 $200$ 时，再增加一个单位的销售量，商品所得收益增加 $80$ 万元．",
+          "answerSource": "appendix",
+          "explanation": "解　（1）由题设\n\n$$-\\frac{p}{Q}Q'=\\frac{p}{120-p},$$\n\n所以 $\\displaystyle\\int\\frac{\\mathrm{d}Q}{Q}=-\\int\\frac{1}{120-p}\\,\\mathrm{d}p$，可得 $\\ln Q=\\ln(120-p)+\\ln C$，即 $Q=C(120-p)$．\n\n又最大需求量为 $1200$ 件，故 $C=10$，所以需求函数 $Q=1200-10p$．\n\n（2）由 (1) 知，收益函数 $R=120Q-\\dfrac{1}{10}Q^{2}$，边际收益 $R'(Q)=120-\\dfrac{1}{5}Q$．\n\n当 $p=100$ 时，$Q=200$，故当 $p=100$ 万元时的边际收益 $R'(200)=80$．其经济意义：当销售量为 $200$ 时，再增加一个单位的销售量，商品所得收益增加 $80$ 万元．"
+        },
+        {
           "id": "ky302-calc-ch12-nx01",
           "type": "fill",
           "sectionTitle": "例题·二、古鲁金第一定理及其应用（仅数学一、数学二）·③古鲁金第一定理",
@@ -4653,6 +4683,147 @@
           "answer": "$8\\pi^{2}$",
           "answerSource": "appendix",
           "explanation": "解　由古鲁金第一定理，有\n\n$$A=2\\pi\\cdot l\\cdot r(\\bar{x},\\bar{y})$$\n\n$$=2\\pi\\cdot 2\\pi\\cdot 2=8\\pi^{2}.$$\n\n其中 $l$ 为曲线段 $L$ 的长度（此处为单位圆周长 $2\\pi$），$r(\\bar{x},\\bar{y})$ 为形心 $(\\bar{x},\\bar{y})$ 到旋转轴的距离（此处形心为原点，到直线 $x=2$ 的距离为 $2$）．"
+        }
+      ]
+    },
+    {
+      "id": "ky302-calc-ch14",
+      "no": 14,
+      "title": "第14讲 二重积分",
+      "shortTitle": "第14讲 二重积分",
+      "pdfPages": "344-382",
+      "questions": [
+        {
+          "id": "ky302-calc-ch14-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·②性质（与一元函数类似）",
+          "no": 1,
+          "stem": "设平面闭区域 $D_i(i=1,2,3,4)$ 分别是由 $L_1: x^{2}+y^{2}=1$，$L_2: x^{2}+y^{2}=2$，$L_3: x^{2}+2y^{2}=2$，$L_4: 2x^{2}+y^{2}=2$ 围成的平面区域，记 $I_i=\\displaystyle\\iint_{D_i}\\left(1-x^{2}-\\dfrac{1}{2}y^{2}\\right)\\mathrm{d}x\\mathrm{d}y$，则 $\\max\\{I_1,I_2,I_3,I_4\\}=$（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "分析　此题是同一个函数在不同区域的积分比大小的问题，不需要计算二重积分，应研究在不同积分区域下，被积函数的正负情形．被积函数 $1-x^{2}-\\dfrac{1}{2}y^{2}\\geqslant 0$ 正好对应的区域为 $D_4$，而 $D_1<D_4$，故 $I_1<I_4$，$D_4<D_2$，在 $D_2-D_4$ 区域，被积函数值为负，所以 $I_2<I_4$，同理 $I_3<I_4$．\n\n解　应选 (D)．\n\n曲线 $L_i(i=1,2,3,4)$ 如图 14-2 所示（配图见教材第 341 页）．记被积函数为 $f(x,y)=1-\\left(x^{2}+\\dfrac{1}{2}y^{2}\\right)$，由于 $L_4: 2x^{2}+y^{2}=2$，则 $D_4$ 内部为 $x^{2}+\\dfrac{y^{2}}{2}<1$，于是在 $D_4$ 内部有 $f(x,y)>0$，而在 $D_4$ 外部有 $f(x,y)<0$．\n\n① 比较 $I_1$ 与 $I_4$．\n\n$$I_4=\\iint_{D_4}f(x,y)\\mathrm{d}x\\mathrm{d}y=\\iint_{D_1}f(x,y)\\mathrm{d}x\\mathrm{d}y+\\iint_{D_4-D_1}f(x,y)\\mathrm{d}x\\mathrm{d}y$$\n\n$$=I_1+\\iint_{D_4-D_1}f(x,y)\\mathrm{d}x\\mathrm{d}y>I_1 .$$\n\n② 比较 $I_2$ 与 $I_4$．\n\n$$I_2=\\iint_{D_2}f(x,y)\\mathrm{d}x\\mathrm{d}y=\\iint_{D_4}f(x,y)\\mathrm{d}x\\mathrm{d}y+\\iint_{D_2-D_4}f(x,y)\\mathrm{d}x\\mathrm{d}y$$\n\n$$=I_4+\\iint_{D_2-D_4}f(x,y)\\mathrm{d}x\\mathrm{d}y<I_4 .$$\n\n③ 比较 $I_3$ 与 $I_4$．如图 14-3 所示，将 $D_3$，$D_4$ 中互不重合的部分分别记为 $D_{31}$，$D_{32}$，$D_{41}$，$D_{42}$，则\n\n$$I_3=\\iint_{D_{31}}f(x,y)\\mathrm{d}x\\mathrm{d}y+\\iint_{D_{32}}f(x,y)\\mathrm{d}x\\mathrm{d}y+\\iint_{D_3\\cap D_4}f(x,y)\\mathrm{d}x\\mathrm{d}y$$\n\n$$<\\iint_{D_{41}}f(x,y)\\mathrm{d}x\\mathrm{d}y+\\iint_{D_{42}}f(x,y)\\mathrm{d}x\\mathrm{d}y+\\iint_{D_3\\cap D_4}f(x,y)\\mathrm{d}x\\mathrm{d}y$$\n\n$$=I_4 .$$\n\n所以 $\\max\\{I_1,I_2,I_3,I_4\\}=I_4$，即应选 (D)．\n\n注　事实上，$D_4$ 是使得 $\\displaystyle\\iint_{D}\\left(1-x^{2}-\\dfrac{1}{2}y^{2}\\right)\\mathrm{d}x\\mathrm{d}y$ 取得最大值的区域，因为 $D_4$ 包含了所有使 $1-x^{2}-\\dfrac{1}{2}y^{2}$ 大于零的区域，而不包含任何使 $1-x^{2}-\\dfrac{1}{2}y^{2}$ 小于零的区域，由二重积分的性质知 $I_4$ 最大．\n\n方法总结　寻找二重积分的最大值的区域，即是寻找被积函数大于等于零的区域．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$I_1$"
+            },
+            {
+              "key": "B",
+              "text": "$I_2$"
+            },
+            {
+              "key": "C",
+              "text": "$I_3$"
+            },
+            {
+              "key": "D",
+              "text": "$I_4$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch14-ex02",
+          "type": "fill",
+          "sectionTitle": "例题·②性质（与一元函数类似）",
+          "no": 2,
+          "stem": "设 $D(t)=\\{(x,y)|2x^{2}+3y^{2}\\leqslant 6t\\}(t\\geqslant 0)$，\n\n$$f(x,y)=\\begin{cases}\\dfrac{\\sqrt[3]{1-(x^{2}+y^{2})}-1}{\\mathrm{e}^{x^{2}+y^{2}}-1}, & (x,y)\\neq(0,0),\\\\ a, & (x,y)=(0,0)\\end{cases}$$\n\n为连续函数，令 $F(t)=\\displaystyle\\iint_{D(t)}f(x,y)\\mathrm{d}x\\mathrm{d}y$，则 $F'_+(0)=$ ______．",
+          "answer": "$-\\dfrac{\\sqrt{6}\\pi}{3}$",
+          "answerSource": "appendix",
+          "explanation": "分析　本题积分区域为动态区域 $D(t)$，当 $t\\to 0$ 时，$D(t)\\to 0$．本题研究的是在一点处的导数，所以用导数的定义，当 $\\displaystyle\\iint_{D}f(x,y)\\mathrm{d}\\sigma$ 难计算时，可以利用二重积分的中值定理来处理．\n\n解　应填 $-\\dfrac{\\sqrt{6}\\pi}{3}$．\n\n由例 13.2 可知 $a=-\\dfrac{1}{3}$．\n\n由二重积分的中值定理知，存在 $(\\xi,\\eta)\\in D(t)$，使得\n\n$$F(t)=\\iint_{D(t)}f(x,y)\\mathrm{d}x\\mathrm{d}y=\\sqrt{6}\\pi t f(\\xi,\\eta) .$$\n\n于是，\n\n$$F'_+(0)=\\lim_{t\\to 0^{+}}\\frac{F(t)-F(0)}{t-0}=\\lim_{t\\to 0^{+}}\\frac{\\sqrt{6}\\pi t f(\\xi,\\eta)}{t}=\\lim_{t\\to 0^{+}}\\sqrt{6}\\pi f(\\xi,\\eta)$$\n\n$$=\\sqrt{6}\\pi f(0,0)=-\\frac{\\sqrt{6}\\pi}{3} .$$"
+        },
+        {
+          "id": "ky302-calc-ch14-ex03",
+          "type": "choice",
+          "sectionTitle": "例题·③普通对称性与轮换对称性",
+          "no": 3,
+          "stem": "设 $J_i=\\displaystyle\\iint_{D_i}\\sqrt[3]{x-y}\\,\\mathrm{d}x\\mathrm{d}y\\ (i=1,2,3)$，其中 $D_1=\\{(x,y)|0\\leqslant x\\leqslant 1,\\ 0\\leqslant y\\leqslant 1\\}$，$D_2=\\{(x,y)|0\\leqslant x\\leqslant 1,\\ 0\\leqslant y\\leqslant\\sqrt{x}\\}$，$D_3=\\{(x,y)|0\\leqslant x\\leqslant 1,\\ x^{2}\\leqslant y\\leqslant 1\\}$，则（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "分析　本题先画出每部分的积分区域图，然后研究同一函数在不同区域的积分值的大小．本题是结合对称性和被积函数正负的问题．\n\n因 $D_1$ 关于 $y=x$ 对称，$f(y,x)=-f(x,y)$，故 $J_1=0$．\n\n$D_2$ 不对称，但可以作辅助曲线，创造对称性，对称部分积分为 $0$，另一部分 $f(x,y)\\geqslant 0$，故 $J_2>0$．\n\n同理，$D_3$ 也可作辅助曲线，对称部分积分为 $0$，另一部分 $f(x,y)\\leqslant 0$，故 $J_3<0$．\n\n解　应选 (B)．\n\n如图 14-5(a) 所示，$D_1$ 被直线 $y=x$ 分成 $D_{11}$ 和 $D_{12}$ 两部分，故 $\\displaystyle\\iint_{D_1}\\sqrt[3]{x-y}\\,\\mathrm{d}x\\mathrm{d}y=\\iint_{D_{11}+D_{12}}\\sqrt[3]{x-y}\\,\\mathrm{d}x\\mathrm{d}y$，由于 $\\sqrt[3]{x-y}=-\\sqrt[3]{y-x}$，故由普通对称性，有 $J_1=\\displaystyle\\iint_{D_1}\\sqrt[3]{x-y}\\,\\mathrm{d}x\\mathrm{d}y=0$．\n\n如图 14-5(b) 所示，作辅助线 $y=x^{2}$，将 $D_2$ 分为 $D_{21}$ 和 $D_{22}$ 两部分，由普通对称性知，$\\displaystyle\\iint_{D_{21}}\\sqrt[3]{x-y}\\,\\mathrm{d}x\\mathrm{d}y=0$．而在 $D_{22}$ 上，$\\sqrt[3]{x-y}\\geqslant 0$，由保号性知，\n\n$$J_2=\\iint_{D_2}\\sqrt[3]{x-y}\\,\\mathrm{d}x\\mathrm{d}y=\\iint_{D_{22}}\\sqrt[3]{x-y}\\,\\mathrm{d}x\\mathrm{d}y>0 .$$\n\n如图 14-5(c) 所示，作辅助线 $y=\\sqrt{x}$，将 $D_3$ 分为 $D_{31}$ 和 $D_{32}$ 两部分，由普通对称性知，$\\displaystyle\\iint_{D_{32}}\\sqrt[3]{x-y}\\,\\mathrm{d}x\\mathrm{d}y=0$．而在 $D_{31}$ 上，$\\sqrt[3]{x-y}\\leqslant 0$，由保号性知，\n\n$$J_3=\\iint_{D_3}\\sqrt[3]{x-y}\\,\\mathrm{d}x\\mathrm{d}y=\\iint_{D_{31}}\\sqrt[3]{x-y}\\,\\mathrm{d}x\\mathrm{d}y<0 .$$\n\n综上，$J_3<J_1<J_2$．\n\n方法总结　遇到二重积分的题目，首先应考虑对称性，看能否化简．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$J_1<J_2<J_3$"
+            },
+            {
+              "key": "B",
+              "text": "$J_3<J_1<J_2$"
+            },
+            {
+              "key": "C",
+              "text": "$J_2<J_3<J_1$"
+            },
+            {
+              "key": "D",
+              "text": "$J_2<J_1<J_3$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch14-ex04",
+          "type": "choice",
+          "sectionTitle": "例题·③普通对称性与轮换对称性",
+          "no": 4,
+          "stem": "设 $f(x)=\\displaystyle\\iint_{D(x)}\\dfrac{v\\ln\\sqrt{u^{2}+v^{2}}}{u+v}\\,\\mathrm{d}u\\mathrm{d}v$，$D(x)=\\left\\{(u,v)\\left|\\dfrac{1}{4}\\leqslant u^{2}+v^{2}\\leqslant x^{2},u>0,v>0\\right\\}\\right.\\left(x>\\dfrac{1}{2}\\right)$，则 $f(x)=$（　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "分析　$D$ 中 $u$，$v$ 互换位置，$D$ 不变，接着看 $g(u,v)$ 与 $g(v,u)$ 的关系既不相等，也不相反，考虑将其加起来，$g(u,v)+g(v,u)$ 计算简单，所以考虑轮换对称性．\n\n解　应选 (A)．\n\n由轮换对称性，有\n\n$$f(x)=\\iint_{D(x)}\\frac{v\\ln\\sqrt{u^{2}+v^{2}}}{u+v}\\,\\mathrm{d}u\\mathrm{d}v=\\iint_{D(x)}\\frac{u\\ln\\sqrt{u^{2}+v^{2}}}{u+v}\\,\\mathrm{d}u\\mathrm{d}v$$\n\n$$=\\frac{1}{2}\\iint_{D(x)}\\ln\\sqrt{u^{2}+v^{2}}\\,\\mathrm{d}u\\mathrm{d}v=\\frac{1}{4}\\iint_{D(x)}\\ln(u^{2}+v^{2})\\,\\mathrm{d}u\\mathrm{d}v .$$\n\n方法总结　当 $D$ 关于 $y=x$ 对称，$f(x,y)=-f(y,x)$ 或 $f(x,y)=f(y,x)$ 时，考虑普通对称性，若不满足，可看 $f(x,y)+f(y,x)$ 是否简单，考虑轮换对称性．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\dfrac{1}{4}\\displaystyle\\iint_{D(x)}\\ln(u^{2}+v^{2})\\,\\mathrm{d}u\\mathrm{d}v$"
+            },
+            {
+              "key": "B",
+              "text": "$\\dfrac{1}{2}\\displaystyle\\iint_{D(x)}\\ln(u^{2}+v^{2})\\,\\mathrm{d}u\\mathrm{d}v$"
+            },
+            {
+              "key": "C",
+              "text": "$\\displaystyle\\iint_{D(x)}\\ln(u^{2}+v^{2})\\,\\mathrm{d}u\\mathrm{d}v$"
+            },
+            {
+              "key": "D",
+              "text": "$2\\displaystyle\\iint_{D(x)}\\ln(u^{2}+v^{2})\\,\\mathrm{d}u\\mathrm{d}v$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch14-ex05",
+          "type": "choice",
+          "sectionTitle": "例题·①直角坐标系下的计算方法",
+          "no": 5,
+          "stem": "设函数 $f(x,y)$ 连续，则二次积分 $\\displaystyle\\int_{\\frac{\\pi}{2}}^{\\pi}\\mathrm{d}x\\int_{\\sin x}^{1}f(x,y)\\mathrm{d}y=$（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "分析　题干是后积 $x$，选项是后积 $y$，可知本题考虑的是交换积分顺序，应先确定积分区域，然后先积 $x$，后积 $y$，写成累次积分的形式．后积 $y$，先定限，下限为 $0$，上限为 $1$，再定 $x$ 的限，限内画平行于 $x$ 轴的直线，当 $\\dfrac{\\pi}{2}<x\\leqslant\\pi$ 时，$x=\\pi-\\arcsin y$，所以下限为 $x=\\pi-\\arcsin y$，上限为 $x=\\pi$．\n\n解　应选 (B)．\n\n根据所给二次积分得到积分区域为 $D:\\begin{cases}\\sin x<y<1,\\\\ \\dfrac{\\pi}{2}<x<\\pi,\\end{cases}$ 如图 14-7 所示（配图见教材第 349 页），则\n\n$$\\int_{\\frac{\\pi}{2}}^{\\pi}\\mathrm{d}x\\int_{\\sin x}^{1}f(x,y)\\mathrm{d}y=\\int_{0}^{1}\\mathrm{d}y\\int_{\\pi-\\arcsin y}^{\\pi}f(x,y)\\mathrm{d}x .$$\n\n（注：由例 1.12 得，当 $\\dfrac{\\pi}{2}\\leqslant x\\leqslant\\dfrac{3}{2}\\pi$ 时，$x=\\pi-\\arcsin y$．）\n\n方法总结　交换积分顺序的题目，应先确定积分区域，然后交换积分顺序写成相应的累次积分．\n\n$$\\int_{\\frac{\\pi}{2}}^{\\pi}\\mathrm{d}x\\int_{\\sin x}^{1}f(x,y)\\mathrm{d}y\\qquad\\sin x<1\\ (\\text{不是二重积分，仅是累次积分形式})$$\n\n$$=-\\int_{\\frac{\\pi}{2}}^{\\pi}\\mathrm{d}x\\int_{1}^{\\sin x}f(x,y)\\mathrm{d}y\\qquad\\text{二重积分}$$",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\displaystyle\\int_{0}^{1}\\mathrm{d}y\\int_{\\pi+\\arcsin y}^{\\pi}f(x,y)\\mathrm{d}x$"
+            },
+            {
+              "key": "B",
+              "text": "$\\displaystyle\\int_{0}^{1}\\mathrm{d}y\\int_{\\pi-\\arcsin y}^{\\pi}f(x,y)\\mathrm{d}x$"
+            },
+            {
+              "key": "C",
+              "text": "$\\displaystyle\\int_{0}^{1}\\mathrm{d}y\\int_{\\frac{\\pi}{2}}^{\\pi+\\arcsin y}f(x,y)\\mathrm{d}x$"
+            },
+            {
+              "key": "D",
+              "text": "$\\displaystyle\\int_{0}^{1}\\mathrm{d}y\\int_{\\frac{\\pi}{2}}^{\\pi-\\arcsin y}f(x,y)\\mathrm{d}x$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch14-ex06",
+          "type": "fill",
+          "sectionTitle": "例题·①直角坐标系下的计算方法",
+          "no": 6,
+          "stem": "当 $x\\to 0^{+}$ 时，$f(x)=\\displaystyle\\int_{0}^{x^{2}}\\mathrm{d}y\\int_{x}^{\\sqrt{y}}\\sin\\dfrac{y}{t}\\,\\mathrm{d}t$ 与 $g(x)=ax^{b}$ 是等价无穷小量，则 $ab=$ ______．",
+          "answer": "$-\\dfrac{1}{2}$",
+          "answerSource": "appendix",
+          "explanation": "分析　$\\sin\\dfrac{y}{x}$ 若对 $x$ 积分，则没有初等函数形式的原函数表达，若对 $y$ 积分，可用初等函数形式表示，所以先积 $y$ 后积 $x$，本题属于交换积分顺序的题目．\n\n又因为 $0\\leqslant y\\leqslant x^{2}$，所以 $\\sqrt{y}\\leqslant x$，故 $\\displaystyle\\int_{0}^{x^{2}}\\mathrm{d}y\\int_{x}^{\\sqrt{y}}\\sin\\dfrac{y}{t}\\,\\mathrm{d}t$ 先添一个负号变为 $-\\displaystyle\\int_{0}^{x^{2}}\\mathrm{d}y\\int_{\\sqrt{y}}^{x}\\sin\\dfrac{y}{t}\\,\\mathrm{d}t$，变为二重积分后，画出积分区域图，再交换积分顺序．\n\n解　应填 $-\\dfrac{1}{2}$．\n\n$$f(x)=\\int_{0}^{x^{2}}\\mathrm{d}y\\int_{x}^{\\sqrt{y}}\\sin\\frac{y}{t}\\,\\mathrm{d}t=-\\int_{0}^{x^{2}}\\mathrm{d}y\\int_{\\sqrt{y}}^{x}\\sin\\frac{y}{t}\\,\\mathrm{d}t$$\n\n$$=-\\iint_{D}\\sin\\frac{y}{t}\\,\\mathrm{d}\\sigma=-\\int_{0}^{x}\\mathrm{d}t\\int_{0}^{t^{2}}\\sin\\frac{y}{t}\\,\\mathrm{d}y$$\n\n$$=\\int_{0}^{x}t\\cdot\\left.\\left(\\cos\\frac{y}{t}\\right)\\right|_{y=0}^{y=t^{2}}\\mathrm{d}t=\\int_{0}^{x}t(\\cos t-1)\\mathrm{d}t ,$$\n\n于是 $\\displaystyle\\lim_{x\\to 0^{+}}\\frac{f(x)}{g(x)}=\\lim_{x\\to 0^{+}}\\frac{x(\\cos x-1)}{abx^{b-1}}=\\lim_{x\\to 0^{+}}\\frac{-\\frac{1}{2}x^{3}}{abx^{b-1}}=1$，故 $ab=-\\dfrac{1}{2}$．\n\n注　(1) $\\dfrac{\\sin x}{x}$，$\\dfrac{\\cos x}{x}$，$\\dfrac{\\ln(1+x)}{x}$，$\\dfrac{1}{\\ln x}$，$\\sin x^{2}$，$\\cos x^{2}$，$\\sin\\dfrac{1}{x}$，$\\cos\\dfrac{1}{x}$，$\\dfrac{\\tan x}{x}$，$\\dfrac{\\mathrm{e}^{x}}{x}$，$\\tan x^{2}$，$\\mathrm{e}^{ax^{2}+bx+c}(a\\neq 0)$ 均没有初等函数形式的原函数，见到它们，一般都要交换积分次序，避免先对 $x$ 求积分．\n\n(2) 事实上，$a=-\\dfrac{1}{8}$，$b=4$．"
         }
       ]
     }

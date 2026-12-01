@@ -1254,6 +1254,255 @@
           "explanation": "【解】应填 $[1,0,0]^{\\mathrm{T}}$．\n\n当 $(i,j)\\neq(1,1)$ 时，设 $A$ 的元素为 $a_{ij}$．由 $A$ 为正交矩阵知，$A$ 的每一行、每一列均为单位向量，且两两正交．因 $a_{11}=1$，故 $A$ 的第 1 行其余元素全为 0，第 1 列其余元素也全为 0，即\n$$A=\\begin{bmatrix}1&0&0\\\\0&a_{22}&a_{23}\\\\0&a_{32}&a_{33}\\end{bmatrix}.$$\n又 $A$ 为正交矩阵，$A^{\\mathrm{T}}A=E$，故 $A^{-1}=A^{\\mathrm{T}}$，于是\n$$x=A^{-1}\\beta=A^{\\mathrm{T}}\\beta=\\begin{bmatrix}1&0&0\\\\0&a_{22}&a_{32}\\\\0&a_{23}&a_{33}\\end{bmatrix}\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}=\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}.$$"
         }
       ]
+    },
+    {
+      "id": "ky302-linear-ch9",
+      "no": 9,
+      "title": "第9讲 二次型",
+      "shortTitle": "第9讲 二次型",
+      "pdfPages": "99-114",
+      "questions": [
+        {
+          "id": "ky302-linear-ch9-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·一、$f=x^{\\mathrm{T}}Ax$ 中 $A$ 的表示",
+          "no": 1,
+          "stem": "已知三元二次型表示为 $f(x)=x^{\\mathrm{T}}\\begin{bmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{bmatrix}x$，则 $f$ 的规范形为（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(B)．\n\n二次型的矩阵为\n$$A=\\frac{1}{2}\\left(\\begin{bmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{bmatrix}+\\begin{bmatrix}1&0&0\\\\1&1&0\\\\0&1&1\\end{bmatrix}\\right)=\\begin{bmatrix}1&\\frac{1}{2}&0\\\\\\frac{1}{2}&1&\\frac{1}{2}\\\\0&\\frac{1}{2}&1\\end{bmatrix},$$\n其各阶顺序主子式为 $\\Delta_1=1>0$，$\\Delta_2=\\frac{3}{4}>0$，$\\Delta_3=\\frac{1}{2}>0$，所以 $A$ 是正定矩阵，正惯性指数 $p=3$，因此二次型的规范形为 $y_1^2+y_2^2+y_3^2$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$y_1^2-y_2^2+y_3^2$"
+            },
+            {
+              "key": "B",
+              "text": "$y_1^2+y_2^2+y_3^2$"
+            },
+            {
+              "key": "C",
+              "text": "$y_1^2+y_2^2-y_3^2$"
+            },
+            {
+              "key": "D",
+              "text": "$y_1^2-y_2^2-y_3^2$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch9-ex02",
+          "type": "fill",
+          "sectionTitle": "例题·二、配方法与正交变换法的异同",
+          "no": 2,
+          "stem": "已知 $\\alpha_1=\\begin{bmatrix}1\\\\2\\end{bmatrix}$，$\\alpha_2=\\begin{bmatrix}a\\\\1\\end{bmatrix}$，$x=\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}$，若二次型 $f(x_1,x_2)=\\sum\\limits_{i=1}^{2}(\\alpha_i,x)^2$ 正定，其中 $(\\alpha_i,x)$ 表示向量 $\\alpha_i$，$x$ 的内积，则 $a$ 的取值范围是 ______．",
+          "answer": "$a\\neq\\dfrac{1}{2}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $a\\neq\\dfrac{1}{2}$．\n\n二次型 $f$ 的矩阵为\n$$A=\\alpha_1\\alpha_1^{\\mathrm{T}}+\\alpha_2\\alpha_2^{\\mathrm{T}}=\\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}+\\begin{bmatrix}a^2&a\\\\a&1\\end{bmatrix}=\\begin{bmatrix}1+a^2&2+a\\\\2+a&5\\end{bmatrix}.$$\n$f$ 正定 $\\Leftrightarrow$ $A$ 的各阶顺序主子式均大于零，而 $\\Delta_1=1+a^2>0$ 恒成立，\n$$\\Delta_2=\\begin{vmatrix}1+a^2&2+a\\\\2+a&5\\end{vmatrix}=5\\left(1+a^2\\right)-(2+a)^2=4a^2-4a+1=(2a-1)^2>0,$$\n故 $a\\neq\\dfrac{1}{2}$．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex03",
+          "type": "calc",
+          "sectionTitle": "例题·二、配方法与正交变换法的异同",
+          "no": 3,
+          "stem": "已知矩阵 $A=\\begin{bmatrix}4&1&-2\\\\1&1&1\\\\-2&1&a\\end{bmatrix}$ 与 $B=\\begin{bmatrix}k&0&0\\\\0&6&0\\\\0&0&0\\end{bmatrix}$ 合同．\n\n(1) 求 $a$ 的值及 $k$ 的取值范围；\n\n(2) 若存在正交矩阵 $Q$ 使得 $Q^{\\mathrm{T}}AQ=B$，求 $k$ 及 $Q$．",
+          "answer": "(1) $a=4$，$k\\in(0,+\\infty)$；(2) $k=3$，$Q=\\begin{bmatrix}\\frac{1}{\\sqrt3}&-\\frac{1}{\\sqrt2}&\\frac{1}{\\sqrt6}\\\\\\frac{1}{\\sqrt3}&0&-\\frac{2}{\\sqrt6}\\\\\\frac{1}{\\sqrt3}&\\frac{1}{\\sqrt2}&\\frac{1}{\\sqrt6}\\end{bmatrix}$．",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) 由已知，存在可逆矩阵 $P$ 使得 $P^{\\mathrm{T}}BP=A$，又 $|B|=0$，故 $|A|=3a-12=0$，解得 $a=4$．\n\n当 $a=4$ 时，\n$$f=4x_1^2+x_2^2+4x_3^2+2x_1x_2-4x_1x_3+2x_2x_3=\\left(2x_1+\\frac{1}{2}x_2-x_3\\right)^2+\\frac{3}{4}\\left(x_2+2x_3\\right)^2,$$\n故 $f$ 的正惯性指数为 $2$．因为 $A$ 与 $B$ 合同，所以 $B$ 对应二次型的正惯性指数也为 $2$，故 $k$ 的取值范围是 $(0,+\\infty)$．\n\n(2) 当 $k=3$ 时，$B=\\begin{bmatrix}3&0&0\\\\0&6&0\\\\0&0&0\\end{bmatrix}$．由\n$$|\\lambda E-A|=\\lambda(\\lambda-3)(\\lambda-6)=0$$\n得 $A$ 的特征值为 $\\lambda_1=3$，$\\lambda_2=6$，$\\lambda_3=0$，对应的线性无关的特征向量分别为 $\\xi_1=\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$，$\\xi_2=\\begin{bmatrix}-1\\\\0\\\\1\\end{bmatrix}$，$\\xi_3=\\begin{bmatrix}1\\\\-2\\\\1\\end{bmatrix}$，单位化后得\n$$\\eta_1=\\frac{1}{\\sqrt3}\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix},\\quad \\eta_2=\\frac{1}{\\sqrt2}\\begin{bmatrix}-1\\\\0\\\\1\\end{bmatrix},\\quad \\eta_3=\\frac{1}{\\sqrt6}\\begin{bmatrix}1\\\\-2\\\\1\\end{bmatrix}.$$\n令 $Q=[\\eta_1,\\eta_2,\\eta_3]$，则 $Q$ 是正交矩阵，且 $Q^{\\mathrm{T}}AQ=\\begin{bmatrix}3&0&0\\\\0&6&0\\\\0&0&0\\end{bmatrix}=B$．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex04",
+          "type": "choice",
+          "sectionTitle": "例题·二、配方法与正交变换法的异同",
+          "no": 4,
+          "stem": "$f(x_1,x_2,x_3)=-2x_1x_2-2x_1x_3+6x_2x_3$ 的正惯性指数为（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(C)．\n\n令 $x_1=y_1+y_2$，$x_2=y_1-y_2$，$x_3=y_3$，则\n$$f=-2y_1^2+2y_2^2+4y_1y_3-8y_2y_3=-2\\left(y_1-y_3\\right)^2+2\\left(y_2-2y_3\\right)^2-6y_3^2.$$\n再令 $z_1=y_1-y_3$，$z_2=y_2-2y_3$，$z_3=y_3$，则 $f=-2z_1^2+2z_2^2-6z_3^2$，故 $f$ 的正惯性指数为 $1$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "3"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "1"
+            },
+            {
+              "key": "D",
+              "text": "0"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch9-ex05",
+          "type": "choice",
+          "sectionTitle": "例题·二、配方法与正交变换法的异同",
+          "no": 5,
+          "stem": "（仅数学一）$f(x_1,x_2,x_3)=x_1x_2+x_1x_3-3x_2x_3=1$ 表示（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(D)．\n\n法一　令 $y_1=x_2+x_3$，$y_2=x_2-x_3$，$y_3=x_1$，则\n$$f(x_1,x_2,x_3)=y_3y_1-3\\cdot\\frac{y_1+y_2}{2}\\cdot\\frac{y_1-y_2}{2}=-\\frac{3}{4}\\left(y_1^2-y_2^2\\right)+y_1y_3$$\n$$=\\frac{3}{4}y_2^2-\\frac{3}{4}\\left(y_1^2-\\frac{4}{3}y_1y_3\\right)=\\frac{3}{4}y_2^2-\\frac{3}{4}\\left(y_1-\\frac{2}{3}y_3\\right)^2+\\frac{1}{3}y_3^2=1,$$\n即两个正平方项、一个负平方项，故表示单叶双曲面．\n\n法二　二次型的矩阵为\n$$A=\\begin{bmatrix}0&\\frac{1}{2}&\\frac{1}{2}\\\\\\frac{1}{2}&0&-\\frac{3}{2}\\\\\\frac{1}{2}&-\\frac{3}{2}&0\\end{bmatrix},$$\n由\n$$|\\lambda E-A|=\\begin{vmatrix}\\lambda&-\\frac{1}{2}&-\\frac{1}{2}\\\\-\\frac{1}{2}&\\lambda&\\frac{3}{2}\\\\-\\frac{1}{2}&\\frac{3}{2}&\\lambda\\end{vmatrix}=0$$\n得 $A$ 的特征值为 $\\lambda_1=\\dfrac{3}{2}$，$\\lambda_2=\\dfrac{-3+\\sqrt{17}}{4}$，$\\lambda_3=\\dfrac{-3-\\sqrt{17}}{4}$，即 $\\lambda_1>0$，$\\lambda_2>0$，$\\lambda_3<0$，故\n$$f(x_1,x_2,x_3)=\\frac{3}{2}y_1^2+\\frac{-3+\\sqrt{17}}{4}y_2^2+\\frac{-3-\\sqrt{17}}{4}y_3^2=1$$\n表示的是单叶双曲面．",
+          "options": [
+            {
+              "key": "A",
+              "text": "椭球面"
+            },
+            {
+              "key": "B",
+              "text": "双曲柱面"
+            },
+            {
+              "key": "C",
+              "text": "双叶双曲面"
+            },
+            {
+              "key": "D",
+              "text": "单叶双曲面"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch9-ex06",
+          "type": "fill",
+          "sectionTitle": "例题·三、伪配方法",
+          "no": 6,
+          "stem": "设二次型 $f(x_1,x_2,x_3)=(x_1+x_2)^2+(x_2+x_3)^2+(ax_3+x_1)^2$ 正定，则 $a$ 的取值范围是 ______．",
+          "answer": "$a\\neq-1$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $a\\neq-1$．\n\n由于 $f(x_1,x_2,x_3)\\geqslant0$，且\n$$f(x_1,x_2,x_3)=0\\Leftrightarrow\\begin{cases}x_1+x_2=0,\\\\x_2+x_3=0,\\\\ax_3+x_1=0,\\end{cases}$$\n则方程组的系数行列式为\n$$\\begin{vmatrix}1&1&0\\\\0&1&1\\\\1&0&a\\end{vmatrix}=\\begin{vmatrix}1&1&0\\\\0&1&1\\\\0&-1&a\\end{vmatrix}=a+1.$$\n①当 $a+1\\neq0$ 时，$f(x_1,x_2,x_3)=0\\Leftrightarrow x_1=x_2=x_3=0$，故当 $a\\neq-1$ 时，$f(x_1,x_2,x_3)$ 正定．\n\n②当 $a=-1$ 时，存在 $\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}\\neq0$，使得 $f$ 等于 $0$（与 $f$ 正定的定义相悖）．\n\n【注】对于 $f(x_1,x_2,x_3)=(a_1x_1+a_2x_2+a_3x_3)^2+(b_1x_1+b_2x_2+b_3x_3)^2+(c_1x_1+c_2x_2+c_3x_3)^2$ 的情形，可总结如下做题方法：令 $f=0$，即\n$$\\begin{cases}a_1x_1+a_2x_2+a_3x_3=0,\\\\b_1x_1+b_2x_2+b_3x_3=0,\\\\c_1x_1+c_2x_2+c_3x_3=0,\\end{cases}$$\n计算 $|A|=\\begin{vmatrix}a_1&a_2&a_3\\\\b_1&b_2&b_3\\\\c_1&c_2&c_3\\end{vmatrix}$，若 $|A|\\neq0$，则 $f$ 正定；若 $|A|=0$，则 $f$ 不正定．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex07",
+          "type": "solve",
+          "sectionTitle": "例题·四、正交变换法的传递性",
+          "no": 7,
+          "stem": "二次型 $f(x_1,x_2,x_3)=x_1^2-x_2x_3$ 经正交变换 $x=Qy$ 化为二次型 $g(y_1,y_2,y_3)=y_1y_2+ay_3^2$．\n\n(1) 求 $a$ 的值；\n\n(2) 求正交矩阵 $Q$．",
+          "answer": "(1) $a=1$；(2) $Q=\\begin{bmatrix}0&0&1\\\\-1&0&0\\\\0&1&0\\end{bmatrix}$．",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) 二次型 $f(x_1,x_2,x_3)$ 与 $g(y_1,y_2,y_3)$ 的矩阵分别为\n$$A=\\begin{bmatrix}1&0&0\\\\0&0&-\\frac{1}{2}\\\\0&-\\frac{1}{2}&0\\end{bmatrix},\\quad B=\\begin{bmatrix}0&\\frac{1}{2}&0\\\\\\frac{1}{2}&0&0\\\\0&0&a\\end{bmatrix}.$$\n由 $Q^{\\mathrm{T}}AQ=B$ 知 $A$ 与 $B$ 既合同又相似，故特征值相同．由 $|\\lambda E-A|=(\\lambda-1)\\left(\\lambda^2-\\frac{1}{4}\\right)$，$|\\lambda E-B|=(\\lambda-a)\\left(\\lambda^2-\\frac{1}{4}\\right)$，比较得 $a=1$．\n\n(2) 当 $a=1$ 时，$B=\\begin{bmatrix}0&\\frac{1}{2}&0\\\\\\frac{1}{2}&0&0\\\\0&0&1\\end{bmatrix}$，其特征值为 $1$，$\\frac{1}{2}$，$-\\frac{1}{2}$，与 $A$ 的特征值相同．分别求 $A$，$B$ 的正交相似对角化矩阵 $Q_1$，$Q_2$，使得\n$$Q_1^{\\mathrm{T}}AQ_1=Q_2^{\\mathrm{T}}BQ_2=\\begin{bmatrix}1&0&0\\\\0&\\frac{1}{2}&0\\\\0&0&-\\frac{1}{2}\\end{bmatrix}.$$\n由于 $Q_1^{\\mathrm{T}}AQ_1=Q_2^{\\mathrm{T}}BQ_2$，因此 $Q_2Q_1^{\\mathrm{T}}AQ_1Q_2^{\\mathrm{T}}=B$，从而\n$$Q=Q_2Q_1^{\\mathrm{T}}=\\begin{bmatrix}0&0&1\\\\-1&0&0\\\\0&1&0\\end{bmatrix}$$\n为所求正交矩阵．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex08",
+          "type": "calc",
+          "sectionTitle": "例题·五、合同的判定与手段",
+          "no": 8,
+          "stem": "已知 $A=\\begin{bmatrix}3&2&1\\\\2&2&1\\\\1&1&1\\end{bmatrix}$，$\\Lambda=\\begin{bmatrix}2&0&0\\\\0&3&0\\\\0&0&1\\end{bmatrix}$，求可逆矩阵 $C$，使得 $C^{\\mathrm{T}}AC=\\Lambda$．",
+          "answer": "$C=\\begin{bmatrix}\\sqrt{2}&0&0\\\\-\\sqrt{2}&\\sqrt{3}&0\\\\0&-\\sqrt{3}&1\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】①配方．\n$$f=x^{\\mathrm{T}}Ax=3x_1^2+2x_2^2+x_3^2+4x_1x_2+2x_1x_3+2x_2x_3$$\n$$=\\left(x_1^2+2x_1x_2+x_2^2+2x_1x_3+2x_2x_3+x_3^2\\right)+\\left(x_1^2+2x_1x_2+x_2^2\\right)+x_1^2$$\n$$=x_1^2+\\left(x_1+x_2\\right)^2+\\left(x_1+x_2+x_3\\right)^2=2\\left(\\frac{x_1}{\\sqrt{2}}\\right)^2+3\\left(\\frac{x_1+x_2}{\\sqrt{3}}\\right)^2+1\\cdot\\left(x_1+x_2+x_3\\right)^2.$$\n\n②换元．令\n$$y_1=\\frac{x_1}{\\sqrt{2}},\\quad y_2=\\frac{x_1+x_2}{\\sqrt{3}},\\quad y_3=x_1+x_2+x_3,$$\n于是有\n$$\\begin{bmatrix}y_1\\\\y_2\\\\y_3\\end{bmatrix}=\\begin{bmatrix}\\frac{1}{\\sqrt{2}}&0&0\\\\\\frac{1}{\\sqrt{3}}&\\frac{1}{\\sqrt{3}}&0\\\\1&1&1\\end{bmatrix}\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}.$$\n\n③求逆．记 $x=Cy$，其中\n$$C=\\begin{bmatrix}\\frac{1}{\\sqrt{2}}&0&0\\\\\\frac{1}{\\sqrt{3}}&\\frac{1}{\\sqrt{3}}&0\\\\1&1&1\\end{bmatrix}^{-1}=\\begin{bmatrix}\\sqrt{2}&0&0\\\\-\\sqrt{2}&\\sqrt{3}&0\\\\0&-\\sqrt{3}&1\\end{bmatrix},$$\n则 $f=x^{\\mathrm{T}}Ax=(Cy)^{\\mathrm{T}}A(Cy)=y^{\\mathrm{T}}C^{\\mathrm{T}}ACy=y^{\\mathrm{T}}\\Lambda y$，即矩阵 $C$ 可使 $C^{\\mathrm{T}}AC=\\Lambda$．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex09",
+          "type": "calc",
+          "sectionTitle": "例题·五、合同的判定与手段",
+          "no": 9,
+          "stem": "已知实对称矩阵 $A=\\begin{bmatrix}2&2\\\\2&1\\end{bmatrix}$，$B=\\begin{bmatrix}4&3\\\\3&1\\end{bmatrix}$，且 $A$ 与 $B$ 合同．求可逆矩阵 $D$，使得 $A=D^{\\mathrm{T}}BD$．",
+          "answer": "$D=D_2^{-1}D_1=\\begin{bmatrix}\\frac{1}{\\sqrt{2}}&\\frac{1}{\\sqrt{2}}-\\frac{3}{2\\sqrt{5}}\\\\0&\\frac{2}{\\sqrt{5}}\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】由于\n$$f(x)=x^{\\mathrm{T}}Ax=2x_1^2+4x_1x_2+x_2^2=2\\left(x_1+x_2\\right)^2-x_2^2,$$\n令 $x_1+x_2=z_1$，$x_2=z_2$，即 $x=\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}z=D_1z$，得 $f=2z_1^2-z_2^2$．\n\n又\n$$g(y)=y^{\\mathrm{T}}By=4y_1^2+6y_1y_2+y_2^2=4\\left(y_1+\\frac{3}{4}y_2\\right)^2-\\frac{5}{4}y_2^2,$$\n令 $z_1=\\sqrt{2}y_1+\\frac{3\\sqrt{2}}{4}y_2$，$z_2=\\frac{\\sqrt{5}}{2}y_2$，即 $z=\\begin{bmatrix}\\sqrt{2}&\\frac{3\\sqrt{2}}{4}\\\\0&\\frac{\\sqrt{5}}{2}\\end{bmatrix}y=D_2y$，得 $g=2z_1^2-z_2^2$．\n\n于是 $x=D_1z=D_1D_2y$，而 $f$ 与 $g$ 有相同的规范形，故得\n$$D=D_2^{-1}D_1=\\begin{bmatrix}\\frac{1}{\\sqrt{2}}&\\frac{1}{\\sqrt{2}}-\\frac{3}{2\\sqrt{5}}\\\\0&\\frac{2}{\\sqrt{5}}\\end{bmatrix},$$\n使得 $A=D^{\\mathrm{T}}BD$．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex10",
+          "type": "choice",
+          "sectionTitle": "例题·六、合同与相似的异同",
+          "no": 10,
+          "stem": "设矩阵 $A=\\begin{bmatrix}2&-1&-1\\\\-1&2&-1\\\\-1&-1&2\\end{bmatrix}$，$B=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&0\\end{bmatrix}$，则 $A$ 与 $B$（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(B)．\n\n因为\n$$|\\lambda E-A|=\\begin{vmatrix}\\lambda-2&1&1\\\\1&\\lambda-2&1\\\\1&1&\\lambda-2\\end{vmatrix}=\\lambda(\\lambda-3)^2,$$\n所以矩阵 $A$ 的特征值为 $3$，$3$，$0$，由此可知矩阵 $A$ 与 $B$ 不相似，从而选项(A)和(C)错误．\n\n又因为实对称矩阵 $A$ 相似且合同于对角矩阵\n$$C=\\begin{bmatrix}3&0&0\\\\0&3&0\\\\0&0&0\\end{bmatrix},$$\n而矩阵 $C$ 显然合同于矩阵 $B$，根据合同关系的传递性知矩阵 $A$ 合同于 $B$，即选项(B)正确．",
+          "options": [
+            {
+              "key": "A",
+              "text": "合同且相似"
+            },
+            {
+              "key": "B",
+              "text": "合同，但不相似"
+            },
+            {
+              "key": "C",
+              "text": "不合同，但相似"
+            },
+            {
+              "key": "D",
+              "text": "既不合同，也不相似"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch9-ex11",
+          "type": "solve",
+          "sectionTitle": "例题·六、合同与相似的异同",
+          "no": 11,
+          "stem": "已知二次型\n$$f(x_1,x_2,x_3)=x_1^2+2x_2^2+2x_3^2+2x_1x_2-2x_1x_3,$$\n$$g(y_1,y_2,y_3)=y_1^2+y_2^2+y_3^2+2y_2y_3.$$\n\n(1) 求可逆变换 $x=Py$，将 $f(x_1,x_2,x_3)$ 化成 $g(y_1,y_2,y_3)$．\n\n(2) 是否存在正交变换 $x=Qy$，将 $f(x_1,x_2,x_3)$ 化成 $g(y_1,y_2,y_3)$？",
+          "answer": "(1) $P=\\begin{bmatrix}1&-1&1\\\\0&1&0\\\\0&0&1\\end{bmatrix}$；(2) 不存在正交变换．",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) 由于\n$$f(x_1,x_2,x_3)=x_1^2+2x_2^2+2x_3^2+2x_1x_2-2x_1x_3=\\left(x_1+x_2-x_3\\right)^2+\\left(x_2+x_3\\right)^2,$$\n于是作可逆线性变换\n$$\\begin{bmatrix}z_1\\\\z_2\\\\z_3\\end{bmatrix}=\\begin{bmatrix}1&1&-1\\\\0&1&1\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix},$$\n得 $f=z_1^2+z_2^2$．又 $g(y_1,y_2,y_3)=y_1^2+\\left(y_2+y_3\\right)^2$，令 $y_1=z_1$，$y_2+y_3=z_2$，$y_3=z_3$，即\n$$\\begin{bmatrix}z_1\\\\z_2\\\\z_3\\end{bmatrix}=\\begin{bmatrix}1&0&0\\\\0&1&1\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}y_1\\\\y_2\\\\y_3\\end{bmatrix}.$$\n令\n$$P=\\begin{bmatrix}1&1&-1\\\\0&1&1\\\\0&0&1\\end{bmatrix}^{-1}\\begin{bmatrix}1&0&0\\\\0&1&1\\\\0&0&1\\end{bmatrix}=\\begin{bmatrix}1&-1&1\\\\0&1&0\\\\0&0&1\\end{bmatrix},$$\n则在可逆变换 $x=Py$ 下，$f(x_1,x_2,x_3)=g(y_1,y_2,y_3)$．\n\n(2) 二次型 $f(x_1,x_2,x_3)$ 与 $g(y_1,y_2,y_3)$ 对应的矩阵分别为\n$$A=\\begin{bmatrix}1&1&-1\\\\1&2&0\\\\-1&0&2\\end{bmatrix},\\quad B=\\begin{bmatrix}1&0&0\\\\0&1&1\\\\0&1&1\\end{bmatrix}.$$\n由于 $\\mathrm{tr}(A)\\neq\\mathrm{tr}(B)$，因此矩阵 $A$ 与 $B$ 不相似，故不存在正交变换 $x=Qy$，将 $f(x_1,x_2,x_3)$ 化成 $g(y_1,y_2,y_3)$．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex12",
+          "type": "choice",
+          "sectionTitle": "例题·七、正定的判定与应用",
+          "no": 12,
+          "stem": "设矩阵 $A=\\begin{bmatrix}1&2\\\\-2&-a\\end{bmatrix}$，$B=\\begin{bmatrix}1&0\\\\1&a\\end{bmatrix}$，若 $f(x,y)=|xA+yB|$ 是正定二次型，则 $a$ 的取值范围是（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(B)．\n\n$$|xA+yB|=\\begin{vmatrix}x+y&2x\\\\-2x+y&-ax+ay\\end{vmatrix}=a\\left(y^2-x^2\\right)-\\left(2x+y\\right)\\left(-2x\\right)=(4-a)x^2-2xy+ay^2,$$\n则 $f$ 的矩阵为 $\\begin{bmatrix}4-a&-1\\\\-1&a\\end{bmatrix}$，由 $f$ 正定得\n$$4-a>0,\\quad \\begin{vmatrix}4-a&-1\\\\-1&a\\end{vmatrix}=4a-a^2-1>0,$$\n解得 $2-\\sqrt{3}<a<2+\\sqrt{3}$，故选(B)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$(-2,2)$"
+            },
+            {
+              "key": "B",
+              "text": "$(2-\\sqrt{3},2+\\sqrt{3})$"
+            },
+            {
+              "key": "C",
+              "text": "$(-2,-\\sqrt{3})\\cup(2+\\sqrt{3},+\\infty)$"
+            },
+            {
+              "key": "D",
+              "text": "$(-2,2+\\sqrt{3})$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch9-ex13",
+          "type": "fill",
+          "sectionTitle": "例题·七、正定的判定与应用",
+          "no": 13,
+          "stem": "若可逆矩阵 $D$ 满足 $D^{\\mathrm{T}}D=\\begin{bmatrix}1&-1&1\\\\-1&2&-3\\\\1&-3&6\\end{bmatrix}$，则 $D=$ ______．",
+          "answer": "$D=\\begin{bmatrix}1&-1&1\\\\0&1&-2\\\\0&0&1\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $\\begin{bmatrix}1&-1&1\\\\0&1&-2\\\\0&0&1\\end{bmatrix}$．\n\n记 $A=\\begin{bmatrix}1&-1&1\\\\-1&2&-3\\\\1&-3&6\\end{bmatrix}$，则 $A=D^{\\mathrm{T}}D$ 正定．对二次型 $f=x^{\\mathrm{T}}Ax$ 用配方法，得\n$$f=x_1^2-2x_1x_2+2x_1x_3+2x_2^2-6x_2x_3+6x_3^2=\\left(x_1-x_2+x_3\\right)^2+\\left(x_2-2x_3\\right)^2+x_3^2.$$\n令 $y_1=x_1-x_2+x_3$，$y_2=x_2-2x_3$，$y_3=x_3$，即 $y=Dx$，其中\n$$D=\\begin{bmatrix}1&-1&1\\\\0&1&-2\\\\0&0&1\\end{bmatrix},$$\n则 $f=y_1^2+y_2^2+y_3^2=y^{\\mathrm{T}}y=(Dx)^{\\mathrm{T}}(Dx)=x^{\\mathrm{T}}D^{\\mathrm{T}}Dx$，即 $A=D^{\\mathrm{T}}D$，故 $D$ 即为所求（$|D|=1\\neq0$，可逆）．\n\n【注】所求的矩阵 $D$ 不唯一．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex14",
+          "type": "solve",
+          "sectionTitle": "例题·七、正定的判定与应用",
+          "no": 14,
+          "stem": "设矩阵 $A=\\begin{bmatrix}a&1&-1\\\\1&a&-1\\\\-1&-1&a\\end{bmatrix}$．\n\n(1) 求正交矩阵 $P$，使 $P^{\\mathrm{T}}AP$ 为对角矩阵；\n\n(2) 求正定矩阵 $C$，使 $C^2=(a+3)E-A$，其中 $E$ 为 3 阶单位矩阵．",
+          "answer": "(1) $P=\\begin{bmatrix}-\\frac{\\sqrt{2}}{2}&\\frac{\\sqrt{6}}{6}&-\\frac{\\sqrt{3}}{3}\\\\\\frac{\\sqrt{2}}{2}&\\frac{\\sqrt{6}}{6}&-\\frac{\\sqrt{3}}{3}\\\\0&\\frac{\\sqrt{6}}{3}&\\frac{\\sqrt{3}}{3}\\end{bmatrix}$，$P^{\\mathrm{T}}AP=\\begin{bmatrix}a-1&0&0\\\\0&a-1&0\\\\0&0&a+2\\end{bmatrix}$；(2) $C=\\frac{1}{3}\\begin{bmatrix}5&-1&1\\\\-1&5&1\\\\1&1&5\\end{bmatrix}$．",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) 因为\n$$|\\lambda E-A|=\\begin{vmatrix}\\lambda-a&-1&1\\\\-1&\\lambda-a&1\\\\1&1&\\lambda-a\\end{vmatrix}=(\\lambda-a+1)^2(\\lambda-a-2),$$\n所以 $A$ 的特征值为 $\\lambda_1=\\lambda_2=a-1$，$\\lambda_3=a+2$．\n\n当 $\\lambda_1=\\lambda_2=a-1$ 时，解方程组 $[(a-1)E-A]x=0$，得 $A$ 的线性无关的特征向量 $\\xi_1=\\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix}$，$\\xi_2=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$，进行施密特正交单位化得\n$$\\eta_1=\\begin{bmatrix}-\\frac{\\sqrt{2}}{2}\\\\\\frac{\\sqrt{2}}{2}\\\\0\\end{bmatrix},\\quad \\eta_2=\\begin{bmatrix}\\frac{\\sqrt{6}}{6}\\\\\\frac{\\sqrt{6}}{6}\\\\\\frac{\\sqrt{6}}{3}\\end{bmatrix}.$$\n当 $\\lambda_3=a+2$ 时，解方程组 $[(a+2)E-A]x=0$，得 $A$ 的特征向量 $\\xi_3=\\begin{bmatrix}-1\\\\-1\\\\1\\end{bmatrix}$，单位化得 $\\eta_3=\\begin{bmatrix}-\\frac{\\sqrt{3}}{3}\\\\-\\frac{\\sqrt{3}}{3}\\\\\\frac{\\sqrt{3}}{3}\\end{bmatrix}$．\n\n令 $P=[\\eta_1,\\eta_2,\\eta_3]=\\begin{bmatrix}-\\frac{\\sqrt{2}}{2}&\\frac{\\sqrt{6}}{6}&-\\frac{\\sqrt{3}}{3}\\\\\\frac{\\sqrt{2}}{2}&\\frac{\\sqrt{6}}{6}&-\\frac{\\sqrt{3}}{3}\\\\0&\\frac{\\sqrt{6}}{3}&\\frac{\\sqrt{3}}{3}\\end{bmatrix}$，则 $P$ 为正交矩阵，且\n$$P^{\\mathrm{T}}AP=\\begin{bmatrix}a-1&0&0\\\\0&a-1&0\\\\0&0&a+2\\end{bmatrix}.$$\n\n(2) 由(1)知 $P^{\\mathrm{T}}[(a+3)E-A]P=(a+3)E-\\begin{bmatrix}a-1&0&0\\\\0&a-1&0\\\\0&0&a+2\\end{bmatrix}=\\begin{bmatrix}4&0&0\\\\0&4&0\\\\0&0&1\\end{bmatrix}$，于是\n$$C=P\\begin{bmatrix}2&0&0\\\\0&2&0\\\\0&0&1\\end{bmatrix}P^{\\mathrm{T}}=\\frac{1}{3}\\begin{bmatrix}5&-1&1\\\\-1&5&1\\\\1&1&5\\end{bmatrix},$$\n即为所求正定矩阵（且 $C^2=P\\begin{bmatrix}4&0&0\\\\0&4&0\\\\0&0&1\\end{bmatrix}P^{\\mathrm{T}}=(a+3)E-A$）．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex15",
+          "type": "solve",
+          "sectionTitle": "例题·八、二次型的最值",
+          "no": 15,
+          "stem": "设二次型 $f(x_1,x_2)=x_1^2-4x_1x_2+4x_2^2$，$g(x_1,x_2)$ 的二次型矩阵为 $B=\\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix}$．\n\n(1) 是否存在可逆矩阵 $D$，使 $B=D^{\\mathrm{T}}D$？若存在，求出矩阵 $D$，若不存在，说明理由．\n\n(2) 求 $\\max\\limits_{x\\neq0}\\dfrac{f(x)}{g(x)}$，其中 $x=\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}$．",
+          "answer": "(1) 存在，$D=\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}$；(2) $\\max\\limits_{x\\neq0}\\dfrac{f(x)}{g(x)}=2$．",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) 由于 $B^{\\mathrm{T}}=B$，$1>0$，$\\begin{vmatrix}1&-1\\\\-1&2\\end{vmatrix}>0$，因此 $B$ 为正定矩阵．又 $g(x_1,x_2)=(x_1-x_2)^2+x_2^2$，令\n$$\\begin{cases}x_1-x_2=y_1,\\\\x_2=y_2,\\end{cases}\\quad\\text{于是有}\\quad\\begin{cases}x_1=y_1+y_2,\\\\x_2=y_2,\\end{cases}$$\n即 $x=\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}\\begin{bmatrix}y_1\\\\y_2\\end{bmatrix}=Cy$，使 $x^{\\mathrm{T}}Bx=y^{\\mathrm{T}}C^{\\mathrm{T}}BCy=y^{\\mathrm{T}}y$，故 $C^{\\mathrm{T}}BC=E$，即\n$$B=\\left(C^{-1}\\right)^{\\mathrm{T}}C^{-1}=\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}^{\\mathrm{T}}\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}=D^{\\mathrm{T}}D.$$\n故存在可逆矩阵 $D=\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}$，使 $B=D^{\\mathrm{T}}D$．\n\n(2) 设 $f(x)$ 的二次型矩阵为 $A$，则 $A=\\begin{bmatrix}1&-2\\\\-2&4\\end{bmatrix}$，且\n$$\\frac{f(x)}{g(x)}=\\frac{x^{\\mathrm{T}}Ax}{x^{\\mathrm{T}}Bx}=\\frac{x^{\\mathrm{T}}Ax}{x^{\\mathrm{T}}D^{\\mathrm{T}}Dx}\\xlongequal{令Dx=z}\\frac{\\left(D^{-1}z\\right)^{\\mathrm{T}}A\\left(D^{-1}z\\right)}{z^{\\mathrm{T}}z}=\\frac{z^{\\mathrm{T}}\\left(D^{-1}\\right)^{\\mathrm{T}}AD^{-1}z}{z^{\\mathrm{T}}z},$$\n其中 $z=\\begin{bmatrix}z_1\\\\z_2\\end{bmatrix}$．又\n$$\\left(D^{-1}\\right)^{\\mathrm{T}}AD^{-1}=C^{\\mathrm{T}}AC=\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix}\\begin{bmatrix}1&-2\\\\-2&4\\end{bmatrix}\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}=\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}=M,$$\n其对应的二次型为 $h(z_1,z_2)=z_1^2+z_2^2-2z_1z_2$，则由\n$$|\\lambda E-M|=\\begin{vmatrix}\\lambda-1&1\\\\1&\\lambda-1\\end{vmatrix}=(\\lambda-1)^2-1=\\lambda(\\lambda-2)=0$$\n得 $\\lambda_1=2$，$\\xi_1=\\frac{1}{\\sqrt{2}}\\begin{bmatrix}-1\\\\1\\end{bmatrix}$；$\\lambda_2=0$，$\\xi_2=\\frac{1}{\\sqrt{2}}\\begin{bmatrix}1\\\\1\\end{bmatrix}$．令 $Q=\\frac{1}{\\sqrt{2}}\\begin{bmatrix}-1&1\\\\1&1\\end{bmatrix}$，$z=Qr=Q\\begin{bmatrix}r_1\\\\r_2\\end{bmatrix}$，则\n$$z^{\\mathrm{T}}Mz=r^{\\mathrm{T}}Q^{\\mathrm{T}}MQr=r^{\\mathrm{T}}\\begin{bmatrix}2&0\\\\0&0\\end{bmatrix}r=2r_1^2\\leqslant 2\\left(r_1^2+r_2^2\\right)=2r^{\\mathrm{T}}r=2z^{\\mathrm{T}}z,$$\n于是 $z^{\\mathrm{T}}Mz\\leqslant2z^{\\mathrm{T}}z$，即 $\\dfrac{z^{\\mathrm{T}}Mz}{z^{\\mathrm{T}}z}\\leqslant2$．令 $z_0=Q\\begin{bmatrix}1\\\\0\\end{bmatrix}$，得\n$$\\frac{\\begin{bmatrix}1&0\\end{bmatrix}\\begin{bmatrix}2&0\\\\0&0\\end{bmatrix}\\begin{bmatrix}1\\\\0\\end{bmatrix}}{\\begin{bmatrix}1&0\\end{bmatrix}\\begin{bmatrix}1\\\\0\\end{bmatrix}}=2,$$\n此时 $x_0=D^{-1}z_0=D^{-1}Q\\begin{bmatrix}1\\\\0\\end{bmatrix}=\\begin{bmatrix}0\\\\\\frac{1}{\\sqrt{2}}\\end{bmatrix}$，于是 $\\max\\limits_{x\\neq0}\\dfrac{f(x)}{g(x)}=2$．"
+        }
+      ]
     }
   ]
 }
