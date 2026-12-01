@@ -3100,6 +3100,1277 @@
           "explanation": "证　令 $f(x)=\\dfrac{1}{p}x^{p}+\\dfrac{1}{q}-x$，则\n\n$$f'(x)=x^{p-1}-1,\\quad f''(x)=(p-1)x^{p-2}.$$\n\n令 $f'(x)=0$，得唯一驻点 $x=1$．由 $f''(1)=p-1>0$，知当 $x=1$ 时，$f(x)$ 取极小值，即最小值，从而当 $x>0$ 时，有 $f(x)\\geqslant f(1)=0$，即\n\n$$\\dfrac{1}{p}x^{p}+\\dfrac{1}{q}\\geqslant x.$$"
         }
       ]
+    },
+    {
+      "id": "ky302-calc-ch7",
+      "no": 7,
+      "title": "第7讲 一元函数微分学的应用（三）——物理应用与经济应用",
+      "shortTitle": "第7讲 物理经济应用",
+      "pdfPages": "192-200",
+      "questions": [
+        {
+          "id": "ky302-calc-ch7-ex01",
+          "type": "fill",
+          "sectionTitle": "例题·②相关变化率",
+          "no": 1,
+          "stem": "已知动点 $P$ 在曲线 $y=x^{3}$ 上运动，记坐标原点与点 $P$ 间的距离为 $l$．若点 $P$ 的横坐标对时间的变化率为常数 $v_{0}$，则当点 $P$ 运动到点 $(1,1)$ 时，$l$ 对时间的变化率是 ______．",
+          "answer": "$2\\sqrt{2}v_{0}$",
+          "answerSource": "appendix",
+          "explanation": "由于 $y=x^{3}$，故 $l=\\sqrt{x^{2}+y^{2}}=\\sqrt{x^{2}+x^{6}}$，则\n\n$$\\frac{\\mathrm{d}l}{\\mathrm{d}t}=\\frac{\\mathrm{d}l}{\\mathrm{d}x}\\cdot\\frac{\\mathrm{d}x}{\\mathrm{d}t}=\\frac{2x+6x^{5}}{2\\sqrt{x^{2}+x^{6}}}\\cdot v_{0},$$\n\n$$\\left.\\frac{\\mathrm{d}l}{\\mathrm{d}t}\\right|_{x=1}=\\frac{8}{2\\sqrt{2}}v_{0}=2\\sqrt{2}v_{0}.$$\n\n方法总结　涉及相关变化率问题：①建立相关变量方程；②求导找出相关变化率，进而通过已知变化率求未知变化率．\n\n注　更为综合的物理应用会涉及微分方程，将在第 15 讲学习．"
+        },
+        {
+          "id": "ky302-calc-ch7-ex02",
+          "type": "fill",
+          "sectionTitle": "例题·二、复利与连续复利（仅数学三）",
+          "no": 2,
+          "stem": "设某酒厂有一批新酿的好酒，如果现在（假定 $t=0$）就售出，总收入为 $R_{0}$ 元；如果窖藏起来，待来日按陈酒价格出售，$t$ 年末总收入为 $R=R_{0}\\mathrm{e}^{\\frac{2}{5}\\sqrt{t}}$．假定银行的年利率 $r$ 为 $6\\%$，并以连续复利计息，若 $t_{0}$ 年末售出可使总收入的现值最大，则窖藏的时间 $t_{0}=$ ______．",
+          "answer": "$11$（年）",
+          "answerSource": "appendix",
+          "explanation": "分析　碰到应用题，找到关系式、定义式、约束式，先写定义式（现值），再代入关系式 $R=R_{0}\\mathrm{e}^{\\frac{2}{5}\\sqrt{t}}$，最后按照一元函数求最值的方法，找到驻点即为所求．\n\n解　应填 11．根据连续复利公式，这批酒在窖藏 $t$ 年末售出时总收入 $R$ 的现值为 $A(t)=R\\mathrm{e}^{-rt}$，而 $R=R_{0}\\mathrm{e}^{\\frac{2}{5}\\sqrt{t}}$，故 $A(t)=R_{0}\\mathrm{e}^{\\frac{2}{5}\\sqrt{t}-rt}$．令\n\n$$\\frac{\\mathrm{d}A}{\\mathrm{d}t}=R_{0}\\mathrm{e}^{\\frac{2}{5}\\sqrt{t}-rt}\\left(\\frac{1}{5\\sqrt{t}}-r\\right)=0,$$\n\n得驻点 $t_{0}=\\dfrac{1}{25r^{2}}$．当 $0<t_{0}<\\dfrac{1}{25r^{2}}$ 时，$\\dfrac{\\mathrm{d}A}{\\mathrm{d}t}>0$；当 $t_{0}>\\dfrac{1}{25r^{2}}$ 时，$\\dfrac{\\mathrm{d}A}{\\mathrm{d}t}<0$．于是，$t_{0}=\\dfrac{1}{25r^{2}}$ 是极大值点亦是最大值点，故窖藏 $t_{0}=\\dfrac{1}{25r^{2}}$ 年售出可使总收入的现值最大．当 $r=6\\%$ 时，$t_{0}=\\dfrac{100}{9}\\approx11$（年）．\n\n方法总结　用好定义式与关系式，利用求导工具找最值即可．"
+        },
+        {
+          "id": "ky302-calc-ch7-ex03",
+          "type": "solve",
+          "sectionTitle": "例题·三、导数的经济应用（仅数学三）",
+          "no": 3,
+          "stem": "设生产某商品的固定成本为 $60\\,000$ 元，可变成本为 $20$ 元/件，价格函数为 $p=60-\\dfrac{Q}{1000}$（$p$ 是单价，单位：元；$Q$ 是销量，单位：件）．已知产销平衡，求：\n\n(1) 该商品的边际利润函数；\n\n(2) 当 $p=50$ 元时的边际利润，并解释其经济意义；\n\n(3) 使得利润最大的单价 $p$．",
+          "answer": "(1) $L'(Q)=-\\dfrac{Q}{500}+40$；(2) $20$ 元；(3) $p=40$ 元",
+          "answerSource": "appendix",
+          "explanation": "分析　①先写利润函数，再对 $Q$ 求偏导数得到边际利润；②代入价格函数求 $Q$，再代入 $L'(Q)$；③令 $L'(Q)=0$，解出 $Q$ 再代入价格函数，求 $p$．\n\n解　(1) 成本函数 $C(Q)=60\\,000+20Q$，收益函数 $R(Q)=pQ=60Q-\\dfrac{Q^{2}}{1000}$，利润函数\n\n$$L(Q)=R(Q)-C(Q)=-\\frac{Q^{2}}{1000}+40Q-60\\,000,$$\n\n故该商品的边际利润函数 $L'(Q)=-\\dfrac{Q}{500}+40$．\n\n(2) 当 $p=50$ 元时，销量 $Q=10\\,000$ 件，$L'(10\\,000)=20$ 元．其经济意义：销售第 $10\\,001$ 件商品所得利润为 $20$ 元．\n\n(3) 令 $L'(Q)=-\\dfrac{Q}{500}+40=0$，得 $Q=20\\,000$ 件，且 $L''(20\\,000)<0$，故当 $Q=20\\,000$ 件时利润最大，此时 $p=40$ 元．"
+        },
+        {
+          "id": "ky302-calc-ch7-ex04",
+          "type": "solve",
+          "sectionTitle": "例题·三、导数的经济应用（仅数学三）",
+          "no": 4,
+          "stem": "设某商品需求量 $Q$ 是价格 $p$ 的单调减少函数：$Q=Q(p)$，其中需求弹性 $\\eta=\\dfrac{2p^{2}}{192-p^{2}}>0$．\n\n(1) 设 $R=R(p)$ 为总收益函数，证明 $\\dfrac{\\mathrm{d}R}{\\mathrm{d}p}=Q(1-\\eta)$；\n\n(2) 当 $p=6$ 时，求总收益对价格的弹性，并说明其经济意义．",
+          "answer": "(1) 证明见解析；(2) $\\left.\\dfrac{ER}{Ep}\\right|_{p=6}=\\dfrac{7}{13}\\approx0.54$，经济意义：当 $p=6$ 时，若价格上涨 $1\\%$，则总收益将增加 $0.54\\%$",
+          "answerSource": "appendix",
+          "explanation": "分析　①写出 $R(p)$，再对 $p$ 求导，代入 $\\eta$ 即可；②写出 $\\dfrac{ER}{Ep}$，代入 $\\left.\\eta=\\dfrac{2p^{2}}{192-p^{2}}\\right|_{p=6}$ 即可．\n\n(1) 证　由题设得 $R(p)=pQ(p)$，两边对 $p$ 求导，得\n\n$$\\frac{\\mathrm{d}R}{\\mathrm{d}p}=Q+p\\frac{\\mathrm{d}Q}{\\mathrm{d}p}=Q\\left(1+\\frac{p}{Q}\\frac{\\mathrm{d}Q}{\\mathrm{d}p}\\right)=Q(1-\\eta).$$\n\n(2) 解　\n\n$$\\frac{ER}{Ep}=\\frac{p}{R}\\frac{\\mathrm{d}R}{\\mathrm{d}p}=\\frac{p}{pQ}Q(1-\\eta)=1-\\eta=1-\\frac{2p^{2}}{192-p^{2}}=\\frac{192-3p^{2}}{192-p^{2}},$$\n\n$$\\left.\\frac{ER}{Ep}\\right|_{p=6}=\\frac{192-3\\times6^{2}}{192-6^{2}}=\\frac{7}{13}\\approx0.54.$$\n\n其经济意义：当 $p=6$ 时，若价格上涨 $1\\%$，则总收益将增加 $0.54\\%$．"
+        },
+        {
+          "id": "ky302-calc-ch7-ex05",
+          "type": "choice",
+          "sectionTitle": "例题·三、导数的经济应用（仅数学三）",
+          "no": 5,
+          "stem": "设某商品需求量 $Q$ 对价格 $P$ 的弹性为 $\\eta(\\eta>0)$，$R$ 为收益，则（　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "分析　利用结论 $\\dfrac{\\mathrm{d}R}{\\mathrm{d}P}=Q(1-\\eta)$ 进行分析．\n\n解　应选 (A)．\n\n$$\\frac{\\mathrm{d}R}{\\mathrm{d}P}=\\frac{\\mathrm{d}(PQ)}{\\mathrm{d}P}=Q+P\\frac{\\mathrm{d}Q}{\\mathrm{d}P}=Q+Q\\cdot\\frac{P}{Q}\\frac{\\mathrm{d}Q}{\\mathrm{d}P}=Q(1-\\eta).$$\n\n当 $\\eta<1$ 时，$\\dfrac{\\mathrm{d}R}{\\mathrm{d}P}>0$，即 $\\Delta P>0$ 时，$\\Delta R>0$．\n\n当 $\\eta>1$ 时，$\\dfrac{\\mathrm{d}R}{\\mathrm{d}P}<0$，即 $\\Delta P>0$ 时，$\\Delta R<0$．故选 (A)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "当 $\\eta<1$，$\\Delta P>0$ 时，$\\Delta R>0$"
+            },
+            {
+              "key": "B",
+              "text": "当 $\\eta<1$，$\\Delta P<0$ 时，$\\Delta R>0$"
+            },
+            {
+              "key": "C",
+              "text": "当 $\\eta>1$，$\\Delta P>0$ 时，$\\Delta R>0$"
+            },
+            {
+              "key": "D",
+              "text": "当 $\\eta>1$，$\\Delta P<0$ 时，$\\Delta R<0$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch7-q01",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 1,
+          "stem": "（仅数学一、数学二）质点 $P$ 沿抛物线 $x=y^{2}(y>0)$ 移动，$P$ 的横坐标 $x$ 对时间的变化率为 $5\\ \\mathrm{cm/s}$．当 $x=9$ 时，点 $P$ 到原点 $O$ 的距离对时间的变化率为 ______．",
+          "answer": "$\\dfrac{95}{6\\sqrt{10}}\\ \\mathrm{cm/s}$",
+          "answerSource": "appendix",
+          "explanation": "解　点 $P$ 到原点 $O$ 的距离 $s=\\sqrt{x^{2}+y^{2}}$，于是\n\n$$\\frac{\\mathrm{d}s}{\\mathrm{d}t}=\\frac{\\mathrm{d}}{\\mathrm{d}t}\\sqrt{x^{2}+y^{2}}=\\frac{\\mathrm{d}}{\\mathrm{d}x}\\sqrt{x^{2}+x}\\cdot\\frac{\\mathrm{d}x}{\\mathrm{d}t}=\\frac{5(2x+1)}{2\\sqrt{x^{2}+x}},$$\n\n当 $x=9$ 时，\n\n$$\\left.\\frac{\\mathrm{d}}{\\mathrm{d}t}\\sqrt{x^{2}+y^{2}}\\right|_{x=9}=\\left.\\frac{5(2x+1)}{2\\sqrt{x^{2}+x}}\\right|_{x=9}=\\frac{95}{6\\sqrt{10}}\\ (\\mathrm{cm/s}).$$"
+        },
+        {
+          "id": "ky302-calc-ch7-q02",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 2,
+          "stem": "（仅数学三）设某产品的需求函数为 $Q=Q(P)$，需求的价格弹性为 $\\varepsilon$，$0<\\varepsilon<1$．已知产品收益 $R$ 对价格的边际为 $s$，且产销平衡，则产品的产量应是 ______（用 $\\varepsilon,s$ 的函数表示）．",
+          "answer": "$\\dfrac{s}{1-\\varepsilon}$",
+          "answerSource": "appendix",
+          "explanation": "解　需求的价格弹性为 $-\\dfrac{Q'}{Q}P=\\varepsilon$，即\n\n$$PQ'=-\\varepsilon Q.$$\n\n收益函数 $R=PQ$，它对价格的边际为 $\\dfrac{\\mathrm{d}R}{\\mathrm{d}P}$，由题意，\n\n$$s=\\frac{\\mathrm{d}R}{\\mathrm{d}P}=Q+PQ'=(1-\\varepsilon)Q,$$\n\n所以 $Q=\\dfrac{s}{1-\\varepsilon}$．"
+        },
+        {
+          "id": "ky302-calc-ch7-q03",
+          "type": "solve",
+          "sectionTitle": "基础习题精练",
+          "no": 3,
+          "stem": "（仅数学一、数学二）甲车以 $24\\ \\mathrm{km/h}$ 的速度向北行驶，同时正东 $10\\ \\mathrm{km}$ 处乙车以 $20\\ \\mathrm{km/h}$ 的速度向东行驶．从这一时刻起经过 1 小时后，求两车间的距离对时间的变化率．（配图见教材第 194 页图 7-1）",
+          "answer": "$\\dfrac{196}{\\sqrt{41}}\\approx30.6\\ (\\mathrm{km/h})$",
+          "answerSource": "appendix",
+          "explanation": "解　设甲车最初在原点 $O$ 处，乙车在 $C$ 处，$OC=10\\ \\mathrm{km}$，在 $t$ 小时后，甲在 $A$ 点，乙在 $B$ 点，如图 7-1 所示．设 $AB=s$，$OA=x$，$CB=y$，则 $s=\\sqrt{x^{2}+(y+10)^{2}}$，其中 $s=s(t)$，$x=x(t)$，$y=y(t)$ 都是关于 $t$ 的函数．写成\n\n$$s^{2}=x^{2}+(y+10)^{2},$$\n\n两边对 $t$ 求导，得 $2s\\cdot\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}=2x\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}+2(y+10)\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$，即\n\n$$\\frac{\\mathrm{d}s}{\\mathrm{d}t}=\\frac{x\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}+(y+10)\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}}{\\sqrt{x^{2}+(y+10)^{2}}}.$$\n\n上式表达了三个变化率 $\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}$，$\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$，$\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$ 之间的关系．已知 $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=24$，$\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=20$．当 $t=1$ 时，$x=24$，$y=20$，代入上式，得 $\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}=\\dfrac{196}{\\sqrt{41}}\\approx30.6\\ (\\mathrm{km/h})$．"
+        },
+        {
+          "id": "ky302-calc-ch7-q04",
+          "type": "solve",
+          "sectionTitle": "基础习题精练",
+          "no": 4,
+          "stem": "（仅数学三）已知某企业的总收入函数为 $R=26x-2x^{2}-4x^{3}$，总成本函数为 $C=8x+x^{2}$，其中 $x$ 表示产品的产量，求利润函数、边际收入函数、边际成本函数以及企业获得最大利润时的产量和最大利润．",
+          "answer": "利润函数 $L=18x-3x^{2}-4x^{3}$；边际收入函数 $MR=26-4x-12x^{2}$；边际成本函数 $MC=8+2x$；产量为 $1$ 时利润最大，最大利润为 $11$",
+          "answerSource": "appendix",
+          "explanation": "解　利润函数 $L=R-C=18x-3x^{2}-4x^{3}$，边际收入函数 $MR=\\dfrac{\\mathrm{d}R}{\\mathrm{d}x}=26-4x-12x^{2}$，边际成本函数 $MC=\\dfrac{\\mathrm{d}C}{\\mathrm{d}x}=8+2x$．\n\n令 $\\dfrac{\\mathrm{d}L}{\\mathrm{d}x}=18-6x-12x^{2}=0$ 得 $x=1$，$x=-\\dfrac{3}{2}$（舍去）．又 $\\left.\\dfrac{\\mathrm{d}^{2}L}{\\mathrm{d}x^{2}}\\right|_{x=1}=(-6-24x)\\Big|_{x=1}=-30<0$，可知当 $x=1$ 时，$L$ 取得极大值，为 $L\\Big|_{x=1}=(18x-3x^{2}-4x^{3})\\Big|_{x=1}=11$．因为 $x>0$ 时，$L(x)$ 只有一个极大值，故此极大值就是最大值．所以当产量为 $1$ 时利润最大，最大利润为 $11$．"
+        }
+      ]
+    },
+    {
+      "id": "ky302-calc-ch8",
+      "no": 8,
+      "title": "第8讲 一元函数积分学的概念与性质",
+      "shortTitle": "第8讲 积分概念",
+      "pdfPages": "201-235",
+      "questions": [
+        {
+          "id": "ky302-calc-ch8-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·一、不定积分",
+          "no": 1,
+          "stem": "设 $0<x<1$，且 $\\int(1-x^{2})f(x^{2})\\,\\mathrm{d}x=\\arcsin x+C$，则 $f(x)=$（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (B)．对 $\\int(1-x^{2})f(x^{2})\\,\\mathrm{d}x=\\arcsin x+C$ 两边求导，得\n\n$$(1-x^{2})f(x^{2})=\\frac{1}{\\sqrt{1-x^{2}}},$$\n\n即 $f(x^{2})=(1-x^{2})^{-\\frac{3}{2}}$，故 $f(x)=(1-x)^{-\\frac{3}{2}}$．故选 (B)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$(1-x)^{\\frac{3}{2}}$"
+            },
+            {
+              "key": "B",
+              "text": "$(1-x)^{-\\frac{3}{2}}$"
+            },
+            {
+              "key": "C",
+              "text": "$(1-x^{2})^{\\frac{3}{2}}$"
+            },
+            {
+              "key": "D",
+              "text": "$(1-x^{2})^{-\\frac{3}{2}}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-ex02",
+          "type": "choice",
+          "sectionTitle": "例题·一、不定积分",
+          "no": 2,
+          "stem": "函数 $f(x)=\\begin{cases}\\dfrac{1}{\\sqrt{1+x^{2}}}, & x\\leqslant0,\\\\ (x+1)\\cos x, & x>0\\end{cases}$ 的一个原函数为（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "分析　$F(x)$ 是 $f(x)$ 的原函数，须满足 $F'(x)=f(x)\\ (x\\neq0)$，且 $F(x)$ 在 $x=0$ 处连续．\n\n解　应选 (D)．对于选项 (A)、(C)，$F(x)$ 在 $x=0$ 处不连续（左极限为 $0$，右极限为 $1$），不可能是 $f(x)$ 的原函数；对于选项 (B)，当 $x>0$ 时，$F'(x)=\\cos x-(x+1)\\sin x-\\cos x=-(x+1)\\sin x\\neq(x+1)\\cos x$，排除 (B)；而 (D) 中，当 $x\\leqslant0$ 时 $\\left[\\ln\\left(\\sqrt{1+x^{2}}+x\\right)+1\\right]'=\\dfrac{1}{\\sqrt{1+x^{2}}}$，当 $x>0$ 时 $\\left[(x+1)\\sin x+\\cos x\\right]'=(x+1)\\cos x$，且 $F(0^+)=F(0^-)=1$，故 (D) 正确．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$F(x)=\\begin{cases}\\ln\\left(\\sqrt{1+x^{2}}-x\\right), & x\\leqslant0,\\\\ (x+1)\\cos x-\\sin x, & x>0\\end{cases}$"
+            },
+            {
+              "key": "B",
+              "text": "$F(x)=\\begin{cases}\\ln\\left(\\sqrt{1+x^{2}}-x\\right)+1, & x\\leqslant0,\\\\ (x+1)\\cos x-\\sin x, & x>0\\end{cases}$"
+            },
+            {
+              "key": "C",
+              "text": "$F(x)=\\begin{cases}\\ln\\left(\\sqrt{1+x^{2}}+x\\right), & x\\leqslant0,\\\\ (x+1)\\sin x+\\cos x, & x>0\\end{cases}$"
+            },
+            {
+              "key": "D",
+              "text": "$F(x)=\\begin{cases}\\ln\\left(\\sqrt{1+x^{2}}+x\\right)+1, & x\\leqslant0,\\\\ (x+1)\\sin x+\\cos x, & x>0\\end{cases}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-ex03",
+          "type": "choice",
+          "sectionTitle": "例题·二、定积分",
+          "no": 3,
+          "stem": "在区间 $[-1,2]$ 上，以下四个结论：\n\n① $f(x)=\\begin{cases}2, & x>0,\\\\ 1, & x=0,\\\\ -1, & x<0\\end{cases}$ 有原函数，但其定积分不存在；\n\n② $f(x)=\\begin{cases}2x\\sin\\dfrac{1}{x^{2}}-\\dfrac{2}{x}\\cos\\dfrac{1}{x^{2}}, & x\\neq0,\\\\ 0, & x=0\\end{cases}$ 有原函数，其定积分也存在；\n\n③ $f(x)=\\begin{cases}\\dfrac{1}{x}, & x\\neq0,\\\\ 0, & x=0\\end{cases}$ 没有原函数，其定积分也不存在；\n\n④ $f(x)=\\begin{cases}2x\\cos\\dfrac{1}{x}+\\sin\\dfrac{1}{x}, & x\\neq0,\\\\ 0, & x=0\\end{cases}$ 有原函数，其定积分也存在．\n\n正确结论的个数为（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "分析　有第一类间断点和无穷间断点的函数 $f(x)$ 在包含该间断点的区间内必没有原函数．定积分存在的充分条件：① $f(x)$ 在 $[a,b]$ 上连续；② $f(x)$ 在 $[a,b]$ 上有界，且只有有限个间断点；③ $f(x)$ 在 $[a,b]$ 上单调．定积分存在的必要条件：① $[a,b]$ 有限长度；② $f(x)$ 在 $[a,b]$ 上有界．\n\n解　应选 (B)．本题通过具体的例子考查考生是否能够明确区分不定积分与定积分的存在性，逐个分析即可．\n\n对于 ①，$x=0$ 是其跳跃间断点，根据不定积分存在定理，在任意一个包含 $x=0$ 的区间 $[a,b]$ 上，$f(x)$ 一定不存在原函数，但由于 $f(x)$ 满足定积分存在定理，故定积分 $\\int_a^b f(x)\\,\\mathrm{d}x$ 存在，所以 ① 错误；\n\n对于 ②，$f(x)$ 有原函数 $x^{2}\\sin\\dfrac{1}{x^{2}}$，但当 $x\\to0$ 时 $f(x)$ 无界，故其定积分不存在，所以 ② 错误；\n\n对于 ③，$x=0$ 是 $f(x)$ 的无穷间断点，$f(x)$ 在 $[-1,2]$ 上无界，既没有原函数，定积分也不存在，所以 ③ 正确；\n\n对于 ④，$f(x)$ 有原函数（$x\\neq0$ 时为 $x^{2}\\cos\\dfrac{1}{x}$），且 $f(x)$ 在 $[-1,2]$ 上有界、只有一个间断点，故其定积分存在，所以 ④ 正确．\n\n故正确结论的个数为 $2$，选 (B)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$1$"
+            },
+            {
+              "key": "B",
+              "text": "$2$"
+            },
+            {
+              "key": "C",
+              "text": "$3$"
+            },
+            {
+              "key": "D",
+              "text": "$4$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-ex04",
+          "type": "choice",
+          "sectionTitle": "例题·二、定积分",
+          "no": 4,
+          "stem": "设可导函数 $y=f(x)$ 在 $[0,+\\infty)$ 上的值域是 $[0,+\\infty)$，$f(0)=0$，$f'(x)>0$，$x=\\varphi(y)$ 是 $y=f(x)$ 的反函数．记 $I=\\int_0^a f(x)\\,\\mathrm{d}x+\\int_0^b\\varphi(y)\\,\\mathrm{d}y$，常数 $a,b>0$，当 $a<\\varphi(b)$ 时，则（　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (A)．由图 8-3 可知，\n\n$$I=\\int_0^a f(x)\\,\\mathrm{d}x+\\int_0^b\\varphi(y)\\,\\mathrm{d}y=S_{1}+S_{2}+S_{3}>S_{1}+S_{2}=ab,$$\n\n故 $I>ab$．因此选 (A)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$I>ab$"
+            },
+            {
+              "key": "B",
+              "text": "$I<ab$"
+            },
+            {
+              "key": "C",
+              "text": "$I=ab$"
+            },
+            {
+              "key": "D",
+              "text": "$I$ 与 $ab$ 的大小关系不确定"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-ex05",
+          "type": "choice",
+          "sectionTitle": "例题·二、定积分",
+          "no": 5,
+          "stem": "$y=\\mathrm{e}^{-x}\\sin x$ 在 $[0,+\\infty)$ 上与 $x$ 轴所围平面区域的面积写成如下表达式：\n\n① $\\int_0^{+\\infty}\\mathrm{e}^{-x}|\\sin x|\\,\\mathrm{d}x$；② $\\left|\\int_0^{+\\infty}\\mathrm{e}^{-x}\\sin x\\,\\mathrm{d}x\\right|$；③ $\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=0}^{n}\\left|\\int_{k\\pi}^{(k+1)\\pi}\\mathrm{e}^{-x}\\sin x\\,\\mathrm{d}x\\right|$．\n\n其中正确表达式的个数是（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (C)．由“二、1.(2)”定积分的几何意义，因 $y=\\mathrm{e}^{-x}\\sin x$ 在 $[0,+\\infty)$ 上既有正值，也有负值，故 $\\int_0^{+\\infty}\\mathrm{e}^{-x}\\sin x\\,\\mathrm{d}x$ 表示其在 $x$ 轴上方所围图形的面积减去其在 $x$ 轴下方所围图形的面积；$\\left|\\int_0^{+\\infty}\\mathrm{e}^{-x}\\sin x\\,\\mathrm{d}x\\right|$ 表示面积差的绝对值，不符合题意，排除 ②；而 $\\int_0^{+\\infty}\\mathrm{e}^{-x}|\\sin x|\\,\\mathrm{d}x$ 表示 $\\left|\\mathrm{e}^{-x}\\sin x\\right|$ 在 $[0,+\\infty)$ 上与 $x$ 轴所围图形的面积，① 正确；③ 中 $\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=0}^{n}\\left|\\int_{k\\pi}^{(k+1)\\pi}\\mathrm{e}^{-x}\\sin x\\,\\mathrm{d}x\\right|$ 是把每一拱的面积累加，也表示该面积，③ 正确．故正确表达式的个数为 $2$，选 (C)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$0$"
+            },
+            {
+              "key": "B",
+              "text": "$1$"
+            },
+            {
+              "key": "C",
+              "text": "$2$"
+            },
+            {
+              "key": "D",
+              "text": "$3$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-ex06",
+          "type": "choice",
+          "sectionTitle": "例题·二、定积分",
+          "no": 6,
+          "stem": "$\\lim\\limits_{n\\to\\infty}\\left(\\dfrac{n+1}{n^{2}+1}+\\dfrac{n+2}{n^{2}+4}+\\dfrac{n+3}{n^{2}+9}+\\cdots+\\dfrac{n+n}{n^{2}+n^{2}}\\right)=$（　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (A)．\n\n原式 $=\\lim\\limits_{n\\to\\infty}\\sum\\limits_{i=1}^{n}\\dfrac{n^{2}+ni}{n^{2}+i^{2}}\\cdot\\dfrac{1}{n}=\\lim\\limits_{n\\to\\infty}\\sum\\limits_{i=1}^{n}\\dfrac{1+\\dfrac{i}{n}}{1+\\left(\\dfrac{i}{n}\\right)^{2}}\\cdot\\dfrac{1}{n}=\\int_0^1\\dfrac{1+x}{1+x^{2}}\\,\\mathrm{d}x$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\int_0^1\\dfrac{1+x}{1+x^{2}}\\,\\mathrm{d}x$"
+            },
+            {
+              "key": "B",
+              "text": "$\\int_0^1\\dfrac{1}{1+x}\\,\\mathrm{d}x$"
+            },
+            {
+              "key": "C",
+              "text": "$\\int_0^1\\dfrac{x}{1+x^{2}}\\,\\mathrm{d}x$"
+            },
+            {
+              "key": "D",
+              "text": "$\\int_0^1\\dfrac{2x}{1+x^{2}}\\,\\mathrm{d}x$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-ex07",
+          "type": "proof",
+          "sectionTitle": "例题·二、定积分",
+          "no": 7,
+          "stem": "设 $f(x)$ 是 $[a,b]$ 上非负的连续函数，且 $f(x)$ 不恒等于零，证明必有 $\\int_a^b f(x)\\,\\mathrm{d}x>0$．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "证　因函数 $f(x)$ 在 $[a,b]$ 上不恒等于零，且非负，故至少存在一点 $x_{0}\\in(a,b)$，使得 $f(x_{0})\\neq0$，即 $f(x_{0})>0$．由 $f(x)$ 在 $[a,b]$ 上连续，存在 $\\delta>0$，$\\eta>0$，使当 $x\\in[x_{0}-\\delta,x_{0}+\\delta]\\subset[a,b]$ 时恒有 $f(x)\\geqslant\\eta>0$．于是\n\n$$\\int_a^b f(x)\\,\\mathrm{d}x\\geqslant\\int_{x_{0}-\\delta}^{x_{0}+\\delta}f(x)\\,\\mathrm{d}x\\geqslant2\\eta\\delta>0.$$"
+        },
+        {
+          "id": "ky302-calc-ch8-ex08",
+          "type": "proof",
+          "sectionTitle": "例题·二、定积分",
+          "no": 8,
+          "stem": "设 $f(x)$ 在 $[a,b]$ 上连续，证明存在 $\\xi\\in[a,b]$，使得 $\\int_a^b f(x)\\,\\mathrm{d}x=f(\\xi)(b-a)$．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "证　因为 $f(x)$ 在 $[a,b]$ 上连续，所以 $f(x)$ 在 $[a,b]$ 上有最大值 $M$ 和最小值 $m$，且\n\n$$m(b-a)=\\int_a^b m\\,\\mathrm{d}x\\leqslant\\int_a^b f(x)\\,\\mathrm{d}x\\leqslant\\int_a^b M\\,\\mathrm{d}x=M(b-a),$$\n\n即 $m\\leqslant\\dfrac{1}{b-a}\\int_a^b f(x)\\,\\mathrm{d}x\\leqslant M$．由连续函数的介值定理知，存在 $\\xi\\in[a,b]$，使得 $f(\\xi)=\\dfrac{1}{b-a}\\int_a^b f(x)\\,\\mathrm{d}x$，即 $\\int_a^b f(x)\\,\\mathrm{d}x=f(\\xi)(b-a)$．\n\n注　如何证明 $\\xi\\in(a,b)$ 时结论仍成立．\n\n证　方法一　令 $F(x)=\\int_a^x f(t)\\,\\mathrm{d}t$，则 $F(x)$ 在 $[a,b]$ 上可导，且 $F'(x)=f(x)$．对 $F(x)$ 在 $[a,b]$ 上使用拉格朗日中值定理，存在 $\\xi\\in(a,b)$，使得 $F(b)-F(a)=f(\\xi)(b-a)$，即 $\\int_a^b f(x)\\,\\mathrm{d}x=f(\\xi)(b-a)$．"
+        },
+        {
+          "id": "ky302-calc-ch8-ex09",
+          "type": "choice",
+          "sectionTitle": "例题·二、定积分",
+          "no": 9,
+          "stem": "设 $I_{1}=\\int_0^{\\frac{\\pi}{4}}\\dfrac{\\tan x}{x}\\,\\mathrm{d}x$，$I_{2}=\\int_0^{\\frac{\\pi}{4}}\\dfrac{x}{\\tan x}\\,\\mathrm{d}x$，则（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (B)．\n\n方法一　当 $x\\in\\left(0,\\dfrac{\\pi}{4}\\right)$ 时，$0<\\sin x<x<\\tan x$，故 $\\dfrac{\\tan x}{x}>\\dfrac{x}{\\tan x}$，则\n\n$$I_{1}=\\int_0^{\\frac{\\pi}{4}}\\frac{\\tan x}{x}\\,\\mathrm{d}x>\\int_0^{\\frac{\\pi}{4}}\\frac{x}{\\tan x}\\,\\mathrm{d}x=I_{2},$$\n\n这便排除了选项 (C) 和 (D)．由第 2 讲“6. 注 (2) ⑦”重要不等式可知，当 $0<x<\\dfrac{\\pi}{4}$ 时，$\\dfrac{\\tan x}{x}<\\dfrac{4}{\\pi}$，则有 $I_{1}=\\int_0^{\\frac{\\pi}{4}}\\dfrac{\\tan x}{x}\\,\\mathrm{d}x<\\dfrac{4}{\\pi}\\int_0^{\\frac{\\pi}{4}}\\mathrm{d}x=1$．故 (B) 正确．\n\n方法二　\n\n$$I_{2}-I_{1}=\\int_0^{\\frac{\\pi}{4}}\\frac{x}{\\tan x}\\,\\mathrm{d}x-\\int_0^{\\frac{\\pi}{4}}\\frac{\\tan x}{x}\\,\\mathrm{d}x=\\int_0^{\\frac{\\pi}{4}}\\frac{(x+\\tan x)(x-\\tan x)}{x\\tan x}\\,\\mathrm{d}x,$$\n\n由积分的保号性，可知当 $x\\in\\left(0,\\dfrac{\\pi}{4}\\right)$ 时，$x-\\tan x<0$，故 $I_{2}-I_{1}<0$，即 $I_{2}<I_{1}$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$I_{1}>I_{2}>1$"
+            },
+            {
+              "key": "B",
+              "text": "$1>I_{1}>I_{2}$"
+            },
+            {
+              "key": "C",
+              "text": "$I_{2}>I_{1}>1$"
+            },
+            {
+              "key": "D",
+              "text": "$1>I_{2}>I_{1}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-ex10",
+          "type": "choice",
+          "sectionTitle": "例题·二、定积分",
+          "no": 10,
+          "stem": "设 $M=\\int_0^{\\frac{\\pi}{2}}\\sin(\\sin x)\\,\\mathrm{d}x$，$N=\\int_0^{\\frac{\\pi}{2}}\\cos(\\cos x)\\,\\mathrm{d}x$，则（　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (A)．当 $0<x<\\dfrac{\\pi}{2}$ 时，$0<\\sin x<x$．由 $\\sin u<u\\ (u>0)$ 得 $\\sin(\\sin x)<\\sin x$，故\n\n$$M=\\int_0^{\\frac{\\pi}{2}}\\sin(\\sin x)\\,\\mathrm{d}x<\\int_0^{\\frac{\\pi}{2}}\\sin x\\,\\mathrm{d}x=1.$$\n\n又 $\\cos u$ 在 $\\left[0,\\dfrac{\\pi}{2}\\right]$ 上单调减少，由 $\\sin x<x$ 得 $\\cos(\\sin x)>\\cos x$，而作变换 $x=\\dfrac{\\pi}{2}-t$ 可得 $N=\\int_0^{\\frac{\\pi}{2}}\\cos(\\cos x)\\,\\mathrm{d}x=\\int_0^{\\frac{\\pi}{2}}\\cos(\\sin x)\\,\\mathrm{d}x$，故\n\n$$N>\\int_0^{\\frac{\\pi}{2}}\\cos x\\,\\mathrm{d}x=1,$$\n\n即 $M<1<N$，选 (A)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$M<1<N$"
+            },
+            {
+              "key": "B",
+              "text": "$M<N<1$"
+            },
+            {
+              "key": "C",
+              "text": "$N<M<1$"
+            },
+            {
+              "key": "D",
+              "text": "$1<M<N$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-ex11",
+          "type": "choice",
+          "sectionTitle": "例题·三、变限积分",
+          "no": 11,
+          "stem": "设函数 $y=f(x)$ 在区间 $[-1,3]$ 上的图形如图 8-6 所示，则函数 $F(x)=\\int_0^x f(t)\\,\\mathrm{d}t$ 的图形为（　）．（配图见教材第 216 页）",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (D)．由 $F'(x)=f(x)$ 知，$F(x)$ 在 $f(x)<0$ 的区间上单调减少，在 $f(x)>0$ 的区间上单调增加，在 $f(x)=0$ 处取得极值；又 $F(0)=0$，$F(-1)=\\int_0^{-1}f(t)\\,\\mathrm{d}t<0$．据此逐项比对图形，只有 (D) 符合．",
+          "options": [
+            {
+              "key": "A",
+              "text": "见教材第 216 页选项 (A) 图"
+            },
+            {
+              "key": "B",
+              "text": "见教材第 216 页选项 (B) 图"
+            },
+            {
+              "key": "C",
+              "text": "见教材第 216 页选项 (C) 图"
+            },
+            {
+              "key": "D",
+              "text": "见教材第 216 页选项 (D) 图"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-ex12",
+          "type": "choice",
+          "sectionTitle": "例题·三、变限积分",
+          "no": 12,
+          "stem": "设函数 $f(x)=\\begin{cases}\\cos x, & 0\\leqslant x<\\pi,\\\\ 1, & \\pi\\leqslant x\\leqslant2\\pi\\end{cases}$，$F(x)=\\int_0^x f(t)\\,\\mathrm{d}t$，则（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (C)．$F(x)=\\int_0^x f(t)\\,\\mathrm{d}t$ 在 $x=\\pi$ 处连续，且\n\n$$F'_{-}(\\pi)=\\lim_{x\\to\\pi^{-}}f(x)=\\cos\\pi=-1,\\qquad F'_{+}(\\pi)=\\lim_{x\\to\\pi^{+}}f(x)=1,$$\n\n左、右导数都存在但不相等，故 $F(x)$ 在 $x=\\pi$ 处连续但不可导．选 (C)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$x=\\pi$ 是函数 $F(x)$ 的跳跃间断点"
+            },
+            {
+              "key": "B",
+              "text": "$x=\\pi$ 是函数 $F(x)$ 的可去间断点"
+            },
+            {
+              "key": "C",
+              "text": "$F(x)$ 在 $x=\\pi$ 处连续但不可导"
+            },
+            {
+              "key": "D",
+              "text": "$F(x)$ 在 $x=\\pi$ 处可导"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-ex13",
+          "type": "choice",
+          "sectionTitle": "例题·三、变限积分",
+          "no": 13,
+          "stem": "设 $f(x)=\\begin{cases}\\mathrm{e}^{x^{2}}+x^{2}, & x\\neq0,\\\\ a, & x=0\\end{cases}$，其中 $a$ 为常数，令 $F(x)=\\int_{-1}^{x}f(t)\\,\\mathrm{d}t$，则以下命题：\n\n① 当 $a=1$ 时，$F(x)$ 在 $x=0$ 处可导；\n\n② 当 $a\\neq1$ 时，$F(x)$ 在 $x=0$ 处可导；\n\n③ 当 $a=1$ 时，$F(x)$ 在 $x=0$ 处不可导；\n\n④ 当 $a\\neq1$ 时，$F(x)$ 在 $x=0$ 处不可导．\n\n所有真命题的序号为（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (B)．因 $f(x)$ 仅在 $x=0$ 处可能不连续，而 $F(x)=\\int_{-1}^{x}f(t)\\,\\mathrm{d}t$ 是变限积分，故 $F(x)$ 在 $x=0$ 处连续，且\n\n$$F'(0)=\\lim_{x\\to0}\\frac{F(x)-F(0)}{x}=\\lim_{x\\to0}\\frac{1}{x}\\int_0^{x}f(t)\\,\\mathrm{d}t.$$\n\n当 $a=1$ 时，$f(x)$ 在 $x=0$ 处连续（$\\lim\\limits_{x\\to0}(\\mathrm{e}^{x^{2}}+x^{2})=1=a$），故 $F(x)$ 在 $x=0$ 处可导，① 真、③ 假；\n\n当 $a\\neq1$ 时，$x=0$ 是 $f(x)$ 的可去间断点，由变限积分性质，$F(x)$ 在 $x=0$ 处仍可导，且 $F'(0)=\\lim\\limits_{x\\to0}f(x)=1$，② 真、④ 假．\n\n故真命题为 ①②，选 (B)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "①④"
+            },
+            {
+              "key": "B",
+              "text": "①②"
+            },
+            {
+              "key": "C",
+              "text": "③④"
+            },
+            {
+              "key": "D",
+              "text": "②③"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-ex14",
+          "type": "proof",
+          "sectionTitle": "例题·三、变限积分",
+          "no": 14,
+          "stem": "设 $a>0$，函数 $f(x)$ 在 $[0,+\\infty)$ 内连续有界，$C$ 为任意常数，证明：$y=\\mathrm{e}^{-ax}\\left[\\int_0^x f(t)\\mathrm{e}^{at}\\,\\mathrm{d}t+C\\right]$ 有界．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "证　因 $f(x)$ 在 $[0,+\\infty)$ 上连续有界，故存在 $M>0$，使 $|f(x)|\\leqslant M$．当 $x\\geqslant0$ 时，\n\n$$\\left|\\int_0^x f(t)\\mathrm{e}^{at}\\,\\mathrm{d}t\\right|\\leqslant\\int_0^x|f(t)|\\mathrm{e}^{at}\\,\\mathrm{d}t\\leqslant M\\int_0^x\\mathrm{e}^{at}\\,\\mathrm{d}t=\\frac{M}{a}\\left(\\mathrm{e}^{ax}-1\\right),$$\n\n于是\n\n$$|y|\\leqslant\\mathrm{e}^{-ax}\\left[\\frac{M}{a}\\left(\\mathrm{e}^{ax}-1\\right)+|C|\\right]\\leqslant\\frac{M}{a}+|C|,$$\n\n即 $y$ 有界．"
+        },
+        {
+          "id": "ky302-calc-ch8-ex15",
+          "type": "choice",
+          "sectionTitle": "例题·四、反常积分",
+          "no": 15,
+          "stem": "设 $a>b>0$，反常积分 $\\int_0^{+\\infty}\\dfrac{\\mathrm{d}x}{x^{a}+x^{b}}$ 收敛，则（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (B)．又 $a>b>0$．当 $x\\to0^{+}$ 时，$x^{a}+x^{b}\\sim x^{b}$，故 $\\int_0^{1}\\dfrac{\\mathrm{d}x}{x^{a}+x^{b}}$ 与 $\\int_0^{1}\\dfrac{\\mathrm{d}x}{x^{b}}$ 同敛散，收敛需 $b<1$；当 $x\\to+\\infty$ 时，$x^{a}+x^{b}\\sim x^{a}$，故 $\\int_1^{+\\infty}\\dfrac{\\mathrm{d}x}{x^{a}+x^{b}}$ 与 $\\int_1^{+\\infty}\\dfrac{\\mathrm{d}x}{x^{a}}$ 同敛散，收敛需 $a>1$．综上，$a>1$ 且 $b<1$，选 (B)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$a>1$ 且 $b>1$"
+            },
+            {
+              "key": "B",
+              "text": "$a>1$ 且 $b<1$"
+            },
+            {
+              "key": "C",
+              "text": "$a<1$ 且 $a+b>1$"
+            },
+            {
+              "key": "D",
+              "text": "$a<1$ 且 $b<1$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-ex16",
+          "type": "fill",
+          "sectionTitle": "例题·四、反常积分",
+          "no": 16,
+          "stem": "若反常积分 $\\int_1^{+\\infty}\\left(\\mathrm{e}^{-\\cos\\frac{1}{x}}-\\mathrm{e}^{-1}\\right)x^{k}\\,\\mathrm{d}x$ 收敛，则 $k$ 的取值范围是 ______．",
+          "answer": "$k<1$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $k<1$．当 $x\\to+\\infty$ 时，$\\dfrac{1}{x}\\to0$，有\n\n$$\\mathrm{e}^{-\\cos\\frac{1}{x}}-\\mathrm{e}^{-1}=\\mathrm{e}^{-1}\\left(\\mathrm{e}^{1-\\cos\\frac{1}{x}}-1\\right)\\sim\\mathrm{e}^{-1}\\left(1-\\cos\\frac{1}{x}\\right)\\sim\\frac{1}{2\\mathrm{e}}\\cdot\\frac{1}{x^{2}},$$\n\n故原积分与 $\\int_1^{+\\infty}x^{k-2}\\,\\mathrm{d}x$ 同敛散，需 $2-k>1$，即 $k<1$．"
+        },
+        {
+          "id": "ky302-calc-ch8-ex17",
+          "type": "choice",
+          "sectionTitle": "例题·四、反常积分",
+          "no": 17,
+          "stem": "以下反常积分发散的是（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (C)．对于 (C)，由于 $\\lim\\limits_{x\\to0^{+}}\\dfrac{\\frac{1}{\\sin x}}{\\frac{1}{x}}=1$，因此 $\\int_0^{1}\\dfrac{1}{\\sin x}\\mathrm{d}x$ 发散．而 $\\int_{-1}^{1}\\dfrac{1}{\\sin x}\\mathrm{d}x=\\int_{-1}^{0}\\dfrac{1}{\\sin x}\\mathrm{d}x+\\int_0^{1}\\dfrac{1}{\\sin x}\\mathrm{d}x$，可知 $\\int_{-1}^{1}\\dfrac{1}{\\sin x}\\mathrm{d}x$ 发散．对于 (D)，$\\int_{-\\infty}^{+\\infty}\\dfrac{\\sin x}{1+x^{2}}\\mathrm{d}x=\\int_{-\\infty}^{0}\\dfrac{\\sin x}{1+x^{2}}\\mathrm{d}x+\\int_0^{+\\infty}\\dfrac{\\sin x}{1+x^{2}}\\mathrm{d}x$，且 $\\int_0^{+\\infty}\\left|\\dfrac{\\sin x}{1+x^{2}}\\right|\\mathrm{d}x\\leqslant\\int_0^{+\\infty}\\dfrac{1}{1+x^{2}}\\mathrm{d}x=\\arctan x\\Big|_0^{+\\infty}=\\dfrac{\\pi}{2}$，故收敛．(A)、(B) 均收敛，故选 (C)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\int_1^{+\\infty}\\left[\\ln\\left(1+\\dfrac{1}{x}\\right)-\\dfrac{1}{1+x}\\right]\\mathrm{d}x$"
+            },
+            {
+              "key": "B",
+              "text": "$\\int_0^{+\\infty}\\dfrac{\\ln x}{1+x^{2}}\\,\\mathrm{d}x$"
+            },
+            {
+              "key": "C",
+              "text": "$\\int_{-1}^{1}\\dfrac{\\mathrm{d}x}{\\sin x}$"
+            },
+            {
+              "key": "D",
+              "text": "$\\int_{-\\infty}^{+\\infty}\\dfrac{\\sin x}{1+x^{2}}\\,\\mathrm{d}x$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-ex18",
+          "type": "choice",
+          "sectionTitle": "例题·四、反常积分",
+          "no": 18,
+          "stem": "已知 $\\alpha>0$，则对于反常积分 $\\int_0^{1}\\dfrac{\\ln x}{x^{\\alpha}}\\,\\mathrm{d}x$ 的敛散性的判别，正确的是（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (B)．当 $\\alpha<1$ 时，取充分小的正数 $\\varepsilon$，使得 $\\alpha+\\varepsilon<1$，由于\n\n$$\\lim_{x\\to0^{+}}x^{\\alpha+\\varepsilon}\\frac{\\ln x}{x^{\\alpha}}=\\lim_{x\\to0^{+}}x^{\\varepsilon}\\ln x=\\lim_{x\\to0^{+}}\\frac{\\ln x}{x^{-\\varepsilon}}=\\lim_{x\\to0^{+}}\\frac{\\frac{1}{x}}{-\\varepsilon x^{-\\varepsilon-1}}=\\lim_{x\\to0^{+}}\\left(-\\frac{1}{\\varepsilon}x^{\\varepsilon}\\right)=0,$$\n\n故当 $x\\to0^{+}$ 时，$\\dfrac{1}{x^{\\alpha+\\varepsilon}}$ 是比 $\\dfrac{\\ln x}{x^{\\alpha}}$ 高阶的无穷大量，因为当 $\\alpha+\\varepsilon<1$ 时，$\\int_0^{1}\\dfrac{1}{x^{\\alpha+\\varepsilon}}\\mathrm{d}x$ 收敛，于是 $\\int_0^{1}\\dfrac{\\ln x}{x^{\\alpha}}\\mathrm{d}x$ 收敛，选项 (B) 正确；当 $\\alpha\\geqslant1$ 时，由于 $\\lim\\limits_{x\\to0^{+}}x^{\\alpha}\\dfrac{\\ln x}{x^{\\alpha}}=\\lim\\limits_{x\\to0^{+}}\\ln x=-\\infty$，故当 $x\\to0^{+}$ 时，$\\dfrac{1}{x^{\\alpha}}$ 是比 $\\dfrac{\\ln x}{x^{\\alpha}}$ 低阶的无穷大量，因为当 $\\alpha\\geqslant1$ 时，$\\int_0^{1}\\dfrac{1}{x^{\\alpha}}\\mathrm{d}x$ 发散，于是 $\\int_0^{1}\\dfrac{\\ln x}{x^{\\alpha}}\\mathrm{d}x$ 发散．\n\n注　$\\int_0^{1}\\dfrac{\\ln x}{x^{p}}\\mathrm{d}x$ 收敛，$0\\leqslant p<1$；发散，$p\\geqslant1$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "当 $\\alpha\\geqslant1$ 时，积分收敛"
+            },
+            {
+              "key": "B",
+              "text": "当 $\\alpha<1$ 时，积分收敛"
+            },
+            {
+              "key": "C",
+              "text": "敛散性与 $\\alpha$ 的取值无关，必收敛"
+            },
+            {
+              "key": "D",
+              "text": "敛散性与 $\\alpha$ 的取值无关，必发散"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-ex19",
+          "type": "choice",
+          "sectionTitle": "例题·四、反常积分",
+          "no": 19,
+          "stem": "已知 $\\alpha>0$，则对于反常积分 $\\int_1^{+\\infty}\\dfrac{\\ln x}{x^{\\alpha}}\\,\\mathrm{d}x$ 的敛散性的判别，正确的是（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (B)．当 $0<\\alpha\\leqslant1$ 且 $x$ 充分大时，$\\dfrac{\\ln x}{x^{\\alpha}}>\\dfrac{1}{x^{\\alpha}}$，由于 $\\int_1^{+\\infty}\\dfrac{1}{x^{\\alpha}}\\mathrm{d}x$ 发散，因此 $\\int_1^{+\\infty}\\dfrac{\\ln x}{x^{\\alpha}}\\mathrm{d}x$ 发散；当 $\\alpha>1$ 时，取充分小的正数 $\\varepsilon$，使 $\\alpha-\\varepsilon>1$，由 $\\lim\\limits_{x\\to+\\infty}\\dfrac{\\frac{\\ln x}{x^{\\alpha}}}{\\frac{1}{x^{\\alpha-\\varepsilon}}}=\\lim\\limits_{x\\to+\\infty}\\dfrac{\\ln x}{x^{\\varepsilon}}=0$，且 $\\int_1^{+\\infty}\\dfrac{1}{x^{\\alpha-\\varepsilon}}\\mathrm{d}x$ 收敛，故 $\\int_1^{+\\infty}\\dfrac{\\ln x}{x^{\\alpha}}\\mathrm{d}x$ 收敛．选 (B)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "当 $0<\\alpha\\leqslant1$ 时，积分收敛"
+            },
+            {
+              "key": "B",
+              "text": "当 $\\alpha>1$ 时，积分收敛"
+            },
+            {
+              "key": "C",
+              "text": "敛散性与 $\\alpha$ 无关，必收敛"
+            },
+            {
+              "key": "D",
+              "text": "敛散性与 $\\alpha$ 无关，必发散"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-q01",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 1,
+          "stem": "设 $I_{1}=\\int_0^{\\frac{\\pi}{2}}\\dfrac{\\sin x}{x}\\,\\mathrm{d}x$，$I_{2}=\\int_0^{\\frac{\\pi}{2}}\\dfrac{x}{\\sin x}\\,\\mathrm{d}x$，则（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "解　当 $x\\in\\left(0,\\dfrac{\\pi}{2}\\right)$ 时，$\\sin x<x$，故 $\\dfrac{x}{\\sin x}>1>\\dfrac{\\sin x}{x}$，则\n\n$$I_{2}=\\int_0^{\\frac{\\pi}{2}}\\frac{x}{\\sin x}\\,\\mathrm{d}x>\\int_0^{\\frac{\\pi}{2}}\\frac{\\sin x}{x}\\,\\mathrm{d}x=I_{1},$$\n\n排除选项 (A) 和 (B)．由第 2 讲“6. 注 (2) ⑧”可知，当 $0<x<\\dfrac{\\pi}{2}$ 时，$\\dfrac{\\sin x}{x}>\\dfrac{2}{\\pi}$，则有\n\n$$I_{1}=\\int_0^{\\frac{\\pi}{2}}\\frac{\\sin x}{x}\\,\\mathrm{d}x>\\int_0^{\\frac{\\pi}{2}}\\frac{2}{\\pi}\\,\\mathrm{d}x=1.$$\n\n故 (C) 正确．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$I_{1}>I_{2}>1$"
+            },
+            {
+              "key": "B",
+              "text": "$1>I_{1}>I_{2}$"
+            },
+            {
+              "key": "C",
+              "text": "$I_{2}>I_{1}>1$"
+            },
+            {
+              "key": "D",
+              "text": "$1>I_{2}>I_{1}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-q02",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 2,
+          "stem": "设 $f(x)=\\begin{cases}x, & x<0,\\\\ \\dfrac{1}{2}, & x=0,\\\\ 1, & x>0,\\end{cases}$ 则下列命题：\n\n① $f(x)$ 在 $[-1,1]$ 上有原函数；\n\n② $f(x)$ 在 $[-1,1]$ 上可积；\n\n③ $F(x)=\\int_{-1}^{x}f(t)\\,\\mathrm{d}t$ 在 $x=0$ 处可导；\n\n④ $F(x)=\\int_{-1}^{x}f(t)\\,\\mathrm{d}t$ 在 $x=0$ 处连续但不可导．\n\n正确命题的个数为（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "解　$x=0$ 是 $f(x)$ 的跳跃间断点，于是 ① 错误；$f(x)$ 在 $[-1,1]$ 上有界且只有一个间断点，于是 ② 正确；在 $f(x)$ 的跳跃间断点 $x=0$ 处，$F(x)=\\int_{-1}^{x}f(t)\\,\\mathrm{d}t$ 连续但不可导，于是 ③ 错误，④ 正确．故正确命题的个数为 $2$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$1$"
+            },
+            {
+              "key": "B",
+              "text": "$2$"
+            },
+            {
+              "key": "C",
+              "text": "$3$"
+            },
+            {
+              "key": "D",
+              "text": "$4$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-q03",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 3,
+          "stem": "若反常积分 $\\int_0^{+\\infty}\\dfrac{\\ln x}{(1+x)x^{1-p}}\\,\\mathrm{d}x$ 收敛，则（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "解　此积分为有一个瑕点 $x=0$ 的无穷区间上的反常积分，可写为\n\n$$\\int_0^{+\\infty}\\frac{\\ln x}{(1+x)x^{1-p}}\\,\\mathrm{d}x=\\int_0^{1}\\frac{\\ln x}{(1+x)x^{1-p}}\\,\\mathrm{d}x+\\int_1^{+\\infty}\\frac{\\ln x}{(1+x)x^{1-p}}\\,\\mathrm{d}x.$$\n\n对任意 $\\varepsilon>0$，有\n\n$$\\lim_{x\\to0^{+}}\\frac{\\frac{\\ln x}{(1+x)x^{1-p}}}{\\frac{1}{x^{1-p+\\varepsilon}}}=\\lim_{x\\to0^{+}}x^{\\varepsilon}\\ln x=0,$$\n\n若 $\\int_0^{1}\\dfrac{1}{x^{1-p+\\varepsilon}}\\mathrm{d}x$ 收敛，即 $1-p<1$，$p>0$，则 $\\int_0^{1}\\dfrac{\\ln x}{(1+x)x^{1-p}}\\mathrm{d}x$ 也收敛；\n\n对任意 $\\varepsilon>0$，有\n\n$$\\lim_{x\\to+\\infty}\\frac{\\frac{\\ln x}{(1+x)x^{1-p}}}{\\frac{1}{x^{2-p-\\varepsilon}}}=\\lim_{x\\to+\\infty}\\frac{\\ln x}{x^{\\varepsilon}}=0,$$\n\n若 $\\int_1^{+\\infty}\\dfrac{1}{x^{2-p-\\varepsilon}}\\mathrm{d}x$ 收敛，即 $2-p>1$，$p<1$，则 $\\int_1^{+\\infty}\\dfrac{\\ln x}{(1+x)x^{1-p}}\\mathrm{d}x$ 也收敛．\n\n综上，当 $0<p<1$ 时，反常积分 $\\int_0^{+\\infty}\\dfrac{\\ln x}{(1+x)x^{1-p}}\\mathrm{d}x$ 收敛．选 (C)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$p<1$"
+            },
+            {
+              "key": "B",
+              "text": "$p>1$"
+            },
+            {
+              "key": "C",
+              "text": "$0<p<1$"
+            },
+            {
+              "key": "D",
+              "text": "$0\\leqslant p<1$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch8-q04",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 4,
+          "stem": "$\\lim\\limits_{n\\to\\infty}\\left(\\dfrac{1}{\\sqrt{n^{2}+n}}+\\dfrac{1}{\\sqrt{n^{2}+2n}}+\\dfrac{1}{\\sqrt{n^{2}+3n}}+\\cdots+\\dfrac{1}{\\sqrt{n^{2}+n^{2}}}\\right)=$ ______．",
+          "answer": "$2\\sqrt{2}-2$",
+          "answerSource": "appendix",
+          "explanation": "解　原式 $=\\lim\\limits_{n\\to\\infty}\\sum\\limits_{i=1}^{n}\\dfrac{1}{\\sqrt{n^{2}+ni}}=\\lim\\limits_{n\\to\\infty}\\sum\\limits_{i=1}^{n}\\dfrac{1}{\\sqrt{1+\\dfrac{i}{n}}}\\cdot\\dfrac{1}{n}=\\int_0^{1}\\dfrac{1}{\\sqrt{1+x}}\\,\\mathrm{d}x=2\\sqrt{1+x}\\Big|_0^{1}=2\\sqrt{2}-2$．\n\n注　能凑成 $\\dfrac{i}{n}$，则用定积分定义；凑不成的，先用放缩法，放缩后再用定积分定义．"
+        },
+        {
+          "id": "ky302-calc-ch8-q05",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 5,
+          "stem": "$\\lim\\limits_{n\\to\\infty}\\sum\\limits_{i=1}^{n}\\dfrac{\\sin\\dfrac{i\\pi}{n}}{n+\\dfrac{1}{i}}=$ ______．",
+          "answer": "$\\dfrac{2}{\\pi}$",
+          "answerSource": "appendix",
+          "explanation": "解　当各项分母相同且均为 $n$ 时，\n\n$$\\lim_{n\\to\\infty}\\sum\\limits_{i=1}^{n}\\frac{\\sin\\dfrac{i\\pi}{n}}{n}=\\lim_{n\\to\\infty}\\frac{1}{n}\\sum\\limits_{i=1}^{n}\\sin\\frac{i}{n}\\pi=\\int_0^{1}\\sin\\pi x\\,\\mathrm{d}x,$$\n\n于是，先对 $\\sum\\limits_{i=1}^{n}\\dfrac{\\sin\\frac{i\\pi}{n}}{n+\\frac{1}{i}}$ 进行放缩，有\n\n$$\\sum\\limits_{i=1}^{n}\\frac{\\sin\\dfrac{i\\pi}{n}}{n+1}\\leqslant\\sum\\limits_{i=1}^{n}\\frac{\\sin\\dfrac{i\\pi}{n}}{n+\\dfrac{1}{i}}\\leqslant\\sum\\limits_{i=1}^{n}\\frac{\\sin\\dfrac{i\\pi}{n}}{n}.$$\n\n由于\n\n$$\\lim_{n\\to\\infty}\\sum\\limits_{i=1}^{n}\\frac{\\sin\\dfrac{i\\pi}{n}}{n}=\\lim_{n\\to\\infty}\\frac{1}{n}\\sum\\limits_{i=1}^{n}\\sin\\frac{i}{n}\\pi=\\int_0^{1}\\sin\\pi x\\,\\mathrm{d}x=\\frac{2}{\\pi},$$\n\n$$\\lim_{n\\to\\infty}\\sum\\limits_{i=1}^{n}\\frac{\\sin\\dfrac{i\\pi}{n}}{n+1}=\\lim_{n\\to\\infty}\\frac{n}{n+1}\\cdot\\frac{1}{n}\\sum\\limits_{i=1}^{n}\\sin\\frac{i}{n}\\pi=1\\cdot\\int_0^{1}\\sin\\pi x\\,\\mathrm{d}x=\\frac{2}{\\pi},$$\n\n因此，由夹逼准则得\n\n$$\\lim_{n\\to\\infty}\\sum\\limits_{i=1}^{n}\\frac{\\sin\\dfrac{i\\pi}{n}}{n+\\dfrac{1}{i}}=\\frac{2}{\\pi}.$$"
+        },
+        {
+          "id": "ky302-calc-ch8-q06",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 6,
+          "stem": "设 $F(x)=\\int_0^{x}(t-[t])\\,\\mathrm{d}t$，其中 $[x]$ 表示不超过 $x$ 的最大整数，则 $F'_{-}(1)+F'_{+}(1)=$ ______．",
+          "answer": "$1$",
+          "answerSource": "appendix",
+          "explanation": "解　设 $f(x)=x-[x]$，其图形如图 8-7 所示．\n\n方法一　因为 $x=1$ 是 $y=f(x)$ 的跳跃间断点，所以\n\n$$F'_{-}(1)=\\lim_{x\\to1^{-}}f(x)=1,\\qquad F'_{+}(1)=\\lim_{x\\to1^{+}}f(x)=0,$$\n\n故 $F'_{-}(1)+F'_{+}(1)=1$．\n\n方法二　\n\n$$F'_{-}(1)=\\lim_{x\\to1^{-}}\\frac{F(x)-F(1)}{x-1}=\\lim_{x\\to1^{-}}\\frac{\\int_0^{x}t\\,\\mathrm{d}t-\\frac{1}{2}}{x-1}=\\lim_{x\\to1^{-}}\\frac{x}{1}=1,$$\n\n$$F'_{+}(1)=\\lim_{x\\to1^{+}}\\frac{F(x)-F(1)}{x-1}=\\lim_{x\\to1^{+}}\\frac{\\int_0^{1}t\\,\\mathrm{d}t+\\int_1^{x}(t-1)\\,\\mathrm{d}t-\\frac{1}{2}}{x-1}=\\lim_{x\\to1^{+}}\\frac{\\int_1^{x}(t-1)\\,\\mathrm{d}t}{x-1}=\\lim_{x\\to1^{+}}\\frac{x-1}{1}=0,$$\n\n故 $F'_{-}(1)+F'_{+}(1)=1$．"
+        },
+        {
+          "id": "ky302-calc-ch8-q07",
+          "type": "solve",
+          "sectionTitle": "基础习题精练",
+          "no": 7,
+          "stem": "讨论 $\\int_2^{+\\infty}\\dfrac{1}{x\\ln^{p}x}\\,\\mathrm{d}x$ 的敛散性，其中 $p$ 为任意实数．",
+          "answer": "当 $p>1$ 时收敛，当 $p\\leqslant1$ 时发散",
+          "answerSource": "appendix",
+          "explanation": "解　① 当 $p=1$ 时，$\\int_2^{+\\infty}\\dfrac{1}{x\\ln x}\\mathrm{d}x=\\ln|\\ln x|\\Big|_2^{+\\infty}=+\\infty$，发散；\n\n② 当 $p\\neq1$ 时，\n\n$$\\int_2^{+\\infty}\\frac{\\mathrm{d}x}{x\\ln^{p}x}=\\frac{1}{1-p}(\\ln x)^{1-p}\\Big|_2^{+\\infty},$$\n\n当 $p>1$ 时，$\\lim\\limits_{x\\to+\\infty}(\\ln x)^{1-p}=0$，故收敛；当 $p<1$ 时，$\\lim\\limits_{x\\to+\\infty}(\\ln x)^{1-p}=+\\infty$，故发散．\n\n综上，$\\int_2^{+\\infty}\\dfrac{1}{x\\ln^{p}x}\\mathrm{d}x$ 收敛，$p>1$；发散，$p\\leqslant1$．"
+        }
+      ]
+    },
+    {
+      "id": "ky302-calc-ch9",
+      "no": 9,
+      "title": "第9讲 一元函数积分学的计算",
+      "shortTitle": "第9讲 积分计算",
+      "pdfPages": "236-268",
+      "questions": [
+        {
+          "id": "ky302-calc-ch9-ex01",
+          "type": "calc",
+          "sectionTitle": "例题·①凑微分法",
+          "no": 1,
+          "stem": "求不定积分 $\\displaystyle\\int\\dfrac{\\sqrt{x}}{\\sqrt{4-x^{3}}}\\,\\mathrm{d}x$ ．",
+          "answer": "$\\dfrac{2}{3}\\arcsin\\left(\\dfrac{1}{2}x^{\\frac{3}{2}}\\right)+C$",
+          "answerSource": "appendix",
+          "explanation": "$$\\int\\frac{\\sqrt{x}}{\\sqrt{4-x^{3}}}\\,\\mathrm{d}x=\\frac{2}{3}\\int\\frac{\\mathrm{d}\\left(x^{\\frac{3}{2}}\\right)}{\\sqrt{4-\\left(x^{\\frac{3}{2}}\\right)^{2}}}=\\frac{2}{3}\\int\\frac{\\mathrm{d}\\left(\\frac{1}{2}x^{\\frac{3}{2}}\\right)}{2\\sqrt{1-\\left(\\frac{1}{2}x^{\\frac{3}{2}}\\right)^{2}}}$$\n\n$$=\\frac{2}{3}\\int\\frac{\\mathrm{d}\\left(\\frac{1}{2}x^{\\frac{3}{2}}\\right)}{\\sqrt{1-\\left(\\frac{1}{2}x^{\\frac{3}{2}}\\right)^{2}}}=\\frac{2}{3}\\arcsin\\left(\\frac{1}{2}x^{\\frac{3}{2}}\\right)+C .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-ex02",
+          "type": "calc",
+          "sectionTitle": "例题·①凑微分法",
+          "no": 2,
+          "stem": "求不定积分 $\\displaystyle\\int \\mathrm{e}^{\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}}\\cdot\\dfrac{1}{(\\cos\\theta+\\sin\\theta)^{2}}\\,\\mathrm{d}\\theta$ ．（真题中大题最后一步）",
+          "answer": "$\\mathrm{e}^{\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}}+C$",
+          "answerSource": "appendix",
+          "explanation": "分析　若不是常用的凑微分公式，则可对被积函数的复杂部分 $g(x)$ 求导，若 $g'(x)=f(x)$，即 $\\mathrm{d}[g(x)]=f(x)\\mathrm{d}x$，则 $\\displaystyle\\int f(x)g(x)\\mathrm{d}x=\\int g(x)\\mathrm{d}[g(x)]$，凑微分成功．\n\n解　对复杂部分求导：\n\n$$\\left(\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}\\right)'=\\frac{\\cos\\theta(\\cos\\theta+\\sin\\theta)-\\sin\\theta(-\\sin\\theta+\\cos\\theta)}{(\\cos\\theta+\\sin\\theta)^{2}}=\\frac{1}{(\\cos\\theta+\\sin\\theta)^{2}},$$\n\n故\n\n$$\\mathrm{d}\\left(\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}\\right)=\\frac{1}{(\\cos\\theta+\\sin\\theta)^{2}}\\,\\mathrm{d}\\theta,$$\n\n于是\n\n$$\\text{原式}=\\int \\mathrm{e}^{\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}}\\,\\mathrm{d}\\left(\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}\\right)=\\mathrm{e}^{\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}}+C .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-ex03",
+          "type": "calc",
+          "sectionTitle": "例题·②换元法",
+          "no": 3,
+          "stem": "求不定积分 $\\displaystyle\\int\\sqrt{a^{2}-x^{2}}\\,\\mathrm{d}x\\ (a>0)$ ．",
+          "answer": "$\\dfrac{a^{2}}{2}\\arcsin\\dfrac{x}{a}+\\dfrac{x}{2}\\sqrt{a^{2}-x^{2}}+C$",
+          "answerSource": "appendix",
+          "explanation": "解　设 $x=a\\sin t$，则 $\\mathrm{d}x=a\\cos t\\,\\mathrm{d}t$，$t=\\arcsin\\dfrac{x}{a}$，$-a\\leqslant x\\leqslant a$，$-\\dfrac{\\pi}{2}\\leqslant t\\leqslant\\dfrac{\\pi}{2}$ 所以\n\n$$\\int\\sqrt{a^{2}-x^{2}}\\,\\mathrm{d}x=\\int\\sqrt{a^{2}-a^{2}\\sin^{2}t}\\cdot a\\cos t\\,\\mathrm{d}t=a^{2}\\int\\cos^{2}t\\,\\mathrm{d}t=\\frac{a^{2}}{2}\\int(1+\\cos 2t)\\,\\mathrm{d}t$$\n\n$$=\\frac{a^{2}}{2}t+\\frac{a^{2}}{4}\\sin 2t+C=\\frac{a^{2}}{2}t+\\frac{a^{2}}{2}\\sin t\\cos t+C$$\n\n$$=\\frac{a^{2}}{2}\\arcsin\\frac{x}{a}+\\frac{x}{2}\\sqrt{a^{2}-x^{2}}+C .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-ex04",
+          "type": "calc",
+          "sectionTitle": "例题·③分部积分法",
+          "no": 4,
+          "stem": "求不定积分 $\\displaystyle\\int\\dfrac{x\\mathrm{e}^{x}}{\\sqrt{\\mathrm{e}^{x}-1}}\\,\\mathrm{d}x$ ．",
+          "answer": "$2x\\sqrt{\\mathrm{e}^{x}-1}-4\\sqrt{\\mathrm{e}^{x}-1}+4\\arctan\\sqrt{\\mathrm{e}^{x}-1}+C$",
+          "answerSource": "appendix",
+          "explanation": "分析　① $\\int\\triangle\\,\\mathrm{d}x\\to\\int\\nabla\\,\\mathrm{d}x$．②带 $\\sqrt{\\phantom{x}}$ 且无平方项，整体代换令其为 $u$．\n\n解　本题主要考查换元法、分部积分法．\n\n令 $u=\\sqrt{\\mathrm{e}^{x}-1}$，则 $x=\\ln(1+u^{2})$，$\\mathrm{d}x=\\dfrac{2u}{1+u^{2}}\\,\\mathrm{d}u$，从而\n\n$$\\int\\frac{x\\mathrm{e}^{x}}{\\sqrt{\\mathrm{e}^{x}-1}}\\,\\mathrm{d}x=\\int\\frac{(1+u^{2})\\ln(1+u^{2})}{u}\\cdot\\frac{2u}{1+u^{2}}\\,\\mathrm{d}u=2\\int\\ln(1+u^{2})\\,\\mathrm{d}u$$\n\n$$=2u\\ln(1+u^{2})-\\int\\frac{4u^{2}}{1+u^{2}}\\,\\mathrm{d}u=2u\\ln(1+u^{2})-4u+4\\arctan u+C$$\n\n$$=2x\\sqrt{\\mathrm{e}^{x}-1}-4\\sqrt{\\mathrm{e}^{x}-1}+4\\arctan\\sqrt{\\mathrm{e}^{x}-1}+C .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-ex05",
+          "type": "calc",
+          "sectionTitle": "例题·③分部积分法",
+          "no": 5,
+          "stem": "求不定积分 $\\displaystyle\\int\\dfrac{x\\mathrm{e}^{\\arctan x}}{(1+x^{2})^{\\frac{3}{2}}}\\,\\mathrm{d}x$ ．",
+          "answer": "$\\dfrac{(x-1)\\mathrm{e}^{\\arctan x}}{2\\sqrt{1+x^{2}}}+C$",
+          "answerSource": "appendix",
+          "explanation": "分析　带 $\\sqrt{\\phantom{x}}$ 且有平方项 $\\to$ 三角代换 $x=\\tan t\\to$ 消 $\\sqrt{\\phantom{x}}$．\n\n解　本题涉及换元法、分部积分法．\n\n设 $x=\\tan t$，则\n\n$$\\int\\frac{x\\mathrm{e}^{\\arctan x}}{(1+x^{2})^{\\frac{3}{2}}}\\,\\mathrm{d}x=\\int\\frac{\\mathrm{e}^{t}\\tan t}{(1+\\tan^{2}t)^{\\frac{3}{2}}}\\sec^{2}t\\,\\mathrm{d}t=\\int \\mathrm{e}^{t}\\sin t\\,\\mathrm{d}t ,$$\n\n又\n\n$$\\int \\mathrm{e}^{t}\\sin t\\,\\mathrm{d}t \\overset{(*)}{=}-\\int \\mathrm{e}^{t}\\,\\mathrm{d}(\\cos t)=-\\left(\\mathrm{e}^{t}\\cos t-\\int \\mathrm{e}^{t}\\cos t\\,\\mathrm{d}t\\right)$$\n\n$$=-\\mathrm{e}^{t}\\cos t+\\mathrm{e}^{t}\\sin t-\\int \\mathrm{e}^{t}\\sin t\\,\\mathrm{d}t ,$$\n\n故原式 $=\\displaystyle\\int \\mathrm{e}^{t}\\sin t\\,\\mathrm{d}t=\\frac{1}{2}\\mathrm{e}^{t}(\\sin t-\\cos t)+C=\\frac{(x-1)\\mathrm{e}^{\\arctan x}}{2\\sqrt{1+x^{2}}}+C$ ．\n\n注　$(*)$ 处亦可直接套用如下公式：\n\n$$\\int \\mathrm{e}^{ax}\\sin bx\\,\\mathrm{d}x=\\frac{\\left|\\begin{matrix}(\\mathrm{e}^{ax})'&(\\sin bx)'\\\\ \\mathrm{e}^{ax}&\\sin bx\\end{matrix}\\right|}{a^{2}+b^{2}}+C=\\frac{a\\mathrm{e}^{ax}\\sin bx-b\\mathrm{e}^{ax}\\cos bx}{a^{2}+b^{2}}+C ;$$\n\n$$\\int \\mathrm{e}^{ax}\\cos bx\\,\\mathrm{d}x=\\frac{\\left|\\begin{matrix}(\\mathrm{e}^{ax})'&(\\cos bx)'\\\\ \\mathrm{e}^{ax}&\\cos bx\\end{matrix}\\right|}{a^{2}+b^{2}}+C=\\frac{a\\mathrm{e}^{ax}\\cos bx+b\\mathrm{e}^{ax}\\sin bx}{a^{2}+b^{2}}+C .$$\n\n再如，$\\displaystyle\\int \\mathrm{e}^{-x}\\sin nx\\,\\mathrm{d}x=\\frac{-\\mathrm{e}^{-x}\\sin nx-n\\mathrm{e}^{-x}\\cos nx}{(-1)^{2}+n^{2}}+C$ ．"
+        },
+        {
+          "id": "ky302-calc-ch9-ex06",
+          "type": "calc",
+          "sectionTitle": "例题·③分部积分法",
+          "no": 6,
+          "stem": "设 $f(\\ln x)=\\dfrac{\\ln(1+x)}{x}$，计算 $\\displaystyle\\int f(x)\\,\\mathrm{d}x$ ．",
+          "answer": "$x-(1+\\mathrm{e}^{-x})\\ln(1+\\mathrm{e}^{x})+C$",
+          "answerSource": "appendix",
+          "explanation": "分析　首先，本题要求出 $f(x)$ 的表达式，一般方法是令 $t=\\ln x$．其次，计算具体积分，或先凑微分再分部积分，或换元再分部积分．\n\n解　设 $\\ln x=t$，则 $x=\\mathrm{e}^{t}$，$f(t)=\\dfrac{\\ln(1+\\mathrm{e}^{t})}{\\mathrm{e}^{t}}$，故\n\n$$\\int f(x)\\,\\mathrm{d}x=\\int\\frac{\\ln(1+\\mathrm{e}^{x})}{\\mathrm{e}^{x}}\\,\\mathrm{d}x=-\\int\\ln(1+\\mathrm{e}^{x})\\,\\mathrm{d}(\\mathrm{e}^{-x})$$\n\n$$=-\\mathrm{e}^{-x}\\ln(1+\\mathrm{e}^{x})+\\int\\frac{1}{1+\\mathrm{e}^{x}}\\,\\mathrm{d}x$$\n\n$$=-\\mathrm{e}^{-x}\\ln(1+\\mathrm{e}^{x})+\\int\\left(1-\\frac{\\mathrm{e}^{x}}{1+\\mathrm{e}^{x}}\\right)\\mathrm{d}x$$\n\n$$=-\\mathrm{e}^{-x}\\ln(1+\\mathrm{e}^{x})+x-\\ln(1+\\mathrm{e}^{x})+C$$\n\n$$=x-(1+\\mathrm{e}^{-x})\\ln(1+\\mathrm{e}^{x})+C .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-ex07",
+          "type": "calc",
+          "sectionTitle": "例题·③分部积分法",
+          "no": 7,
+          "stem": "计算不定积分 $\\displaystyle\\int \\mathrm{e}^{2x}(\\tan x+1)^{2}\\,\\mathrm{d}x$ ．",
+          "answer": "$\\mathrm{e}^{2x}\\tan x+C$",
+          "answerSource": "appendix",
+          "explanation": "分析　展开平方，利用三角函数公式化简．\n\n解\n\n$$\\int \\mathrm{e}^{2x}(\\tan x+1)^{2}\\,\\mathrm{d}x=\\int \\mathrm{e}^{2x}(\\sec^{2}x+2\\tan x)\\,\\mathrm{d}x$$\n\n$$=\\int \\mathrm{e}^{2x}\\sec^{2}x\\,\\mathrm{d}x+2\\int \\mathrm{e}^{2x}\\tan x\\,\\mathrm{d}x$$\n\n$$=\\int \\mathrm{e}^{2x}\\,\\mathrm{d}(\\tan x)+2\\int \\mathrm{e}^{2x}\\tan x\\,\\mathrm{d}x$$\n\n$$=\\mathrm{e}^{2x}\\tan x-2\\int \\mathrm{e}^{2x}\\tan x\\,\\mathrm{d}x+2\\int \\mathrm{e}^{2x}\\tan x\\,\\mathrm{d}x$$\n\n$$=\\mathrm{e}^{2x}\\tan x+C .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-ex08",
+          "type": "calc",
+          "sectionTitle": "例题·④有理函数的积分",
+          "no": 8,
+          "stem": "求 $\\displaystyle\\int\\dfrac{4x^{2}-6x-1}{(x+1)(2x-1)^{2}}\\,\\mathrm{d}x$ ．",
+          "answer": "$\\ln|x+1|+\\dfrac{1}{2x-1}+C_{1}$",
+          "answerSource": "appendix",
+          "explanation": "解　本题主要考查有理函数的积分．先将被积函数分解为最简有理分式之和．这时应有分解式\n\n$$\\frac{4x^{2}-6x-1}{(x+1)(2x-1)^{2}}=\\frac{A}{x+1}+\\frac{B}{2x-1}+\\frac{C}{(2x-1)^{2}},$$\n\n问题是如何定出 $A,B,C$ 这三个数．右边通分后等号左、右两边的分子应恒等，即\n\n$$4x^{2}-6x-1\\equiv A(2x-1)^{2}+B(x+1)(2x-1)+C(x+1) .\\qquad (\\ast)$$\n\n由此恒等式不难定出 $A,B,C$ 来，常用的方法有两种．\n\n一种方法是将等式右端展开，得到\n\n$$4x^{2}-6x-1\\equiv(4A+2B)x^{2}+(-4A+B+C)x+(A-B+C),$$\n\n因为这是恒等式，等号左、右两边 $x$ 的同次幂的系数应该相等，故应有\n\n$$\\begin{cases}4A+2B=4,\\\\ -4A+B+C=-6,\\\\ A-B+C=-1,\\end{cases}$$\n\n解得 $A=1$，$B=0$，$C=-2$．\n\n这种方法比较死板，且解系数满足的方程组有时较烦琐．我们希望能求得 $A,B,C$ 应满足的较简单的条件．\n\n另一种方法是根据在恒等式中以变量 $x$ 的任意值代入等号两边应该得到相同的值，利用这一性质，赋于 $x$ 适当的值，可以得到 $A,B,C$ 应满足的简单条件．例如，在 $(\\ast)$ 式中\n\n令 $x=-1$，有 $9=9A$，$A=1$；\n\n令 $x=\\dfrac{1}{2}$，有 $-3=\\dfrac{3}{2}C$，$C=-2$；\n\n令 $x=0$，有 $-1=A-B+C$，可求出 $B=0$．\n\n两种方法求得的结果一致：\n\n$$\\frac{4x^{2}-6x-1}{(x+1)(2x-1)^{2}}=\\frac{1}{x+1}-\\frac{2}{(2x-1)^{2}} .$$\n\n因此可求得\n\n$$\\int\\frac{4x^{2}-6x-1}{(x+1)(2x-1)^{2}}\\,\\mathrm{d}x=\\int\\frac{\\mathrm{d}x}{x+1}-\\int\\frac{2}{(2x-1)^{2}}\\,\\mathrm{d}x$$\n\n$$=\\ln|x+1|+\\frac{1}{2x-1}+C_{1} .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-ex09",
+          "type": "calc",
+          "sectionTitle": "例题·④有理函数的积分",
+          "no": 9,
+          "stem": "求 $\\displaystyle\\int\\dfrac{x}{x^{3}-x^{2}+x-1}\\,\\mathrm{d}x$ ．",
+          "answer": "$\\dfrac{1}{4}\\ln\\dfrac{(x-1)^{2}}{x^{2}+1}+\\dfrac{1}{2}\\arctan x+C_{1}$",
+          "answerSource": "appendix",
+          "explanation": "分析　对分母进行因式分解（不会很难）$\\to$ 拆分母，求参数 $\\to$ 对最简有理分式积分．\n\n解　本题主要考查有理函数的积分．因为 $x^{3}-x^{2}+x-1=(x-1)(x^{2}+1)$，设\n\n$$\\frac{x}{x^{3}-x^{2}+x-1}=\\frac{A}{x-1}+\\frac{Bx+C}{x^{2}+1},$$\n\n这时应有\n\n$$x\\equiv A(x^{2}+1)+(Bx+C)(x-1),\\qquad (\\ast)$$\n\n在 $(\\ast)$ 式中，令 $x=1$，得 $1=2A$，$A=\\dfrac{1}{2}$；令 $x=0$，得 $0=A-C$，$C=\\dfrac{1}{2}$．\n\n比较 $(\\ast)$ 式两端 $x^{2}$ 的系数，有 $0=A+B$，已求得 $A=\\dfrac{1}{2}$，故有 $B=-\\dfrac{1}{2}$．于是可得\n\n$$\\int\\frac{x}{x^{3}-x^{2}+x-1}\\,\\mathrm{d}x=\\frac{1}{2}\\int\\frac{\\mathrm{d}x}{x-1}-\\frac{1}{2}\\int\\frac{x-1}{x^{2}+1}\\,\\mathrm{d}x$$\n\n$$=\\frac{1}{2}\\ln|x-1|-\\frac{1}{4}\\ln(x^{2}+1)+\\frac{1}{2}\\arctan x+C_{1}$$\n\n$$=\\frac{1}{4}\\ln\\frac{(x-1)^{2}}{x^{2}+1}+\\frac{1}{2}\\arctan x+C_{1} .$$\n\n注　①形如 $R(\\sin x,\\cos x)$ 的有理式称为三角函数有理式．\n\na. 令 $t=\\tan\\dfrac{x}{2}$，$\\sin x=\\dfrac{2t}{1+t^{2}}$，$\\cos x=\\dfrac{1-t^{2}}{1+t^{2}}$（万能公式），则有\n\n$$\\int R(\\sin x,\\cos x)\\mathrm{d}x=\\int R\\left(\\frac{2t}{1+t^{2}},\\frac{1-t^{2}}{1+t^{2}}\\right)\\frac{2}{1+t^{2}}\\,\\mathrm{d}t=\\int\\frac{P_{n}(t)}{Q_{m}(t)}\\,\\mathrm{d}t .$$\n\nb. 若 $R(\\sin x,\\cos x)=-R(-\\sin x,\\cos x)$，令 $\\cos x=t$ 凑微分．\n\n若 $R(\\sin x,\\cos x)=-R(\\sin x,-\\cos x)$，令 $\\sin x=t$ 凑微分．\n\n若 $R(\\sin x,\\cos x)=R(-\\sin x,-\\cos x)$，令 $\\tan x=t$ 凑微分．\n\n② $\\displaystyle\\int f(\\sqrt{a^{2}+x^{2}})\\mathrm{d}x\\ \\xrightarrow{x=a\\tan t}\\ $ 有理函数．\n\n$$\\int f\\left(\\sqrt{\\frac{ax+b}{cx+d}}\\right)\\mathrm{d}x\\ \\xrightarrow{t^{n}=\\frac{ax+b}{cx+d}}\\ \\text{有理函数} .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-ex10",
+          "type": "fill",
+          "sectionTitle": "例题·④有理函数的积分",
+          "no": 10,
+          "stem": "$\\displaystyle\\int\\dfrac{2x+3}{x^{2}-x+1}\\,\\mathrm{d}x=$ ______．",
+          "answer": "$\\ln(x^{2}-x+1)+\\dfrac{8\\sqrt{3}}{3}\\arctan\\dfrac{2x-1}{\\sqrt{3}}+C$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $\\ln(x^{2}-x+1)+\\dfrac{8\\sqrt{3}}{3}\\arctan\\dfrac{2x-1}{\\sqrt{3}}+C$．\n\n$$\\int\\frac{2x+3}{x^{2}-x+1}\\,\\mathrm{d}x=\\int\\frac{2x-1+4}{x^{2}-x+1}\\,\\mathrm{d}x$$\n\n$$=\\int\\frac{1}{x^{2}-x+1}\\,\\mathrm{d}(x^{2}-x+1)+\\int\\frac{4}{x^{2}-x+1}\\,\\mathrm{d}x$$\n\n$$=\\ln(x^{2}-x+1)+4\\int\\frac{1}{x^{2}-x+1}\\,\\mathrm{d}x$$\n\n$$=\\ln(x^{2}-x+1)+4\\int\\frac{1}{\\left(x-\\frac{1}{2}\\right)^{2}+\\left(\\frac{\\sqrt{3}}{2}\\right)^{2}}\\,\\mathrm{d}\\left(x-\\frac{1}{2}\\right)$$\n\n$$=\\ln(x^{2}-x+1)+\\frac{8\\sqrt{3}}{3}\\arctan\\frac{2x-1}{\\sqrt{3}}+C .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-ex11",
+          "type": "fill",
+          "sectionTitle": "例题·三、定积分的计算",
+          "no": 11,
+          "stem": "设 $f\\left(x+\\dfrac{1}{x}\\right)=\\dfrac{x+x^{3}}{1+x^{4}}$，则 $\\displaystyle\\int_{2}^{2\\sqrt{2}}f(x)\\,\\mathrm{d}x=$ ______．",
+          "answer": "$\\dfrac{1}{2}\\ln 3$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $\\dfrac{1}{2}\\ln 3$．\n\n由例 1.1 知，当 $x\\geqslant 2$ 时，$f(x)=\\dfrac{x}{x^{2}-2}$，则\n\n$$\\int_{2}^{2\\sqrt{2}}f(x)\\,\\mathrm{d}x=\\int_{2}^{2\\sqrt{2}}\\frac{x}{x^{2}-2}\\,\\mathrm{d}x=\\frac{1}{2}\\ln(x^{2}-2)\\Big|_{2}^{2\\sqrt{2}}=\\frac{1}{2}\\ln 3 .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-ex12",
+          "type": "fill",
+          "sectionTitle": "例题·三、定积分的计算",
+          "no": 12,
+          "stem": "$\\displaystyle\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{i=1}^{n}[\\ln(3n-2i)-\\ln(n+2i)]=$ ______．",
+          "answer": "$0$",
+          "answerSource": "appendix",
+          "explanation": "分析　$\\ln(3n-2i)-\\ln(n+2i)=\\ln\\dfrac{3n-2i}{n+2i}=\\ln\\dfrac{3-2\\frac{i}{n}}{1+2\\frac{i}{n}}$．\n\n解　应填 $0$．\n\n$$\\text{原式}=\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{i=1}^{n}\\ln\\frac{3n-2i}{n+2i}=\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{i=1}^{n}\\ln\\frac{3-2\\frac{i}{n}}{1+2\\frac{i}{n}}$$\n\n$$=\\int_{0}^{1}\\ln\\frac{3-2x}{1+2x}\\,\\mathrm{d}x=\\int_{0}^{1}\\ln\\frac{\\frac{3}{2}-x}{\\frac{1}{2}+x}\\,\\mathrm{d}x\\xrightarrow{\\text{令}x-\\frac{1}{2}=t}\\int_{-\\frac{1}{2}}^{\\frac{1}{2}}\\ln\\frac{1-t}{1+t}\\,\\mathrm{d}t ,$$\n\n由于 $\\ln\\dfrac{1-t}{1+t}=\\ln(1-t)-\\ln(1+t)$ 为奇函数，故原式 $=0$．"
+        },
+        {
+          "id": "ky302-calc-ch9-ex13",
+          "type": "calc",
+          "sectionTitle": "例题·三、定积分的计算",
+          "no": 13,
+          "stem": "求 $\\displaystyle\\int_{-1}^{1}x^{2}\\sqrt{1-x^{2}}\\,\\mathrm{d}x$ ．",
+          "answer": "$\\dfrac{\\pi}{8}$",
+          "answerSource": "appendix",
+          "explanation": "分析　$\\sqrt{\\phantom{x}}$ 中含平方项 $\\to$ 三角函数代换．\n\n解　因被积函数为偶函数，故\n\n$$\\int_{-1}^{1}x^{2}\\sqrt{1-x^{2}}\\,\\mathrm{d}x=2\\int_{0}^{1}x^{2}\\sqrt{1-x^{2}}\\,\\mathrm{d}x .$$\n\n再作三角变换，令 $x=\\sin t$，当 $x=0$ 时，可取 $t=0$；当 $x=1$ 时，可取 $t=\\dfrac{\\pi}{2}$，且当 $t\\in\\left[0,\\dfrac{\\pi}{2}\\right]$ 时，$x=\\sin t$ 不超出原上、下限的区间 $[0,1]$，在 $\\left[0,\\dfrac{\\pi}{2}\\right]$ 上，$x'=x'(t)=\\cos t$ 连续．于是\n\n$$\\text{原式}=2\\int_{0}^{1}x^{2}\\sqrt{1-x^{2}}\\,\\mathrm{d}x=2\\int_{0}^{\\frac{\\pi}{2}}\\sin^{2}t\\cos^{2}t\\,\\mathrm{d}t$$\n\n$$=2\\left(\\int_{0}^{\\frac{\\pi}{2}}\\sin^{2}t\\,\\mathrm{d}t-\\int_{0}^{\\frac{\\pi}{2}}\\sin^{4}t\\,\\mathrm{d}t\\right)$$\n\n$$=2\\left(\\frac{1}{2}\\cdot\\frac{\\pi}{2}-\\frac{3}{4}\\cdot\\frac{1}{2}\\cdot\\frac{\\pi}{2}\\right)=\\frac{\\pi}{8} .$$\n\n注　从原则上讲，作变换 $x=\\sin t$ 后，当 $x=0$ 时，可取 $t=0,\\pm\\pi,\\pm 2\\pi,\\cdots$；当 $x=1$ 时，可取 $t=\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\pm 2\\pi,\\cdots$，上、下限有多种组合可满足定理条件．但被积函数中 $\\sqrt{1-x^{2}}=\\sqrt{1-\\sin^{2}t}=|\\cos t|$，在不同组合中，此绝对值的处理有简有繁，应引起注意，不要自找麻烦．"
+        },
+        {
+          "id": "ky302-calc-ch9-ex14",
+          "type": "fill",
+          "sectionTitle": "例题·三、定积分的计算",
+          "no": 14,
+          "stem": "$\\displaystyle\\int_{0}^{1}\\arcsin\\sqrt{1-x^{2}}\\,\\mathrm{d}x=$ ______．",
+          "answer": "$1$",
+          "answerSource": "appendix",
+          "explanation": "分析　① $\\displaystyle\\int\\arcsin\\sqrt{1-x^{2}}\\,\\mathrm{d}x\\to\\int u\\,\\mathrm{d}v$（难算）$=uv-\\int v\\,\\mathrm{d}u$（易算）．② $\\sqrt{\\phantom{x}}$ 中含平方项 $\\to$ 三角函数代换．\n\n解　应填 $1$．\n\n方法一　分部积分法．\n\n$$\\int_{0}^{1}\\arcsin\\sqrt{1-x^{2}}\\,\\mathrm{d}x=x\\arcsin\\sqrt{1-x^{2}}\\Big|_{0}^{1}-\\int_{0}^{1}x\\,\\mathrm{d}\\left(\\arcsin\\sqrt{1-x^{2}}\\right)$$\n\n$$=-\\int_{0}^{1}x\\,\\mathrm{d}\\left(\\arcsin\\sqrt{1-x^{2}}\\right)=\\int_{0}^{1}x\\frac{1}{\\sqrt{1-x^{2}}}\\,\\mathrm{d}x=-\\frac{1}{2}\\int_{0}^{1}\\frac{\\mathrm{d}(1-x^{2})}{\\sqrt{1-x^{2}}}$$\n\n$$=-\\sqrt{1-x^{2}}\\Big|_{0}^{1}=1 .$$\n\n方法二　换元法．\n\n$$\\int_{0}^{1}\\arcsin\\sqrt{1-x^{2}}\\,\\mathrm{d}x\\xrightarrow{x=\\cos t}\\int_{\\frac{\\pi}{2}}^{0}\\arcsin(-\\sin t)\\cdot(-\\sin t)\\,\\mathrm{d}t$$\n\n$$=\\int_{0}^{\\frac{\\pi}{2}}t\\sin t\\,\\mathrm{d}t=-t\\cos t\\Big|_{0}^{\\frac{\\pi}{2}}+\\sin t\\Big|_{0}^{\\frac{\\pi}{2}}=1 .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-ex15",
+          "type": "fill",
+          "sectionTitle": "例题·三、定积分的计算",
+          "no": 15,
+          "stem": "$\\displaystyle\\int_{0}^{1}x\\arcsin\\sqrt{4x-4x^{2}}\\,\\mathrm{d}x=$ ______．（重要题源）",
+          "answer": "$\\dfrac{1}{2}$",
+          "answerSource": "appendix",
+          "explanation": "分析　$\\sqrt{4x-4x^{2}}=\\sqrt{1^{2}-(1-2x)^{2}}\\Rightarrow$ 三角函数代换，令 $1-2x=\\cos t$（从头开始），或令 $1-2x=t$（利用例 9.14 方法一的结论）．\n\n解　应填 $\\dfrac{1}{2}$．\n\n$$\\int_{0}^{1}x\\arcsin\\sqrt{4x-4x^{2}}\\,\\mathrm{d}x=\\int_{0}^{1}x\\arcsin\\sqrt{1-(1-2x)^{2}}\\,\\mathrm{d}x$$\n\n$$\\xrightarrow[\\text{令}1-2x=t]{x=\\frac{1}{2}(1-t)}\\frac{1}{2}\\int_{-1}^{1}(1-t)\\arcsin\\sqrt{1-t^{2}}\\left(-\\frac{1}{2}\\,\\mathrm{d}t\\right)=\\frac{1}{4}\\int_{-1}^{1}(1-t)\\arcsin\\sqrt{1-t^{2}}\\,\\mathrm{d}t$$\n\n$$=\\frac{1}{4}\\int_{-1}^{1}\\arcsin\\sqrt{1-t^{2}}\\,\\mathrm{d}t-\\frac{1}{4}\\int_{-1}^{1}t\\arcsin\\sqrt{1-t^{2}}\\,\\mathrm{d}t$$\n\n$$=\\frac{1}{2}\\int_{0}^{1}\\arcsin\\sqrt{1-t^{2}}\\,\\mathrm{d}t ,$$\n\n由例 9.14 知，$\\displaystyle\\int_{0}^{1}\\arcsin\\sqrt{1-t^{2}}\\,\\mathrm{d}t=1$，故原式 $=\\dfrac{1}{2}$．"
+        },
+        {
+          "id": "ky302-calc-ch9-ex16",
+          "type": "proof",
+          "sectionTitle": "例题·三、定积分的计算",
+          "no": 16,
+          "stem": "证明：若函数 $f(x)$ 是以 $T$ 为周期的连续函数，则对任意的实数 $a$，都有\n\n$$\\int_{a}^{a+T}f(x)\\,\\mathrm{d}x=\\int_{0}^{T}f(x)\\,\\mathrm{d}x .$$",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "证\n\n$$\\int_{a}^{a+T}f(x)\\,\\mathrm{d}x=\\int_{a}^{0}f(x)\\,\\mathrm{d}x+\\int_{0}^{T}f(x)\\,\\mathrm{d}x+\\int_{T}^{a+T}f(x)\\,\\mathrm{d}x .$$\n\n设 $t=x-T$，则\n\n$$\\int_{T}^{a+T}f(x)\\,\\mathrm{d}x=\\int_{0}^{a}f(t+T)\\,\\mathrm{d}t=\\int_{0}^{a}f(t)\\,\\mathrm{d}t=\\int_{0}^{a}f(x)\\,\\mathrm{d}x ,$$\n\n所以\n\n$$\\int_{a}^{a+T}f(x)\\,\\mathrm{d}x=\\int_{a}^{0}f(x)\\,\\mathrm{d}x+\\int_{0}^{T}f(x)\\,\\mathrm{d}x+\\int_{0}^{a}f(x)\\,\\mathrm{d}x=\\int_{0}^{T}f(x)\\,\\mathrm{d}x .$$\n\n注　若函数 $f(x)$ 是连续且以 $T$ 为周期的奇函数，则 $\\displaystyle\\int_{0}^{T}f(x)\\,\\mathrm{d}x=0$．"
+        },
+        {
+          "id": "ky302-calc-ch9-ex17",
+          "type": "proof",
+          "sectionTitle": "例题·三、定积分的计算",
+          "no": 17,
+          "stem": "设 $f(x)$ 为连续函数，证明 $\\displaystyle\\int_{a}^{b}f(x)\\,\\mathrm{d}x=\\int_{a}^{b}f(a+b-x)\\,\\mathrm{d}x$ ．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "证　作变量代换，令 $x=a+b-t$，则\n\n$$\\int_{a}^{b}f(x)\\,\\mathrm{d}x=\\int_{b}^{a}f(a+b-t)(-\\mathrm{d}t)=\\int_{a}^{b}f(a+b-t)\\,\\mathrm{d}t=\\int_{a}^{b}f(a+b-x)\\,\\mathrm{d}x ,$$\n\n证毕．\n\n注　(1) 此结论的证明过程比较简单，但其用处很大．\n\n(2) 若 $f(x)$ 复杂，$f(x)+f(a+b-x)$ 简单，则考虑 $\\displaystyle\\int_{a}^{b}f(x)\\mathrm{d}x=\\int_{a}^{b}\\frac{f(x)+f(a+b-x)}{2}\\,\\mathrm{d}x$．比如\n\n$$\\int_{0}^{\\frac{\\pi}{4}}\\ln(1+\\tan x)\\,\\mathrm{d}x\\xrightarrow{x=\\frac{\\pi}{4}-t}\\int_{0}^{\\frac{\\pi}{4}}\\ln\\left[1+\\tan\\left(\\frac{\\pi}{4}-x\\right)\\right]\\mathrm{d}x=\\int_{0}^{\\frac{\\pi}{4}}\\ln\\frac{2}{1+\\tan x}\\,\\mathrm{d}x$$\n\n$$=\\int_{0}^{\\frac{\\pi}{4}}\\frac{\\ln(1+\\tan x)+\\ln\\frac{2}{1+\\tan x}}{2}\\,\\mathrm{d}x=\\frac{\\pi}{8}\\ln 2 .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-ex18",
+          "type": "proof",
+          "sectionTitle": "例题·三、定积分的计算",
+          "no": 18,
+          "stem": "设 $f(x)$ 在 $[0,1]$ 上连续，证明 $\\displaystyle\\int_{0}^{\\pi}xf(\\sin x)\\,\\mathrm{d}x=\\frac{\\pi}{2}\\int_{0}^{\\pi}f(\\sin x)\\,\\mathrm{d}x$，并计算 $\\displaystyle\\int_{0}^{\\pi}x\\sin^{9}x\\,\\mathrm{d}x$ ．",
+          "answer": "$\\dfrac{128\\pi}{315}$",
+          "answerSource": "appendix",
+          "explanation": "分析　$\\displaystyle\\int_{0}^{\\pi}xf(\\sin x)\\mathrm{d}x$ 难算 $\\Rightarrow$ 区间再现．\n\n解　令 $x=\\pi-t$，作区间再现元，有\n\n$$\\int_{0}^{\\pi}xf(\\sin x)\\,\\mathrm{d}x=\\int_{\\pi}^{0}(\\pi-t)f[\\sin(\\pi-t)](-\\mathrm{d}t)$$\n\n$$=\\int_{0}^{\\pi}(\\pi-t)f(\\sin t)\\,\\mathrm{d}t=\\int_{0}^{\\pi}(\\pi-x)f(\\sin x)\\,\\mathrm{d}x$$\n\n$$=\\pi\\int_{0}^{\\pi}f(\\sin x)\\,\\mathrm{d}x-\\int_{0}^{\\pi}xf(\\sin x)\\,\\mathrm{d}x ,$$\n\n故\n\n$$\\int_{0}^{\\pi}xf(\\sin x)\\,\\mathrm{d}x=\\frac{\\pi}{2}\\int_{0}^{\\pi}f(\\sin x)\\,\\mathrm{d}x .$$\n\n$$\\int_{0}^{\\pi}x\\sin^{9}x\\,\\mathrm{d}x=\\frac{\\pi}{2}\\int_{0}^{\\pi}\\sin^{9}x\\,\\mathrm{d}x=\\pi\\times\\frac{8}{9}\\times\\frac{6}{7}\\times\\frac{4}{5}\\times\\frac{2}{3}\\times 1=\\frac{128\\pi}{315} .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-ex19",
+          "type": "choice",
+          "sectionTitle": "例题·三、定积分的计算",
+          "no": 19,
+          "stem": "设 $f(x)=\\displaystyle\\int_{1}^{x^{2}}\\mathrm{e}^{-t^{2}}\\,\\mathrm{d}t$，则 $\\displaystyle\\int_{0}^{1}xf(x)\\,\\mathrm{d}x=$（　　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "分析　①可积不可求积函数见例 14.6 的注；②变限积分求导公式见“四、变限积分的计算”；③ $\\displaystyle\\int u\\,\\mathrm{d}v=uv-\\int v\\,\\mathrm{d}u$（不可求积先求导）．\n\n解　应选 (B)．\n\n由于 $f(x)=\\displaystyle\\int_{1}^{x^{2}}\\mathrm{e}^{-t^{2}}\\mathrm{d}t$ 不能积出来，故由分部积分公式有 $\\displaystyle\\int_{0}^{1}xf(x)\\mathrm{d}x=\\frac{x^{2}}{2}f(x)\\Big|_{0}^{1}-\\int_{0}^{1}\\frac{x^{2}}{2}\\cdot f'(x)\\,\\mathrm{d}x$，可见，如果能得出 $f(1),f'(x)$，即可求解本题．\n\n令 $x=1$，由 $f(x)$ 表达式可得 $f(1)=\\displaystyle\\int_{1}^{1}\\mathrm{e}^{-t^{2}}\\mathrm{d}t=0$，又 $f'(x)=\\mathrm{e}^{-x^{4}}(x^{2})'=2x\\mathrm{e}^{-x^{4}}$，因此\n\n$$\\int_{0}^{1}xf(x)\\,\\mathrm{d}x=-\\int_{0}^{1}\\frac{x^{2}}{2}\\cdot 2x\\mathrm{e}^{-x^{4}}\\,\\mathrm{d}x=-\\int_{0}^{1}x^{3}\\mathrm{e}^{-x^{4}}\\,\\mathrm{d}x=\\frac{1}{4}\\int_{0}^{1}\\mathrm{e}^{-x^{4}}\\,\\mathrm{d}(-x^{4})$$\n\n$$=\\frac{1}{4}\\mathrm{e}^{-x^{4}}\\Big|_{0}^{1}=\\frac{1}{4}(\\mathrm{e}^{-1}-1) .$$\n\n故选 (B)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\dfrac{1}{4}(\\mathrm{e}^{-1}+1)$"
+            },
+            {
+              "key": "B",
+              "text": "$\\dfrac{1}{4}(\\mathrm{e}^{-1}-1)$"
+            },
+            {
+              "key": "C",
+              "text": "$\\dfrac{1}{4}(\\mathrm{e}+1)$"
+            },
+            {
+              "key": "D",
+              "text": "$\\dfrac{1}{4}(\\mathrm{e}-1)$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch9-ex20",
+          "type": "choice",
+          "sectionTitle": "例题·四、变限积分的计算",
+          "no": 20,
+          "stem": "曲线 $y=\\displaystyle\\int_{0}^{\\sin x}\\mathrm{e}^{t^{2}}\\,\\mathrm{d}t$ 在点 $(0,0)$ 处的法线方程为（　　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "分析　欲求曲线在给定点处的法线方程，应先检查此点是否在曲线上，如果此点在曲线上，再求该点处切线的斜率，最后利用点斜式求法线方程．\n\n解　应选 (D)．\n\n易知点 $(0,0)$ 在曲线 $y=\\displaystyle\\int_{0}^{\\sin x}\\mathrm{e}^{t^{2}}\\mathrm{d}t$ 上．\n\n由于 $y'=\\mathrm{e}^{\\sin^{2}x}\\cdot\\cos x$，$y'\\big|_{x=0}=1$，可知切线斜率 $k=1$，法线斜率为 $-\\dfrac{1}{k}=-1$，因此所求法线方程为 $y=-x$．故选 (D)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$y=\\dfrac{1}{2}x$"
+            },
+            {
+              "key": "B",
+              "text": "$y=-\\dfrac{1}{2}x$"
+            },
+            {
+              "key": "C",
+              "text": "$y=x$"
+            },
+            {
+              "key": "D",
+              "text": "$y=-x$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch9-ex21",
+          "type": "fill",
+          "sectionTitle": "例题·四、变限积分的计算",
+          "no": 21,
+          "stem": "$F(x)=\\displaystyle\\int_{0}^{\\frac{\\pi}{2}}|\\sin x-\\sin t|\\,\\mathrm{d}t\\ (x\\geqslant 0)$ 在 $x\\to 0^{+}$ 处的二次泰勒多项式为 $a+bx+cx^{2}$，则 $abc=$ ______．",
+          "answer": "$-\\dfrac{\\pi}{2}$",
+          "answerSource": "appendix",
+          "explanation": "分析　$\\displaystyle\\int_{a}^{b}f(x,t)\\mathrm{d}t=F(x)$ 不是一个定积分，而是一个函数．去绝对值 $\\Rightarrow$ 看 $F(x)$ 是：直接展开（定义法）／利用已有展开式（公式法）．\n\n解　应填 $-\\dfrac{\\pi}{2}$．\n\n当 $x\\to 0^{+}$ 时，\n\n$$F(x)=\\int_{0}^{x}(\\sin x-\\sin t)\\,\\mathrm{d}t+\\int_{x}^{\\frac{\\pi}{2}}(\\sin t-\\sin x)\\,\\mathrm{d}t$$\n\n$$=x\\sin x+(\\cos x-1)+\\cos x-\\sin x\\cdot\\left(\\frac{\\pi}{2}-x\\right)$$\n\n$$=\\left(2x-\\frac{\\pi}{2}\\right)\\sin x+2\\cos x-1 .$$\n\n方法一　直接展开．$\\sin x=x+o(x^{2})$，$\\cos x=1-\\dfrac{1}{2}x^{2}+o(x^{2})$，\n\n$$F(x)=\\left(2x-\\frac{\\pi}{2}\\right)\\left[x+o(x^{2})\\right]+2\\left[1-\\frac{1}{2}x^{2}+o(x^{2})\\right]-1$$\n\n$$=1-\\frac{\\pi}{2}x+x^{2}+o(x^{2}) ,$$\n\n因此 $a=1$，$b=-\\dfrac{\\pi}{2}$，$c=1$，故 $abc=-\\dfrac{\\pi}{2}$．\n\n方法二　由 $F'(x)=2\\sin x+\\left(2x-\\dfrac{\\pi}{2}\\right)\\cos x-2\\sin x=\\left(2x-\\dfrac{\\pi}{2}\\right)\\cos x$，\n\n$$F''(x)=2\\cos x-\\left(2x-\\frac{\\pi}{2}\\right)\\sin x ,$$\n\n故 $F(0)=1$，$F'(0)=-\\dfrac{\\pi}{2}$，$F''(0)=2$，\n\n$$F(x)=F(0)+F'(0)x+\\frac{F''(0)}{2!}x^{2}+\\cdots$$\n\n$$=1-\\frac{\\pi}{2}x+x^{2}+\\cdots ,$$\n\n即 $a=1$，$b=-\\dfrac{\\pi}{2}$，$c=1$，故 $abc=-\\dfrac{\\pi}{2}$．"
+        },
+        {
+          "id": "ky302-calc-ch9-ex22",
+          "type": "choice",
+          "sectionTitle": "例题·四、变限积分的计算",
+          "no": 22,
+          "stem": "设函数 $f(x)$ 可导，且 $f(x)<-2xf'(x)$，则曲线 $F(x)=\\displaystyle\\int_{0}^{x}tf(x^{2}-t^{2})\\,\\mathrm{d}t$（　　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "分析　①对于 $f(x^{2}-t^{2})$，令 $x^{2}-t^{2}=u\\Rightarrow f(u)$；②换元后对 $x$ 求导，利用极值充分判别法．\n\n解　应选 (A)．\n\n令 $x^{2}-t^{2}=u$，则\n\n$$F(x)=\\frac{1}{2}\\int_{0}^{x^{2}}f(u)\\,\\mathrm{d}u ,$$\n\n于是\n\n$$F'(x)=\\frac{1}{2}\\cdot 2xf(x^{2})=xf(x^{2}) ,$$\n\n$$F''(x)=f(x^{2})+2x^{2}f'(x^{2}) .$$\n\n因为 $f(x)<-2xf'(x)$，所以 $f(x^{2})+2x^{2}f'(x^{2})<0$，即 $F''(x)<0$，另外，$F(0)=F'(0)=0$，故由判别极值的第二充分条件，$F(x)$ 在 $x=0$ 处取极大值，选 (A)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "在 $x=0$ 处取极大值"
+            },
+            {
+              "key": "B",
+              "text": "在 $x=0$ 处取极小值"
+            },
+            {
+              "key": "C",
+              "text": "拐点是 $(0,0)$"
+            },
+            {
+              "key": "D",
+              "text": "在 $(0,0)$ 处既非极值点也非拐点"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch9-ex23",
+          "type": "proof",
+          "sectionTitle": "例题·四、变限积分的计算",
+          "no": 23,
+          "stem": "证明连续的奇函数的一切原函数都是偶函数；连续的偶函数的原函数中仅有一个原函数是奇函数．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "证　设 $f(x)$ 是连续函数，则其一个原函数可以表示为 $F(x)=\\displaystyle\\int_{a}^{x}f(t)\\,\\mathrm{d}t$．\n\n若 $f(x)$ 是连续的奇函数，即有 $f(x)=-f(-x)$，且 $\\displaystyle\\int_{-a}^{a}f(t)\\mathrm{d}t=0$，则\n\n$$F(-x)=\\int_{a}^{-x}f(t)\\,\\mathrm{d}t\\xrightarrow{t=-u}-\\int_{-a}^{x}f(-u)\\,\\mathrm{d}u=\\int_{-a}^{x}f(u)\\,\\mathrm{d}u+\\int_{a}^{x}f(u)\\,\\mathrm{d}u=0+F(x)=F(x) ,$$\n\n所以连续的奇函数的一切原函数都是偶函数．\n\n若 $f(x)$ 是连续的偶函数，即有 $f(-x)=f(x)$，且 $\\displaystyle\\int_{-a}^{a}f(t)\\mathrm{d}t=2\\int_{0}^{a}f(t)\\mathrm{d}t$，则\n\n$$F(-x)=\\int_{a}^{-x}f(t)\\,\\mathrm{d}t\\xrightarrow{t=-u}-\\int_{-a}^{x}f(-u)\\,\\mathrm{d}u=-\\int_{-a}^{a}f(u)\\,\\mathrm{d}u-\\int_{a}^{x}f(u)\\,\\mathrm{d}u=-2\\int_{0}^{a}f(u)\\,\\mathrm{d}u-F(x) ,$$\n\n只有当 $\\displaystyle\\int_{0}^{a}f(u)\\mathrm{d}u=0$ 时，$F(-x)=-F(x)$，即连续的偶函数的原函数中仅有一个原函数为奇函数．"
+        },
+        {
+          "id": "ky302-calc-ch9-ex24",
+          "type": "choice",
+          "sectionTitle": "例题·四、变限积分的计算",
+          "no": 24,
+          "stem": "设奇函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上具有连续导数，则（　　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "分析　内偶则偶，内奇同外．\n\n$\\cos f(t)\\Rightarrow$ 偶，$\\cos f'(t)\\Rightarrow$ 偶；\n\n$\\cos f(t)+f'(t)\\Rightarrow$ 偶，$\\cos f'(t)+f(t)\\Rightarrow$ 非奇非偶．\n\n解　应选 (A)．\n\n由题设可知 $\\cos f(x)$ 和 $f'(x)$ 均为偶函数，则由上述重要结论 (2) 知，$\\displaystyle\\int_{0}^{x}[\\cos f(t)+f'(t)]\\mathrm{d}t$ 为奇函数．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\displaystyle\\int_{0}^{x}[\\cos f(t)+f'(t)]\\,\\mathrm{d}t$ 是奇函数"
+            },
+            {
+              "key": "B",
+              "text": "$\\displaystyle\\int_{0}^{x}[\\cos f(t)+f'(t)]\\,\\mathrm{d}t$ 是偶函数"
+            },
+            {
+              "key": "C",
+              "text": "$\\displaystyle\\int_{0}^{x}[\\cos f'(t)+f(t)]\\,\\mathrm{d}t$ 是奇函数"
+            },
+            {
+              "key": "D",
+              "text": "$\\displaystyle\\int_{0}^{x}[\\cos f'(t)+f(t)]\\,\\mathrm{d}t$ 是偶函数"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch9-ex25",
+          "type": "proof",
+          "sectionTitle": "例题·四、变限积分的计算",
+          "no": 25,
+          "stem": "设 $f(x)$ 连续且以 $T$ 为周期，$F(x)=\\displaystyle\\int_{a}^{x}f(t)\\,\\mathrm{d}t$ ．\n\n证明：(1) 当且仅当 $\\displaystyle\\int_{0}^{T}f(x)\\,\\mathrm{d}x=0$ 时，$F(x)$ 以 $T$ 为周期；\n\n(2) $F(x)-\\dfrac{\\int_{0}^{T}f(x)\\mathrm{d}x}{T}x$ 以 $T$ 为周期．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "证　(1)\n\n$$F(x+T)=\\int_{a}^{x+T}f(t)\\,\\mathrm{d}t=\\int_{a}^{x}f(t)\\,\\mathrm{d}t+\\int_{x}^{x+T}f(t)\\,\\mathrm{d}t ,$$\n\n因为 $f(x)$ 以 $T$ 为周期，于是 $\\displaystyle\\int_{x}^{x+T}f(t)\\mathrm{d}t=\\int_{0}^{T}f(t)\\mathrm{d}t$，即 $F(x+T)-F(x)=\\int_{0}^{T}f(t)\\mathrm{d}t$，所以当且仅当 $\\displaystyle\\int_{0}^{T}f(t)\\mathrm{d}t=0$，即 $\\displaystyle\\int_{0}^{T}f(x)\\mathrm{d}x=0$ 时，$F(x)$ 以 $T$ 为周期．\n\n(2) 记 $\\varphi(x)=F(x)-\\dfrac{\\int_{0}^{T}f(x)\\mathrm{d}x}{T}x=\\displaystyle\\int_{a}^{x}f(t)\\mathrm{d}t-\\dfrac{\\int_{0}^{T}f(x)\\mathrm{d}x}{T}x$，\n\n于是\n\n$$\\varphi(x+T)-\\varphi(x)=\\left[\\int_{a}^{x+T}f(t)\\mathrm{d}t-\\frac{\\int_{0}^{T}f(x)\\mathrm{d}x}{T}(x+T)\\right]-\\left[\\int_{a}^{x}f(t)\\mathrm{d}t-\\frac{\\int_{0}^{T}f(x)\\mathrm{d}x}{T}x\\right]$$\n\n$$=\\int_{x}^{x+T}f(t)\\,\\mathrm{d}t-\\frac{\\int_{0}^{T}f(x)\\mathrm{d}x}{T}\\cdot T=\\int_{0}^{T}f(t)\\,\\mathrm{d}t-\\int_{0}^{T}f(x)\\,\\mathrm{d}x=0 ,$$\n\n故 $\\varphi(x)=F(x)-\\dfrac{\\int_{0}^{T}f(x)\\mathrm{d}x}{T}x$ 以 $T$ 为周期．"
+        },
+        {
+          "id": "ky302-calc-ch9-ex26",
+          "type": "calc",
+          "sectionTitle": "例题·五、反常积分的计算",
+          "no": 26,
+          "stem": "计算反常积分 $\\displaystyle\\int_{\\frac{1}{2}}^{\\frac{3}{2}}\\dfrac{\\mathrm{d}x}{\\sqrt{|x-x^{2}|}}$ ．",
+          "answer": "$\\dfrac{\\pi}{2}+\\ln(2+\\sqrt{3})$",
+          "answerSource": "appendix",
+          "explanation": "分析　注意内部的点 $x=1$ 为瑕点，$\\displaystyle\\lim_{x\\to 1^{-}}\\frac{1}{\\sqrt{|x-x^{2}|}}=\\infty\\Rightarrow$ 反常积分拆区间去绝对值．\n\n解　注意到被积函数含有绝对值符号且 $x=1$ 是其无穷间断点，故\n\n$$\\text{原式}=\\int_{\\frac{1}{2}}^{1}\\frac{\\mathrm{d}x}{\\sqrt{x-x^{2}}}+\\int_{1}^{\\frac{3}{2}}\\frac{\\mathrm{d}x}{\\sqrt{x^{2}-x}} .$$\n\n而\n\n$$\\int_{\\frac{1}{2}}^{1}\\frac{\\mathrm{d}x}{\\sqrt{x-x^{2}}}=\\int_{\\frac{1}{2}}^{1}\\frac{\\mathrm{d}x}{\\sqrt{\\frac{1}{4}-\\left(x-\\frac{1}{2}\\right)^{2}}}=\\arcsin(2x-1)\\Big|_{\\frac{1}{2}}^{1}=\\arcsin 1=\\frac{\\pi}{2} ,$$\n\n$$\\int_{1}^{\\frac{3}{2}}\\frac{\\mathrm{d}x}{\\sqrt{x^{2}-x}}=\\int_{1}^{\\frac{3}{2}}\\frac{\\mathrm{d}x}{\\sqrt{\\left(x-\\frac{1}{2}\\right)^{2}-\\frac{1}{4}}}=\\ln\\left[\\left(x-\\frac{1}{2}\\right)+\\sqrt{\\left(x-\\frac{1}{2}\\right)^{2}-\\frac{1}{4}}\\right]\\Bigg|_{1}^{\\frac{3}{2}}$$\n\n$$=\\ln(2+\\sqrt{3}) ,$$\n\n因此\n\n$$\\int_{\\frac{1}{2}}^{\\frac{3}{2}}\\frac{\\mathrm{d}x}{\\sqrt{|x-x^{2}|}}=\\frac{\\pi}{2}+\\ln(2+\\sqrt{3}) .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-ex27",
+          "type": "calc",
+          "sectionTitle": "例题·五、反常积分的计算",
+          "no": 27,
+          "stem": "求 $\\displaystyle\\int_{3}^{+\\infty}\\dfrac{\\mathrm{d}x}{(x-1)^{4}\\sqrt{x^{2}-2x}}$ ．",
+          "answer": "$\\dfrac{2}{3}-\\dfrac{3\\sqrt{3}}{8}$",
+          "answerSource": "appendix",
+          "explanation": "解\n\n$$\\text{原式}=\\int_{3}^{+\\infty}\\frac{\\mathrm{d}x}{(x-1)^{4}\\sqrt{(x-1)^{2}-1}}\\xrightarrow{x-1=\\sec\\theta}\\int_{\\frac{\\pi}{3}}^{\\frac{\\pi}{2}}\\frac{\\sec\\theta\\tan\\theta}{\\sec^{4}\\theta\\tan\\theta}\\,\\mathrm{d}\\theta$$\n\n$$=\\int_{\\frac{\\pi}{3}}^{\\frac{\\pi}{2}}(1-\\sin^{2}\\theta)\\cos\\theta\\,\\mathrm{d}\\theta=\\frac{2}{3}-\\frac{3\\sqrt{3}}{8} .$$\n\n注　在收敛的条件下，通过换元可能实现反常积分与定积分的相互转化．"
+        },
+        {
+          "id": "ky302-calc-ch9-ex28",
+          "type": "calc",
+          "sectionTitle": "例题·五、反常积分的计算",
+          "no": 28,
+          "stem": "计算 $I_{n}=\\displaystyle\\int_{0}^{+\\infty}x^{n}\\mathrm{e}^{-x}\\,\\mathrm{d}x$（$n$ 为非负整数）．",
+          "answer": "$I_{n}=n!$",
+          "answerSource": "appendix",
+          "explanation": "分析　分部积分法可能会建立递推式 $I_{n}=f(I_{n-1})$．\n\n解　由分部积分法，得\n\n$$I_{n}=-\\int_{0}^{+\\infty}x^{n}\\,\\mathrm{d}(\\mathrm{e}^{-x})=\\left(-x^{n}\\mathrm{e}^{-x}\\right)\\Big|_{0}^{+\\infty}+n\\int_{0}^{+\\infty}x^{n-1}\\mathrm{e}^{-x}\\,\\mathrm{d}x=nI_{n-1}\\ ,\\ n=1,2,\\cdots ,$$\n\n其中 $\\displaystyle\\lim_{x\\to+\\infty}x^{n}\\mathrm{e}^{-x}=0$．又因为\n\n$$I_{0}=\\int_{0}^{+\\infty}\\mathrm{e}^{-x}\\,\\mathrm{d}x=1 ,$$\n\n故 $I_{n}=n!$．\n\n注　(1) 定义：$\\Gamma(\\alpha)=\\displaystyle\\int_{0}^{+\\infty}x^{\\alpha-1}\\mathrm{e}^{-x}\\mathrm{d}x\\xrightarrow{x=t^{2}}2\\int_{0}^{+\\infty}t^{2\\alpha-1}\\mathrm{e}^{-t^{2}}\\mathrm{d}t\\ (x,t>0)$．\n\n(2) 递推式：$\\Gamma(\\alpha+1)=\\displaystyle\\int_{0}^{+\\infty}x^{\\alpha}\\mathrm{e}^{-x}\\mathrm{d}x=-\\int_{0}^{+\\infty}x^{\\alpha}\\mathrm{d}(\\mathrm{e}^{-x})=-x^{\\alpha}\\mathrm{e}^{-x}\\Big|_{0}^{+\\infty}+\\int_{0}^{+\\infty}\\mathrm{e}^{-x}\\alpha x^{\\alpha-1}\\mathrm{d}x=\\alpha\\Gamma(\\alpha)$，\n\n其中 $\\Gamma(1)=1$，$\\Gamma\\left(\\dfrac{1}{2}\\right)=\\sqrt{\\pi}$，故 $\\Gamma(n+1)=n!$，$\\Gamma(2)=1$，$\\Gamma\\left(\\dfrac{5}{2}\\right)=\\dfrac{3}{2}\\cdot\\dfrac{1}{2}\\cdot\\Gamma\\left(\\dfrac{1}{2}\\right)=\\dfrac{3}{4}\\sqrt{\\pi}$．"
+        },
+        {
+          "id": "ky302-calc-ch9-ex29",
+          "type": "fill",
+          "sectionTitle": "例题·五、反常积分的计算",
+          "no": 29,
+          "stem": "设 $f(x)=\\begin{cases}\\dfrac{4x^{2}}{a^{3}\\sqrt{\\pi}}\\,\\mathrm{e}^{-\\frac{x^{2}}{a^{2}}},&x>0,\\\\ 0,&x\\leqslant 0,\\end{cases}$ $a$ 为正常数，则 $\\displaystyle\\int_{0}^{+\\infty}x^{2}f(x)\\,\\mathrm{d}x=$ ______．",
+          "answer": "$\\dfrac{3}{2}a^{2}$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $\\dfrac{3}{2}a^{2}$．\n\n$$\\int_{0}^{+\\infty}x^{2}f(x)\\,\\mathrm{d}x=\\frac{2a^{2}}{\\sqrt{\\pi}}\\cdot 2\\int_{0}^{+\\infty}\\left(\\frac{x}{a}\\right)^{2\\cdot\\frac{5}{2}-1}\\mathrm{e}^{-\\left(\\frac{x}{a}\\right)^{2}}\\mathrm{d}\\left(\\frac{x}{a}\\right)=\\frac{2a^{2}}{\\sqrt{\\pi}}\\cdot\\Gamma\\left(\\frac{5}{2}\\right)$$\n\n$$=\\frac{2a^{2}}{\\sqrt{\\pi}}\\cdot\\frac{3}{2}\\cdot\\frac{1}{2}\\cdot\\Gamma\\left(\\frac{1}{2}\\right)=\\frac{3}{2}a^{2} .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-q01",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 1,
+          "stem": "若 $\\displaystyle\\int xf(x)\\,\\mathrm{d}x=\\arcsin x+C$，则 $\\displaystyle\\int\\frac{\\mathrm{d}x}{f(x)}=$ ______．",
+          "answer": "$-\\dfrac{1}{3}(1-x^{2})^{\\frac{3}{2}}+C_{1}$",
+          "answerSource": "appendix",
+          "explanation": "解　由 $\\displaystyle\\int xf(x)\\mathrm{d}x=\\arcsin x+C$ 求导可得 $f(x)=\\dfrac{1}{\\sqrt{1-x^{2}}}$，则 $\\dfrac{1}{f(x)}=x\\sqrt{1-x^{2}}$，故\n\n$$\\int\\frac{1}{f(x)}\\,\\mathrm{d}x=\\int x\\sqrt{1-x^{2}}\\,\\mathrm{d}x=-\\frac{1}{3}(1-x^{2})^{\\frac{3}{2}}+C_{1} .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-q02",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 2,
+          "stem": "若 $f(x)=\\dfrac{1}{1+x^{2}}+x^{3}\\displaystyle\\int_{0}^{1}f(x)\\,\\mathrm{d}x$，则 $\\displaystyle\\int_{0}^{1}f(x)\\,\\mathrm{d}x=$ ______．",
+          "answer": "$\\dfrac{\\pi}{3}$",
+          "answerSource": "appendix",
+          "explanation": "解　定积分 $\\displaystyle\\int_{0}^{1}f(x)\\mathrm{d}x$ 是一个常数，所以等式两端同时在 $[0,1]$ 上对 $x$ 进行积分得\n\n$$\\int_{0}^{1}f(x)\\,\\mathrm{d}x=\\int_{0}^{1}\\frac{1}{1+x^{2}}\\,\\mathrm{d}x+\\int_{0}^{1}\\left[x^{3}\\int_{0}^{1}f(x)\\mathrm{d}x\\right]\\mathrm{d}x ,$$\n\n即\n\n$$\\int_{0}^{1}f(x)\\,\\mathrm{d}x=\\arctan x\\Big|_{0}^{1}+\\int_{0}^{1}f(x)\\,\\mathrm{d}x\\int_{0}^{1}x^{3}\\,\\mathrm{d}x$$\n\n$$=\\frac{\\pi}{4}+\\frac{1}{4}\\int_{0}^{1}f(x)\\,\\mathrm{d}x ,$$\n\n解得 $\\displaystyle\\int_{0}^{1}f(x)\\mathrm{d}x=\\frac{\\pi}{3}$．"
+        },
+        {
+          "id": "ky302-calc-ch9-q03",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 3,
+          "stem": "$\\displaystyle\\lim_{x\\to+\\infty}\\frac{\\int_{e}^{x}\\left(1-\\frac{1}{t}\\right)^{t}\\mathrm{e}^{et}\\,\\mathrm{d}t}{\\mathrm{e}^{ex}}=$ ______．",
+          "answer": "$\\dfrac{1}{\\mathrm{e}^{2}}$",
+          "answerSource": "appendix",
+          "explanation": "解\n\n$$\\text{原式}=\\lim_{x\\to+\\infty}\\frac{\\left(1-\\frac{1}{x}\\right)^{x}\\cdot\\mathrm{e}^{ex}}{\\mathrm{e}\\cdot\\mathrm{e}^{ex}}=\\frac{\\mathrm{e}^{-1}}{\\mathrm{e}}=\\frac{1}{\\mathrm{e}^{2}} .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-q04",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 4,
+          "stem": "设 $f(x)$ 的一个原函数为 $\\ln^{2}x$，则 $\\displaystyle\\int xf'(x)\\,\\mathrm{d}x=$ ______．",
+          "answer": "$2\\ln x-\\ln^{2}x+C$",
+          "answerSource": "appendix",
+          "explanation": "解　被积函数中有 $f'(x)$，用分部积分法．\n\n$$\\int xf'(x)\\,\\mathrm{d}x=\\int x\\,\\mathrm{d}[f(x)]=xf(x)-\\int f(x)\\,\\mathrm{d}x=xf(x)-\\ln^{2}x+C ,$$\n\n其中\n\n$$f(x)=(\\ln^{2}x)'=\\frac{2\\ln x}{x} ,$$\n\n于是\n\n$$\\int xf'(x)\\,\\mathrm{d}x=2\\ln x-\\ln^{2}x+C .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-q05",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 5,
+          "stem": "$\\displaystyle\\int\\frac{\\arcsin\\sqrt{x}}{\\sqrt{x}}\\,\\mathrm{d}x=$ ______．",
+          "answer": "$2\\sqrt{x}\\arcsin\\sqrt{x}+2\\sqrt{1-x}+C$",
+          "answerSource": "appendix",
+          "explanation": "解　去掉根号将会使计算变得简单．令 $\\sqrt{x}=t$，$x=t^{2}$，则\n\n$$\\int\\frac{\\arcsin\\sqrt{x}}{\\sqrt{x}}\\,\\mathrm{d}x=2\\int t\\cdot\\frac{\\arcsin t}{t}\\,\\mathrm{d}t=2\\int\\arcsin t\\,\\mathrm{d}t=2(t\\arcsin t+\\sqrt{1-t^{2}})+C$$\n\n$$=2\\sqrt{x}\\arcsin\\sqrt{x}+2\\sqrt{1-x}+C .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-q06",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 6,
+          "stem": "$\\displaystyle\\int_{2}^{+\\infty}\\frac{\\mathrm{d}x}{(x+7)\\sqrt{x-2}}=$ ______．",
+          "answer": "$\\dfrac{\\pi}{3}$",
+          "answerSource": "appendix",
+          "explanation": "解　令 $t=\\sqrt{x-2}$，则 $x=t^{2}+2$，$\\mathrm{d}x=2t\\,\\mathrm{d}t$．当 $x=2$ 时，$t=0$；当 $x\\to+\\infty$ 时，$t\\to+\\infty$．\n\n$$\\text{原式}=\\int_{0}^{+\\infty}\\frac{2t\\,\\mathrm{d}t}{(t^{2}+9)t}=\\lim_{b\\to+\\infty}\\left(\\frac{2}{3}\\arctan\\frac{t}{3}\\Big|_{0}^{b}\\right)=\\frac{\\pi}{3} .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-q07",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 7,
+          "stem": "计算 $\\displaystyle\\int\\arcsin\\sqrt{\\frac{x}{a+x}}\\,\\mathrm{d}x$（$a$ 是大于 $0$ 的常数）．",
+          "answer": "$(a+x)\\arcsin\\sqrt{\\dfrac{x}{a+x}}-\\sqrt{ax}+C$",
+          "answerSource": "appendix",
+          "explanation": "解　令 $\\arcsin\\sqrt{\\dfrac{x}{a+x}}=t$，$x=\\dfrac{a\\sin^{2}t}{1-\\sin^{2}t}=a\\tan^{2}t$，于是\n\n$$\\int\\arcsin\\sqrt{\\frac{x}{a+x}}\\,\\mathrm{d}x=\\int t\\,\\mathrm{d}(a\\tan^{2}t)=at\\tan^{2}t-a\\int\\tan^{2}t\\,\\mathrm{d}t$$\n\n$$=at\\tan^{2}t+a\\int(1-\\sec^{2}t)\\,\\mathrm{d}t=at\\tan^{2}t+at-a\\tan t+C$$\n\n$$=(a+x)\\arcsin\\sqrt{\\frac{x}{a+x}}-\\sqrt{ax}+C .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-q08",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 8,
+          "stem": "求 $\\displaystyle\\int\\frac{\\arctan\\mathrm{e}^{x}}{\\mathrm{e}^{x}}\\,\\mathrm{d}x$ ．",
+          "answer": "$-\\mathrm{e}^{-x}\\arctan\\mathrm{e}^{x}+x-\\dfrac{1}{2}\\ln(1+\\mathrm{e}^{2x})+C$",
+          "answerSource": "appendix",
+          "explanation": "解　因为不满足凑微分法的条件，所以要用分部积分法．\n\n方法一\n\n$$\\int\\frac{\\arctan\\mathrm{e}^{x}}{\\mathrm{e}^{x}}\\,\\mathrm{d}x=-\\int\\arctan\\mathrm{e}^{x}\\,\\mathrm{d}(\\mathrm{e}^{-x})=-\\mathrm{e}^{-x}\\arctan\\mathrm{e}^{x}+\\int\\frac{\\mathrm{d}x}{1+\\mathrm{e}^{2x}}$$\n\n$$=-\\mathrm{e}^{-x}\\arctan\\mathrm{e}^{x}+\\int\\left(1-\\frac{\\mathrm{e}^{2x}}{1+\\mathrm{e}^{2x}}\\right)\\mathrm{d}x$$\n\n$$=-\\mathrm{e}^{-x}\\arctan\\mathrm{e}^{x}+x-\\frac{1}{2}\\ln(1+\\mathrm{e}^{2x})+C .$$\n\n方法二　令 $\\mathrm{e}^{x}=t$，则\n\n$$\\int\\frac{\\arctan\\mathrm{e}^{x}}{\\mathrm{e}^{x}}\\,\\mathrm{d}x=\\int\\frac{\\arctan t}{t^{2}}\\,\\mathrm{d}t=-\\int\\arctan t\\,\\mathrm{d}\\left(\\frac{1}{t}\\right)=-\\frac{1}{t}\\arctan t+\\int\\frac{\\mathrm{d}t}{t(1+t^{2})}$$\n\n$$=-\\frac{1}{t}\\arctan t+\\int\\frac{\\mathrm{d}t}{t}-\\int\\frac{t\\,\\mathrm{d}t}{1+t^{2}}=-\\frac{1}{t}\\arctan t+\\ln t-\\frac{1}{2}\\ln(1+t^{2})+C$$\n\n$$=-\\frac{1}{\\mathrm{e}^{x}}\\arctan\\mathrm{e}^{x}+x-\\frac{1}{2}\\ln(1+\\mathrm{e}^{2x})+C .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-q09",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 9,
+          "stem": "求 $\\displaystyle\\int\\max\\{1,|x|\\}\\,\\mathrm{d}x$ ．",
+          "answer": "$\\begin{cases}-\\dfrac{x^{2}}{2}+C,&x<-1,\\\\ x+\\dfrac{1}{2}+C,&-1\\leqslant x\\leqslant 1,\\\\ \\dfrac{x^{2}}{2}+1+C,&x>1 .\\end{cases}$",
+          "answerSource": "appendix",
+          "explanation": "解　设 $f(x)=\\max\\{1,|x|\\}$，则\n\n$$f(x)=\\begin{cases}-x,&x<-1,\\\\ 1,&-1\\leqslant x\\leqslant 1,\\\\ x,&x>1 .\\end{cases}$$\n\n由于 $f(x)$ 在 $(-\\infty,+\\infty)$ 上连续，因此必存在原函数 $F(x)$，即\n\n$$F(x)=\\begin{cases}-\\dfrac{x^{2}}{2}+C_{1},&x<-1,\\\\ x+C_{2},&-1\\leqslant x\\leqslant 1,\\\\ \\dfrac{x^{2}}{2}+C_{3},&x>1 ,\\end{cases}$$\n\n又 $F(x)$ 在 $(-\\infty,+\\infty)$ 上处处连续，可得\n\n$$\\begin{cases}-\\dfrac{1}{2}+C_{1}=-1+C_{2},\\\\ 1+C_{2}=\\dfrac{1}{2}+C_{3},\\end{cases}$$\n\n令 $C_{1}=C$，则可得 $C_{2}=\\dfrac{1}{2}+C$，$C_{3}=1+C$．故\n\n$$\\text{原式}=\\begin{cases}-\\dfrac{x^{2}}{2}+C,&x<-1,\\\\ x+\\dfrac{1}{2}+C,&-1\\leqslant x\\leqslant 1,\\\\ \\dfrac{x^{2}}{2}+1+C,&x>1 .\\end{cases}$$\n\n注　事实上，本题是一个分段函数的不定积分，这类问题的关键是分段求出每段上的原函数后，适当调整每一段上的常数使其原函数在分段函数的分段点处连续．"
+        },
+        {
+          "id": "ky302-calc-ch9-q10",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 10,
+          "stem": "求定积分 $\\displaystyle\\int_{0}^{\\frac{3}{4}\\pi}\\frac{1}{1+\\cos^{2}x}\\,\\mathrm{d}x$ ．",
+          "answer": "$\\dfrac{\\pi}{2}-\\dfrac{1}{\\sqrt{2}}\\arctan\\dfrac{1}{\\sqrt{2}}$",
+          "answerSource": "appendix",
+          "explanation": "解\n\n$$\\int\\frac{1}{1+\\cos^{2}x}\\,\\mathrm{d}x=\\int\\frac{\\sec^{2}x}{2+\\tan^{2}x}\\,\\mathrm{d}x=\\int\\frac{\\sqrt{2}\\,\\mathrm{d}\\left(\\frac{\\tan x}{\\sqrt{2}}\\right)}{2\\left[1+\\left(\\frac{\\tan x}{\\sqrt{2}}\\right)^{2}\\right]}$$\n\n$$=\\frac{1}{\\sqrt{2}}\\arctan\\frac{\\tan x}{\\sqrt{2}}+C ,$$\n\n取 $C=0$ 即得 $\\dfrac{1}{1+\\cos^{2}x}$ 的一个原函数\n\n$$F(x)=\\frac{1}{\\sqrt{2}}\\arctan\\frac{\\tan x}{\\sqrt{2}} ,$$\n\n于是 $\\displaystyle\\int_{0}^{\\frac{3}{4}\\pi}\\frac{1}{1+\\cos^{2}x}\\mathrm{d}x=\\frac{1}{\\sqrt{2}}\\arctan\\frac{\\tan x}{\\sqrt{2}}\\Bigg|_{0}^{\\frac{3}{4}\\pi}=\\frac{1}{\\sqrt{2}}\\arctan\\frac{-1}{\\sqrt{2}}$，根据积分的保号性，这显然是错误的结果，错误的根源在于误用牛顿-莱布尼茨公式，这里 $F(x)=\\dfrac{1}{\\sqrt{2}}\\arctan\\dfrac{\\tan x}{\\sqrt{2}}$ 并不是 $\\dfrac{1}{1+\\cos^{2}x}$ 在 $\\left[0,\\dfrac{3}{4}\\pi\\right]$ 上的原函数（$F(x)$ 在 $x=\\dfrac{\\pi}{2}$ 处无意义），应该分区间使用牛顿-莱布尼茨公式．于是\n\n$$\\int_{0}^{\\frac{3}{4}\\pi}\\frac{1}{1+\\cos^{2}x}\\,\\mathrm{d}x=\\int_{0}^{\\frac{\\pi}{2}}\\frac{1}{1+\\cos^{2}x}\\,\\mathrm{d}x+\\int_{\\frac{\\pi}{2}}^{\\frac{3}{4}\\pi}\\frac{1}{1+\\cos^{2}x}\\,\\mathrm{d}x$$\n\n$$=\\lim_{x\\to\\left(\\frac{\\pi}{2}\\right)^{-}}F(x)-F(0)+F\\left(\\frac{3}{4}\\pi\\right)-\\lim_{x\\to\\left(\\frac{\\pi}{2}\\right)^{+}}F(x)$$\n\n$$=\\frac{1}{\\sqrt{2}}\\cdot\\frac{\\pi}{2}-0+\\frac{1}{\\sqrt{2}}\\arctan\\frac{-1}{\\sqrt{2}}-\\frac{1}{\\sqrt{2}}\\cdot\\left(-\\frac{\\pi}{2}\\right)$$\n\n$$=\\frac{\\pi}{2}-\\frac{1}{\\sqrt{2}}\\arctan\\frac{1}{\\sqrt{2}} .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-q11",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 11,
+          "stem": "计算 $\\displaystyle\\int_{\\frac{\\pi}{4}}^{\\frac{3}{4}\\pi}\\mathrm{e}^{\\frac{x}{2}}\\frac{\\cos x-\\sin x}{\\sqrt{\\cos x}}\\,\\mathrm{d}x$ ．",
+          "answer": "$\\sqrt{8}\\left(\\mathrm{e}^{\\frac{\\pi}{8}}-\\mathrm{e}^{-\\frac{\\pi}{8}}\\right)$",
+          "answerSource": "appendix",
+          "explanation": "解\n\n$$\\int_{\\frac{\\pi}{4}}^{\\frac{3}{4}\\pi}\\mathrm{e}^{\\frac{x}{2}}\\frac{\\cos x-\\sin x}{\\sqrt{\\cos x}}\\,\\mathrm{d}x=\\int_{\\frac{\\pi}{4}}^{\\frac{3}{4}\\pi}\\mathrm{e}^{\\frac{x}{2}}\\sqrt{\\cos x}\\,\\mathrm{d}x-\\int_{\\frac{\\pi}{4}}^{\\frac{3}{4}\\pi}\\mathrm{e}^{\\frac{x}{2}}\\frac{\\sin x}{\\sqrt{\\cos x}}\\,\\mathrm{d}x$$\n\n$$=\\int_{\\frac{\\pi}{4}}^{\\frac{3}{4}\\pi}\\mathrm{e}^{\\frac{x}{2}}\\sqrt{\\cos x}\\,\\mathrm{d}x+2\\int_{\\frac{\\pi}{4}}^{\\frac{3}{4}\\pi}\\mathrm{e}^{\\frac{x}{2}}\\,\\mathrm{d}(\\sqrt{\\cos x})$$\n\n$$=\\int_{\\frac{\\pi}{4}}^{\\frac{3}{4}\\pi}\\mathrm{e}^{\\frac{x}{2}}\\sqrt{\\cos x}\\,\\mathrm{d}x+2\\mathrm{e}^{\\frac{x}{2}}\\sqrt{\\cos x}\\Big|_{\\frac{\\pi}{4}}^{\\frac{3}{4}\\pi}-\\int_{\\frac{\\pi}{4}}^{\\frac{3}{4}\\pi}\\mathrm{e}^{\\frac{x}{2}}\\sqrt{\\cos x}\\,\\mathrm{d}x$$\n\n$$=\\sqrt{8}\\left(\\mathrm{e}^{\\frac{\\pi}{8}}-\\mathrm{e}^{-\\frac{\\pi}{8}}\\right) .$$\n\n积分过程中，$\\displaystyle\\int_{\\frac{\\pi}{4}}^{\\frac{3}{4}\\pi}\\mathrm{e}^{\\frac{x}{2}}\\sqrt{\\cos x}\\,\\mathrm{d}x$ 被相互抵消，这是分部积分法的一种特殊类型，与循环积分类似．"
+        },
+        {
+          "id": "ky302-calc-ch9-q12",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 12,
+          "stem": "计算 $I=\\displaystyle\\int_{0}^{\\pi}\\frac{x\\sin x}{1+\\cos^{2}x}\\,\\mathrm{d}x$ ．",
+          "answer": "$\\dfrac{\\pi^{2}}{4}$",
+          "answerSource": "appendix",
+          "explanation": "解　令 $x=\\pi-t$，则\n\n$$I=\\int_{0}^{\\pi}\\frac{x\\sin x}{1+\\cos^{2}x}\\,\\mathrm{d}x=\\int_{\\pi}^{0}\\frac{(\\pi-t)\\sin(\\pi-t)}{1+\\cos^{2}(\\pi-t)}(-\\mathrm{d}t)=\\int_{0}^{\\pi}\\frac{(\\pi-t)\\sin t}{1+\\cos^{2}t}\\,\\mathrm{d}t$$\n\n$$=\\pi\\int_{0}^{\\pi}\\frac{\\sin t}{1+\\cos^{2}t}\\,\\mathrm{d}t-\\int_{0}^{\\pi}\\frac{t\\sin t}{1+\\cos^{2}t}\\,\\mathrm{d}t=\\pi\\int_{0}^{\\pi}\\frac{\\sin t}{1+\\cos^{2}t}\\,\\mathrm{d}t-I ,$$\n\n于是\n\n$$I=\\frac{\\pi}{2}\\int_{0}^{\\pi}\\frac{\\sin t}{1+\\cos^{2}t}\\,\\mathrm{d}t=-\\frac{\\pi}{2}\\int_{0}^{\\pi}\\frac{1}{1+\\cos^{2}t}\\,\\mathrm{d}(\\cos t)=-\\frac{\\pi}{2}\\cdot\\arctan(\\cos t)\\Big|_{0}^{\\pi}=\\frac{\\pi^{2}}{4} .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-q13",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 13,
+          "stem": "求 $\\displaystyle\\int_{-1}^{1}\\frac{x+1}{1+\\sqrt[3]{x^{2}}}\\,\\mathrm{d}x$ ．",
+          "answer": "$6-\\dfrac{3}{2}\\pi$",
+          "answerSource": "appendix",
+          "explanation": "解　如果作变换 $\\sqrt[3]{x^{2}}=t$，则 $x=\\pm\\sqrt{t^{3}}$．在 $x$ 的区间 $[-1,1]$ 上的积分，应分两段 $[-1,0]$ 与 $[0,1]$ 来处理（即相应地，在前一段上取 $x=-\\sqrt{t^{3}}$；在后一段上取 $x=\\sqrt{t^{3}}$）．如果作变换 $\\sqrt[3]{x}=t$，则 $x=t^{3}$，虽然不必将区间 $[-1,1]$ 分两段处理，但也不是最好的办法．经仔细审题发现\n\n$$\\int_{-1}^{1}\\frac{x+1}{1+\\sqrt[3]{x^{2}}}\\,\\mathrm{d}x=\\int_{-1}^{1}\\frac{x}{1+\\sqrt[3]{x^{2}}}\\,\\mathrm{d}x+\\int_{-1}^{1}\\frac{1}{1+\\sqrt[3]{x^{2}}}\\,\\mathrm{d}x=0+2\\int_{0}^{1}\\frac{1}{1+\\sqrt[3]{x^{2}}}\\,\\mathrm{d}x ,$$\n\n其中前一项因为被积函数是奇函数，故在对称区间上的积分应为 $0$；后一项因为被积函数在对称区间上是偶函数．\n\n再作积分变量代换，令 $\\sqrt[3]{x^{2}}=t$，有 $x=\\sqrt{t^{3}}$，$\\mathrm{d}x=\\dfrac{3}{2}\\sqrt{t}\\,\\mathrm{d}t$．当 $x=0$ 时，$t=0$；当 $x=1$ 时，$t=1$．于是\n\n$$\\text{原式}=3\\int_{0}^{1}\\frac{\\sqrt{t}}{1+t}\\,\\mathrm{d}t\\xrightarrow{\\sqrt{t}=u}6\\int_{0}^{1}\\frac{u^{2}}{1+u^{2}}\\,\\mathrm{d}u=6-6\\arctan 1=6-\\frac{3}{2}\\pi .$$\n\n注　可见仔细审题，利用积分性质，会给解题带来方便．"
+        },
+        {
+          "id": "ky302-calc-ch9-q14",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 14,
+          "stem": "设 $f(x)=\\begin{cases}\\dfrac{1}{1+\\sin x},&x\\geqslant 0,\\\\ \\dfrac{1}{1+\\mathrm{e}^{x}},&x<0 ,\\end{cases}$ 求 $\\displaystyle\\int_{-1}^{\\frac{\\pi}{4}}f(x)\\,\\mathrm{d}x$ ．",
+          "answer": "$-\\ln 2+\\ln(1+\\mathrm{e})+2-\\sqrt{2}$",
+          "answerSource": "appendix",
+          "explanation": "解\n\n$$\\int_{-1}^{\\frac{\\pi}{4}}f(x)\\,\\mathrm{d}x=\\int_{-1}^{0}f(x)\\,\\mathrm{d}x+\\int_{0}^{\\frac{\\pi}{4}}f(x)\\,\\mathrm{d}x=\\int_{-1}^{0}\\frac{\\mathrm{d}x}{1+\\mathrm{e}^{x}}+\\int_{0}^{\\frac{\\pi}{4}}\\frac{\\mathrm{d}x}{1+\\sin x} ,$$\n\n$$\\int_{-1}^{0}\\frac{\\mathrm{d}x}{1+\\mathrm{e}^{x}}\\xrightarrow{\\mathrm{e}^{x}=t}\\int_{\\mathrm{e}^{-1}}^{1}\\frac{1}{1+t}\\cdot\\frac{1}{t}\\,\\mathrm{d}t=\\int_{\\mathrm{e}^{-1}}^{1}\\left(\\frac{1}{t}-\\frac{1}{1+t}\\right)\\mathrm{d}t=\\ln\\frac{t}{1+t}\\Big|_{\\mathrm{e}^{-1}}^{1}=-\\ln 2+\\ln(1+\\mathrm{e}) ,$$\n\n$$\\int_{0}^{\\frac{\\pi}{4}}\\frac{\\mathrm{d}x}{1+\\sin x}=\\int_{0}^{\\frac{\\pi}{4}}\\frac{1-\\sin x}{\\cos^{2}x}\\,\\mathrm{d}x=\\int_{0}^{\\frac{\\pi}{4}}\\sec^{2}x\\,\\mathrm{d}x-\\int_{0}^{\\frac{\\pi}{4}}\\frac{\\sin x}{\\cos^{2}x}\\,\\mathrm{d}x$$\n\n$$=\\tan x\\Big|_{0}^{\\frac{\\pi}{4}}-\\frac{1}{\\cos x}\\Big|_{0}^{\\frac{\\pi}{4}}=1-(\\sqrt{2}-1)=2-\\sqrt{2} ,$$\n\n从而\n\n$$\\int_{-1}^{\\frac{\\pi}{4}}f(x)\\,\\mathrm{d}x=-\\ln 2+\\ln(1+\\mathrm{e})+2-\\sqrt{2} .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-q15",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 15,
+          "stem": "设 $x\\geqslant-1$，求 $\\displaystyle\\int_{-1}^{x}(1-|t|)\\,\\mathrm{d}t$ ．",
+          "answer": "$\\begin{cases}\\dfrac{1}{2}(1+x)^{2},&-1\\leqslant x<0,\\\\ 1-\\dfrac{1}{2}(1-x)^{2},&x\\geqslant 0 .\\end{cases}$",
+          "answerSource": "appendix",
+          "explanation": "解　当 $-1\\leqslant x<0$ 时，\n\n$$\\text{原式}=\\int_{-1}^{x}(1+t)\\,\\mathrm{d}t=\\frac{1}{2}(1+t)^{2}\\Big|_{-1}^{x}=\\frac{1}{2}(1+x)^{2} ;$$\n\n当 $x\\geqslant 0$ 时，\n\n$$\\text{原式}=\\int_{-1}^{0}(1+t)\\,\\mathrm{d}t+\\int_{0}^{x}(1-t)\\,\\mathrm{d}t=1-\\frac{1}{2}(1-x)^{2} .$$"
+        },
+        {
+          "id": "ky302-calc-ch9-q16",
+          "type": "solve",
+          "sectionTitle": "基础习题精练",
+          "no": 16,
+          "stem": "求连续函数 $f(x)$，使它满足 $\\displaystyle\\int_{0}^{1}f(tx)\\,\\mathrm{d}t=f(x)+x\\sin x$ ．",
+          "answer": "$f(x)=\\cos x-x\\sin x+C$",
+          "answerSource": "appendix",
+          "explanation": "解　当 $x\\neq 0$ 时，令 $tx=u$，则原式 $=\\dfrac{1}{x}\\displaystyle\\int_{0}^{x}f(u)\\mathrm{d}u=f(x)+x\\sin x$，即\n\n$$\\int_{0}^{x}f(u)\\,\\mathrm{d}u=xf(x)+x^{2}\\sin x ,$$\n\n两边对 $x$ 求导，得\n\n$$f(x)=f(x)+xf'(x)+2x\\sin x+x^{2}\\cos x ,$$\n\n即\n\n$$f'(x)=-2\\sin x-x\\cos x ,$$\n\n积分，得\n\n$$f(x)=2\\cos x-\\int x\\,\\mathrm{d}(\\sin x)=2\\cos x-x\\sin x-\\cos x+C$$\n\n$$=\\cos x-x\\sin x+C .$$\n\n当 $x=0$ 时，上式 $f(0)$ 仍满足题干．\n\n注　不要把 $\\displaystyle\\int_{0}^{1}f(tx)\\mathrm{d}t$ 误认为定积分．"
+        },
+        {
+          "id": "ky302-calc-ch9-q17",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 17,
+          "stem": "设 $f(x)=\\displaystyle\\int_{0}^{1}t|t-x|\\,\\mathrm{d}t$，求 $f'(x)$ ．",
+          "answer": "$f'(x)=\\begin{cases}-\\dfrac{1}{2},&x<0,\\\\ x^{2}-\\dfrac{1}{2},&0<x<1,\\\\ \\dfrac{1}{2},&x>1 ,\\end{cases}$ 且 $f'(0)=-\\dfrac{1}{2}$．",
+          "answerSource": "appendix",
+          "explanation": "解　当 $x\\leqslant 0$ 时，\n\n$$f(x)=\\int_{0}^{1}t(t-x)\\,\\mathrm{d}t=\\frac{1}{3}-\\frac{x}{2} ;$$\n\n当 $0<x\\leqslant 1$ 时，\n\n$$f(x)=\\int_{0}^{x}t(x-t)\\,\\mathrm{d}t+\\int_{x}^{1}t(t-x)\\,\\mathrm{d}t=\\frac{x^{3}}{3}-\\frac{x}{2}+\\frac{1}{3} ;$$\n\n当 $x>1$ 时，\n\n$$f(x)=\\int_{0}^{1}t(t-x)\\,\\mathrm{d}t=\\frac{1}{3}-\\frac{x}{2} ,$$\n\n则\n\n$$f'(x)=\\begin{cases}-\\dfrac{1}{2},&x<0,\\\\ x^{2}-\\dfrac{1}{2},&0<x<1,\\\\ \\dfrac{1}{2},&x>1 .\\end{cases}$$\n\n又\n\n$$f'_{-}(0)=\\lim_{x\\to 0^{-}}\\frac{\\frac{1}{3}-\\frac{x}{2}-\\frac{1}{3}}{x-0}=-\\frac{1}{2},\\quad f'_{+}(0)=\\lim_{x\\to 0^{+}}\\frac{\\frac{x^{3}}{3}-\\frac{x}{2}+\\frac{1}{3}-\\frac{1}{3}}{x-0}=-\\frac{1}{2} ,$$\n\n可知 $f'_{-}(0)=f'_{+}(0)$，故 $f'(0)=-\\dfrac{1}{2}$．"
+        },
+        {
+          "id": "ky302-calc-ch9-nx01",
+          "type": "calc",
+          "sectionTitle": "例题·四、变限积分的计算",
+          "no": 0,
+          "stem": "（题一练）判别函数 $f(x)=\\displaystyle\\int_{0}^{\\sin x}\\cos^{2}t\\,\\mathrm{d}t$ 的奇偶性．",
+          "answer": "$f(x)$ 为奇函数",
+          "answerSource": "appendix",
+          "explanation": "分析　令 $h(x)=\\displaystyle\\int_{0}^{x}\\cos^{2}t\\,\\mathrm{d}t$，则 $f(x)=h(\\sin x)=h[g(x)]$，又有内奇同外，且 $h(x)$ 为奇函数，故 $f(x)$ 为奇函数．"
+        },
+        {
+          "id": "ky302-calc-ch9-nx02",
+          "type": "calc",
+          "sectionTitle": "例题·③分部积分法",
+          "no": 0,
+          "stem": "（注中小题）求不定积分 $\\displaystyle\\int(x^{3}+2x+6)\\mathrm{e}^{2x}\\,\\mathrm{d}x$ ．",
+          "answer": "$\\left(\\dfrac{1}{2}x^{3}-\\dfrac{3}{4}x^{2}+\\dfrac{7}{4}x+\\dfrac{17}{8}\\right)\\mathrm{e}^{2x}+C$",
+          "answerSource": "appendix",
+          "explanation": "注　用到分部积分法的推广公式 $\\displaystyle\\int uv^{(n+1)}\\mathrm{d}x=uv^{(n)}-u'v^{(n-1)}+u''v^{(n-2)}-\\cdots+(-1)^{n}u^{(n)}v+(-1)^{n+1}\\int u^{(n+1)}v\\,\\mathrm{d}x$，其计算可用“作起点左上、右下错位相乘，各项符号‘+’‘−’相间，最后一项为 $\\int u^{(4)}v\\,\\mathrm{d}x$”的表格完成（$u=x^{3}+2x+6$ 逐阶求导至 $0$，$v^{(4)}=\\mathrm{e}^{2x}$ 逐阶积分得 $\\dfrac{1}{2}\\mathrm{e}^{2x},\\dfrac{1}{4}\\mathrm{e}^{2x},\\dfrac{1}{8}\\mathrm{e}^{2x},\\dfrac{1}{16}\\mathrm{e}^{2x}$）．利用上述表格，可得\n\n$$\\text{原式}=(x^{3}+2x+6)\\left(\\frac{1}{2}\\mathrm{e}^{2x}\\right)-(3x^{2}+2)\\left(\\frac{1}{4}\\mathrm{e}^{2x}\\right)+6x\\left(\\frac{1}{8}\\mathrm{e}^{2x}\\right)-6\\left(\\frac{1}{16}\\mathrm{e}^{2x}\\right)+\\int 0\\cdot\\left(\\frac{1}{16}\\mathrm{e}^{2x}\\right)\\mathrm{d}x$$\n\n$$=\\left(\\frac{1}{2}x^{3}-\\frac{3}{4}x^{2}+\\frac{7}{4}x+\\frac{17}{8}\\right)\\mathrm{e}^{2x}+C .$$"
+        }
+      ]
     }
   ]
 }

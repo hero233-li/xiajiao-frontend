@@ -160,6 +160,338 @@
           "explanation": "由 $A^{-1}\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}=2\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$，得 $A^{-1}$ 的一个特征值为 $2$，故 $A$ 的一个特征值为 $\\lambda=\\dfrac{1}{2}$，其对应的特征向量为 $\\alpha=\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$，则 $A^{*}$ 的一个特征值为 $\\dfrac{|A|}{\\lambda}=6$，其对应的特征向量也为 $\\alpha=\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$．由 $A^{*}\\alpha=\\dfrac{|A|}{\\lambda}\\alpha$，$A^{*}=\\begin{bmatrix}A_{11}&A_{21}&A_{31}\\\\A_{12}&A_{22}&A_{32}\\\\A_{13}&A_{23}&A_{33}\\end{bmatrix}$，得 $$A^{*}\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}=\\begin{bmatrix}A_{11}+A_{21}+A_{31}\\\\A_{12}+A_{22}+A_{32}\\\\A_{13}+A_{23}+A_{33}\\end{bmatrix}=6\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}=\\begin{bmatrix}6\\\\6\\\\6\\end{bmatrix}，$$即 $A_{13}+A_{23}+A_{33}=6$．"
         }
       ]
+    },
+    {
+      "id": "ky302-linear-ch5",
+      "no": 5,
+      "title": "第5讲 线性方程组",
+      "shortTitle": "第5讲 线性方程组",
+      "pdfPages": "58-72",
+      "questions": [
+        {
+          "id": "ky302-linear-ch5-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 1,
+          "stem": "设 $A$ 是秩为 2 的 $2\\times 5$ 矩阵，$B$ 是秩为 3 的 $3\\times 5$ 矩阵，若 $AB^{\\mathrm{T}}=O$，则对于齐次线性方程组 $Ax=0$ 的任一非零解 $b$ 有（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "由题可得 $r(A)=2$，$r(B)=r(B^{\\mathrm{T}})=3$．又由于 $AB^{\\mathrm{T}}=O$，即矩阵 $B$ 的每一行的转置均为齐次线性方程组 $Ax=0$ 的解，且 $Ax=0$ 的基础解系中所含解向量的个数 $s=5-2=3$．而矩阵 $B$ 的三个行向量线性无关，故转置所对应的三个列向量是 $Ax=0$ 的一个基础解系．$b$ 为 $Ax=0$ 的任一非零解，且 $b\\neq 0$，于是 $b$ 可由矩阵 $B$ 的三个行向量的转置线性表示，即 $B^{\\mathrm{T}}y=b$ 有解，且 $r(B^{\\mathrm{T}})=r([B^{\\mathrm{T}},b])=3$，$B^{\\mathrm{T}}y=b$ 有唯一解．取 $A=\\begin{bmatrix}1&0&0&0&0\\\\0&1&0&0&0\\end{bmatrix}$，$B=\\begin{bmatrix}0&0&1&0&0\\\\0&0&0&1&0\\\\0&0&0&0&1\\end{bmatrix}$，$b=\\begin{bmatrix}0\\\\0\\\\1\\\\0\\\\0\\end{bmatrix}$，则 $r([A^{\\mathrm{T}},b])\\neq r(A^{\\mathrm{T}})$，$r([B^{\\mathrm{T}},b])=r(B^{\\mathrm{T}})=3$，故选项 (A)，(B)，(D) 错误．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$A^{\\mathrm{T}}y=b$ 有唯一解"
+            },
+            {
+              "key": "B",
+              "text": "$A^{\\mathrm{T}}y=b$ 有无穷多解"
+            },
+            {
+              "key": "C",
+              "text": "$B^{\\mathrm{T}}y=b$ 有唯一解"
+            },
+            {
+              "key": "D",
+              "text": "$B^{\\mathrm{T}}y=b$ 有无穷多解"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch5-ex02",
+          "type": "choice",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 2,
+          "stem": "设 2 阶矩阵 $A$ 满足 $a_{ij}+a_{ji}=0$，$i,j=1,2$．实矩阵 $P=[\\alpha,A\\alpha]$，其中 $A\\alpha$ 为非零列向量，则（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "由 $a_{ij}+a_{ji}=0$，知 $A^{\\mathrm{T}}=-A$，于是 $\\alpha^{\\mathrm{T}}A\\alpha=(\\alpha^{\\mathrm{T}}A\\alpha)^{\\mathrm{T}}=\\alpha^{\\mathrm{T}}A^{\\mathrm{T}}\\alpha=-\\alpha^{\\mathrm{T}}A\\alpha$，即 $\\alpha^{\\mathrm{T}}A\\alpha=0$，$\\alpha$ 与 $A\\alpha$ 正交，即 $P=[\\alpha,A\\alpha]$ 可逆．对于选项 (A)，因为 $A^{\\mathrm{T}}=-A$，可得 $A+A^{\\mathrm{T}}=O$，也即 $\\begin{bmatrix}A+A^{\\mathrm{T}}&O\\\\E&P\\end{bmatrix}x=\\begin{bmatrix}O&O\\\\E&P\\end{bmatrix}x=0$．显然系数矩阵 $\\begin{bmatrix}O&O\\\\E&P\\end{bmatrix}$ 不满秩，于是 $\\begin{bmatrix}A+A^{\\mathrm{T}}&O\\\\E&P\\end{bmatrix}x=0$ 有无穷多解．同理，对于选项 (C)，$\\begin{bmatrix}O&A+A^{\\mathrm{T}}\\\\P&E\\end{bmatrix}x=\\begin{bmatrix}O&O\\\\P&E\\end{bmatrix}x=\\begin{bmatrix}\\alpha\\\\A\\alpha\\end{bmatrix}$，而又因为 $\\alpha$ 为非零向量，其增广矩阵的秩 $r\\begin{bmatrix}O&O&\\vdots&\\alpha\\\\P&E&\\vdots&A\\alpha\\end{bmatrix}>r\\begin{bmatrix}O&O\\\\P&E\\end{bmatrix}$，可知 $\\begin{bmatrix}O&A+A^{\\mathrm{T}}\\\\P&E\\end{bmatrix}x=\\begin{bmatrix}\\alpha\\\\A\\alpha\\end{bmatrix}$ 无解．此外，由题意可知 $A=\\begin{bmatrix}0&a\\\\-a&0\\end{bmatrix}(a\\neq 0)$，则 $|A+E|=\\begin{vmatrix}1&a\\\\-a&1\\end{vmatrix}=1+a^2\\neq 0$．故 $\\begin{vmatrix}A+E&O\\\\E&P\\end{vmatrix}=|A+E||P|\\neq 0$，选项 (B) 只有零解，同理选项 (D) 有唯一解．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\begin{bmatrix}A+A^{\\mathrm{T}}&O\\\\E&P\\end{bmatrix}x=0$ 只有零解"
+            },
+            {
+              "key": "B",
+              "text": "$\\begin{bmatrix}A+E&O\\\\E&P\\end{bmatrix}x=0$ 有非零解"
+            },
+            {
+              "key": "C",
+              "text": "$\\begin{bmatrix}O&A+A^{\\mathrm{T}}\\\\P&E\\end{bmatrix}x=\\begin{bmatrix}\\alpha\\\\A\\alpha\\end{bmatrix}$ 有无穷多解"
+            },
+            {
+              "key": "D",
+              "text": "$\\begin{bmatrix}O&A+E\\\\P&E\\end{bmatrix}x=\\begin{bmatrix}\\alpha\\\\A\\alpha\\end{bmatrix}$ 有唯一解"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch5-ex03",
+          "type": "solve",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 3,
+          "stem": "已知矩阵 $A=\\begin{bmatrix}2&1&-1\\\\1&-1&1\\\\4&5&-5\\end{bmatrix}$．（1）求一个秩为 1 的 3 阶矩阵 $C$，使得 $AC$ 为零矩阵；（2）证明：不存在秩为 2 的 3 阶矩阵 $C$，使得 $AC$ 为零矩阵．",
+          "answer": "（1）$C=\\begin{bmatrix}0&0&0\\\\1&1&1\\\\1&1&1\\end{bmatrix}$；（2）证明见解析",
+          "answerSource": "appendix",
+          "explanation": "（1）设 $a,b,c$ 不全为 0，且令 $C=\\begin{bmatrix}a&a&a\\\\b&b&b\\\\c&c&c\\end{bmatrix}$．由 $AC=O$，即 $\\begin{bmatrix}2&1&-1\\\\1&-1&1\\\\4&5&-5\\end{bmatrix}\\begin{bmatrix}a\\\\b\\\\c\\end{bmatrix}=0$，也即 $Ax=0$．对 $A$ 作初等行变换得 $$\\begin{bmatrix}2&1&-1\\\\1&-1&1\\\\4&5&-5\\end{bmatrix}\\to\\begin{bmatrix}1&2&-2\\\\1&-1&1\\\\4&5&-5\\end{bmatrix}\\to\\begin{bmatrix}1&2&-2\\\\0&-3&3\\\\0&-3&3\\end{bmatrix}\\to\\begin{bmatrix}1&2&-2\\\\0&1&-1\\\\0&0&0\\end{bmatrix}\\to\\begin{bmatrix}1&0&0\\\\0&1&-1\\\\0&0&0\\end{bmatrix},$$ 则可取 $[a,b,c]^{\\mathrm{T}}=[0,1,1]^{\\mathrm{T}}$，满足条件，故有 $C=\\begin{bmatrix}0&0&0\\\\1&1&1\\\\1&1&1\\end{bmatrix}$，$r(C)=1$，满足 $AC=O$．（2）由（1）可知，$r(A)=2$，设存在 3 阶矩阵 $C$，且 $r(C)=2$，满足 $AC=O$，则 $r(A)+r(C)\\leqslant 3$，得 $r(A)\\leqslant 1$，与 $r(A)=2$ 矛盾．于是不存在秩为 2 的 3 阶矩阵 $C$，使得 $AC$ 为零矩阵．"
+        },
+        {
+          "id": "ky302-linear-ch5-ex04",
+          "type": "calc",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 4,
+          "stem": "设矩阵 $A=\\begin{bmatrix}0&-1&2\\\\-1&0&2\\\\-1&-1&a\\end{bmatrix}$，已知 1 是 $A$ 的特征多项式的重根．（1）求 $a$ 的值；（2）求所有满足 $A\\alpha=\\alpha+\\beta$，$A^2\\alpha=\\alpha+2\\beta$ 的非零列向量 $\\alpha$，$\\beta$．",
+          "answer": "（1）$a=3$；（2）$\\beta=\\begin{bmatrix}k\\\\k\\\\k\\end{bmatrix}$，$\\alpha=\\begin{bmatrix}-k-p+2q\\\\p\\\\q\\end{bmatrix}$，其中 $k,p,q\\in\\mathbf{R}$ 且 $k\\neq 0$",
+          "answerSource": "appendix",
+          "explanation": "（1）$f(\\lambda)=|\\lambda E-A|=(\\lambda-1)[(\\lambda-a)(\\lambda+1)+4]$，因为 1 是 $A$ 的特征多项式的重根，故 $(1-a)(1+1)+4=0$，$a=3$．（2）法一　由（1）可知 $A=\\begin{bmatrix}0&-1&2\\\\-1&0&2\\\\-1&-1&3\\end{bmatrix}$，由 $A\\alpha=\\alpha+\\beta$，得 $2A\\alpha=2\\alpha+2\\beta$，与 $A^2\\alpha=\\alpha+2\\beta$ 联立得 $2A\\alpha-A^2\\alpha=\\alpha$，即 $(A-E)^2\\alpha=O$．易求得 $(A-E)^2=O$，故 $\\alpha$ 为任意的非零列向量，即 $\\alpha=[a_1,a_2,a_3]^{\\mathrm{T}}$，$a_1,a_2,a_3$ 不全为零，则 $$\\beta=(A-E)\\alpha=\\begin{bmatrix}-1&-1&2\\\\-1&-1&2\\\\-1&-1&2\\end{bmatrix}\\begin{bmatrix}a_1\\\\a_2\\\\a_3\\end{bmatrix}=\\begin{bmatrix}2a_3-a_1-a_2\\\\2a_3-a_1-a_2\\\\2a_3-a_1-a_2\\end{bmatrix},$$ 其中 $a_1+a_2\\neq 2a_3$．综上 $\\alpha=\\begin{bmatrix}a_1\\\\a_2\\\\a_3\\end{bmatrix}$，$\\beta=\\begin{bmatrix}2a_3-a_1-a_2\\\\2a_3-a_1-a_2\\\\2a_3-a_1-a_2\\end{bmatrix}$（$a_1,a_2,a_3$ 不全为零，$a_1+a_2\\neq 2a_3$）．法二　由题设得 $\\beta=A\\alpha-\\alpha$，$A^2\\alpha-A\\alpha=\\beta$，于是 $A\\beta=A^2\\alpha-A\\alpha=\\beta$，即 $(A-E)\\beta=O$．解线性方程组 $(E-A)x=0$，得两个线性无关的解向量 $\\alpha_1=\\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix}$，$\\alpha_2=\\begin{bmatrix}2\\\\0\\\\1\\end{bmatrix}$，因此 $\\beta=\\begin{bmatrix}-k+2l\\\\k\\\\l\\end{bmatrix}$，其中 $k,l$ 不同时为 0．再由题设，可知 $\\alpha$ 为线性方程组 $(A-E)x=\\beta$ 的非零解．对增广矩阵施以初等行变换，得 $$[A-E,\\beta]\\to\\begin{bmatrix}-1&-1&2&\\vdots&-k+2l\\\\0&0&0&\\vdots&2k-2l\\\\0&0&0&\\vdots&k-l\\end{bmatrix}.$$ 故 $(A-E)x=\\beta$ 当且仅当 $k=l\\neq 0$ 时有非零解．综上，满足方程组的非零列向量为 $\\beta=\\begin{bmatrix}k\\\\k\\\\k\\end{bmatrix}$，$\\alpha=\\begin{bmatrix}-k-p+2q\\\\p\\\\q\\end{bmatrix}$，其中 $k,p,q\\in\\mathbf{R}$ 且 $k\\neq 0$．"
+        },
+        {
+          "id": "ky302-linear-ch5-ex05",
+          "type": "choice",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 5,
+          "stem": "设 3 阶矩阵 $A$，$B$ 满足 $r(AB)=r(BA)+1$，则（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "因为 $r(AB)=r(BA)+1\\leqslant 3$，可得 $r(BA)\\leqslant 2$．若 $r(BA)=2$，则有 $|BA|=0$，而此时 $r(AB)=3$ 可得 $|AB|\\neq 0$，又因为 $|BA|=|AB|$，所以矛盾，故 $r(BA)\\leqslant 1$，进而可得 $$r\\begin{bmatrix}ABA\\\\BAB\\end{bmatrix}\\leqslant r(ABA)+r(BAB)\\leqslant r(BA)+r(BA)\\leqslant 2,$$ 则 $\\begin{bmatrix}ABA\\\\BAB\\end{bmatrix}x=0$ 有非零解，(D) 正确．排除法．取 $A=\\begin{bmatrix}1&0&0\\\\0&0&0\\\\0&0&0\\end{bmatrix}$，$B=\\begin{bmatrix}0&0&1\\\\0&0&0\\\\0&0&0\\end{bmatrix}$，则 $AB=\\begin{bmatrix}0&0&1\\\\0&0&0\\\\0&0&0\\end{bmatrix}$，$r(AB)=1$．$BA=\\begin{bmatrix}0&0&0\\\\0&0&0\\\\0&0&0\\end{bmatrix}$，$r(BA)=0$，满足 $r(AB)=r(BA)+1$．$A+B=\\begin{bmatrix}1&0&1\\\\0&0&0\\\\0&0&0\\end{bmatrix}$，$r(A+B)=1$，排除 (A)．$r(A)=r(B)=1$，排除 (B)．因为 $Ax=0$ 与 $Bx=0$ 组成的方程组为 $\\begin{cases}x_1=0,\\\\x_3=0,\\end{cases}$ 则非零解为 $k\\begin{bmatrix}0\\\\1\\\\0\\end{bmatrix}(k\\neq 0)$，排除 (C)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "方程组 $(A+B)x=0$ 只有零解"
+            },
+            {
+              "key": "B",
+              "text": "方程组 $Ax=0$ 与方程组 $Bx=0$ 均只有零解"
+            },
+            {
+              "key": "C",
+              "text": "方程组 $Ax=0$ 与方程组 $Bx=0$ 没有公共非零解"
+            },
+            {
+              "key": "D",
+              "text": "方程组 $ABAx=0$ 与方程组 $BABx=0$ 有公共非零解"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch5-ex06",
+          "type": "choice",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 6,
+          "stem": "设 $A$，$B$ 为 $n$ 阶矩阵，且 $A$ 满足 $A^2-A=3E$，则与 $\\begin{bmatrix}A\\\\B\\end{bmatrix}x=0$ 不同解的是（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "由题设可知，$A+E$ 可逆，$A-2E$ 可逆．对于选项 (A)，$\\begin{bmatrix}A-B\\\\A+AB\\end{bmatrix}=\\begin{bmatrix}E&-E\\\\E&A\\end{bmatrix}\\begin{bmatrix}A\\\\B\\end{bmatrix}$，其中 $\\begin{bmatrix}E&-E\\\\E&A\\end{bmatrix}\\to\\begin{bmatrix}E&-E\\\\O&A+E\\end{bmatrix}$，由 $\\begin{bmatrix}E&-E\\\\O&A+E\\end{bmatrix}$ 可逆，得 $\\begin{bmatrix}E&-E\\\\E&A\\end{bmatrix}$ 可逆，于是 $\\begin{bmatrix}A-B\\\\A+AB\\end{bmatrix}x=\\begin{bmatrix}E&-E\\\\E&A\\end{bmatrix}\\begin{bmatrix}A\\\\B\\end{bmatrix}x=0$ 与 $\\begin{bmatrix}A\\\\B\\end{bmatrix}x=0$ 同解．同理，对于选项 (B)，$\\begin{bmatrix}A+B\\\\A+AB-B\\end{bmatrix}=\\begin{bmatrix}E&E\\\\E&A-E\\end{bmatrix}\\begin{bmatrix}A\\\\B\\end{bmatrix}$，其中 $\\begin{bmatrix}E&E\\\\E&A-E\\end{bmatrix}\\to\\begin{bmatrix}E&E\\\\O&A-2E\\end{bmatrix}$，由 $\\begin{bmatrix}E&E\\\\O&A-2E\\end{bmatrix}$ 可逆，可知 $\\begin{bmatrix}A+B\\\\A+AB-B\\end{bmatrix}x=0$ 与 $\\begin{bmatrix}A\\\\B\\end{bmatrix}x=0$ 同解．对于选项 (C)，$\\begin{bmatrix}A-B\\\\2A+B\\end{bmatrix}=\\begin{bmatrix}E&-E\\\\2E&E\\end{bmatrix}\\begin{bmatrix}A\\\\B\\end{bmatrix}$，其中 $\\begin{bmatrix}E&-E\\\\2E&E\\end{bmatrix}\\to\\begin{bmatrix}E&-E\\\\3E&O\\end{bmatrix}$，由 $\\begin{bmatrix}E&-E\\\\3E&O\\end{bmatrix}$ 可逆，可知 $\\begin{bmatrix}A-B\\\\2A+B\\end{bmatrix}x=0$ 与 $\\begin{bmatrix}A\\\\B\\end{bmatrix}x=0$ 同解．对于选项 (D)，$\\begin{bmatrix}A+B\\\\BA+B^2\\end{bmatrix}=\\begin{bmatrix}E&E\\\\B&B\\end{bmatrix}\\begin{bmatrix}A\\\\B\\end{bmatrix}$，其中 $\\begin{bmatrix}E&E\\\\B&B\\end{bmatrix}\\to\\begin{bmatrix}E&O\\\\B&O\\end{bmatrix}$，由 $\\begin{bmatrix}E&O\\\\B&O\\end{bmatrix}$ 不可逆，可知 $\\begin{bmatrix}A+B\\\\BA+B^2\\end{bmatrix}x=0$ 与 $\\begin{bmatrix}A\\\\B\\end{bmatrix}x=0$ 不同解．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\begin{bmatrix}A-B\\\\A+AB\\end{bmatrix}x=0$"
+            },
+            {
+              "key": "B",
+              "text": "$\\begin{bmatrix}A+B\\\\A+AB-B\\end{bmatrix}x=0$"
+            },
+            {
+              "key": "C",
+              "text": "$\\begin{bmatrix}A-B\\\\2A+B\\end{bmatrix}x=0$"
+            },
+            {
+              "key": "D",
+              "text": "$\\begin{bmatrix}A+B\\\\BA+B^2\\end{bmatrix}x=0$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch5-ex07",
+          "type": "fill",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 7,
+          "stem": "设矩阵 $A=\\begin{bmatrix}4&2&-3\\\\a&3&-4\\\\b&5&-7\\end{bmatrix}$，若方程组 $A^2x=0$ 与 $Ax=0$ 不同解，则 $a-b=$ ______．",
+          "answer": "$-4$",
+          "answerSource": "appendix",
+          "explanation": "若 $A^2x=0$ 与 $Ax=0$ 同解，则三秩相等，即 $$r(A)=r(A^2)=r\\begin{bmatrix}A\\\\A^2\\end{bmatrix}.$$ 如果 $A$ 可逆，三秩显然相等，则 $A^2x=0$ 与 $Ax=0$ 同解，于是要想 $A^2x=0$ 与 $Ax=0$ 不同解，即 $A$ 不可逆，于是 $|A|=0$．根据行列式的倍加性质易得 $$|A|=\\begin{vmatrix}4&2&-3\\\\a&3&-4\\\\b&5&-7\\end{vmatrix}=\\begin{vmatrix}4&2&-1\\\\a&3&-1\\\\b&5&-2\\end{vmatrix}=\\begin{vmatrix}4&0&-1\\\\a&1&-1\\\\b&1&-2\\end{vmatrix}=4(-2+1)-(a-b),$$ 令 $|A|=0$，有 $a-b=-4$．"
+        },
+        {
+          "id": "ky302-linear-ch5-ex08",
+          "type": "solve",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 8,
+          "stem": "设矩阵 $A=\\begin{bmatrix}1&-1&0&-1\\\\1&1&0&3\\\\2&1&2&6\\end{bmatrix}$，$B=\\begin{bmatrix}1&0&1&2\\\\1&-1&a&a-1\\\\2&-3&2&-2\\end{bmatrix}$，向量 $\\alpha=\\begin{bmatrix}0\\\\2\\\\3\\end{bmatrix}$，$\\beta=\\begin{bmatrix}1\\\\0\\\\-1\\end{bmatrix}$．（1）证明：方程组 $Ax=\\alpha$ 的解均为方程组 $Bx=\\beta$ 的解；（2）若方程组 $Ax=\\alpha$ 与方程组 $Bx=\\beta$ 不同解，求 $a$ 的值．",
+          "answer": "（1）证明见解析；（2）$a=1$",
+          "answerSource": "appendix",
+          "explanation": "（1）对 $Ax=\\alpha$ 的增广矩阵施以初等行变换，有 $$[A,\\alpha]=\\begin{bmatrix}1&-1&0&-1&\\vdots&0\\\\1&1&0&3&\\vdots&2\\\\2&1&2&6&\\vdots&3\\end{bmatrix}\\to\\begin{bmatrix}1&0&0&1&\\vdots&1\\\\0&1&0&2&\\vdots&1\\\\0&0&1&1&\\vdots&0\\end{bmatrix},$$ 得 $Ax=\\alpha$ 的通解为 $$x=\\begin{bmatrix}1\\\\1\\\\0\\\\0\\end{bmatrix}+k\\begin{bmatrix}-1\\\\-2\\\\-1\\\\1\\end{bmatrix}=\\begin{bmatrix}1-k\\\\1-2k\\\\-k\\\\k\\end{bmatrix},$$ 其中 $k$ 为任意常数．将 $Ax=\\alpha$ 的通解代入 $Bx$ 得 $$Bx=\\begin{bmatrix}1&0&1&2\\\\1&-1&a&a-1\\\\2&-3&2&-2\\end{bmatrix}\\begin{bmatrix}1-k\\\\1-2k\\\\-k\\\\k\\end{bmatrix}=\\begin{bmatrix}1\\\\0\\\\-1\\end{bmatrix}=\\beta,$$ 所以方程组 $Ax=\\alpha$ 的解均为方程组 $Bx=\\beta$ 的解．（2）对 $Bx=\\beta$ 的增广矩阵施以初等行变换，有 $$[B,\\beta]=\\begin{bmatrix}1&0&1&2&\\vdots&1\\\\1&-1&a&a-1&\\vdots&0\\\\2&-3&2&-2&\\vdots&-1\\end{bmatrix}\\to\\begin{bmatrix}1&0&1&2&\\vdots&1\\\\0&1&1-a&3-a&\\vdots&1\\\\0&0&a-1&a-1&\\vdots&0\\end{bmatrix}.$$ 当 $a\\neq 1$ 时，再经初等行变换，有 $$[B,\\beta]\\to\\begin{bmatrix}1&0&0&1&\\vdots&1\\\\0&1&0&2&\\vdots&1\\\\0&0&1&1&\\vdots&0\\end{bmatrix},$$ 得方程组 $Bx=\\beta$ 的通解为 $$x=\\begin{bmatrix}1\\\\1\\\\0\\\\0\\end{bmatrix}+k\\begin{bmatrix}-1\\\\-2\\\\-1\\\\1\\end{bmatrix},$$ 其中 $k$ 为任意常数，所以方程组 $Ax=\\alpha$ 与方程组 $Bx=\\beta$ 同解．当 $a=1$ 时，经初等行变换，有 $$[B,\\beta]\\to\\begin{bmatrix}1&0&1&2&\\vdots&1\\\\0&1&0&2&\\vdots&1\\\\0&0&0&0&\\vdots&0\\end{bmatrix},$$ 知 $r([A,\\alpha])\\neq r([B,\\beta])$．所以方程组 $Ax=\\alpha$ 与方程组 $Bx=\\beta$ 不同解．综上可知，$a=1$．"
+        },
+        {
+          "id": "ky302-linear-ch5-ex09",
+          "type": "choice",
+          "sectionTitle": "例题·三、线性方程组的几何意义（仅数学一）",
+          "no": 9,
+          "stem": "在空间直角坐标系 $O-xyz$ 中，三张平面 $\\Pi_1:ax+y-z=1$，$\\Pi_2:x+y+bz=a$，$\\Pi_3:x+ay-z=1$ 的位置关系如图所示，则（　）．（配图见教材第 61 页）",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "由于三张平面相交于一条直线，记 $$\\alpha_1=\\begin{bmatrix}a\\\\1\\\\-1\\end{bmatrix},\\alpha_2=\\begin{bmatrix}1\\\\1\\\\b\\end{bmatrix},\\alpha_3=\\begin{bmatrix}1\\\\a\\\\-1\\end{bmatrix},\\beta_1=\\begin{bmatrix}a\\\\1\\\\-1\\\\1\\end{bmatrix},\\beta_2=\\begin{bmatrix}1\\\\1\\\\b\\\\a\\end{bmatrix},\\beta_3=\\begin{bmatrix}1\\\\a\\\\-1\\\\1\\end{bmatrix},$$ 则 $r(\\alpha_1,\\alpha_2,\\alpha_3)=r(\\beta_1,\\beta_2,\\beta_3)=2$，且 $\\beta_1,\\beta_2,\\beta_3$ 任意两个向量均线性无关．$$[\\beta_1,\\beta_2,\\beta_3]=\\begin{bmatrix}a&1&1\\\\1&1&a\\\\-1&b&-1\\\\1&a&1\\end{bmatrix}\\to\\begin{bmatrix}1&1&a\\\\0&1-a&1-a^2\\\\0&b+1&a-1\\\\0&a-1&1-a\\end{bmatrix}\\to\\begin{bmatrix}1&1&a\\\\0&1-a&1-a^2\\\\0&b+1&a-1\\\\0&0&2-a^2-a\\end{bmatrix}.$$ ①当 $a=1$ 时，$\\beta_1$ 与 $\\beta_3$ 线性相关，不满足题意；②当 $a\\neq 1$ 时，$$[\\beta_1,\\beta_2,\\beta_3]\\to\\begin{bmatrix}1&1&a\\\\0&1&1+a\\\\0&b+1&a-1\\\\0&0&a+2\\end{bmatrix}\\to\\begin{bmatrix}1&1&a\\\\0&1&1+a\\\\0&0&-b(a+1)-2\\\\0&0&a+2\\end{bmatrix},$$ 要满足题意，则 $a+2=0$ 且 $-b(a+1)-2=0$，故 $\\begin{cases}a=-2,\\\\b=2.\\end{cases}$",
+          "options": [
+            {
+              "key": "A",
+              "text": "$a=1$，$b\\neq -1$"
+            },
+            {
+              "key": "B",
+              "text": "$a=1$，$b=-1$"
+            },
+            {
+              "key": "C",
+              "text": "$a\\neq -2$，$b=2$"
+            },
+            {
+              "key": "D",
+              "text": "$a=-2$，$b=2$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch5-ex10",
+          "type": "choice",
+          "sectionTitle": "例题·三、线性方程组的几何意义（仅数学一）",
+          "no": 10,
+          "stem": "设 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 是 $n$ 维列向量，$\\alpha_1,\\alpha_2$ 线性无关，$\\alpha_1,\\alpha_2,\\alpha_3$ 线性相关，且 $\\alpha_1+\\alpha_2+\\alpha_4=0$．在空间直角坐标系 $O-xyz$ 中，关于 $x,y,z$ 的方程组 $x\\alpha_1+y\\alpha_2+z\\alpha_3=\\alpha_4$ 的几何图形是（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "记 $A=[\\alpha_1,\\alpha_2,\\alpha_3]$，由 $\\alpha_1,\\alpha_2$ 线性无关，$\\alpha_1,\\alpha_2,\\alpha_3$ 线性相关，可得 $r(A)=2$．记 $\\overline{A}=[A,\\alpha_4]=[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]$，再由 $\\alpha_1+\\alpha_2+\\alpha_4=0$，得 $r(\\overline{A})=2$．于是 $Ax=\\alpha_4$ 有无穷多解，若过原点，则 $\\alpha_4=0$，进而可知 $\\alpha_1+\\alpha_2=0$，与 $\\alpha_1,\\alpha_2$ 线性无关矛盾，故不过原点．由上述分析可知 $r(A)=r(\\overline{A})=2$，则 $x\\alpha_1+y\\alpha_2+z\\alpha_3=\\alpha_4$ 不妨设为 $$\\begin{cases}a_{11}x+a_{12}y+a_{13}z=a_{14},\\\\a_{21}x+a_{22}y+a_{23}z=a_{24},\\end{cases}$$ 两平面交于一条直线，且不过原点．故选 (D)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "过原点的一个平面"
+            },
+            {
+              "key": "B",
+              "text": "过原点的一条直线"
+            },
+            {
+              "key": "C",
+              "text": "不过原点的一个平面"
+            },
+            {
+              "key": "D",
+              "text": "不过原点的一条直线"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ky302-linear-ch6",
+      "no": 6,
+      "title": "第6讲 向量组",
+      "shortTitle": "第6讲 向量组",
+      "pdfPages": "73-80",
+      "questions": [
+        {
+          "id": "ky302-linear-ch6-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·一、研究具体型向量关系",
+          "no": 1,
+          "stem": "已知向量 $\\alpha_1=\\begin{bmatrix}1\\\\2\\\\3\\end{bmatrix}$，$\\alpha_2=\\begin{bmatrix}2\\\\1\\\\1\\end{bmatrix}$，$\\beta_1=\\begin{bmatrix}2\\\\5\\\\9\\end{bmatrix}$，$\\beta_2=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$，若 $\\gamma$ 既可由 $\\alpha_1,\\alpha_2$ 线性表示，也可由 $\\beta_1,\\beta_2$ 线性表示，则 $\\gamma=$（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "由题意，设 $\\gamma=k_1\\alpha_1+k_2\\alpha_2=l_1\\beta_1+l_2\\beta_2$，即 $k_1\\alpha_1+k_2\\alpha_2-l_1\\beta_1-l_2\\beta_2=0$，记 $\\begin{cases}x_1=k_1,\\\\x_2=k_2,\\\\x_3=-l_1,\\\\x_4=-l_2,\\end{cases}$ 则 $x_1\\alpha_1+x_2\\alpha_2+x_3\\beta_1+x_4\\beta_2=0$，解得 $\\begin{cases}x_1=3k,\\\\x_2=-k,\\end{cases}k\\in\\mathbf{R}$，故 $\\gamma=3k\\begin{bmatrix}1\\\\2\\\\3\\end{bmatrix}-k\\begin{bmatrix}2\\\\1\\\\1\\end{bmatrix}=k\\begin{bmatrix}1\\\\5\\\\8\\end{bmatrix}$，$k\\in\\mathbf{R}$．故选 (D)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$k\\begin{bmatrix}3\\\\3\\\\4\\end{bmatrix}$，$k\\in\\mathbf{R}$"
+            },
+            {
+              "key": "B",
+              "text": "$k\\begin{bmatrix}3\\\\5\\\\10\\end{bmatrix}$，$k\\in\\mathbf{R}$"
+            },
+            {
+              "key": "C",
+              "text": "$k\\begin{bmatrix}-1\\\\1\\\\2\\end{bmatrix}$，$k\\in\\mathbf{R}$"
+            },
+            {
+              "key": "D",
+              "text": "$k\\begin{bmatrix}1\\\\5\\\\8\\end{bmatrix}$，$k\\in\\mathbf{R}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch6-ex02",
+          "type": "choice",
+          "sectionTitle": "例题·一、研究具体型向量关系",
+          "no": 2,
+          "stem": "设向量 $\\alpha_1=\\begin{bmatrix}a\\\\1\\\\-1\\\\1\\end{bmatrix}$，$\\alpha_2=\\begin{bmatrix}1\\\\1\\\\b\\\\a\\end{bmatrix}$，$\\alpha_3=\\begin{bmatrix}1\\\\a\\\\-1\\\\1\\end{bmatrix}$，若 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性相关，且其中任意两个向量均线性无关，则（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "$$[\\alpha_1,\\alpha_2,\\alpha_3]=\\begin{bmatrix}a&1&1\\\\1&1&a\\\\-1&b&-1\\\\1&a&1\\end{bmatrix}\\to\\begin{bmatrix}1&1&a\\\\0&1-a&1-a^2\\\\0&b+1&a-1\\\\0&a-1&1-a\\end{bmatrix}\\to\\begin{bmatrix}1&1&a\\\\0&1-a&1-a^2\\\\0&b+1&a-1\\\\0&0&2-a^2-a\\end{bmatrix},$$ 因为 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性相关，且其中任意两个向量均线性无关，则 $r(\\alpha_1,\\alpha_2,\\alpha_3)\\leqslant 2$，又 $r(\\alpha_i,\\alpha_j)=2(i\\neq j)$．于是 $r(\\alpha_1,\\alpha_2,\\alpha_3)=2$．①当 $a=1$ 时，$\\alpha_1$ 与 $\\alpha_3$ 线性相关，不满足题意；②当 $a\\neq 1$ 时，$$[\\alpha_1,\\alpha_2,\\alpha_3]\\to\\begin{bmatrix}1&1&a\\\\0&1&1+a\\\\0&b+1&a-1\\\\0&0&a+2\\end{bmatrix}\\to\\begin{bmatrix}1&1&a\\\\0&1&1+a\\\\0&0&-b(a+1)-2\\\\0&0&a+2\\end{bmatrix},$$ 要满足题意，则 $a+2=0$ 且 $-b(a+1)-2=0$，故 $\\begin{cases}a=-2,\\\\b=2.\\end{cases}$",
+          "options": [
+            {
+              "key": "A",
+              "text": "$a=1$，$b\\neq -1$"
+            },
+            {
+              "key": "B",
+              "text": "$a=1$，$b=-1$"
+            },
+            {
+              "key": "C",
+              "text": "$a\\neq -2$，$b=2$"
+            },
+            {
+              "key": "D",
+              "text": "$a=-2$，$b=2$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch6-ex03",
+          "type": "calc",
+          "sectionTitle": "例题·一、研究具体型向量关系",
+          "no": 3,
+          "stem": "设矩阵 $A=\\begin{bmatrix}1&-1&3&0&-1\\\\-1&0&-2&-a&-1\\\\1&1&a&2&3\\end{bmatrix}$ 的秩为 2．（1）求 $a$ 的值；（2）求 $A$ 的列向量组的一个极大线性无关组 $\\alpha,\\beta$，并求矩阵 $H$，使得 $A=GH$，其中 $G=[\\alpha,\\beta]$．",
+          "answer": "（1）$a=1$；（2）$\\alpha=\\alpha_1=[1,-1,1]^{\\mathrm{T}}$，$\\beta=\\alpha_2=[-1,0,1]^{\\mathrm{T}}$，$H=\\begin{bmatrix}1&0&2&1&1\\\\0&1&-1&1&2\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "（1）对 $A$ 施以初等行变换，得 $$A=\\begin{bmatrix}1&-1&3&0&-1\\\\-1&0&-2&-a&-1\\\\1&1&a&2&3\\end{bmatrix}\\to\\begin{bmatrix}1&-1&3&0&-1\\\\0&-1&1&-a&-2\\\\0&0&a-1&2(1-a)&0\\end{bmatrix}.$$ 由 $r(A)=2$，得 $a=1$．（2）记 $A=[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4,\\alpha_5]$，由（1），对 $A$ 施以初等行变换，得 $$A\\to\\begin{bmatrix}1&0&2&1&1\\\\0&1&-1&1&2\\\\0&0&0&0&0\\end{bmatrix}.$$ 取 $\\alpha=\\alpha_1$，$\\beta=\\alpha_2$，则 $\\alpha,\\beta$ 为 $A$ 的列向量组的一个极大线性无关组．因为 $\\alpha_3=2\\alpha_1-\\alpha_2$，$\\alpha_4=\\alpha_1+\\alpha_2$，$\\alpha_5=\\alpha_1+2\\alpha_2$，所以 $$A=[\\alpha_1,\\alpha_2,2\\alpha_1-\\alpha_2,\\alpha_1+\\alpha_2,\\alpha_1+2\\alpha_2]=[\\alpha,\\beta]\\begin{bmatrix}1&0&2&1&1\\\\0&1&-1&1&2\\end{bmatrix}.$$ 取 $H=\\begin{bmatrix}1&0&2&1&1\\\\0&1&-1&1&2\\end{bmatrix}$，则 $A=GH$．"
+        },
+        {
+          "id": "ky302-linear-ch6-ex04",
+          "type": "proof",
+          "sectionTitle": "例题·二、研究抽象型向量关系",
+          "no": 4,
+          "stem": "设 $A$ 为 $n$ 阶方阵，证明：（1）若 $A^{k-1}\\alpha\\neq 0$，$A^k\\alpha=0$，则 $\\alpha,A\\alpha,\\cdots,A^{k-1}\\alpha$（$k$ 为正整数）线性无关；（2）$r(A^{n+1})=r(A^n)$．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "（1）设存在一组数 $l_0,l_1,\\cdots,l_{k-1}$，使得 $$l_0\\alpha+l_1A\\alpha+\\cdots+l_{k-1}A^{k-1}\\alpha=0,$$ 在上式两端左边乘 $A^{k-1}$，得 $l_0A^{k-1}\\alpha+l_1A^k\\alpha+\\cdots+l_{k-1}A^{2(k-1)}\\alpha=0$．由 $A^k\\alpha=0$，得 $l_0A^{k-1}\\alpha=0$．又 $A^{k-1}\\alpha\\neq 0$，于是 $l_0=0$．同理，得 $l_1=\\cdots=l_{k-1}=0$．故 $\\alpha,A\\alpha,\\cdots,A^{k-1}\\alpha$ 线性无关．（2）设 $\\eta$ 为 $A^nx=0$ 的任一解，则 $A^n\\eta=0$，于是 $A^{n+1}\\eta=0$，即 $A^nx=0$ 的解均是 $A^{n+1}x=0$ 的解．设 $\\gamma$ 为 $A^{n+1}x=0$ 的任一解，即 $A^{n+1}\\gamma=0$．若 $A^n\\gamma\\neq 0$，则由（1）知，$\\gamma,A\\gamma,\\cdots,A^n\\gamma$ 线性无关．又由于 $n+1$ 个 $n$ 维向量必线性相关，矛盾，故 $A^n\\gamma=0$，即 $A^{n+1}x=0$ 的解均是 $A^nx=0$ 的解．两方程组同解，故 $r(A^{n+1})=r(A^n)$．"
+        },
+        {
+          "id": "ky302-linear-ch6-ex05",
+          "type": "fill",
+          "sectionTitle": "例题·二、研究抽象型向量关系",
+          "no": 5,
+          "stem": "设矩阵 $A=[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]$，若 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关，且 $\\alpha_1+\\alpha_2=\\alpha_3+\\alpha_4$，则方程组 $Ax=\\alpha_1+4\\alpha_4$ 的通解为 $x=$ ______．",
+          "answer": "$k\\begin{bmatrix}1\\\\1\\\\-1\\\\-1\\end{bmatrix}+\\begin{bmatrix}1\\\\0\\\\0\\\\4\\end{bmatrix}$，$k$ 为任意常数",
+          "answerSource": "appendix",
+          "explanation": "由于 $\\alpha_1+\\alpha_2=\\alpha_3+\\alpha_4$，故 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 线性相关，又 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关，则 $r(A)=3$．又 $\\alpha_1+\\alpha_2=\\alpha_3+\\alpha_4$，即 $\\alpha_1+\\alpha_2-\\alpha_3-\\alpha_4=0$，则 $[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]\\begin{bmatrix}1\\\\1\\\\-1\\\\-1\\end{bmatrix}=0$．由 $s=n-r(A)=4-3=1$ 得，$\\begin{bmatrix}1\\\\1\\\\-1\\\\-1\\end{bmatrix}$ 是 $Ax=0$ 的一个基础解系．由 $[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]\\begin{bmatrix}1\\\\0\\\\0\\\\4\\end{bmatrix}=\\alpha_1+4\\alpha_4$ 可得，$\\begin{bmatrix}1\\\\0\\\\0\\\\4\\end{bmatrix}$ 是 $Ax=\\alpha_1+4\\alpha_4$ 的一个特解．故 $Ax=\\alpha_1+4\\alpha_4$ 的通解为 $k\\begin{bmatrix}1\\\\1\\\\-1\\\\-1\\end{bmatrix}+\\begin{bmatrix}1\\\\0\\\\0\\\\4\\end{bmatrix}$，其中 $k$ 为任意常数．"
+        },
+        {
+          "id": "ky302-linear-ch6-ex06",
+          "type": "calc",
+          "sectionTitle": "例题·三、研究向量组等价",
+          "no": 6,
+          "stem": "求常数 $a$ 的值，使 $\\alpha_1=[1,1,a]^{\\mathrm{T}}$，$\\alpha_2=[1,a,1]^{\\mathrm{T}}$，$\\alpha_3=[a,1,1]^{\\mathrm{T}}$ 能由 $\\beta_1=[1,1,a]^{\\mathrm{T}}$，$\\beta_2=[-2,a,4]^{\\mathrm{T}}$，$\\beta_3=[-2,a,a]^{\\mathrm{T}}$ 线性表示，但 $\\beta_1,\\beta_2,\\beta_3$ 不能由 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性表示．",
+          "answer": "$a=1$",
+          "answerSource": "appendix",
+          "explanation": "$\\alpha_1,\\alpha_2,\\alpha_3$ 能由 $\\beta_1,\\beta_2,\\beta_3$ 线性表示，则 $r(\\alpha_1,\\alpha_2,\\alpha_3)\\leqslant r(\\beta_1,\\beta_2,\\beta_3)$．又 $\\beta_1,\\beta_2,\\beta_3$ 不能由 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性表示，故 $r(\\alpha_1,\\alpha_2,\\alpha_3)<r(\\beta_1,\\beta_2,\\beta_3)$．而 $r(\\beta_1,\\beta_2,\\beta_3)\\leqslant 3$，于是 $r(\\alpha_1,\\alpha_2,\\alpha_3)<3$，从而 $|\\alpha_1,\\alpha_2,\\alpha_3|=0$，解得 $a=1$ 或 $a=-2$．当 $a=1$ 时，$\\alpha_1=\\alpha_2=\\alpha_3=\\beta_1=[1,1,1]^{\\mathrm{T}}$，显然 $\\alpha_1,\\alpha_2,\\alpha_3$ 可由 $\\beta_1,\\beta_2,\\beta_3$ 线性表示，而此时 $\\beta_2=[-2,1,4]^{\\mathrm{T}}$ 不能由 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性表示，即 $a=1$ 符合题意．当 $a=-2$ 时，有 $$[\\beta_1,\\beta_2,\\beta_3,\\alpha_1,\\alpha_2,\\alpha_3]=\\begin{bmatrix}1&-2&-2&\\vdots&1&1&-2\\\\1&-2&-2&\\vdots&1&-2&1\\\\-2&4&-2&\\vdots&-2&1&1\\end{bmatrix}\\to\\begin{bmatrix}1&-2&-2&\\vdots&1&1&-2\\\\0&0&0&\\vdots&0&-3&3\\\\0&0&-6&\\vdots&0&3&-3\\end{bmatrix}\\to\\begin{bmatrix}1&-2&-2&\\vdots&1&1&-2\\\\0&0&-6&\\vdots&0&3&-3\\\\0&0&0&\\vdots&0&-3&3\\end{bmatrix},$$ 可知 $r(\\beta_1,\\beta_2,\\beta_3)=2$，而 $r(\\beta_1,\\beta_2,\\beta_3,\\alpha_2)=3$，故 $\\alpha_2$ 不能由向量组 $\\beta_1,\\beta_2,\\beta_3$ 线性表示，所以 $a=-2$ 不符合题意．综上所述，$a=1$．"
+        },
+        {
+          "id": "ky302-linear-ch6-ex07",
+          "type": "calc",
+          "sectionTitle": "例题·四、向量空间（仅数学一）",
+          "no": 7,
+          "stem": "设 $\\mathbf{R}^3$ 中的基（Ⅰ）$\\beta_1=[1,0,0]^{\\mathrm{T}}$，$\\beta_2=[1,1,0]^{\\mathrm{T}}$，$\\beta_3=[1,1,1]^{\\mathrm{T}}$ 到基（Ⅱ）$\\alpha_1=[1,a,0]^{\\mathrm{T}}$，$\\alpha_2=[0,1,b]^{\\mathrm{T}}$，$\\alpha_3=[1,0,1]^{\\mathrm{T}}$ 的过渡矩阵为 $\\begin{bmatrix}0&-1&1\\\\1&0&-1\\\\0&1&1\\end{bmatrix}$．（1）求 $a,b$ 的值；（2）已知 $\\xi$ 在基（Ⅰ）$\\beta_1,\\beta_2,\\beta_3$ 下的坐标为 $[1,0,2]^{\\mathrm{T}}$，求 $\\xi$ 在基（Ⅱ）$\\alpha_1,\\alpha_2,\\alpha_3$ 下的坐标．",
+          "answer": "（1）$a=b=1$；（2）$\\left[\\dfrac{3}{2},\\dfrac{1}{2},\\dfrac{3}{2}\\right]^{\\mathrm{T}}$",
+          "answerSource": "appendix",
+          "explanation": "（1）设 $[\\alpha_1,\\alpha_2,\\alpha_3]=[\\beta_1,\\beta_2,\\beta_3]C$，其中 $C$ 是过渡矩阵，则 $$C=[\\beta_1,\\beta_2,\\beta_3]^{-1}[\\alpha_1,\\alpha_2,\\alpha_3]=\\begin{bmatrix}1&1&1\\\\0&1&1\\\\0&0&1\\end{bmatrix}^{-1}\\begin{bmatrix}1&0&1\\\\a&1&0\\\\0&b&1\\end{bmatrix}$$ $$=\\begin{bmatrix}1&-1&0\\\\0&1&-1\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}1&0&1\\\\a&1&0\\\\0&b&1\\end{bmatrix}=\\begin{bmatrix}1-a&-1&1\\\\a&1-b&-1\\\\0&b&1\\end{bmatrix}=\\begin{bmatrix}0&-1&1\\\\1&0&-1\\\\0&1&1\\end{bmatrix},$$ 故 $a=b=1$．（2）设 $\\xi=[\\alpha_1,\\alpha_2,\\alpha_3]\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}=[\\beta_1,\\beta_2,\\beta_3]\\begin{bmatrix}1\\\\0\\\\2\\end{bmatrix}$，则 $$\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}=[\\alpha_1,\\alpha_2,\\alpha_3]^{-1}[\\beta_1,\\beta_2,\\beta_3]\\begin{bmatrix}1\\\\0\\\\2\\end{bmatrix}=\\begin{bmatrix}1&0&1\\\\1&1&0\\\\0&1&1\\end{bmatrix}^{-1}\\begin{bmatrix}1&1&1\\\\0&1&1\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}1\\\\0\\\\2\\end{bmatrix}$$ $$=\\frac{1}{2}\\begin{bmatrix}1&1&-1\\\\-1&1&1\\\\1&-1&1\\end{bmatrix}\\begin{bmatrix}1&1&1\\\\0&1&1\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}1\\\\0\\\\2\\end{bmatrix}=\\frac{1}{2}\\begin{bmatrix}3\\\\1\\\\3\\end{bmatrix},$$ 得 $\\xi$ 在基（Ⅱ）$\\alpha_1,\\alpha_2,\\alpha_3$ 下的坐标为 $\\left[\\dfrac{3}{2},\\dfrac{1}{2},\\dfrac{3}{2}\\right]^{\\mathrm{T}}$．"
+        }
+      ]
     }
   ]
 }
