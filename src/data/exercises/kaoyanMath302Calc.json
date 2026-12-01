@@ -5320,7 +5320,7 @@
           "stem": "求曲线 $x^{2}+4y^{2}=4$ 上到直线 $2x+3y-6=0$ 的距离最近的点．",
           "answer": "$\\left(\\dfrac{8}{5},\\dfrac{3}{5}\\right)$",
           "answerSource": "appendix",
-          "explanation": "方法一　设 $P(x,y)$ 为曲线 $x^{2}+4y^{2}=4$ 上任意一点，则点 $P$ 到直线 $2x+3y-6=0$ 的距离\n\n$$d=\\dfrac{|2x+3y-6|}{\\sqrt{13}}.$$\n\n因为求函数 $d$ 的最小值点即求 $d^{2}$ 的最小值点，所以问题可抽象为如下数学模型：求目标函数 $d^{2}=\\dfrac{1}{13}(2x+3y-6)^{2}$ 在约束条件 $x^{2}+4y^{2}=4$ 下的最小值．\n\n作拉格朗日函数 $F(x,y,\\lambda)=\\dfrac{1}{13}(2x+3y-6)^{2}+\\lambda(x^{2}+4y^{2}-4)$，令\n\n$$\\begin{cases}F_x'=\\dfrac{4}{13}(2x+3y-6)+2\\lambda x=0,&\\text{①}\\\\ F_y'=\\dfrac{6}{13}(2x+3y-6)+8\\lambda y=0,&\\text{②}\\\\ F_\\lambda'=x^{2}+4y^{2}-4=0.&\\text{③}\\end{cases}$$\n\n若 $\\lambda=0$，则上述方程组转化为 $\\begin{cases}2x+3y-6=0,\\\\ x^{2}+4y^{2}-4=0,\\end{cases}$ 即求曲线与直线的交点．事实上，二者并不相交，此时方程组无解．\n\n若 $\\lambda\\neq 0$，由 ①，② 式得 $\\dfrac{\\dfrac{4}{13}}{\\dfrac{6}{13}}=\\dfrac{-2x}{-8y}$，$x=\\dfrac{8}{3}y$，代入 ③ 式，解得 $x_1=\\dfrac{8}{5}$，$y_1=\\dfrac{3}{5}$；$x_2=-\\dfrac{8}{5}$，$y_2=-\\dfrac{3}{5}$，且\n\n$$d\\big|_{(x_1,y_1)}=\\dfrac{1}{\\sqrt{13}},\\quad d\\big|_{(x_2,y_2)}=\\dfrac{11}{\\sqrt{13}}.$$\n\n根据问题的实际意义可知，最近距离一定存在，因此 $\\left(\\dfrac{8}{5},\\dfrac{3}{5}\\right)$ 即为所求点．\n\n方法二　设 $P(x,y)$ 为所求点，因曲线 $x^{2}+4y^{2}=4$ 可写成参数方程 $\\begin{cases}x=x,\\\\ y^{2}=1-\\dfrac{1}{4}x^{2},\\end{cases}$ 故其在点 $P(x,y)$ 处的切向量可表示为 $\\boldsymbol{\\tau}=\\left(1,-\\dfrac{x}{4y}\\right)$．\n\n又直线 $2x+3y-6=0$ 的法向量 $\\boldsymbol{n}=(2,3)$，根据最远（近）点的垂线原理，有 $\\boldsymbol{n}\\perp\\boldsymbol{\\tau}$，即 $\\boldsymbol{n}\\cdot\\boldsymbol{\\tau}=0$，\n\n$$2\\cdot 1+3\\cdot\\left(-\\dfrac{x}{4y}\\right)=0,$$\n\n即有 $x=\\dfrac{8}{3}y$，代入 $x^{2}+4y^{2}=4$，得 $\\begin{cases}x_1=\\dfrac{8}{5},\\\\ y_1=\\dfrac{3}{5},\\end{cases}\\begin{cases}x_2=-\\dfrac{8}{5},\\\\ y_2=-\\dfrac{3}{5}.\\end{cases}$\n\n又由点到直线的距离公式知，$\\left(\\dfrac{8}{5},\\dfrac{3}{5}\\right)$ 即为所求点．"
+          "explanation": "方法一　设 $P(x,y)$ 为曲线 $x^{2}+4y^{2}=4$ 上任意一点，则点 $P$ 到直线 $2x+3y-6=0$ 的距离\n\n$$d=\\dfrac{|2x+3y-6|}{\\sqrt{13}}.$$\n\n因为求函数 $d$ 的最小值点即求 $d^{2}$ 的最小值点，所以问题可抽象为如下数学模型：求目标函数 $d^{2}=\\dfrac{1}{13}(2x+3y-6)^{2}$ 在约束条件 $x^{2}+4y^{2}=4$ 下的最小值．\n\n作拉格朗日函数 $F(x,y,\\lambda)=\\dfrac{1}{13}(2x+3y-6)^{2}+\\lambda(x^{2}+4y^{2}-4)$，令\n\n$$\\begin{cases}F_x'=\\dfrac{4}{13}(2x+3y-6)+2\\lambda x=0,&(1)\\\\ F_y'=\\dfrac{6}{13}(2x+3y-6)+8\\lambda y=0,&(2)\\\\ F_\\lambda'=x^{2}+4y^{2}-4=0.&(3)\\end{cases}$$\n\n若 $\\lambda=0$，则上述方程组转化为 $\\begin{cases}2x+3y-6=0,\\\\ x^{2}+4y^{2}-4=0,\\end{cases}$ 即求曲线与直线的交点．事实上，二者并不相交，此时方程组无解．\n\n若 $\\lambda\\neq 0$，由 (1)， (2) 式得 $\\dfrac{\\dfrac{4}{13}}{\\dfrac{6}{13}}=\\dfrac{-2x}{-8y}$，$x=\\dfrac{8}{3}y$，代入 (3) 式，解得 $x_1=\\dfrac{8}{5}$，$y_1=\\dfrac{3}{5}$；$x_2=-\\dfrac{8}{5}$，$y_2=-\\dfrac{3}{5}$，且\n\n$$d\\big|_{(x_1,y_1)}=\\dfrac{1}{\\sqrt{13}},\\quad d\\big|_{(x_2,y_2)}=\\dfrac{11}{\\sqrt{13}}.$$\n\n根据问题的实际意义可知，最近距离一定存在，因此 $\\left(\\dfrac{8}{5},\\dfrac{3}{5}\\right)$ 即为所求点．\n\n方法二　设 $P(x,y)$ 为所求点，因曲线 $x^{2}+4y^{2}=4$ 可写成参数方程 $\\begin{cases}x=x,\\\\ y^{2}=1-\\dfrac{1}{4}x^{2},\\end{cases}$ 故其在点 $P(x,y)$ 处的切向量可表示为 $\\boldsymbol{\\tau}=\\left(1,-\\dfrac{x}{4y}\\right)$．\n\n又直线 $2x+3y-6=0$ 的法向量 $\\boldsymbol{n}=(2,3)$，根据最远（近）点的垂线原理，有 $\\boldsymbol{n}\\perp\\boldsymbol{\\tau}$，即 $\\boldsymbol{n}\\cdot\\boldsymbol{\\tau}=0$，\n\n$$2\\cdot 1+3\\cdot\\left(-\\dfrac{x}{4y}\\right)=0,$$\n\n即有 $x=\\dfrac{8}{3}y$，代入 $x^{2}+4y^{2}=4$，得 $\\begin{cases}x_1=\\dfrac{8}{5},\\\\ y_1=\\dfrac{3}{5},\\end{cases}\\begin{cases}x_2=-\\dfrac{8}{5},\\\\ y_2=-\\dfrac{3}{5}.\\end{cases}$\n\n又由点到直线的距离公式知，$\\left(\\dfrac{8}{5},\\dfrac{3}{5}\\right)$ 即为所求点．"
         },
         {
           "id": "ky302-calc-ch13-ex22",
@@ -5527,10 +5527,10 @@
           "type": "calc",
           "sectionTitle": "基础习题精练",
           "no": 11,
-          "stem": "设函数 $u=f(x^{2},\\ xy,\\ xz)$ 具有一阶连续偏导数，又函数 $y=y(x)$，$z=z(x)$ 分别由\n\n$$\\sin xy=y,\\qquad \\mathrm{e}^{z}=\\int_{0}^{x}\\sin t\\,\\mathrm{d}t$$\n\n确定，求 $\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}$．",
+          "stem": "设函数 $u=f(x^{2},\\ xy,\\ xz)$ 具有一阶连续偏导数，又函数 $y=y(x)$，$z=z(x)$ 分别由\n\n$$\\sin xy=y,\\qquad \\mathrm{e}^{z}=\\int_{0}^{xz}\\sin t\\,\\mathrm{d}t$$\n\n确定，求 $\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}$．",
           "answer": "$\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=2xf_1'+f_2'\\left(y+x\\dfrac{y\\cos xy}{1-x\\cos xy}\\right)+f_3'\\left(z+x\\dfrac{z\\sin xz}{\\mathrm{e}^{z}-x\\sin xz}\\right)$",
           "answerSource": "appendix",
-          "explanation": "解　复合函数 $u=f(x^{2},xy,xz)$ 两边对 $x$ 求导数得\n\n$$\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=f_1'\\cdot 2x+f_2'\\cdot\\left(y+x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right)+f_3'\\cdot\\left(z+x\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}\\right).\\qquad\\text{①}$$\n\n由隐函数 $\\sin xy=y$ 求 $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$．等式 $\\sin xy=y$ 两边对 $x$ 求导数得\n\n$$(\\cos xy)\\cdot\\left(y+x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right)=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x},$$\n\n解得\n\n$$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{y\\cos xy}{1-x\\cos xy}.\\qquad\\text{②}$$\n\n由隐函数 $\\mathrm{e}^{z}=\\int_{0}^{x}\\sin t\\,\\mathrm{d}t$ 求 $\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}$．等式 $\\mathrm{e}^{z}=\\int_{0}^{x}\\sin t\\,\\mathrm{d}t$ 两边对 $x$ 求导数得\n\n$$\\mathrm{e}^{z}\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}=(\\sin xz)\\cdot\\left(z+x\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}\\right),$$\n\n解得\n\n$$\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}=\\dfrac{z\\sin xz}{\\mathrm{e}^{z}-x\\sin xz}.\\qquad\\text{③}$$\n\n将 ②，③ 式代入 ① 式，得\n\n$$\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=f_1'\\cdot 2x+f_2'\\cdot\\left(y+x\\dfrac{y\\cos xy}{1-x\\cos xy}\\right)+f_3'\\cdot\\left(z+x\\dfrac{z\\sin xz}{\\mathrm{e}^{z}-x\\sin xz}\\right).$$"
+          "explanation": "解　复合函数 $u=f(x^{2},xy,xz)$ 两边对 $x$ 求导数得\n\n$$\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=f_1'\\cdot 2x+f_2'\\cdot\\left(y+x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right)+f_3'\\cdot\\left(z+x\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}\\right).\\qquad(1)$$\n\n由隐函数 $\\sin xy=y$ 求 $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$．等式 $\\sin xy=y$ 两边对 $x$ 求导数得\n\n$$(\\cos xy)\\cdot\\left(y+x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right)=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x},$$\n\n解得\n\n$$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{y\\cos xy}{1-x\\cos xy}.\\qquad(2)$$\n\n由隐函数 $\\mathrm{e}^{z}=\\int_{0}^{x}\\sin t\\,\\mathrm{d}t$ 求 $\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}$．等式 $\\mathrm{e}^{z}=\\int_{0}^{x}\\sin t\\,\\mathrm{d}t$ 两边对 $x$ 求导数得\n\n$$\\mathrm{e}^{z}\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}=(\\sin xz)\\cdot\\left(z+x\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}\\right),$$\n\n解得\n\n$$\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}=\\dfrac{z\\sin xz}{\\mathrm{e}^{z}-x\\sin xz}.\\qquad(3)$$\n\n将 (2)， (3) 式代入 (1) 式，得\n\n$$\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=f_1'\\cdot 2x+f_2'\\cdot\\left(y+x\\dfrac{y\\cos xy}{1-x\\cos xy}\\right)+f_3'\\cdot\\left(z+x\\dfrac{z\\sin xz}{\\mathrm{e}^{z}-x\\sin xz}\\right).$$"
         },
         {
           "id": "ky302-calc-ch13-q12",
@@ -5560,7 +5560,7 @@
           "stem": "求曲线 $x^{3}-xy+y^{3}=1(x\\geqslant 0,\\ y\\geqslant 0)$ 上的点到坐标原点的最长距离与最短距离．",
           "answer": "最长距离 $\\sqrt{2}$，最短距离 $1$",
           "answerSource": "appendix",
-          "explanation": "解　方法一　设 $(x,y)$ 为曲线上的任意一点，目标函数为距离的平方，即 $f(x,y)=x^{2}+y^{2}$，构造拉格朗日函数\n\n$$F(x,y,\\lambda)=x^{2}+y^{2}+\\lambda(x^{3}-xy+y^{3}-1).$$\n\n令\n\n$$\\begin{cases}\\dfrac{\\partial F}{\\partial x}=2x+(3x^{2}-y)\\lambda=0,&\\text{①}\\\\ \\dfrac{\\partial F}{\\partial y}=2y+(3y^{2}-x)\\lambda=0,&\\text{②}\\\\ \\dfrac{\\partial F}{\\partial \\lambda}=x^{3}-xy+y^{3}-1=0,&\\text{③}\\end{cases}$$\n\n当 $x>0$，$y>0$ 时，由 ①，② 式得\n\n$$\\dfrac{x}{y}=\\dfrac{3x^{2}-y}{3y^{2}-x},\\quad\\text{即 }3xy(y-x)=(x+y)(x-y),$$\n\n得 $y=x$ 或 $3xy=-(x+y)$（由于 $x>0$，$y>0$，因此舍去）．\n\n将 $y=x$ 代入 ③ 式得\n\n$$2x^{3}-x^{2}-1=0,\\quad\\text{即 }(x-1)(2x^{2}+x+1)=0,$$\n\n解得 $x=1$，从而点 $(1,1)$ 为唯一可能的极值点．\n\n又当 $x=0$ 时，$y=1$；当 $y=0$ 时，$x=1$．分别计算点 $(1,1)$，$(0,1)$ 及 $(1,0)$ 处的目标函数值，有\n\n$$f(1,1)=2,\\quad f(0,1)=f(1,0)=1,$$\n\n故所求最长距离为 $\\sqrt{2}$，最短距离为 $1$．\n\n方法二　由导数的几何意义知，平面曲线上任意一点 $(x_0,y_0)$ 的切向量为 $(1,y_{x_0}')$．\n\n对曲线 $x^{3}-xy+y^{3}=1$ 两边关于 $x$ 求导得 $3x^{2}-y-xy'+3y^{2}y'=0$，解得 $y'=\\dfrac{y-3x^{2}}{3y^{2}-x}$．\n\n由最远（近）点的垂线原理知，坐标原点到曲线 $C$ 距离的最值点 $(x,y)$ 满足 $(x,y)\\cdot(1,y_x')=0$，即\n\n$$x+\\dfrac{y-3x^{2}}{3y^{2}-x}\\cdot y=0,$$\n\n整理得 $(3xy+x+y)(y-x)=0$，解得 $y=x$ 或 $3xy=-(x+y)$（不符合题意，舍去）．\n\n余下步骤同方法一．"
+          "explanation": "解　方法一　设 $(x,y)$ 为曲线上的任意一点，目标函数为距离的平方，即 $f(x,y)=x^{2}+y^{2}$，构造拉格朗日函数\n\n$$F(x,y,\\lambda)=x^{2}+y^{2}+\\lambda(x^{3}-xy+y^{3}-1).$$\n\n令\n\n$$\\begin{cases}\\dfrac{\\partial F}{\\partial x}=2x+(3x^{2}-y)\\lambda=0,&(1)\\\\ \\dfrac{\\partial F}{\\partial y}=2y+(3y^{2}-x)\\lambda=0,&(2)\\\\ \\dfrac{\\partial F}{\\partial \\lambda}=x^{3}-xy+y^{3}-1=0,&(3)\\end{cases}$$\n\n当 $x>0$，$y>0$ 时，由 (1)， (2) 式得\n\n$$\\dfrac{x}{y}=\\dfrac{3x^{2}-y}{3y^{2}-x},\\quad\\text{即 }3xy(y-x)=(x+y)(x-y),$$\n\n得 $y=x$ 或 $3xy=-(x+y)$（由于 $x>0$，$y>0$，因此舍去）．\n\n将 $y=x$ 代入 (3) 式得\n\n$$2x^{3}-x^{2}-1=0,\\quad\\text{即 }(x-1)(2x^{2}+x+1)=0,$$\n\n解得 $x=1$，从而点 $(1,1)$ 为唯一可能的极值点．\n\n又当 $x=0$ 时，$y=1$；当 $y=0$ 时，$x=1$．分别计算点 $(1,1)$，$(0,1)$ 及 $(1,0)$ 处的目标函数值，有\n\n$$f(1,1)=2,\\quad f(0,1)=f(1,0)=1,$$\n\n故所求最长距离为 $\\sqrt{2}$，最短距离为 $1$．\n\n方法二　由导数的几何意义知，平面曲线上任意一点 $(x_0,y_0)$ 的切向量为 $(1,y_{x_0}')$．\n\n对曲线 $x^{3}-xy+y^{3}=1$ 两边关于 $x$ 求导得 $3x^{2}-y-xy'+3y^{2}y'=0$，解得 $y'=\\dfrac{y-3x^{2}}{3y^{2}-x}$．\n\n由最远（近）点的垂线原理知，坐标原点到曲线 $C$ 距离的最值点 $(x,y)$ 满足 $(x,y)\\cdot(1,y_x')=0$，即\n\n$$x+\\dfrac{y-3x^{2}}{3y^{2}-x}\\cdot y=0,$$\n\n整理得 $(3xy+x+y)(y-x)=0$，解得 $y=x$ 或 $3xy=-(x+y)$（不符合题意，舍去）．\n\n余下步骤同方法一．"
         }
       ]
     },
@@ -5752,6 +5752,759 @@
           "answer": "$\\dfrac{\\sqrt{\\pi}}{2}$",
           "answerSource": "appendix",
           "explanation": "分析　因为 $\\mathrm{e}^{ax^{2}+bx+c}(a\\neq 0)$ 没有初等函数形式下的原函数，积分与字母无关，所以 $I=\\displaystyle\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=\\int_{0}^{+\\infty}\\mathrm{e}^{-y^{2}}\\mathrm{d}y$．又因为 $\\displaystyle\\iint_{D}\\mathrm{e}^{-(x^{2}+y^{2})}\\mathrm{d}\\sigma$ 易计算，所以计算 $I^{2}$．根据被积函数为 $x^{2}+y^{2}$ 的表达式，选择极坐标计算，将第一象限看成广义的 $\\dfrac{1}{4}$ 个圆，其半径 $r\\to+\\infty$．\n\n解　设 $I=\\displaystyle\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x$，则\n\n$$I^{2}=\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x\\cdot\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x\\cdot\\int_{0}^{+\\infty}\\mathrm{e}^{-y^{2}}\\mathrm{d}y$$\n\n$$=\\int_{0}^{+\\infty}\\mathrm{d}x\\int_{0}^{+\\infty}\\mathrm{e}^{-(x^{2}+y^{2})}\\mathrm{d}y=\\iint_{0\\leqslant x<+\\infty,\\ 0\\leqslant y<+\\infty}\\mathrm{e}^{-(x^{2}+y^{2})}\\mathrm{d}x\\mathrm{d}y$$\n\n$$=\\int_{0}^{\\frac{\\pi}{2}}\\mathrm{d}\\theta\\cdot\\int_{0}^{+\\infty}\\mathrm{e}^{-r^{2}}\\cdot r\\,\\mathrm{d}r=\\frac{\\pi}{2}\\cdot\\left(-\\frac{1}{2}\\right)\\int_{0}^{+\\infty}\\mathrm{e}^{-r^{2}}\\mathrm{d}(-r^{2})$$\n\n$$=-\\frac{\\pi}{4}\\left.\\mathrm{e}^{-r^{2}}\\right|_{0}^{+\\infty}=\\frac{\\pi}{4} ,$$\n\n由积分的保号性知 $I>0$，故 $I=\\displaystyle\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=\\frac{\\sqrt{\\pi}}{2}$．\n\n注　应记住这一结果，它经常被用到，如例 14.12．\n\n（旁注：$\\displaystyle\\int_{-\\infty}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=\\sqrt{\\pi}$，这叫高斯积分，如同欧拉公式 $\\mathrm{e}^{\\mathrm{i}\\pi}+1=0$ 一样美妙，它们都同时包含 $\\mathrm{e}$，$\\pi$．）"
+        },
+        {
+          "id": "ky302-calc-ch14-ex12",
+          "type": "calc",
+          "sectionTitle": "例题·②极坐标系下的计算方法",
+          "no": 12,
+          "stem": "计算 $\\displaystyle\\int_{-\\infty}^{+\\infty}x^{2}\\mathrm{e}^{-x^{2}}\\,\\mathrm{d}x$．",
+          "answer": "$\\dfrac{\\sqrt{\\pi}}{2}$",
+          "answerSource": "appendix",
+          "explanation": "分析　被积函数为偶函数，因为 $\\displaystyle\\int_{-\\infty}^{+\\infty}x^{2}\\mathrm{e}^{-x^{2}}\\mathrm{d}x$ 收敛，所以可以用对称性处理，然后借助 $\\Gamma$ 函数计算结果．\n\n解　$\\displaystyle\\int_{-\\infty}^{+\\infty}x^{2}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=2\\int_{0}^{+\\infty}x^{2}\\mathrm{e}^{-x^{2}}\\mathrm{d}x$，又由例 9.28 知，$2\\displaystyle\\int_{0}^{+\\infty}x^{2}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=2\\int_{0}^{+\\infty}x^{2\\cdot\\frac{3}{2}-1}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=\\Gamma\\left(\\frac{3}{2}\\right)=\\frac{1}{2}\\cdot\\Gamma\\left(\\frac{1}{2}\\right)=\\frac{\\sqrt{\\pi}}{2}$．故 $\\displaystyle\\int_{-\\infty}^{+\\infty}x^{2}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=\\frac{\\sqrt{\\pi}}{2}$．\n\n注　本题若不用 $\\Gamma$ 函数，对于 $\\displaystyle\\int_{0}^{+\\infty}x^{2}\\mathrm{e}^{-x^{2}}\\mathrm{d}x$，要这样算：\n\n$$\\int_{0}^{+\\infty}x^{2}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=\\int_{0}^{+\\infty}\\left(-\\frac{1}{2}\\right)x\\mathrm{e}^{-x^{2}}\\mathrm{d}(-x^{2})=\\int_{0}^{+\\infty}\\left(-\\frac{1}{2}\\right)x\\mathrm{d}(\\mathrm{e}^{-x^{2}})$$\n\n$$=-\\frac{1}{2}x\\mathrm{e}^{-x^{2}}\\Big|_{0}^{+\\infty}-\\int_{0}^{+\\infty}\\left(-\\frac{1}{2}\\right)\\mathrm{e}^{-x^{2}}\\mathrm{d}x$$\n\n$$=0+\\frac{1}{2}\\int_{0}^{+\\infty}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=\\frac{\\sqrt{\\pi}}{4} ,$$\n\n故 $\\displaystyle\\int_{-\\infty}^{+\\infty}x^{2}\\mathrm{e}^{-x^{2}}\\mathrm{d}x=\\frac{\\sqrt{\\pi}}{2}$，显然，这是相对麻烦的．\n\n方法总结　$\\Gamma$ 函数的相关结论要牢记：$\\Gamma(\\alpha)=\\displaystyle\\int_{0}^{+\\infty}x^{\\alpha-1}\\mathrm{e}^{-x}\\mathrm{d}x$，$\\Gamma(\\alpha+1)=\\alpha\\Gamma(\\alpha)$．"
+        },
+        {
+          "id": "ky302-calc-ch14-ex13",
+          "type": "calc",
+          "sectionTitle": "例题·②极坐标系下的计算方法",
+          "no": 13,
+          "stem": "已知 $\\displaystyle\\lim_{x\\to+\\infty}\\dfrac{\\int_{0}^{x}t^{2}\\mathrm{e}^{-t^{2}}\\mathrm{d}t+a\\mathrm{e}^{x^{2}}}{x^{b}}=-\\dfrac{1}{2}$，求 $a,b$ 的值．",
+          "answer": "$a=-\\dfrac{\\sqrt{\\pi}}{4}$，$b=1$",
+          "answerSource": "appendix",
+          "explanation": "分析　一开始，可能看不出是什么类型的未定式，作恒等变形（分子分母同时除以 $\\mathrm{e}^{x^{2}}$）再看．\n\n解　原式 $=\\displaystyle\\lim_{x\\to+\\infty}\\frac{\\int_{0}^{x}t^{2}\\mathrm{e}^{-t^{2}}\\mathrm{d}t+a}{x^{b}\\mathrm{e}^{-x^{2}}}=-\\frac{1}{2}$，此时不论 $b$ 取何值，$\\displaystyle\\lim_{x\\to+\\infty}x^{b}\\mathrm{e}^{-x^{2}}=0$，即判定为“$\\dfrac{0}{0}$”型（事实上，变形前为“$\\dfrac{\\infty}{\\infty}$”型）．\n\n故 $\\displaystyle\\lim_{x\\to+\\infty}\\left(\\int_{0}^{x}t^{2}\\mathrm{e}^{-t^{2}}\\mathrm{d}t+a\\right)=0$，于是\n\n$$a=-\\int_{0}^{+\\infty}t^{2}\\mathrm{e}^{-t^{2}}\\mathrm{d}t=-\\frac{\\sqrt{\\pi}}{4}\\ (\\text{由例 }14.12\\text{ 知}) .$$\n\n则\n\n$$\\text{原式}=\\lim_{x\\to+\\infty}\\frac{\\int_{0}^{x}t^{2}\\mathrm{e}^{-t^{2}}\\mathrm{d}t-\\frac{\\sqrt{\\pi}}{4}}{x^{b}\\mathrm{e}^{-x^{2}}}\\overset{\\text{洛必达法则}{=}}\\lim_{x\\to+\\infty}\\frac{x^{2}\\mathrm{e}^{-x^{2}}}{bx^{b-1}\\mathrm{e}^{-x^{2}}+x^{b}\\mathrm{e}^{-x^{2}}(-2x)}$$\n\n$$=\\lim_{x\\to+\\infty}\\frac{x^{2}}{bx^{b-1}-2x^{b+1}}=-\\frac{1}{2} ,$$\n\n故 $b=1$．\n\n方法总结　当分母 $\\to 0$ 时，若分式的极限不为 $0$，则可知分子 $\\to 0$．\n\n公式　$\\displaystyle\\int_{0}^{+\\infty}t^{2}\\mathrm{e}^{-t^{2}}\\mathrm{d}t=\\frac{\\sqrt{\\pi}}{4}$．"
+        },
+        {
+          "id": "ky302-calc-ch14-ex14",
+          "type": "fill",
+          "sectionTitle": "例题·③极坐标系与直角坐标系的互相转化",
+          "no": 14,
+          "stem": "$\\displaystyle\\int_{0}^{1}\\mathrm{d}x\\int_{1-x}^{\\sqrt{1-x^{2}}}\\dfrac{x+y}{x^{2}+y^{2}}\\,\\mathrm{d}y=$ ______．",
+          "answer": "$2-\\dfrac{\\pi}{2}$",
+          "answerSource": "appendix",
+          "explanation": "分析　本题乍一看，也许我们会先考虑题目是否在积分次序上设置了障碍，是否需要交换积分次序再做积分，但是，细致做来，我们会发现不管是先对 $x$ 积分，还是先对 $y$ 积分，都不容易计算．看来这不是积分次序上的问题，这时想想看是不是选择何种坐标系的问题呢？被积函数中含有 $x^{2}+y^{2}$ 的形式，且积分区域是圆的一部分，如图 14-9 所示（配图见教材第 355 页），显然应该优先考虑极坐标系，题目给出的却是直角坐标系，我们需要改变一下．\n\n即使发现区域 $D$ 关于 $y=x$ 对称，使用轮换对称性 $f(x,y)+f(y,x)$ 的等式仍复杂，所以不用轮换对称性，只需要放在极坐标下计算即可．\n\n解　应填 $2-\\dfrac{\\pi}{2}$．\n\n$$\\text{原式}=\\int_{0}^{\\frac{\\pi}{2}}\\mathrm{d}\\theta\\int_{\\frac{1}{\\cos\\theta+\\sin\\theta}}^{1}\\frac{r(\\cos\\theta+\\sin\\theta)}{r^{2}}r\\,\\mathrm{d}r$$\n\n$$=\\int_{0}^{\\frac{\\pi}{2}}(\\cos\\theta+\\sin\\theta)\\frac{\\cos\\theta+\\sin\\theta-1}{\\cos\\theta+\\sin\\theta}\\,\\mathrm{d}\\theta$$\n\n$$=\\int_{0}^{\\frac{\\pi}{2}}\\cos\\theta\\,\\mathrm{d}\\theta+\\int_{0}^{\\frac{\\pi}{2}}\\sin\\theta\\,\\mathrm{d}\\theta-\\int_{0}^{\\frac{\\pi}{2}}\\mathrm{d}\\theta$$\n\n$$=1+1-\\frac{\\pi}{2}=2-\\frac{\\pi}{2} .$$\n\n（旁注：由 $x+y=1$ 得 $r\\cos\\theta+r\\sin\\theta=1$，故 $r=\\dfrac{1}{\\cos\\theta+\\sin\\theta}$．）\n\n方法总结　当题目是累次积分时，通常考虑换积分顺序或者换坐标系．"
+        },
+        {
+          "id": "ky302-calc-ch14-ex15",
+          "type": "calc",
+          "sectionTitle": "例题·④换元法",
+          "no": 15,
+          "stem": "设平面区域 $D=\\{(x,y)|0\\leqslant x\\leqslant 1-y,\\ 0\\leqslant y\\leqslant 1\\}$，计算二重积分 $\\displaystyle\\iint_{D}\\mathrm{e}^{\\frac{y}{x+y}}\\,\\mathrm{d}\\sigma$．",
+          "answer": "$\\dfrac{1}{2}(\\mathrm{e}-1)$",
+          "answerSource": "appendix",
+          "explanation": "分析　虽然积分区域简单，但是无论是先积 $x$，还是先积 $y$，都比较困难．若考虑极坐标系，由于积分区域是三角形，计算量也很大，主要是 $\\mathrm{e}$ 的指数为 $\\dfrac{y}{x+y}$，造成“头重脚轻”．可以考虑换元，令 $\\begin{cases}x+y=u,\\\\ y=v,\\end{cases}$ 则 $\\dfrac{y}{x+y}$ 就变为 $\\dfrac{v}{u}$，此时积分区域变为另一个三角形区域，被积函数也变得简单．\n\n解　令 $\\begin{cases}x+y=u,\\\\ y=v,\\end{cases}$ 则 $\\begin{cases}x=u-v,\\\\ y=v,\\end{cases}$\n\n$$J=\\begin{vmatrix}\\dfrac{\\partial x}{\\partial u} & \\dfrac{\\partial x}{\\partial v}\\\\ \\dfrac{\\partial y}{\\partial u} & \\dfrac{\\partial y}{\\partial v}\\end{vmatrix}=\\begin{vmatrix}1 & -1\\\\ 0 & 1\\end{vmatrix}=1 ,$$\n\n且由 $\\begin{cases}0\\leqslant x\\leqslant 1-y,\\\\ 0\\leqslant y\\leqslant 1,\\end{cases}$ 知 $\\begin{cases}v\\leqslant u\\leqslant 1,\\\\ 0\\leqslant v\\leqslant 1,\\end{cases}$ 如图 14-10 所示（配图见教材第 357 页）．故\n\n$$I=\\iint_{D}\\mathrm{e}^{\\frac{y}{x+y}}\\mathrm{d}\\sigma=\\iint_{D_{uv}}\\mathrm{e}^{\\frac{v}{u}}|J|\\,\\mathrm{d}u\\mathrm{d}v=\\int_{0}^{1}\\mathrm{d}u\\int_{0}^{u}\\mathrm{e}^{\\frac{v}{u}}\\mathrm{d}v$$\n\n$$=\\int_{0}^{1}u\\mathrm{e}^{\\frac{v}{u}}\\Big|_{v=0}^{v=u}\\mathrm{d}u=\\int_{0}^{1}u(\\mathrm{e}-1)\\mathrm{d}u=\\frac{1}{2}(\\mathrm{e}-1) .$$\n\n注　此题亦可用常规方法（极坐标系，见图 14-11）求解：\n\n$$I=\\int_{0}^{\\frac{\\pi}{2}}\\mathrm{d}\\theta\\int_{0}^{\\frac{1}{\\cos\\theta+\\sin\\theta}}\\mathrm{e}^{\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}}r\\,\\mathrm{d}r$$\n\n$$=\\int_{0}^{\\frac{\\pi}{2}}\\mathrm{e}^{\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}}\\cdot\\frac{r^{2}}{2}\\Big|_{0}^{\\frac{1}{\\cos\\theta+\\sin\\theta}}\\mathrm{d}\\theta$$\n\n$$=\\frac{1}{2}\\int_{0}^{\\frac{\\pi}{2}}\\mathrm{e}^{\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}}\\frac{1}{(\\cos\\theta+\\sin\\theta)^{2}}\\,\\mathrm{d}\\theta$$\n\n$$=\\frac{1}{2}\\int_{0}^{\\frac{\\pi}{2}}\\mathrm{e}^{\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}}\\mathrm{d}\\left(\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}\\right)$$\n\n$$=\\frac{1}{2}\\mathrm{e}^{\\frac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}}\\Bigg|_{0}^{\\frac{\\pi}{2}}=\\frac{1}{2}(\\mathrm{e}-1) .$$\n\n方法总结　二重积分的换元：注意“三换”，换积分区域，换被积函数，换积分变量．极坐标换元 $\\begin{cases}x=r\\cos\\theta,\\\\ y=r\\sin\\theta\\end{cases}$ 仅是一种换元法．\n\n公式　$\\left(\\dfrac{\\sin\\theta}{\\cos\\theta+\\sin\\theta}\\right)'=\\dfrac{1}{(\\cos\\theta+\\sin\\theta)^{2}}$．"
+        },
+        {
+          "id": "ky302-calc-ch14-ex16",
+          "type": "fill",
+          "sectionTitle": "例题·三、古鲁金第二定理",
+          "no": 16,
+          "stem": "曲线 $y=\\sin x(0\\leqslant x\\leqslant 2\\pi)$ 与 $x$ 轴所围区域 $D$ 绕直线 $y=-x$ 旋转一周所成的旋转体的体积为 ______．",
+          "answer": "$4\\sqrt{2}\\pi^{2}$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $4\\sqrt{2}\\pi^{2}$．\n\n由古鲁金第二定理，有\n\n$$V=2\\pi\\cdot S\\cdot r(\\bar{x},\\bar{y})=2\\pi\\cdot 4\\cdot\\frac{\\pi}{\\sqrt{2}}=4\\sqrt{2}\\pi^{2} .$$\n\n（配图见教材第 359 页）"
+        },
+        {
+          "id": "ky302-calc-ch14-ex17",
+          "type": "fill",
+          "sectionTitle": "例题·三、古鲁金第二定理",
+          "no": 17,
+          "stem": "设 $D$ 为 $(x-1)^{2}+y^{2}=1$ 与 $(x-2)^{2}+y^{2}=2^{2}$ 及 $x$ 轴所围区域在第一象限的部分，则 $D$ 的形心 $(\\bar{x},\\bar{y})=$ ______．",
+          "answer": "$\\left(\\dfrac{7}{3},\\dfrac{28}{9\\pi}\\right)$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $\\left(\\dfrac{7}{3},\\dfrac{28}{9\\pi}\\right)$．\n\n$D$ 绕 $y$ 轴旋转一周所成的旋转体的体积\n\n$$V=2\\pi\\cdot\\frac{\\pi\\cdot 2^{2}}{2}\\cdot 2-2\\pi\\cdot\\frac{\\pi\\cdot 1^{2}}{2}\\cdot 1=7\\pi^{2} ,$$\n\n故 $D$ 的形心到 $y$ 轴的距离为 $r(\\bar{x},\\bar{y})=\\dfrac{V}{2\\pi S}=\\dfrac{7\\pi^{2}}{2\\pi(\\pi\\cdot 2^{2}-\\pi\\cdot 1^{2})\\cdot\\dfrac{1}{2}}=\\dfrac{7}{3}$．\n\n显然，即 $\\bar{x}=\\dfrac{7}{3}$．同理可求得 $\\bar{y}=\\dfrac{28}{9\\pi}$．\n\n注　$\\bar{y}$ 的求解较 $\\bar{x}$ 稍微复杂一些，要先求出半圆域 $(x-1)^{2}+y^{2}\\leqslant 1(y\\geqslant 0)$ 与半圆域 $(x-2)^{2}+y^{2}\\leqslant 2^{2}(y\\geqslant 0)$ 的形心竖坐标 $\\bar{y}_1$，$\\bar{y}_2$．\n\n由 $\\bar{y}_1=\\dfrac{\\iint_{D_1}y\\mathrm{d}\\sigma}{\\iint_{D_1}\\mathrm{d}\\sigma}=\\dfrac{\\int_{0}^{\\frac{\\pi}{2}}\\mathrm{d}\\theta\\int_{0}^{2\\cos\\theta}r\\sin\\theta\\cdot r\\,\\mathrm{d}r}{\\pi\\cdot 1^{2}\\cdot\\dfrac{1}{2}}=\\dfrac{4}{3\\pi}$，得 $\\bar{y}_1=\\dfrac{4}{3\\pi}$，同理可得 $\\bar{y}_2=\\dfrac{8}{3\\pi}$，则 $D$ 绕 $x$ 轴旋转一周所成的旋转体的体积\n\n$$V_x=2\\pi\\cdot\\frac{\\pi\\cdot 2^{2}}{2}\\cdot\\frac{8}{3\\pi}-2\\pi\\cdot\\frac{\\pi\\cdot 1^{2}}{2}\\cdot\\frac{4}{3\\pi}=\\frac{28\\pi}{3} ,$$\n\n故 $D$ 的形心到 $x$ 轴的距离为\n\n$$r(\\bar{x},\\bar{y})=\\frac{V_x}{2\\pi S}=\\frac{\\dfrac{28\\pi}{3}}{2\\pi(\\pi\\cdot 2^{2}-\\pi\\cdot 1^{2})\\cdot\\dfrac{1}{2}}=\\frac{28}{9\\pi} ,$$\n\n即 $\\bar{y}=\\dfrac{28}{9\\pi}$．"
+        },
+        {
+          "id": "ky302-calc-ch14-q01",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 1,
+          "stem": "$\\displaystyle\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\sum_{j=1}^{n}\\dfrac{n}{(n+i)(n^{2}+j^{2})}=$（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "解　设 $D=\\{(x,y)|0<x\\leqslant 1,0<y\\leqslant 1\\}$，记 $f(x,y)=\\dfrac{1}{(1+x)(1+y^{2})}$．用直线 $x=x_i=\\dfrac{i}{n}(i=1,2,\\cdots,n)$ 与 $y=y_j=\\dfrac{j}{n}(j=1,2,\\cdots,n)$ 将 $D$ 分成 $n^{2}$ 等份，和式\n\n$$\\sum_{i=1}^{n}\\sum_{j=1}^{n}\\frac{1}{(1+x_i)(1+y_j^{2})}\\frac{1}{n^{2}}=\\sum_{i=1}^{n}\\sum_{j=1}^{n}\\frac{1}{\\left(1+\\dfrac{i}{n}\\right)\\left(1+\\dfrac{j^{2}}{n^{2}}\\right)}\\frac{1}{n^{2}}=\\sum_{i=1}^{n}\\sum_{j=1}^{n}\\frac{n}{(n+i)(n^{2}+j^{2})}$$\n\n是函数 $f(x,y)$ 在 $D$ 上的一个二重积分，所以\n\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\sum_{j=1}^{n}\\frac{n}{(n+i)(n^{2}+j^{2})}=\\iint_{D}\\frac{1}{(1+x)(1+y^{2})}\\,\\mathrm{d}x\\mathrm{d}y=\\int_{0}^{1}\\mathrm{d}x\\int_{0}^{1}\\frac{1}{(1+x)(1+y^{2})}\\,\\mathrm{d}y .$$\n\n注　(1) 实际还可以用“配凑法”，直接从题干出发．\n\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\sum_{j=1}^{n}\\frac{n}{(n+i)(n^{2}+j^{2})}=\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\sum_{j=1}^{n}\\frac{1}{\\left(1+\\dfrac{i}{n}\\right)\\left(1+\\dfrac{j^{2}}{n^{2}}\\right)}\\cdot\\frac{1}{n^{2}}$$\n\n$$=\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\sum_{j=1}^{n}\\frac{1}{1+\\dfrac{i}{n}}\\cdot\\frac{1}{1+\\dfrac{j^{2}}{n^{2}}}\\cdot\\frac{1}{n}\\cdot\\frac{1}{n}$$\n\n$$=\\int_{0}^{1}\\mathrm{d}x\\int_{0}^{1}\\frac{1}{(1+x)(1+y^{2})}\\,\\mathrm{d}y .$$\n\n(2) 此题结果为 $\\dfrac{\\pi}{4}\\ln 2$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\displaystyle\\int_{0}^{1}\\mathrm{d}x\\int_{0}^{x}\\dfrac{1}{(1+x)(1+y^{2})}\\,\\mathrm{d}y$"
+            },
+            {
+              "key": "B",
+              "text": "$\\displaystyle\\int_{0}^{1}\\mathrm{d}x\\int_{0}^{x}\\dfrac{1}{(1+x)(1+y)}\\,\\mathrm{d}y$"
+            },
+            {
+              "key": "C",
+              "text": "$\\displaystyle\\int_{0}^{1}\\mathrm{d}x\\int_{0}^{1}\\dfrac{1}{(1+x)(1+y)}\\,\\mathrm{d}y$"
+            },
+            {
+              "key": "D",
+              "text": "$\\displaystyle\\int_{0}^{1}\\mathrm{d}x\\int_{0}^{1}\\dfrac{1}{(1+x)(1+y^{2})}\\,\\mathrm{d}y$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch14-q02",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 2,
+          "stem": "设函数 $f(t)$ 连续，区域 $D=\\{(x,y)|x^{2}+y^{2}\\leqslant 2y\\}$，则 $\\displaystyle\\iint_{D}f(xy)\\,\\mathrm{d}x\\mathrm{d}y=$（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "解　所给问题为直角坐标系下的二重积分，积分区域 $D=\\{(x,y)|x^{2}+y^{2}\\leqslant 2y\\}$ 在直角坐标系下可以表示为 $x^{2}+(y-1)^{2}\\leqslant 1$，即圆心在 $(0,1)$，半径为 $1$ 的圆域．因此区域 $D$ 可表示为\n\n$$-1\\leqslant x\\leqslant 1,\\ 1-\\sqrt{1-x^{2}}\\leqslant y\\leqslant 1+\\sqrt{1-x^{2}} ,$$\n\n也可以表示为\n\n$$0\\leqslant y\\leqslant 2,\\ -\\sqrt{2y-y^{2}}\\leqslant x\\leqslant\\sqrt{2y-y^{2}} .$$\n\n因此\n\n$$\\iint_{D}f(xy)\\mathrm{d}x\\mathrm{d}y=\\int_{-1}^{1}\\mathrm{d}x\\int_{1-\\sqrt{1-x^{2}}}^{1+\\sqrt{1-x^{2}}}f(xy)\\mathrm{d}y ,$$\n\n可知 (A) 不正确．又\n\n$$\\iint_{D}f(xy)\\mathrm{d}x\\mathrm{d}y=\\int_{0}^{2}\\mathrm{d}y\\int_{-\\sqrt{2y-y^{2}}}^{\\sqrt{2y-y^{2}}}f(xy)\\mathrm{d}x ,$$\n\n且题设中没有给出 $f$ 为偶函数的条件，可知 (B) 也不正确．\n\n在极坐标系下，$x^{2}+y^{2}=2y$ 转化为 $r=2\\sin\\theta$．因此 $D$ 可以表示为\n\n$$0\\leqslant\\theta\\leqslant\\pi,\\ 0\\leqslant r\\leqslant 2\\sin\\theta ,$$\n\n因此\n\n$$\\iint_{D}f(xy)\\mathrm{d}x\\mathrm{d}y=\\int_{0}^{\\pi}\\mathrm{d}\\theta\\int_{0}^{2\\sin\\theta}f(r^{2}\\cos\\theta\\sin\\theta)r\\,\\mathrm{d}r ,$$\n\n可知 (C) 不正确，(D) 正确．故选 (D)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\displaystyle\\int_{-1}^{1}\\mathrm{d}x\\int_{-\\sqrt{1-x^{2}}}^{\\sqrt{1-x^{2}}}f(xy)\\,\\mathrm{d}y$"
+            },
+            {
+              "key": "B",
+              "text": "$2\\displaystyle\\int_{0}^{2}\\mathrm{d}y\\int_{0}^{\\sqrt{2y-y^{2}}}f(xy)\\,\\mathrm{d}x$"
+            },
+            {
+              "key": "C",
+              "text": "$\\displaystyle\\int_{0}^{\\pi}\\mathrm{d}\\theta\\int_{0}^{2\\sin\\theta}f(r^{2}\\sin\\theta\\cos\\theta)\\,\\mathrm{d}r$"
+            },
+            {
+              "key": "D",
+              "text": "$\\displaystyle\\int_{0}^{\\pi}\\mathrm{d}\\theta\\int_{0}^{2\\sin\\theta}f(r^{2}\\sin\\theta\\cos\\theta)r\\,\\mathrm{d}r$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch14-q03",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 3,
+          "stem": "累次积分 $\\displaystyle\\int_{0}^{\\frac{\\pi}{2}}\\mathrm{d}\\theta\\int_{0}^{\\cos\\theta}f(r\\cos\\theta,r\\sin\\theta)r\\,\\mathrm{d}r$ 可以写成（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "解　积分区域 $D=\\left\\{(r,\\theta)\\left|0\\leqslant\\theta\\leqslant\\dfrac{\\pi}{2},0\\leqslant r\\leqslant\\cos\\theta\\right.\\right\\}$ 化为直角坐标，可表示为\n\n$$D=\\left\\{(x,y)\\left|0\\leqslant x\\leqslant 1,\\ 0\\leqslant y\\leqslant\\sqrt{x-x^{2}}\\right.\\right\\}$$\n\n$$=\\left\\{(x,y)\\left|0\\leqslant y\\leqslant\\frac{1}{2},\\ \\frac{1}{2}-\\sqrt{\\frac{1}{4}-y^{2}}\\leqslant x\\leqslant\\frac{1}{2}+\\sqrt{\\frac{1}{4}-y^{2}}\\right.\\right\\} .$$",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\displaystyle\\int_{0}^{1}\\mathrm{d}y\\int_{0}^{\\sqrt{y-y^{2}}}f(x,y)\\,\\mathrm{d}x$"
+            },
+            {
+              "key": "B",
+              "text": "$\\displaystyle\\int_{0}^{1}\\mathrm{d}y\\int_{0}^{\\sqrt{1-y^{2}}}f(x,y)\\,\\mathrm{d}x$"
+            },
+            {
+              "key": "C",
+              "text": "$\\displaystyle\\int_{0}^{1}\\mathrm{d}x\\int_{0}^{1}f(x,y)\\,\\mathrm{d}y$"
+            },
+            {
+              "key": "D",
+              "text": "$\\displaystyle\\int_{0}^{1}\\mathrm{d}x\\int_{0}^{\\sqrt{x-x^{2}}}f(x,y)\\,\\mathrm{d}y$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch14-q04",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 4,
+          "stem": "$\\displaystyle\\int_{-1}^{1}\\mathrm{d}x\\int_{|x|}^{\\sqrt{2-x^{2}}}\\sin(x^{2}+y^{2})\\,\\mathrm{d}y=$（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "解　先画出积分区域 $D$，如图 14-13 所示（配图见教材第 374 页），因积分区域 $D$ 的边界曲线为 $y=|x|$ 与 $y=\\sqrt{2-x^{2}}$，其交点为 $(1,1)$ 与 $(-1,1)$，故 $D$ 可用极坐标表示为\n\n$$D=\\left\\{(r,\\theta)\\left|0\\leqslant r\\leqslant\\sqrt{2},\\ \\frac{\\pi}{4}\\leqslant\\theta\\leqslant\\frac{3\\pi}{4}\\right.\\right\\} ,$$\n\n则\n\n$$\\int_{-1}^{1}\\mathrm{d}x\\int_{|x|}^{\\sqrt{2-x^{2}}}\\sin(x^{2}+y^{2})\\mathrm{d}y=\\int_{\\frac{\\pi}{4}}^{\\frac{3\\pi}{4}}\\mathrm{d}\\theta\\int_{0}^{\\sqrt{2}}r\\sin r^{2}\\,\\mathrm{d}r$$\n\n$$=\\frac{\\pi}{2}\\times\\frac{1}{2}(-\\cos r^{2})\\Big|_{0}^{\\sqrt{2}}=\\frac{\\pi}{4}(-\\cos 2+1) .$$",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\dfrac{\\pi}{4}(\\cos 2-1)$"
+            },
+            {
+              "key": "B",
+              "text": "$\\dfrac{\\pi}{4}(-\\cos 2+1)$"
+            },
+            {
+              "key": "C",
+              "text": "$\\dfrac{\\pi}{4}(\\cos 2+1)$"
+            },
+            {
+              "key": "D",
+              "text": "$\\dfrac{\\pi}{4}(-\\cos 2-1)$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch14-q05",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 5,
+          "stem": "设 $a>0$，$f(x)=g(x)=\\begin{cases}a, & 0\\leqslant x\\leqslant 1,\\\\ 0, & \\text{其他},\\end{cases}$ 而 $D$ 表示全平面，则 $I=\\displaystyle\\iint_{D}f(x)g(y-x)\\,\\mathrm{d}x\\mathrm{d}y=$ ______．",
+          "answer": "$a^{2}$",
+          "answerSource": "appendix",
+          "explanation": "解　$g(y-x)=\\begin{cases}a, & 0\\leqslant y-x\\leqslant 1,\\\\ 0, & \\text{其他}\\end{cases}\\Rightarrow g(y-x)=\\begin{cases}a, & x\\leqslant y\\leqslant 1+x,\\\\ 0, & \\text{其他}.\\end{cases}$\n\n设 $D_1=\\{(x,y)|0\\leqslant x\\leqslant 1,\\ x\\leqslant y\\leqslant 1+x\\}$，如图 14-14 所示（配图见教材第 374 页），令 $D_2=D-D_1$，故\n\n$$f(x)g(y-x)=\\begin{cases}a^{2}, & (x,y)\\in D_1,\\\\ 0, & (x,y)\\in D_2 ,\\end{cases}$$\n\n所以\n\n$$I=\\iint_{D}f(x)g(y-x)\\mathrm{d}x\\mathrm{d}y=\\iint_{D_1}a^{2}\\mathrm{d}x\\mathrm{d}y+\\iint_{D_2}0\\,\\mathrm{d}x\\mathrm{d}y$$\n\n$$=\\int_{0}^{1}\\mathrm{d}x\\int_{x}^{1+x}a^{2}\\mathrm{d}y=a^{2}\\int_{0}^{1}y\\Big|_{x}^{1+x}\\mathrm{d}x$$\n\n$$=a^{2}\\int_{0}^{1}(1+x-x)\\mathrm{d}x=a^{2} .$$"
+        },
+        {
+          "id": "ky302-calc-ch14-q06",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 6,
+          "stem": "设 $f(x)$ 为连续函数，$F(t)=\\displaystyle\\int_{1}^{t}\\mathrm{d}y\\int_{y}^{t}f(x)\\mathrm{d}x$，则 $F'(t)=$ ______．",
+          "answer": "$(t-1)f(t)$",
+          "answerSource": "appendix",
+          "explanation": "解　所给积分为二次变限积分，它是变量 $t$ 的函数，故求 $F'(t)$ 需先将二次变限积分化为变限的单积分．为此考虑所给二次积分的特点，由于依给定的积分次序，不能化为变限单积分，因此先交换积分次序，可得\n\n$$F(t)=\\int_{1}^{t}\\mathrm{d}y\\int_{y}^{t}f(x)\\mathrm{d}x=\\int_{1}^{t}\\mathrm{d}x\\int_{1}^{x}f(x)\\mathrm{d}y=\\int_{1}^{t}(x-1)f(x)\\mathrm{d}x ,$$\n\n于是 $F'(t)=(t-1)f(t)$．"
+        },
+        {
+          "id": "ky302-calc-ch14-q07",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 7,
+          "stem": "设区域 $D$ 是由曲线 $y=\\sin x$ 与直线 $x=\\pm\\dfrac{\\pi}{2}$，$y=1$ 围成的平面区域，则 $\\displaystyle\\iint_{D}(xy^{5}-1)\\,\\mathrm{d}\\sigma=$ ______．",
+          "answer": "$-\\pi$",
+          "answerSource": "appendix",
+          "explanation": "解　所给积分区域如图 14-15 所示（配图见教材第 375 页）．\n\n记 $A\\left(-\\dfrac{\\pi}{2},-1\\right)$，$B\\left(-\\dfrac{\\pi}{2},1\\right)$，$C\\left(\\dfrac{\\pi}{2},1\\right)$．作辅助线 $y=-\\sin x$，则曲线 $BO$ 将区域 $D$ 划分为 $D_1$，$D_2$ 两个子区域，区域 $D_1$ 关于 $x$ 轴对称，区域 $D_2$ 关于 $y$ 轴对称．而 $xy^{5}$ 既为 $x$ 的奇函数，也为 $y$ 的奇函数，从而 $\\displaystyle\\iint_{D_1}xy^{5}\\mathrm{d}x\\mathrm{d}y=0$，$\\displaystyle\\iint_{D_2}xy^{5}\\mathrm{d}x\\mathrm{d}y=0$，因此\n\n$$\\text{原式}=-\\iint_{D}\\mathrm{d}x\\mathrm{d}y=-\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}\\mathrm{d}x\\int_{\\sin x}^{1}\\mathrm{d}y$$\n\n$$=-\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}(1-\\sin x)\\mathrm{d}x=-2\\int_{0}^{\\frac{\\pi}{2}}\\mathrm{d}x=-\\pi .$$"
+        },
+        {
+          "id": "ky302-calc-ch14-q08",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 8,
+          "stem": "设 $D=\\{(x,y)|x^{2}+y^{2}\\leqslant 1,x\\geqslant 0\\}$，计算 $I=\\displaystyle\\iint_{D}\\dfrac{1+xy}{1+x^{2}+y^{2}}\\,\\mathrm{d}x\\mathrm{d}y$．",
+          "answer": "$\\dfrac{\\pi}{2}\\ln 2$",
+          "answerSource": "appendix",
+          "explanation": "解　因为 $I_1=\\displaystyle\\iint_{D}\\dfrac{1}{1+x^{2}+y^{2}}\\mathrm{d}x\\mathrm{d}y=\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}\\mathrm{d}\\theta\\int_{0}^{1}\\frac{1}{1+r^{2}}r\\,\\mathrm{d}r=\\frac{\\pi}{2}\\ln(1+r^{2})\\Big|_{0}^{1}=\\frac{\\pi}{2}\\ln 2$，\n\n$$I_2=\\iint_{D}\\frac{xy}{1+x^{2}+y^{2}}\\mathrm{d}x\\mathrm{d}y=\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}\\mathrm{d}\\theta\\int_{0}^{1}\\frac{r^{3}\\cos\\theta\\sin\\theta}{1+r^{2}}\\mathrm{d}r=\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}\\cos\\theta\\sin\\theta\\,\\mathrm{d}\\theta\\int_{0}^{1}\\frac{r^{3}}{1+r^{2}}\\mathrm{d}r=0 ,$$\n\n所以\n\n$$I=I_1+I_2=\\frac{\\pi}{2}\\ln 2 .$$"
+        },
+        {
+          "id": "ky302-calc-ch14-q09",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 9,
+          "stem": "计算二重积分 $\\displaystyle\\iint_{D}\\mathrm{e}^{\\max\\{x^{2},y^{2}\\}}\\,\\mathrm{d}x\\mathrm{d}y$，其中 $D=\\{(x,y)|0\\leqslant x\\leqslant 1,0\\leqslant y\\leqslant 1\\}$．",
+          "answer": "$\\mathrm{e}-1$",
+          "answerSource": "appendix",
+          "explanation": "解　设 $D_1=\\{(x,y)|0\\leqslant x\\leqslant 1,\\ 0\\leqslant y\\leqslant x\\}$，$D_2=\\{(x,y)|0\\leqslant x\\leqslant 1,\\ x\\leqslant y\\leqslant 1\\}$，则\n\n$$\\iint_{D}\\mathrm{e}^{\\max\\{x^{2},y^{2}\\}}\\mathrm{d}x\\mathrm{d}y=\\iint_{D_1}\\mathrm{e}^{\\max\\{x^{2},y^{2}\\}}\\mathrm{d}x\\mathrm{d}y+\\iint_{D_2}\\mathrm{e}^{\\max\\{x^{2},y^{2}\\}}\\mathrm{d}x\\mathrm{d}y=\\iint_{D_1}\\mathrm{e}^{x^{2}}\\mathrm{d}x\\mathrm{d}y+\\iint_{D_2}\\mathrm{e}^{y^{2}}\\mathrm{d}x\\mathrm{d}y$$\n\n$$=\\int_{0}^{1}\\mathrm{d}x\\int_{0}^{x}\\mathrm{e}^{x^{2}}\\mathrm{d}y+\\int_{0}^{1}\\mathrm{d}y\\int_{0}^{y}\\mathrm{e}^{y^{2}}\\mathrm{d}x=\\int_{0}^{1}x\\mathrm{e}^{x^{2}}\\mathrm{d}x+\\int_{0}^{1}y\\mathrm{e}^{y^{2}}\\mathrm{d}y=\\mathrm{e}-1 .$$"
+        },
+        {
+          "id": "ky302-calc-ch14-q10",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 10,
+          "stem": "$I=\\displaystyle\\iint_{D}r^{2}\\sin\\theta\\sqrt{1-r^{2}\\cos 2\\theta}\\,\\mathrm{d}r\\mathrm{d}\\theta$，其中 $D=\\left\\{(r,\\theta)\\left|0\\leqslant r\\leqslant\\sec\\theta,0\\leqslant\\theta\\leqslant\\dfrac{\\pi}{4}\\right.\\right\\}$．",
+          "answer": "$\\dfrac{1}{3}-\\dfrac{\\pi}{16}$",
+          "answerSource": "appendix",
+          "explanation": "解　先画出积分区域 $D$（见图 14-16，配图见教材第 375 页），然后将积分化为直角坐标系下的二重积分，再去计算，即\n\n$$I=\\iint_{D}r^{2}\\sin\\theta\\sqrt{1-r^{2}\\cos^{2}\\theta+r^{2}\\sin^{2}\\theta}\\,\\mathrm{d}r\\mathrm{d}\\theta=\\iint_{D}y\\sqrt{1-x^{2}+y^{2}}\\,\\mathrm{d}x\\mathrm{d}y$$\n\n$$=\\frac{1}{2}\\int_{0}^{1}\\mathrm{d}x\\int_{0}^{x}\\sqrt{-x^{2}+y^{2}}\\,\\mathrm{d}(1-x^{2}+y^{2})=\\frac{1}{3}\\int_{0}^{1}(1-x^{2}+y^{2})^{\\frac{3}{2}}\\Big|_{0}^{x}\\mathrm{d}x$$\n\n$$=\\frac{1}{3}\\int_{0}^{1}\\left[1-(1-x^{2})^{\\frac{3}{2}}\\right]\\mathrm{d}x .$$\n\n设 $x=\\sin t$，则 $I=\\dfrac{1}{3}-\\dfrac{1}{3}\\int_{0}^{\\frac{\\pi}{2}}\\cos^{4}t\\,\\mathrm{d}t=\\dfrac{1}{3}-\\dfrac{1}{3}\\times\\dfrac{3}{4}\\times\\dfrac{1}{2}\\times\\dfrac{\\pi}{2}=\\dfrac{1}{3}-\\dfrac{\\pi}{16}$．\n\n（旁注：$r=\\sec\\theta$，即 $r=\\dfrac{1}{\\cos\\theta}$，亦即 $r\\cos\\theta=1$，得 $x=1$．）"
+        },
+        {
+          "id": "ky302-calc-ch14-q11",
+          "type": "calc",
+          "sectionTitle": "基础习题精练",
+          "no": 11,
+          "stem": "$I=\\displaystyle\\iint_{D}r^{2}\\mathrm{e}^{-r^{2}\\sin^{2}\\theta}\\cos\\theta\\,\\mathrm{d}r\\mathrm{d}\\theta$，其中 $D=\\left\\{(r,\\theta)\\left|r\\geqslant 0,\\dfrac{\\pi}{4}\\leqslant\\theta\\leqslant\\dfrac{\\pi}{2}\\right.\\right\\}$．",
+          "answer": "$\\dfrac{\\sqrt{\\pi}}{8}$",
+          "answerSource": "appendix",
+          "explanation": "解　积分区域 $D$ 为图 14-17 中阴影部分（配图见教材第 376 页），转换成直角坐标系进行计算．\n\n$$I=\\iint_{D}x\\mathrm{e}^{-y^{2}}\\mathrm{d}x\\mathrm{d}y=\\int_{0}^{+\\infty}\\mathrm{e}^{-y^{2}}\\mathrm{d}y\\int_{0}^{y}x\\,\\mathrm{d}x=\\frac{1}{2}\\int_{0}^{+\\infty}y^{2}\\mathrm{e}^{-y^{2}}\\mathrm{d}y\\overset{\\text{由例 }14.12\\text{ 知}}{=}\\frac{\\sqrt{\\pi}}{8} .$$"
+        },
+        {
+          "id": "ky302-calc-ch14-q12",
+          "type": "solve",
+          "sectionTitle": "基础习题精练",
+          "no": 12,
+          "stem": "(1) 设积分区域 $D$ 能使二重积分 $\\displaystyle\\iint_{D}(1-2x^{2}-y^{2})\\,\\mathrm{d}\\sigma$ 的值达到最大，求出该积分区域 $D$；\n\n(2) 对 (1) 中的二重积分 $\\displaystyle\\iint_{D}(1-2x^{2}-y^{2})\\,\\mathrm{d}\\sigma$，求出其最大值．",
+          "answer": "(1) $D=\\{(x,y)|2x^{2}+y^{2}\\leqslant 1\\}$；(2) 最大值为 $\\dfrac{\\sqrt{2}\\pi}{4}$",
+          "answerSource": "appendix",
+          "explanation": "解　(1) 由二重积分的性质可知，当积分区域 $D$ 包含了所有使被积函数 $1-2x^{2}-y^{2}$ 大于等于零的区域，而不包含使被积函数 $1-2x^{2}-y^{2}$ 小于零的区域，即当 $D$ 是椭圆 $2x^{2}+y^{2}=1$ 所围的平面闭区域时，此二重积分的值达到最大．\n\n(2) 由 (1) 知 $D=\\{(x,y)|2x^{2}+y^{2}\\leqslant 1\\}$，此时令 $\\begin{cases}x=\\dfrac{1}{\\sqrt{2}}r\\cos\\theta,\\\\ y=r\\sin\\theta,\\end{cases}$ 则\n\n$$\\iint_{D}(1-2x^{2}-y^{2})\\mathrm{d}\\sigma=\\int_{0}^{2\\pi}\\mathrm{d}\\theta\\int_{0}^{1}(1-r^{2}\\cos^{2}\\theta-r^{2}\\sin^{2}\\theta)\\cdot\\begin{vmatrix}\\dfrac{\\partial x}{\\partial r} & \\dfrac{\\partial x}{\\partial\\theta}\\\\ \\dfrac{\\partial y}{\\partial r} & \\dfrac{\\partial y}{\\partial\\theta}\\end{vmatrix}\\mathrm{d}r$$\n\n$$=\\int_{0}^{2\\pi}\\mathrm{d}\\theta\\int_{0}^{1}(1-r^{2})\\frac{1}{\\sqrt{2}}r\\,\\mathrm{d}r$$\n\n$$=2\\pi\\cdot\\frac{1}{\\sqrt{2}}\\int_{0}^{1}(r-r^{3})\\mathrm{d}r$$\n\n$$=\\sqrt{2}\\pi\\left(\\frac{1}{2}r^{2}-\\frac{1}{4}r^{4}\\right)\\Bigg|_{0}^{1}=\\frac{\\sqrt{2}\\pi}{4} .$$"
+        }
+      ]
+    },
+    {
+      "id": "ky302-calc-ch15",
+      "no": 15,
+      "title": "第15讲 微分方程",
+      "shortTitle": "第15讲 微分方程",
+      "pdfPages": "383-414",
+      "questions": [
+        {
+          "id": "ky302-calc-ch15-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·一、微分方程的概念",
+          "no": 1,
+          "stem": "设 $y=f(x)$ 是方程 $y''-2y'+4y=0$ 的一个解，若 $f(x_{0})>0$，且 $f'(x_{0})=0$，则函数 $f(x)$ 在点 $x_{0}$ 处（　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "分析　乍一看题目，$y''-2y'+4y=0$ 是《全国硕士研究生招生考试数学考试大纲》中要求的一个很简单的微分方程，于是很多考生便先去求它的解，再去讨论问题．姑且不论这样做能否解决问题（事实上，由于初始条件不够，是解不出特解的），考场上时间有限，需要的是效率和最好的解题方法．希望大家在平时的复习中，努力研究最“恰当”的方法，这种“恰当”也正是命题人想考查的地方．\n\n解　应选 (A)．\n\n由题设，有 $f''(x_{0})-2f'(x_{0})+4f(x_{0})=0$，结合 $f(x_{0})>0$，$f'(x_{0})=0$，可得 $f''(x_{0})=-4f(x_{0})<0$，又 $f'(x_{0})=0$，由判别极值的第二充分条件知，点 $x=x_{0}$ 是 $f(x)$ 的极大值点．答案选择 (A)．\n\n注　微分方程任意阶可导．",
+          "options": [
+            {
+              "key": "A",
+              "text": "取得极大值"
+            },
+            {
+              "key": "B",
+              "text": "取得极小值"
+            },
+            {
+              "key": "C",
+              "text": "某个邻域内单调增加"
+            },
+            {
+              "key": "D",
+              "text": "某个邻域内单调减少"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch15-ex02",
+          "type": "fill",
+          "sectionTitle": "例题·一、微分方程的概念",
+          "no": 2,
+          "stem": "设 $y=y(x)$ 是二阶常系数线性微分方程 $y''+py'+qy=\\mathrm{e}^{3x}$ 满足初始条件 $y(0)=y'(0)=0$ 的特解，则 $\\lim_{x\\to 0}\\dfrac{\\ln(1+x^{2})}{y(x)}=$ ______．",
+          "answer": "$2$",
+          "answerSource": "appendix",
+          "explanation": "分析　由 $y(0)$，$y'(0)$，分析出 $y''(0)$，然后借助洛必达法则求解．\n\n解　应填 $2$．\n\n不用求解微分方程，而是利用方程所反映出来的函数与各阶导数之间的关系来解题．\n\n由 $y''+py'+qy=\\mathrm{e}^{3x}$ 得 $y''(x)$ 连续，且 $y''(0)=-py'(0)-qy(0)+\\mathrm{e}^{0}=1$，故\n\n$$\\lim_{x\\to 0}\\frac{\\ln(1+x^{2})}{y(x)}=\\lim_{x\\to 0}\\frac{x^{2}}{y(x)}=\\lim_{x\\to 0}\\frac{2x}{y'(x)}=\\lim_{x\\to 0}\\frac{2}{y''(x)}=\\frac{2}{y''(0)}=2 .$$"
+        },
+        {
+          "id": "ky302-calc-ch15-ex03",
+          "type": "fill",
+          "sectionTitle": "例题·二、一阶微分方程的求解",
+          "no": 3,
+          "stem": "已知曲线 $y=f(x)$ 过点 $\\left(0,-\\dfrac{1}{2}\\right)$，且其上任一点 $(x,y)$ 处的切线斜率为 $x\\ln(1+x^{2})$，则 $f(x)=$ ______．",
+          "answer": "$\\dfrac{1}{2}(1+x^{2})[\\ln(1+x^{2})-1]$",
+          "answerSource": "appendix",
+          "explanation": "分析　本题考查根据实际问题建立微分方程的能力，关键是要知道导数的几何意义即为曲线在这一点处的切线的斜率．本讲中将经常出现由几何、物理问题建立微分方程并求解的题目．\n\n解　应填 $\\dfrac{1}{2}(1+x^{2})[\\ln(1+x^{2})-1]$．\n\n由实际问题建立微分方程为\n\n$$\\begin{cases}\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=x\\ln(1+x^{2}),\\\\ \\left.y\\right|_{x=0}=-\\dfrac{1}{2},\\end{cases}$$\n\n这是一个可分离变量型微分方程求特解的问题，用分离变量法求解．由\n\n$$\\int \\mathrm{d}y=\\int x\\ln(1+x^{2})\\,\\mathrm{d}x,$$\n\n得\n\n$$y=\\frac{1}{2}\\int\\ln(1+x^{2})\\,\\mathrm{d}(1+x^{2})=\\frac{1}{2}\\left[(1+x^{2})\\ln(1+x^{2})-\\int\\frac{1+x^{2}}{1+x^{2}}\\,\\mathrm{d}(1+x^{2})\\right]$$\n\n$$=\\frac{1}{2}(1+x^{2})[\\ln(1+x^{2})-1]+C .$$\n\n代入初始条件 $\\left.y\\right|_{x=0}=-\\dfrac{1}{2}$ 得 $C=0$，故方程的特解为 $y=\\dfrac{1}{2}(1+x^{2})[\\ln(1+x^{2})-1]$．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex04",
+          "type": "fill",
+          "sectionTitle": "例题·二、一阶微分方程的求解",
+          "no": 4,
+          "stem": "微分方程 $\\dfrac{y\\,\\mathrm{d}y}{1+y^{2}}=\\dfrac{\\mathrm{d}x}{x(1+x^{2})}$ 的解为 ______．",
+          "answer": "$(1+x^{2})(1+y^{2})=Cx^{2}$，其中 $C$ 为大于 $1$ 的任意常数",
+          "answerSource": "appendix",
+          "explanation": "分析　已写成变量分离形式，也可写成 $x(1+x^{2})y\\,\\mathrm{d}y=(1+y^{2})\\mathrm{d}x$ 的形式考查．\n\n解　应填 $(1+x^{2})(1+y^{2})=Cx^{2}$，其中 $C$ 为大于 $1$ 的任意常数．\n\n两边积分，得 $\\displaystyle\\int\\dfrac{y\\,\\mathrm{d}y}{1+y^{2}}=\\int\\left(\\dfrac{1}{x}-\\dfrac{x}{1+x^{2}}\\right)\\mathrm{d}x$，则\n\n$$\\frac{1}{2}\\ln(1+y^{2})=\\ln|x|-\\frac{1}{2}\\ln(1+x^{2})+\\ln C_{1},$$\n\n即 $\\ln[(1+x^{2})(1+y^{2})]=\\ln Cx^{2}$，故 $(1+x^{2})(1+y^{2})=Cx^{2}$，其中 $C$ 为大于 $1$ 的任意常数．\n\n注　(1) 为方便合并，不定积分后常加 $\\ln C$ 而非 $C$．\n\n(2) 由本题的通解表达式可知，通解中的常数是指在一定范围内任意取值的常数，而未必是在实数范围内任意取值的常数．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex05",
+          "type": "solve",
+          "sectionTitle": "例题·二、一阶微分方程的求解",
+          "no": 5,
+          "stem": "求微分方程 $\\mathrm{d}y=\\sin(x+y+100)\\mathrm{d}x$ 的通解．",
+          "answer": "$\\tan(x+y+100)-\\sec(x+y+100)=x+C$，其中 $C$ 为任意常数",
+          "answerSource": "appendix",
+          "explanation": "分析　无法分离变量，且含有 $x$ 与 $y$ 的线性组合，则作换元，即令 $u=x+y+100$．\n\n解　①方程可写成 $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\sin(x+y+100)$，令 $u=x+y+100$，则 $\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=1+\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$，于是原方程化为 $\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=1+\\sin u$，就得到了可分离变量型微分方程．\n\n②分离变量，得 $\\dfrac{\\mathrm{d}u}{1+\\sin u}=\\mathrm{d}x$，恒等变形，有 $\\dfrac{(1-\\sin u)\\mathrm{d}u}{1-\\sin^{2}u}=\\mathrm{d}x$，即 $(\\sec^{2}u-\\tan u\\sec u)\\mathrm{d}u=\\mathrm{d}x$．\n\n两边积分，得 $\\tan u-\\sec u=x+C$．将 $u=x+y+100$ 代入，得原方程的通解为\n\n$$\\tan(x+y+100)-\\sec(x+y+100)=x+C,$$\n\n其中 $C$ 为任意常数．\n\n注　事实上，在本题解析过程中的②处，分离变量得 $\\dfrac{\\mathrm{d}u}{1+\\sin u}=\\mathrm{d}x$ 时，默认了一件事情，那就是 $\\sin u\\neq -1$，回避了 $1+\\sin u=0$ 的情况，从而丢掉了全部解中的部分解（可称为“奇解”）．当 $\\sin u=-1$ 时，得\n\n$$x+y+100=2k\\pi-\\frac{\\pi}{2},$$\n\n其中 $k=0,\\pm 1,\\pm 2,\\cdots$．在《全国硕士研究生招生考试数学考试大纲》中，只要求求通解，并不要求求出全部解．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex06",
+          "type": "solve",
+          "sectionTitle": "例题·二、一阶微分方程的求解",
+          "no": 6,
+          "stem": "设 $L$ 是一条平面曲线，其上任意一点 $P(x,y)(x>0)$ 到坐标原点的距离恒等于该点处的切线在 $y$ 轴上的截距，且 $L$ 经过点 $\\left(\\dfrac{1}{2},0\\right)$．求曲线 $L$ 的方程．",
+          "answer": "$y=\\dfrac{1}{4}-x^{2}(x>0)$",
+          "answerSource": "appendix",
+          "explanation": "解　设曲线 $L$ 过点 $P(x,y)$ 的切线方程为 $Y-y=y'(X-x)$．令 $X=0$，得该切线在 $y$ 轴上的截距为 $y-xy'$．\n\n由题设知 $\\sqrt{x^{2}+y^{2}}=y-xy'$，又 $x>0$，故 $\\sqrt{1+\\left(\\dfrac{y}{x}\\right)^{2}}=\\dfrac{y}{x}-y'$，令 $u=\\dfrac{y}{x}$，则此方程可化为 $\\dfrac{\\mathrm{d}u}{\\sqrt{1+u^{2}}}=-\\dfrac{\\mathrm{d}x}{x}$，解得\n\n$$y+\\sqrt{x^{2}+y^{2}}=C .$$\n\n由 $L$ 经过点 $\\left(\\dfrac{1}{2},0\\right)$，知 $C=\\dfrac{1}{2}$．于是 $L$ 的方程为 $y+\\sqrt{x^{2}+y^{2}}=\\dfrac{1}{2}$，即 $y=\\dfrac{1}{4}-x^{2}(x>0)$．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex07",
+          "type": "solve",
+          "sectionTitle": "例题·二、一阶微分方程的求解",
+          "no": 7,
+          "stem": "设 $y=y(x)$ 是微分方程 $y'+y=\\mathrm{e}^{-x}\\cos x$ 满足 $y(0)=0$ 的特解．(1) 求 $y(x)$；(2) 求曲线 $y(x)$ 与 $x$ 轴在 $[0,+\\infty)$ 上所围图形的面积．",
+          "answer": "(1) $y=\\mathrm{e}^{-x}\\sin x$；(2) $\\dfrac{\\mathrm{e}^{-\\pi}+1}{2(1-\\mathrm{e}^{-\\pi})}$",
+          "answerSource": "appendix",
+          "explanation": "解　(1) 根据一阶非齐次线性微分方程的通解公式，得\n\n$$y(x)=\\mathrm{e}^{-\\int\\mathrm{d}x}\\left(\\int\\mathrm{e}^{-x}\\cos x\\cdot\\mathrm{e}^{\\int\\mathrm{d}x}\\,\\mathrm{d}x+C\\right)$$\n\n$$=\\mathrm{e}^{-x}\\left(\\int\\cos x\\,\\mathrm{d}x+C\\right)$$\n\n$$=\\mathrm{e}^{-x}(\\sin x+C).$$\n\n由 $y(0)=0$，得 $C=0$，所以 $y=\\mathrm{e}^{-x}\\sin x$．\n\n(2) 由例 10.4，可知所求面积为 $\\dfrac{\\mathrm{e}^{-\\pi}+1}{2(1-\\mathrm{e}^{-\\pi})}$．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex08",
+          "type": "fill",
+          "sectionTitle": "例题·二、一阶微分方程的求解",
+          "no": 8,
+          "stem": "微分方程 $y\\,\\mathrm{d}x+(x-3y^{2})\\mathrm{d}y=0$ 满足条件 $\\left.y\\right|_{x=1}=1$ 的解为 $y=$ ______．",
+          "answer": "$\\sqrt{x}$",
+          "answerSource": "appendix",
+          "explanation": "分析　无法直接计算 $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{y}{3y^{2}-x}$，此题可以取倒数，拆分，交换 $x$ 与 $y$ 的“角色”．\n\n解　应填 $\\sqrt{x}$．\n\n将微分方程变形为 $\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}+\\dfrac{x}{y}=3y$，这是 $x$ 关于 $y$ 的一阶线性微分方程，其通解为\n\n$$x=\\mathrm{e}^{-\\int\\frac{1}{y}\\mathrm{d}y}\\left[\\int 3y\\mathrm{e}^{\\int\\frac{1}{y}\\mathrm{d}y}\\,\\mathrm{d}y+C\\right]=\\frac{1}{y}\\left(\\int 3y^{2}\\,\\mathrm{d}y+C\\right)=y^{2}+\\frac{C}{y}.$$\n\n将 $\\left.y\\right|_{x=1}=1$ 代入上式，得 $C=0$，于是 $x=y^{2}$，即 $y=\\pm\\sqrt{x}$．注意到 $\\left.y\\right|_{x=1}=1$，故将 $y=-\\sqrt{x}$ 舍去，得\n\n$$y=\\sqrt{x}.$$\n\n注　此题中的初始条件不仅可以求独立常数 $C$，还可以确定解的符号．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex09",
+          "type": "choice",
+          "sectionTitle": "例题·二、一阶微分方程的求解",
+          "no": 9,
+          "stem": "设函数 $y=\\varphi(x)$ 是微分方程 $y'+\\mathrm{e}y=\\left(1-\\dfrac{1}{x}\\right)^{x}$ 的一个解，则 $\\lim_{x\\to+\\infty}\\varphi(x)=$（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "解　应选 (D)．\n\n$y'+\\mathrm{e}y=\\left(1-\\dfrac{1}{x}\\right)^{x}$ 为一阶线性微分方程，其通解为\n\n$$y=\\mathrm{e}^{-\\int\\mathrm{e}\\,\\mathrm{d}x}\\left[\\int\\left(1-\\frac{1}{x}\\right)^{x}\\cdot\\mathrm{e}^{\\int\\mathrm{e}\\,\\mathrm{d}x}\\,\\mathrm{d}x+C\\right]=\\mathrm{e}^{-\\mathrm{e}x}\\left[\\int\\left(1-\\frac{1}{x}\\right)^{x}\\cdot\\mathrm{e}^{\\mathrm{e}x}\\,\\mathrm{d}x+C\\right]$$\n\n$$=\\mathrm{e}^{-\\mathrm{e}x}\\left[\\int_{x_{0}}^{x}\\left(1-\\frac{1}{t}\\right)^{t}\\cdot\\mathrm{e}^{\\mathrm{e}t}\\,\\mathrm{d}t+C\\right]=\\frac{\\int_{x_{0}}^{x}\\left(1-\\frac{1}{t}\\right)^{t}\\cdot\\mathrm{e}^{\\mathrm{e}t}\\,\\mathrm{d}t+C}{\\mathrm{e}^{\\mathrm{e}x}},$$\n\n其中 $x_{0}$ 为任意正实数，则\n\n$$\\lim_{x\\to+\\infty}y=\\lim_{x\\to+\\infty}\\frac{\\int_{x_{0}}^{x}\\left(1-\\frac{1}{t}\\right)^{t}\\cdot\\mathrm{e}^{\\mathrm{e}t}\\,\\mathrm{d}t+C}{\\mathrm{e}^{\\mathrm{e}x}}=\\lim_{x\\to+\\infty}\\frac{\\left(1-\\frac{1}{x}\\right)^{x}\\cdot\\mathrm{e}^{\\mathrm{e}x}}{\\mathrm{e}\\cdot\\mathrm{e}^{\\mathrm{e}x}}=\\frac{\\mathrm{e}^{-1}}{\\mathrm{e}}=\\frac{1}{\\mathrm{e}^{2}} .$$\n\n故 $\\lim_{x\\to+\\infty}\\varphi(x)=\\dfrac{1}{\\mathrm{e}^{2}}$，选 (D)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\mathrm{e}$"
+            },
+            {
+              "key": "B",
+              "text": "$\\mathrm{e}^{2}$"
+            },
+            {
+              "key": "C",
+              "text": "$\\dfrac{1}{\\mathrm{e}}$"
+            },
+            {
+              "key": "D",
+              "text": "$\\dfrac{1}{\\mathrm{e}^{2}}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch15-ex10",
+          "type": "proof",
+          "sectionTitle": "例题·二、一阶微分方程的求解",
+          "no": 10,
+          "stem": "设 $a>0$，函数 $f(x)$ 在 $[0,+\\infty)$ 内连续有界．证明：微分方程 $y'+ay=f(x)$ 的解在 $[0,+\\infty)$ 内有界．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "分析　证明有界性，需先求出用定积分表示的积分曲线方程．\n\n证　$$y=\\mathrm{e}^{-\\int a\\,\\mathrm{d}x}\\left[\\int f(x)\\cdot\\mathrm{e}^{\\int a\\,\\mathrm{d}x}\\,\\mathrm{d}x+C\\right]=\\mathrm{e}^{-ax}\\left[\\int f(x)\\cdot\\mathrm{e}^{ax}\\,\\mathrm{d}x+C\\right]=\\mathrm{e}^{-ax}\\left[\\int_{0}^{x}f(t)\\mathrm{e}^{at}\\,\\mathrm{d}t+C\\right],$$\n\n由例 8.14 知 $y(x)$ 在 $[0,+\\infty)$ 内有界．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex11",
+          "type": "solve",
+          "sectionTitle": "例题·二、一阶微分方程的求解",
+          "no": 11,
+          "stem": "求 $y\\,\\mathrm{d}x=(1+x\\ln y)x\\,\\mathrm{d}y\\,(y>0)$ 的通解．",
+          "answer": "$\\dfrac{1}{x}=1-\\ln y+\\dfrac{C}{y}\\,(y>0$，$C$ 为任意常数$)$",
+          "answerSource": "appendix",
+          "explanation": "分析　与例 15.8 类似，无法直接计算 $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{y}{(1+x\\ln y)x}$，应对调 $x$ 与 $y$ 的“角色”，才能拆分成常见形式．\n\n解　方程变形为 $\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}-\\dfrac{1}{y}x=\\dfrac{\\ln y}{y}x^{2}$，这是以 $y$ 为自变量，$x$ 为未知函数的伯努利方程（如果以 $x$ 为自变量，$y$ 为未知函数来解方程，是极其困难的，所以当我们遇到困难时，要学会“换位思考”——$x$ 与 $y$ 谁作为自变量，谁作为未知函数是可以互换的）．\n\n①两边同时除以 $x^{2}$，并令 $z=x^{-1}$，有 $\\dfrac{\\mathrm{d}z}{\\mathrm{d}y}=-\\dfrac{1}{x^{2}}\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}$，于是方程化为 $\\dfrac{\\mathrm{d}z}{\\mathrm{d}y}+\\dfrac{1}{y}z=-\\dfrac{\\ln y}{y}$．\n\n②应用一阶线性微分方程的通解公式，得\n\n$$\\frac{1}{x}=z=\\mathrm{e}^{-\\ln y}\\left[\\int\\left(-\\frac{\\ln y}{y}\\mathrm{e}^{\\ln y}\\right)\\mathrm{d}y+C\\right]=\\frac{1}{y}[y(1-\\ln y)+C],$$\n\n故通解为 $\\dfrac{1}{x}=1-\\ln y+\\dfrac{C}{y}\\,(y>0$，$C$ 为任意常数$)$．\n\n注　对于无法直接计算的微分方程 $y'=f(x,y)$，重点在于通过什么形式的换元将其化成以上几种常见的形式．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex12",
+          "type": "solve",
+          "sectionTitle": "例题·二、一阶微分方程的求解",
+          "no": 12,
+          "stem": "求微分方程 $y''=y'[1+(y')^{2}]$ 满足 $y(0)=0$，$y'(0)=1$ 的特解．",
+          "answer": "$y=\\arcsin\\dfrac{\\mathrm{e}^{x}}{\\sqrt{2}}-\\dfrac{\\pi}{4}$",
+          "answerSource": "appendix",
+          "explanation": "分析　缺 $x$ 与 $y$，属于 (3) 中的情形，则令 $y'=p$，$y''=p'$．\n\n解　令 $y'=p$，则 $y''=p'$，代入题干微分方程得\n\n$$p'=p(1+p^{2}),$$\n\n分离变量得\n\n$$\\frac{\\mathrm{d}p}{p(1+p^{2})}=\\mathrm{d}x,$$\n\n两边积分得\n\n$$\\ln\\frac{p^{2}}{1+p^{2}}=2x+\\ln C_{1}(C_{1}>0).$$\n\n由题意有 $y'(0)=1$，即当 $x=0$ 时 $p=1$，代入上式得 $C_{1}=\\dfrac{1}{2}$，于是有\n\n$$y'=p=\\frac{\\frac{\\mathrm{e}^{x}}{\\sqrt{2}}}{\\sqrt{1-\\frac{1}{2}\\mathrm{e}^{2x}}},$$\n\n两边积分得\n\n$$y=\\int\\frac{\\sqrt{2}}{\\sqrt{1-\\left(\\frac{\\mathrm{e}^{x}}{\\sqrt{2}}\\right)^{2}}}\\,\\mathrm{d}x=\\arcsin\\frac{\\mathrm{e}^{x}}{\\sqrt{2}}+C_{2}.$$\n\n由题意有 $y(0)=0$，代入上式得 $C_{2}=-\\dfrac{\\pi}{4}$，所以 $y=\\arcsin\\dfrac{\\mathrm{e}^{x}}{\\sqrt{2}}-\\dfrac{\\pi}{4}$．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex13",
+          "type": "solve",
+          "sectionTitle": "例题·二、一阶微分方程的求解",
+          "no": 13,
+          "stem": "求微分方程 $yy''-\\dfrac{2}{3}(y')^{2}=0$ 满足 $y(0)=0$ 的解．",
+          "answer": "$y=Cx^{3}$，其中 $C$ 为任意常数",
+          "answerSource": "appendix",
+          "explanation": "分析　缺 $x$，属于 (2) 中的情形，则令 $y'=p$，$y''=p\\dfrac{\\mathrm{d}p}{\\mathrm{d}y}$．\n\n解　令 $y'=p$，则 $y''=\\dfrac{\\mathrm{d}p}{\\mathrm{d}y}\\cdot p$，于是 $y\\cdot\\dfrac{\\mathrm{d}p}{\\mathrm{d}y}\\cdot p-\\dfrac{2}{3}p^{2}=0$，分离变量，得 $\\dfrac{\\mathrm{d}p}{p}=\\dfrac{2}{3}\\dfrac{\\mathrm{d}y}{y}(p\\neq 0)$，两边积分得\n\n$$\\ln|p|=\\frac{2}{3}\\ln|y|+\\ln C_{0},$$\n\n即 $|p|=C_{0}|y|^{\\frac{2}{3}}$，$p=\\pm C_{0}y^{\\frac{2}{3}}=C_{1}y^{\\frac{2}{3}}$（其中 $C_{0}>0$，$C_{1}\\neq 0$），即 $\\dfrac{\\mathrm{d}y}{y^{\\frac{2}{3}}}=C_{1}\\mathrm{d}x$，两边积分，得 $3y^{\\frac{1}{3}}=C_{1}x+C_{2}$．\n\n由 $y(0)=0$，得 $C_{2}=0$，故 $y=C_{3}x^{3}$（其中 $C_{3}\\neq 0$）．\n\n又 $C_{3}=0$ 时，$y=0$，满足题意，故 $y=Cx^{3}$，其中 $C$ 为任意常数．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex15",
+          "type": "fill",
+          "sectionTitle": "例题·三、高阶线性微分方程的求解",
+          "no": 15,
+          "stem": "设函数 $y=y(x)$ 是微分方程 $y''+y'-2y=0$ 的解，且在 $x=0$ 处 $y(x)$ 取得极值 $3$，则 $y(x)=$ ______．",
+          "answer": "$\\mathrm{e}^{-2x}+2\\mathrm{e}^{x}$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $\\mathrm{e}^{-2x}+2\\mathrm{e}^{x}$．\n\n这是二阶常系数齐次线性微分方程，其特征方程为\n\n$$r^{2}+r-2=0,$$\n\n可知特征根为 $r_{1}=-2$，$r_{2}=1$，故通解为 $y(x)=C_{1}\\mathrm{e}^{-2x}+C_{2}\\mathrm{e}^{x}$．\n\n由于在 $x=0$ 处 $y(x)$ 取得极值 $3$，可知 $y(0)=C_{1}+C_{2}=3$，且\n\n$$y'(x)=-2C_{1}\\mathrm{e}^{-2x}+C_{2}\\mathrm{e}^{x},\\quad y'(0)=-2C_{1}+C_{2}=0,$$\n\n因此 $C_{1}=1$，$C_{2}=2$．故 $y(x)=\\mathrm{e}^{-2x}+2\\mathrm{e}^{x}$．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex16",
+          "type": "fill",
+          "sectionTitle": "例题·三、高阶线性微分方程的求解",
+          "no": 16,
+          "stem": "设函数 $y=f(x)$ 满足微分方程 $y''+2y'+5y=0$，且 $f(0)=1$，$f'(0)=-1$，则 $f(x)=$ ______．",
+          "answer": "$\\mathrm{e}^{-x}\\cos 2x$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $\\mathrm{e}^{-x}\\cos 2x$．\n\n特征方程为 $r^{2}+2r+5=0$，$r_{1,2}=-1\\pm 2\\mathrm{i}$，故通解为\n\n$$y=C_{1}\\mathrm{e}^{-x}\\cos 2x+C_{2}\\mathrm{e}^{-x}\\sin 2x,$$\n\n由 $f(0)=1$，$f'(0)=-1$，得 $C_{1}=1$，$C_{2}=0$，即 $f(x)=\\mathrm{e}^{-x}\\cos 2x$．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex17",
+          "type": "calc",
+          "sectionTitle": "例题·三、高阶线性微分方程的求解",
+          "no": 17,
+          "stem": "求 $y''-3y'+2y=2\\mathrm{e}^{-x}\\cos x$ 的通解．",
+          "answer": "$y=C_{1}\\mathrm{e}^{x}+C_{2}\\mathrm{e}^{2x}+\\dfrac{1}{5}\\mathrm{e}^{-x}(\\cos x-\\sin x)$，其中 $C_{1}$，$C_{2}$ 为任意常数",
+          "answerSource": "appendix",
+          "explanation": "解　特征方程为 $r^{2}-3r+2=0$，其解为 $r_{1}=2$，$r_{2}=1$，因此对应的齐次微分方程的通解是\n\n$$\\bar{y}=C_{1}\\mathrm{e}^{x}+C_{2}\\mathrm{e}^{2x}.$$\n\n下面用两种方法求特解．\n\n方法一　待定系数法．\n\n方程的一个特解可设为 $y^{*}=\\mathrm{e}^{-x}(A\\cos x+B\\sin x)$，求得\n\n$$y^{*\\prime}=\\mathrm{e}^{-x}[(B-A)\\cos x-(A+B)\\sin x],$$\n\n$$y^{*\\prime\\prime}=\\mathrm{e}^{-x}(-2B\\cos x+2A\\sin x),$$\n\n代入方程解得 $A=\\dfrac{1}{5}$，$B=-\\dfrac{1}{5}$，即 $y^{*}=\\dfrac{\\mathrm{e}^{-x}}{5}(\\cos x-\\sin x)$．\n\n方法二　微分算子法．\n\n$$y^{*}=\\frac{1}{\\mathrm{D}^{2}-3\\mathrm{D}+2}2\\mathrm{e}^{-x}\\cos x=2\\mathrm{e}^{-x}\\frac{1}{(\\mathrm{D}-1)^{2}-3(\\mathrm{D}-1)+2}\\cos x=2\\mathrm{e}^{-x}\\frac{1}{\\mathrm{D}^{2}-5\\mathrm{D}+6}\\cos x$$\n\n$$=2\\mathrm{e}^{-x}\\frac{1}{-5\\mathrm{D}+5}\\cos x=-\\frac{2}{5}\\mathrm{e}^{-x}\\frac{1}{\\mathrm{D}-1}\\cos x=-\\frac{2}{5}\\mathrm{e}^{-x}\\frac{\\mathrm{D}+1}{\\mathrm{D}^{2}-1}\\cos x$$\n\n$$=\\frac{1}{5}\\mathrm{e}^{-x}(\\mathrm{D}+1)\\cos x=\\frac{1}{5}\\mathrm{e}^{-x}(-\\sin x+\\cos x).$$\n\n从而原方程的通解为\n\n$$y=\\bar{y}+y^{*}=C_{1}\\mathrm{e}^{x}+C_{2}\\mathrm{e}^{2x}+\\frac{1}{5}\\mathrm{e}^{-x}(\\cos x-\\sin x),$$\n\n其中 $C_{1}$，$C_{2}$ 为任意常数．\n\n注　待定系数法易设出形式，难点在于计算量大，建议考生作为练习尝试书写过程．微分算子法计算量较小，难点在于需记住大量形式．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex18",
+          "type": "calc",
+          "sectionTitle": "例题·三、高阶线性微分方程的求解",
+          "no": 18,
+          "stem": "设二阶常系数线性微分方程 $y''+\\alpha y'+\\beta y=\\gamma\\mathrm{e}^{x}$ 的一个特解为 $y^{*}=\\mathrm{e}^{2x}+(1+x)\\mathrm{e}^{x}$．确定常数 $\\alpha$，$\\beta$，$\\gamma$，并求该方程的通解．",
+          "answer": "$\\alpha=-3$，$\\beta=2$，$\\gamma=-1$；通解为 $y=C_{1}\\mathrm{e}^{x}+C_{2}\\mathrm{e}^{2x}+x\\mathrm{e}^{x}$，其中 $C_{1}$，$C_{2}$ 为任意常数",
+          "answerSource": "appendix",
+          "explanation": "分析　$y^{*}=\\mathrm{e}^{2x}+\\mathrm{e}^{x}+x\\mathrm{e}^{x}$，其中 $\\mathrm{e}^{2x}$ 不可能为非齐次方程的解，故只能是齐次方程的解，若 $x\\mathrm{e}^{x}$ 为齐次方程的解，则至少对应二重根．\n\n解　由 $f(x)=\\gamma\\mathrm{e}^{x}$ 可知 $\\mathrm{e}^{ax}(a\\neq 1)$ 不可能是非齐次方程的特解，故 $\\mathrm{e}^{2x}$ 不可能是非齐次方程的特解，又因为 $y=\\mathrm{e}^{2x}+\\mathrm{e}^{x}+x\\mathrm{e}^{x}$ 是非齐次方程的解，所以 $\\mathrm{e}^{2x}$ 必是对应齐次方程的解，故微分方程有一个特征根 $r_{1}=2$．\n\n若 $\\mathrm{e}^{x}$ 是非齐次方程的解，则 $x\\mathrm{e}^{x}$ 就是齐次方程的解，此时 $r_{1}=r_{2}=1$，与上述 $r_{1}=2$ 矛盾，于是 $\\mathrm{e}^{x}$ 也必是齐次方程的解，此时 $r_{2}=1$．所以特征方程为 $(r-1)(r-2)=0$，即\n\n$$r^{2}-3r+2=0,$$\n\n于是 $\\alpha=-3$，$\\beta=2$．\n\n为确定 $\\gamma$，只需将特解 $y^{*}=x\\mathrm{e}^{x}$ 代入方程，得\n\n$$(x+2)\\mathrm{e}^{x}-3(x+1)\\mathrm{e}^{x}+2x\\mathrm{e}^{x}=\\gamma\\mathrm{e}^{x},$$\n\n解得 $\\gamma=-1$．\n\n原方程的通解为 $y=C_{1}\\mathrm{e}^{x}+C_{2}\\mathrm{e}^{2x}+x\\mathrm{e}^{x}$，其中 $C_{1}$，$C_{2}$ 为任意常数．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex19",
+          "type": "fill",
+          "sectionTitle": "例题·三、高阶线性微分方程的求解",
+          "no": 19,
+          "stem": "已知某四阶常系数齐次线性微分方程有特解 $y_{1}(x)=\\mathrm{e}^{x}\\cos 2x$，$y_{2}(x)=x$，且方程中 $y^{(4)}$ 前的系数为 $1$，该方程为 ______．",
+          "answer": "$y^{(4)}-2y^{(3)}+5y''=0$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $y^{(4)}-2y^{(3)}+5y''=0$．\n\n该方程有解 $y_{1}(x)=\\mathrm{e}^{x}\\cos 2x$，必有另一解 $y_{3}(x)=\\mathrm{e}^{x}\\sin 2x$，可知对应的特征根为 $1\\pm 2\\mathrm{i}$；该方程有解 $y_{2}(x)=x$，必有另一解 $y_{4}(x)=C$（$C$ 为常数），可知 $r=0$ 为二重根．由以上分析可知，原微分方程的特征方程有 4 个特征根：$1\\pm 2\\mathrm{i}$，$0$（二重），故特征方程为\n\n$$[r-(1+2\\mathrm{i})][r-(1-2\\mathrm{i})]r^{2}=0,$$\n\n即\n\n$$r^{4}-2r^{3}+5r^{2}=0,$$\n\n所以满足条件的微分方程为\n\n$$y^{(4)}-2y^{(3)}+5y''=0 .$$"
+        },
+        {
+          "id": "ky302-calc-ch15-ex21",
+          "type": "solve",
+          "sectionTitle": "例题·四、微分方程的几何应用",
+          "no": 21,
+          "stem": "设自行车前轮和后轮与地面的接触点分别为 $P$ 和 $Q$，并设 $|PQ|=1$，初始时刻 $P$ 在原点，$Q$ 在 $(1,0)$ 点，若前轮沿 $y$ 轴的正方向前进，求 $Q$ 点的运动轨迹．（配图见教材第 398 页 图 15-4）",
+          "answer": "$y=\\ln\\dfrac{1+\\sqrt{1-x^{2}}}{x}-\\sqrt{1-x^{2}}$",
+          "answerSource": "appendix",
+          "explanation": "解　如图 15-4 所示，当 $P$ 点沿着 $y$ 轴向上移动时，记 $Q$ 点的轨迹形成曲线 $y=y(x)$．设曲线上 $Q$ 点的坐标为 $(x,y)$，$P$ 点坐标为 $(0,Y)$，由 $|PQ|=1$，得\n\n$$x^{2}+(y-Y)^{2}=1,\\quad\\text{即}\\quad y-Y=-\\sqrt{1-x^{2}}(Y>y).$$\n\n由题意知，$QP$ 的方向就是曲线 $y=y(x)$ 在 $(x,y)$ 点的切线方向，故\n\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{y-Y}{x}=-\\frac{\\sqrt{1-x^{2}}}{x},$$\n\n两边积分得\n\n$$y=-\\int\\frac{\\sqrt{1-x^{2}}}{x}\\,\\mathrm{d}x .$$\n\n令 $x=\\sin t$，则\n\n$$y=-\\int\\frac{\\sqrt{1-x^{2}}}{x}\\,\\mathrm{d}x=-\\int\\frac{\\cos^{2}t}{\\sin t}\\,\\mathrm{d}t=-\\int\\frac{1-\\sin^{2}t}{\\sin t}\\,\\mathrm{d}t=-\\int\\csc t\\,\\mathrm{d}t+\\int\\sin t\\,\\mathrm{d}t$$\n\n$$=-\\ln|\\csc t-\\cot t|-\\cos t+C=-\\ln\\left|\\frac{1}{x}-\\frac{\\sqrt{1-x^{2}}}{x}\\right|-\\sqrt{1-x^{2}}+C$$\n\n$$=\\ln\\left|\\frac{1}{x}+\\frac{\\sqrt{1-x^{2}}}{x}\\right|-\\sqrt{1-x^{2}}+C=\\ln\\frac{1+\\sqrt{1-x^{2}}}{x}-\\sqrt{1-x^{2}}+C .$$\n\n由 $x=1$，$y=0$，可得 $C=0$．故 $Q$ 点的轨迹方程为\n\n$$y=\\ln\\frac{1+\\sqrt{1-x^{2}}}{x}-\\sqrt{1-x^{2}} .$$\n\n注　追及点到被追及点的连线始终为该点的切线方向．"
+        },
+        {
+          "id": "ky302-calc-ch15-ex22",
+          "type": "choice",
+          "sectionTitle": "例题·五、微分方程的物理应用",
+          "no": 22,
+          "stem": "飞机在机场降落时，为了减少滑行距离，在触地的瞬间，飞机尾部张开减速伞，以增大阻力，使飞机迅速减速并停下．现有一质量为 $m$ 的飞机，着陆时的水平速度为 $v(0)$．经测试，减速伞打开后，飞机所受的总阻力与飞机的速度成正比，比例系数为 $k$，$k>0$．从飞机接触跑道开始计时，设 $t$ 时刻飞机的滑行距离为 $x(t)$，速度为 $v(t)$，则飞机滑行的位移方程为（　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "分析　本题是标准的牛顿第二定律的应用题，列出关系式后再解微分方程即可．\n\n解　应选 (A)．\n\n根据牛顿第二定律，得 $m\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=-kv$，又 $\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}\\cdot\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=v\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}$，可得 $\\mathrm{d}x=-\\dfrac{m}{k}\\mathrm{d}v$，积分得\n\n$$x(t)=-\\frac{m}{k}v(t)+C .$$\n\n由 $x(0)=0$，得 $C=\\dfrac{m}{k}v(0)$，从而\n\n$$x(t)=\\frac{m}{k}[v(0)-v(t)] .$$\n\n注　此题中，加速度 $a=\\dfrac{\\mathrm{d}^{2}x}{\\mathrm{d}t^{2}}=\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}\\cdot\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=v\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}$，这是因为选项均为 $x$ 与 $v$ 的关系式，故用相关变化率的手段写成上述表达形式．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$x(t)=\\dfrac{m}{k}[v(0)-v(t)]$"
+            },
+            {
+              "key": "B",
+              "text": "$x(t)=\\dfrac{m}{k}[v(t)-v(0)]$"
+            },
+            {
+              "key": "C",
+              "text": "$x(t)=km[v(0)-v(t)]$"
+            },
+            {
+              "key": "D",
+              "text": "$x(t)=km[v(t)-v(0)]$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch15-ex23",
+          "type": "fill",
+          "sectionTitle": "例题·五、微分方程的物理应用",
+          "no": 23,
+          "stem": "已知高温物体置于低温介质中，$t$ 时刻物体温度 $T(t)\\,^{\\circ}\\mathrm{C}$ 对时间（单位：$\\mathrm{min}$）的变化率与 $t$ 时刻物体和介质的温差 $T-T_{0}$ 成正比（$T>T_{0}$），比例系数为 $k$，$k>0$．现将一初始温度为 $120\\,^{\\circ}\\mathrm{C}$ 的物体在 $20\\,^{\\circ}\\mathrm{C}$ 恒温介质中冷却，$30\\,\\mathrm{min}$ 后该物体温度降至 $30\\,^{\\circ}\\mathrm{C}$，则 $T(t)=$ ______．",
+          "answer": "$100\\mathrm{e}^{\\frac{\\ln 10}{30}t}+20$",
+          "answerSource": "appendix",
+          "explanation": "解　应填 $100\\mathrm{e}^{\\frac{\\ln 10}{30}t}+20$．\n\n由题意得\n\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}t}=-k(T-20),$$\n\n解得\n\n$$T=C\\mathrm{e}^{-kt}+20 .$$\n\n将初始条件 $T(0)=120$ 代入上式，解得 $C=100$，故\n\n$$T=100\\mathrm{e}^{-kt}+20 .$$\n\n将 $t=30$，$T=30$ 代入上式得 $k=\\dfrac{\\ln 10}{30}$，所以\n\n$$T(t)=100\\mathrm{e}^{\\frac{\\ln 10}{30}t}+20 .$$\n\n注　(1) $k$ 不是已知量，最后应代入初值表示出 $k$．\n\n(2) “$t$ 时刻物体温度 $T(t)\\,^{\\circ}\\mathrm{C}$ 对时间的变化率与 $t$ 时刻物体和介质的温差 $T-T_{0}$ 成正比（$T>T_{0}$）”，应写成 $\\dfrac{\\mathrm{d}T}{\\mathrm{d}t}=-k(T-T_{0})$，负号代表 $\\dfrac{\\mathrm{d}T}{\\mathrm{d}t}<0$（温度随着时间的增加而降低）．"
+        },
+        {
+          "id": "ky302-calc-ch15-q01",
+          "type": "choice",
+          "sectionTitle": "基础习题精练",
+          "no": 1,
+          "stem": "微分方程 $y''-4y'+4y=x^{2}+8\\mathrm{e}^{2x}$ 的一个特解应具有的形式为（其中 $a$，$b$，$c$，$d$ 为常数）（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "解　原微分方程所对应齐次方程的特征方程为 $r^{2}-4r+4=0$，特征根 $r_{1,2}=2$．而 $f_{1}(x)=x^{2}$，$\\lambda_{1}=0$ 非特征根，故 $y_{1}^{*}=ax^{2}+bx+c$．又 $f_{2}(x)=8\\mathrm{e}^{2x}$，$\\lambda_{2}=2$ 是二重特征根，所以 $y_{2}^{*}=dx^{2}\\mathrm{e}^{2x}$．$y_{1}^{*}+y_{2}^{*}$ 就是特解的形式，选 (B)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$ax^{2}+bx+c\\mathrm{e}^{2x}$"
+            },
+            {
+              "key": "B",
+              "text": "$ax^{2}+bx+c+dx^{2}\\mathrm{e}^{2x}$"
+            },
+            {
+              "key": "C",
+              "text": "$ax^{2}+bx+cx\\mathrm{e}^{2x}$"
+            },
+            {
+              "key": "D",
+              "text": "$ax^{2}+(bx^{2}+cx)\\mathrm{e}^{2x}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-calc-ch15-q02",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 2,
+          "stem": "已知 $y_{1}=\\mathrm{e}^{3x}-x\\mathrm{e}^{2x}$，$y_{2}=\\mathrm{e}^{x}-x\\mathrm{e}^{2x}$，$y_{3}=-x\\mathrm{e}^{2x}$ 是某二阶常系数非齐次线性微分方程的 3 个解，则该方程满足 $y(0)=0$，$y'(0)=1$ 的特解为 ______．",
+          "answer": "$y=\\mathrm{e}^{3x}-\\mathrm{e}^{x}-x\\mathrm{e}^{2x}$",
+          "answerSource": "appendix",
+          "explanation": "解　记 $\\bar{y}_{1}=y_{1}-y_{3}=\\mathrm{e}^{3x}$，$\\bar{y}_{2}=y_{2}-y_{3}=\\mathrm{e}^{x}$，则 $\\bar{y}_{1}$，$\\bar{y}_{2}$ 是题设二阶常系数非齐次线性微分方程对应的齐次方程的两个解，且 $\\bar{y}_{1}$ 和 $\\bar{y}_{2}$ 线性无关．由此可得题设微分方程的通解是\n\n$$y=C_{1}\\bar{y}_{1}+C_{2}\\bar{y}_{2}+y_{3},$$\n\n即\n\n$$y=C_{1}\\mathrm{e}^{3x}+C_{2}\\mathrm{e}^{x}-x\\mathrm{e}^{2x},$$\n\n代入初始条件 $\\left.y\\right|_{x=0}=0$，$\\left.y'\\right|_{x=0}=1$，得\n\n$$\\begin{cases}C_{1}+C_{2}=0,\\\\ 3C_{1}+C_{2}-1=1,\\end{cases}$$\n\n解得 $C_{1}=1$，$C_{2}=-1$，故所求特解为 $y=\\mathrm{e}^{3x}-\\mathrm{e}^{x}-x\\mathrm{e}^{2x}$．"
+        },
+        {
+          "id": "ky302-calc-ch15-q03",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 3,
+          "stem": "微分方程 $y'\\tan x=y\\ln y$ 的通解是 ______．",
+          "answer": "$\\ln y=C\\sin x$ 或 $y=\\mathrm{e}^{C\\sin x}$，其中 $C$ 为任意常数",
+          "answerSource": "appendix",
+          "explanation": "解　原方程分离变量，有 $\\dfrac{\\mathrm{d}y}{y\\ln y}=\\dfrac{\\cos x}{\\sin x}\\mathrm{d}x$，积分得\n\n$$\\ln|\\ln y|=\\ln|\\sin x|+C_{1},$$\n\n故通解为 $\\ln y=C\\sin x$ 或 $y=\\mathrm{e}^{C\\sin x}$，其中 $C$ 为任意常数．"
+        },
+        {
+          "id": "ky302-calc-ch15-q04",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 4,
+          "stem": "微分方程 $\\left(x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-y\\right)\\arctan\\dfrac{y}{x}=x$ 的通解为 ______．",
+          "answer": "$C\\sqrt{x^{2}+y^{2}}=\\mathrm{e}^{\\frac{y}{x}\\arctan\\frac{y}{x}}$，其中 $C$ 为任意正常数",
+          "answerSource": "appendix",
+          "explanation": "解　所求微分方程为齐次型微分方程，只要作代换 $u=\\dfrac{y}{x}$ 解之即可．\n\n将方程变形为 $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{1}{\\arctan\\dfrac{y}{x}}+\\dfrac{y}{x}$，令 $u=\\dfrac{y}{x}$，则有 $\\arctan u\\,\\mathrm{d}u=\\dfrac{\\mathrm{d}x}{x}$，两边积分，得\n\n$$u\\arctan u-\\int\\frac{u}{1+u^{2}}\\,\\mathrm{d}u=\\int\\frac{\\mathrm{d}x}{x},$$\n\n所以有 $u\\arctan u-\\dfrac{1}{2}\\ln(1+u^{2})=\\ln|x|+\\ln C$，即 $u\\arctan u=\\ln(C\\cdot|x|\\sqrt{1+u^{2}})$．\n\n回代 $u=\\dfrac{y}{x}$，得 $\\dfrac{y}{x}\\arctan\\dfrac{y}{x}=\\ln(C\\sqrt{x^{2}+y^{2}})$，即得原方程的通解 $C\\sqrt{x^{2}+y^{2}}=\\mathrm{e}^{\\frac{y}{x}\\arctan\\frac{y}{x}}$，其中 $C$ 为任意正常数．\n\n注　变量代换是求解微分方程问题的重要方法．"
+        },
+        {
+          "id": "ky302-calc-ch15-q05",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 5,
+          "stem": "微分方程 $y'+1=\\mathrm{e}^{-y}\\sin x$ 的通解为 ______．",
+          "answer": "$\\mathrm{e}^{y}=\\mathrm{e}^{-x}\\left[\\dfrac{1}{2}\\mathrm{e}^{x}(\\sin x-\\cos x)+C\\right]$，其中 $C$ 为任意常数",
+          "answerSource": "appendix",
+          "explanation": "解　将方程 $y'+1=\\mathrm{e}^{-y}\\sin x$ 变形为 $(\\mathrm{e}^{y})'+\\mathrm{e}^{y}=\\sin x$，这是关于 $\\mathrm{e}^{y}$ 的一阶线性微分方程．利用一阶非齐次线性微分方程的通解公式，得\n\n$$\\mathrm{e}^{y}=\\mathrm{e}^{-\\int\\mathrm{d}x}\\left(\\int\\sin x\\cdot\\mathrm{e}^{\\int\\mathrm{d}x}\\,\\mathrm{d}x+C\\right)=\\mathrm{e}^{-x}\\left(\\int\\mathrm{e}^{x}\\sin x\\,\\mathrm{d}x+C\\right)$$\n\n$$=\\mathrm{e}^{-x}\\left[\\frac{1}{2}\\mathrm{e}^{x}(\\sin x-\\cos x)+C\\right],\\ \\text{其中}\\ C\\ \\text{为任意常数}.$$"
+        },
+        {
+          "id": "ky302-calc-ch15-q06",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 6,
+          "stem": "（仅数学一、数学二）微分方程 $xy''+3y'=0$ 的通解为 ______．",
+          "answer": "$y=C_{1}+\\dfrac{C_{2}}{x^{2}}$（$C_{1}$，$C_{2}$ 为任意常数）",
+          "answerSource": "appendix",
+          "explanation": "解　这是 $y''=f(x,y')$ 型的可降阶微分方程．令 $p=y'$，则\n\n$$p'+\\frac{3}{x}p=0,\\quad p=Cx^{-3},$$\n\n因此\n\n$$y=\\int Cx^{-3}\\,\\mathrm{d}x=C_{1}-\\frac{C}{2}x^{-2}=C_{1}+\\frac{C_{2}}{x^{2}}\\ (C_{1},C_{2}\\ \\text{为任意常数}).$$"
+        },
+        {
+          "id": "ky302-calc-ch15-q07",
+          "type": "fill",
+          "sectionTitle": "基础习题精练",
+          "no": 7,
+          "stem": "微分方程 $y''-4y=\\mathrm{e}^{2x}$ 的通解为 ______．",
+          "answer": "$y=C_{1}\\mathrm{e}^{-2x}+C_{2}\\mathrm{e}^{2x}+\\dfrac{1}{4}x\\mathrm{e}^{2x}$，其中 $C_{1}$，$C_{2}$ 为任意常数",
+          "answerSource": "appendix",
+          "explanation": "解　对应的齐次方程为 $y''-4y=0$，特征方程\n\n$$r^{2}-4=0,$$\n\n特征根\n\n$$r_{1}=-2,\\ r_{2}=2,$$\n\n故齐次方程的通解为\n\n$$Y=C_{1}\\mathrm{e}^{-2x}+C_{2}\\mathrm{e}^{2x}.$$\n\n由于 $f(x)=\\mathrm{e}^{2x}$，$\\lambda=2$ 为特征方程的单根，可设原方程特解 $y^{*}=Ax\\mathrm{e}^{2x}$，代入原方程可求得\n\n$$A=\\frac{1}{4},$$\n\n因此\n\n$$y^{*}=\\frac{1}{4}x\\mathrm{e}^{2x},$$\n\n原方程通解为 $y=C_{1}\\mathrm{e}^{-2x}+C_{2}\\mathrm{e}^{2x}+\\dfrac{1}{4}x\\mathrm{e}^{2x}$，其中 $C_{1}$，$C_{2}$ 为任意常数．"
+        },
+        {
+          "id": "ky302-calc-ch15-q09",
+          "type": "solve",
+          "sectionTitle": "基础习题精练",
+          "no": 9,
+          "stem": "已知 $y_{1}=x\\mathrm{e}^{x}+\\mathrm{e}^{-x}$ 是某二阶非齐次线性微分方程的特解，$y_{2}=(x+1)\\mathrm{e}^{x}$ 是对应二阶齐次线性微分方程的特解，求此非齐次线性微分方程．",
+          "answer": "$y''-2y'+y=4\\mathrm{e}^{-x}$",
+          "answerSource": "appendix",
+          "explanation": "解　由于 $y_{2}=(x+1)\\mathrm{e}^{x}$ 为二阶齐次线性微分方程的特解，由解的结构可知，$y=\\mathrm{e}^{x}$ 与 $y=x\\mathrm{e}^{x}$ 都为该齐次方程的解．故 $r=1$ 为二重特征根，特征方程为\n\n$$(r-1)^{2}=r^{2}-2r+1=0,$$\n\n则对应齐次方程为\n\n$$y''-2y'+y=0 .$$\n\n又由于 $y_{1}=x\\mathrm{e}^{x}+\\mathrm{e}^{-x}$ 为非齐次方程的特解，$y=x\\mathrm{e}^{x}$ 为对应齐次方程的解，可知 $y_{1}-x\\mathrm{e}^{x}=\\mathrm{e}^{-x}=y^{*}$ 也为该非齐次方程的特解．设所求方程为\n\n$$y''-2y'+y=f(x),$$\n\n将 $y^{*}=\\mathrm{e}^{-x}$ 代入上面的方程，可得 $f(x)=4\\mathrm{e}^{-x}$，因此所求方程为 $y''-2y'+y=4\\mathrm{e}^{-x}$．"
+        },
+        {
+          "id": "ky302-calc-ch15-q10",
+          "type": "solve",
+          "sectionTitle": "基础习题精练",
+          "no": 10,
+          "stem": "设函数 $f(t)$ 在 $[0,+\\infty)$ 上连续，且满足方程 $f(t)=\\mathrm{e}^{4\\pi t^{2}}+\\displaystyle\\iint_{x^{2}+y^{2}\\leqslant 4t^{2}}f\\left(\\dfrac{1}{2}\\sqrt{x^{2}+y^{2}}\\right)\\mathrm{d}x\\mathrm{d}y$，求 $f(t)$．",
+          "answer": "$f(t)=(4\\pi t^{2}+1)\\mathrm{e}^{4\\pi t^{2}}$",
+          "answerSource": "appendix",
+          "explanation": "解　显然 $f(0)=1$．由\n\n$$\\iint_{x^{2}+y^{2}\\leqslant 4t^{2}}f\\left(\\frac{1}{2}\\sqrt{x^{2}+y^{2}}\\right)\\mathrm{d}x\\mathrm{d}y=\\int_{0}^{2\\pi}\\mathrm{d}\\theta\\int_{0}^{2t}f\\left(\\frac{1}{2}r\\right)r\\,\\mathrm{d}r=2\\pi\\int_{0}^{2t}rf\\left(\\frac{1}{2}r\\right)\\mathrm{d}r,$$\n\n可知\n\n$$f(t)=\\mathrm{e}^{4\\pi t^{2}}+2\\pi\\int_{0}^{2t}rf\\left(\\frac{1}{2}r\\right)\\mathrm{d}r,\\quad f'(t)=8\\pi t\\mathrm{e}^{4\\pi t^{2}}+8\\pi tf(t).$$\n\n解上述关于 $f(t)$ 的一阶非齐次线性微分方程，得\n\n$$f(t)=\\left(\\int 8\\pi t\\mathrm{e}^{4\\pi t^{2}}\\mathrm{e}^{-\\int 8\\pi t\\,\\mathrm{d}t}\\,\\mathrm{d}t+C\\right)\\mathrm{e}^{\\int 8\\pi t\\,\\mathrm{d}t}=\\left(8\\pi\\int t\\,\\mathrm{d}t+C\\right)\\mathrm{e}^{4\\pi t^{2}}=(4\\pi t^{2}+C)\\mathrm{e}^{4\\pi t^{2}},$$\n\n将 $f(0)=1$ 代入，得 $C=1$．因此 $f(t)=(4\\pi t^{2}+1)\\mathrm{e}^{4\\pi t^{2}}$．"
+        },
+        {
+          "id": "ky302-calc-ch15-q11",
+          "type": "solve",
+          "sectionTitle": "基础习题精练",
+          "no": 11,
+          "stem": "设四阶常系数齐次线性微分方程 $y^{(4)}-y'''+y''-y'=0$．(1) 求上述微分方程的通解 $y(x)$；(2) 求在 $x\\to 0$ 时是 $x$ 的三阶无穷小的解 $y(x)$．",
+          "answer": "(1) $y=C_{1}+C_{2}\\mathrm{e}^{x}+C_{3}\\cos x+C_{4}\\sin x$，其中 $C_{1}$，$C_{2}$，$C_{3}$，$C_{4}$ 是任意常数；(2) $y=2C-C\\mathrm{e}^{x}-C\\cos x+C\\sin x$，其中 $C\\neq 0$",
+          "answerSource": "appendix",
+          "explanation": "解　(1) 由 $r^{4}-r^{3}+r^{2}-r=0$，即 $r^{3}(r-1)+r(r-1)=0$，也即 $r(r-1)(r^{2}+1)=0$，得 $r_{1}=0$，$r_{2}=1$，$r_{3,4}=\\pm\\mathrm{i}$，于是通解 $y=C_{1}+C_{2}\\mathrm{e}^{x}+C_{3}\\cos x+C_{4}\\sin x$，其中 $C_{1}$，$C_{2}$，$C_{3}$，$C_{4}$ 是任意常数．\n\n(2) 要想在 $x\\to 0$ 时保证 $y$ 是 $x$ 的三阶无穷小，最简单的办法就是对 $y$ 作泰勒展开，\n\n$$y=C_{1}+C_{2}\\mathrm{e}^{x}+C_{3}\\cos x+C_{4}\\sin x=C_{1}+C_{2}\\left[1+x+\\frac{1}{2}x^{2}+\\frac{1}{6}x^{3}+o(x^{3})\\right]+$$\n\n$$C_{3}\\left[1-\\frac{1}{2}x^{2}+0x^{3}+o(x^{3})\\right]+C_{4}\\left[x-\\frac{1}{6}x^{3}+o(x^{3})\\right]$$\n\n$$=C_{1}+C_{2}+C_{3}+(C_{2}+C_{4})x+\\left(\\frac{C_{2}}{2}-\\frac{C_{3}}{2}\\right)x^{2}+\\left(\\frac{C_{2}}{6}-\\frac{C_{4}}{6}\\right)x^{3}+o(x^{3}),$$\n\n于是必须 $C_{1}+C_{2}+C_{3}=0$，$C_{2}+C_{4}=0$，$\\dfrac{C_{2}}{2}-\\dfrac{C_{3}}{2}=0$，$\\dfrac{C_{2}}{6}-\\dfrac{C_{4}}{6}\\neq 0$，解得 $C_{2}=C_{3}=-C_{4}=-\\dfrac{C_{1}}{2}$，且 $C_{1}\\neq 0$，记 $C_{1}=2C$，则\n\n$$y=2C-C\\mathrm{e}^{x}-C\\cos x+C\\sin x,\\ \\text{其中}\\ C\\neq 0 .$$"
+        },
+        {
+          "id": "ky302-calc-ch15-q12",
+          "type": "solve",
+          "sectionTitle": "基础习题精练",
+          "no": 12,
+          "stem": "（仅数学一、数学二）设函数 $y(x)$ 具有二阶导数，且曲线 $l:y=y(x)$ 与直线 $y=x$ 相切于原点．记 $\\alpha$ 为曲线 $l$ 在点 $(x,y)$ 处切线的倾角，若 $\\dfrac{\\mathrm{d}\\alpha}{\\mathrm{d}x}=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$，求 $y(x)$ 的表达式．",
+          "answer": "$y=\\arcsin\\dfrac{\\mathrm{e}^{x}}{\\sqrt{2}}-\\dfrac{\\pi}{4}$",
+          "answerSource": "appendix",
+          "explanation": "解　由导数的几何意义，有 $y'=\\tan\\alpha$，即 $\\alpha=\\arctan y'$，所以\n\n$$\\frac{\\mathrm{d}\\alpha}{\\mathrm{d}x}=\\frac{y''}{1+(y')^{2}} .$$\n\n由题意 $\\dfrac{\\mathrm{d}\\alpha}{\\mathrm{d}x}=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$，得 $\\dfrac{y''}{1+(y')^{2}}=y'$，即\n\n$$y''=y'[1+(y')^{2}],$$\n\n因为曲线 $l$ 与直线 $y=x$ 相切于原点，所以 $y(0)=0$，$y'(0)=1$，由例 15.12 可知，$y=\\arcsin\\dfrac{\\mathrm{e}^{x}}{\\sqrt{2}}-\\dfrac{\\pi}{4}$．"
+        },
+        {
+          "id": "ky302-calc-ch15-q13",
+          "type": "solve",
+          "sectionTitle": "基础习题精练",
+          "no": 13,
+          "stem": "（仅数学一、数学二）设函数 $f(x)$ 可导，且 $f'(x)>0$．曲线 $y=f(x)(x\\geqslant 0)$ 经过坐标原点 $O$，其上任意一点 $M$ 处的切线与 $x$ 轴交于 $T$，又 $MP$ 垂直 $x$ 轴于点 $P$．已知由曲线 $y=f(x)$，直线 $MP$ 以及 $x$ 轴所围图形的面积与 $\\triangle MTP$ 的面积之比恒为 $3:2$，求满足上述条件的曲线的方程．",
+          "answer": "$y=Cx^{3}(C>0)$",
+          "answerSource": "appendix",
+          "explanation": "解　曲线 $y=f(x)(x\\geqslant 0)$ 上点 $M(x,y)$ 处的切线 $MT$ 的方程为\n\n$$Y-y=y'(X-x),$$\n\n$T$ 点坐标为 $\\left(x-\\dfrac{y}{y'},0\\right)$，由题意得\n\n$$\\frac{1}{2}\\cdot\\frac{y^{2}}{y'}=\\frac{2}{3}\\int_{0}^{x}y\\,\\mathrm{d}t,$$\n\n两端对 $x$ 求导，有\n\n$$\\frac{2y(y')^{2}-y^{2}y''}{2(y')^{2}}=\\frac{2}{3}y,\\quad \\text{即}\\ yy''-\\frac{2}{3}(y')^{2}=0 .$$\n\n因为曲线过坐标原点，所以 $y(0)=0$，由例 15.13 知，且因 $x\\geqslant 0$，$f'(x)>0$，故所求曲线的方程为\n\n$$y=Cx^{3}(C>0).$$"
+        },
+        {
+          "id": "ky302-calc-ch15-nx01",
+          "type": "calc",
+          "sectionTitle": "例题·三、高阶线性微分方程的求解",
+          "no": 0,
+          "stem": "（注例 1）已知 $y''+y'-2y=2$，求 $y^{*}$．",
+          "answer": "$y^{*}=-1$",
+          "answerSource": "appendix",
+          "explanation": "解　$$y^{*}=\\frac{1}{\\mathrm{D}^{2}+\\mathrm{D}-2}2\\mathrm{e}^{0x},$$ 由 $\\left.(\\mathrm{D}^{2}+\\mathrm{D}-2)\\right|_{\\mathrm{D}=0}\\neq 0$，得\n\n$$y^{*}=\\frac{1}{\\left.(\\mathrm{D}^{2}+\\mathrm{D}-2)\\right|_{\\mathrm{D}=0}}2\\mathrm{e}^{0x}=\\frac{1}{-2}\\cdot 2=-1 .$$"
+        },
+        {
+          "id": "ky302-calc-ch15-nx02",
+          "type": "calc",
+          "sectionTitle": "例题·三、高阶线性微分方程的求解",
+          "no": 0,
+          "stem": "（注例 2）已知 $y''+y'-2y=\\mathrm{e}^{x}$，求 $y^{*}$．",
+          "answer": "$y^{*}=\\dfrac{1}{3}x\\mathrm{e}^{x}$",
+          "answerSource": "appendix",
+          "explanation": "解　$$y^{*}=\\frac{1}{\\mathrm{D}^{2}+\\mathrm{D}-2}\\mathrm{e}^{x},$$ 由 $\\left.(\\mathrm{D}^{2}+\\mathrm{D}-2)\\right|_{\\mathrm{D}=1}=0$，$\\left.(\\mathrm{D}^{2}+\\mathrm{D}-2)'\\right|_{\\mathrm{D}=1}\\neq 0$，得\n\n$$y^{*}=x\\frac{1}{\\left.(\\mathrm{D}^{2}+\\mathrm{D}-2)'\\right|_{\\mathrm{D}=1}}\\mathrm{e}^{x}=x\\cdot\\frac{1}{3}\\mathrm{e}^{x}=\\frac{1}{3}x\\mathrm{e}^{x} .$$"
+        },
+        {
+          "id": "ky302-calc-ch15-nx03",
+          "type": "calc",
+          "sectionTitle": "例题·三、高阶线性微分方程的求解",
+          "no": 0,
+          "stem": "（注例 3）已知 $y''-2y'+y=\\mathrm{e}^{x}$，求 $y^{*}$．",
+          "answer": "$y^{*}=\\dfrac{1}{2}x^{2}\\mathrm{e}^{x}$",
+          "answerSource": "appendix",
+          "explanation": "解　$$y^{*}=\\frac{1}{\\mathrm{D}^{2}-2\\mathrm{D}+1}\\mathrm{e}^{x},$$ 由\n\n$$\\left.(\\mathrm{D}^{2}-2\\mathrm{D}+1)\\right|_{\\mathrm{D}=1}=0,\\ \\left.(\\mathrm{D}^{2}-2\\mathrm{D}+1)'\\right|_{\\mathrm{D}=1}=0,\\ \\left.(\\mathrm{D}^{2}-2\\mathrm{D}+1)''\\right|_{\\mathrm{D}=1}\\neq 0,$$\n\n得\n\n$$y^{*}=x^{2}\\frac{1}{\\left.(\\mathrm{D}^{2}-2\\mathrm{D}+1)''\\right|_{\\mathrm{D}=1}}\\mathrm{e}^{x}=x^{2}\\cdot\\frac{1}{2}\\mathrm{e}^{x}=\\frac{1}{2}x^{2}\\mathrm{e}^{x} .$$"
+        },
+        {
+          "id": "ky302-calc-ch15-nx04",
+          "type": "calc",
+          "sectionTitle": "例题·三、高阶线性微分方程的求解",
+          "no": 0,
+          "stem": "（注例 4）已知 $y''-y=\\sin x$，求 $y^{*}$．",
+          "answer": "$y^{*}=-\\dfrac{1}{2}\\sin x$",
+          "answerSource": "appendix",
+          "explanation": "解　$$y^{*}=\\frac{1}{\\mathrm{D}^{2}-1}\\sin x,$$ 由 $\\left.(\\mathrm{D}^{2}-1)\\right|_{\\mathrm{D}=\\mathrm{i}}\\neq 0$，得\n\n$$y^{*}=\\frac{1}{\\left.(\\mathrm{D}^{2}-1)\\right|_{\\mathrm{D}=\\mathrm{i}}}\\sin x=-\\frac{1}{2}\\sin x .$$"
+        },
+        {
+          "id": "ky302-calc-ch15-nx05",
+          "type": "calc",
+          "sectionTitle": "例题·三、高阶线性微分方程的求解",
+          "no": 0,
+          "stem": "（注例 5）已知 $y''+4y=\\sin 2x$，求 $y^{*}$．",
+          "answer": "$y^{*}=-\\dfrac{1}{4}x\\cos 2x$",
+          "answerSource": "appendix",
+          "explanation": "解　$$y^{*}=\\frac{1}{\\mathrm{D}^{2}+4}\\sin 2x,$$ 由 $\\left.(\\mathrm{D}^{2}+4)\\right|_{\\mathrm{D}=2\\mathrm{i}}=0$，得\n\n$$y^{*}=x\\frac{1}{(\\mathrm{D}^{2}+4)'}\\sin 2x=x\\frac{1}{2\\mathrm{D}}\\sin 2x=\\frac{1}{2}x\\cdot\\frac{1}{\\mathrm{D}}\\sin 2x=-\\frac{1}{4}x\\cos 2x .$$"
+        },
+        {
+          "id": "ky302-calc-ch15-nx06",
+          "type": "calc",
+          "sectionTitle": "例题·三、高阶线性微分方程的求解",
+          "no": 0,
+          "stem": "（注例 6）已知 $y''-3y'+2y=-\\dfrac{1}{2}\\cos 2x$，求 $y^{*}$．",
+          "answer": "$y^{*}=\\dfrac{1}{40}(3\\sin 2x+\\cos 2x)$",
+          "answerSource": "appendix",
+          "explanation": "解　$$y^{*}=\\frac{1}{\\mathrm{D}^{2}-3\\mathrm{D}+2}\\left(-\\frac{1}{2}\\cos 2x\\right),$$ 此为 $\\dfrac{1}{F(\\mathrm{D})}\\cos\\beta x$ 型，于是\n\n$$y^{*}=\\frac{1}{\\mathrm{D}^{2}-3\\mathrm{D}+2}\\left(-\\frac{1}{2}\\cos 2x\\right)=\\frac{1}{-4-3\\mathrm{D}+2}\\left(-\\frac{1}{2}\\cos 2x\\right)=\\frac{1}{2}\\cdot\\frac{1}{3\\mathrm{D}+2}\\cos 2x$$\n\n$$=\\frac{1}{2}\\cdot\\frac{3\\mathrm{D}-2}{9\\mathrm{D}^{2}-4}\\cos 2x=\\frac{1}{2}\\cdot\\frac{3\\mathrm{D}-2}{-40}\\cos 2x=-\\frac{1}{80}(3\\mathrm{D}-2)\\cos 2x$$\n\n$$=-\\frac{1}{80}(3\\mathrm{D}\\cos 2x-2\\cos 2x)=-\\frac{1}{80}(-6\\sin 2x-2\\cos 2x)$$\n\n$$=\\frac{1}{40}(3\\sin 2x+\\cos 2x) .$$"
+        },
+        {
+          "id": "ky302-calc-ch15-nx07",
+          "type": "calc",
+          "sectionTitle": "例题·三、高阶线性微分方程的求解",
+          "no": 0,
+          "stem": "（注例 7）已知 $y''+y'=x^{2}+1$，求 $y^{*}$．",
+          "answer": "$y^{*}=\\dfrac{1}{3}x^{3}-x^{2}+3x-1$",
+          "answerSource": "appendix",
+          "explanation": "解　$$y^{*}=\\frac{1}{\\mathrm{D}^{2}+\\mathrm{D}}(x^{2}+1)=\\frac{1}{\\mathrm{D}}\\cdot\\frac{1}{1+\\mathrm{D}}(x^{2}+1) .$$\n\n下面将 $\\dfrac{1}{1+\\mathrm{D}}$ 作 $\\mathrm{D}$ 的 2 次展开：\n\n$$\\frac{1}{1+\\mathrm{D}}=1-\\mathrm{D}+\\mathrm{D}^{2}+\\cdots,$$\n\n于是\n\n$$y^{*}=\\frac{1}{\\mathrm{D}}\\cdot(1-\\mathrm{D}+\\mathrm{D}^{2})(x^{2}+1)=\\left(\\frac{1}{\\mathrm{D}}-1+\\mathrm{D}\\right)(x^{2}+1)$$\n\n$$=\\frac{1}{\\mathrm{D}}(x^{2}+1)-(x^{2}+1)+\\mathrm{D}(x^{2}+1)$$\n\n$$=\\frac{1}{3}x^{3}+x-x^{2}-1+2x=\\frac{1}{3}x^{3}-x^{2}+3x-1 .$$"
+        },
+        {
+          "id": "ky302-calc-ch15-nx08",
+          "type": "calc",
+          "sectionTitle": "例题·三、高阶线性微分方程的求解",
+          "no": 0,
+          "stem": "（注例 8）已知 $y''+4y'+5y=\\mathrm{e}^{-2x}\\sin x$，求 $y^{*}$．",
+          "answer": "$y^{*}=-\\dfrac{1}{2}x\\mathrm{e}^{-2x}\\cos x$",
+          "answerSource": "appendix",
+          "explanation": "解　$$y^{*}=\\frac{1}{\\mathrm{D}^{2}+4\\mathrm{D}+5}\\mathrm{e}^{-2x}\\sin x=\\mathrm{e}^{-2x}\\cdot\\frac{1}{(\\mathrm{D}-2)^{2}+4(\\mathrm{D}-2)+5}\\sin x$$\n\n$$=\\mathrm{e}^{-2x}\\cdot\\frac{1}{\\mathrm{D}^{2}+1}\\sin x=\\mathrm{e}^{-2x}\\cdot x\\frac{1}{2\\mathrm{D}}\\sin x=\\frac{1}{2}\\mathrm{e}^{-2x}\\cdot x(-\\cos x)=-\\frac{1}{2}x\\mathrm{e}^{-2x}\\cos x .$$"
+        },
+        {
+          "id": "ky302-calc-ch15-nx09",
+          "type": "calc",
+          "sectionTitle": "例题·三、高阶线性微分方程的求解",
+          "no": 0,
+          "stem": "（注例 9）已知 $y''-3y'+2y=2x\\mathrm{e}^{x}$，求 $y^{*}$．",
+          "answer": "$y^{*}=-x(x+2)\\mathrm{e}^{x}$",
+          "answerSource": "appendix",
+          "explanation": "解　$$y^{*}=\\frac{1}{\\mathrm{D}^{2}-3\\mathrm{D}+2}2x\\mathrm{e}^{x}=2\\mathrm{e}^{x}\\cdot\\frac{1}{(\\mathrm{D}+1)^{2}-3(\\mathrm{D}+1)+2}x=2\\mathrm{e}^{x}\\cdot\\frac{1}{\\mathrm{D}^{2}-\\mathrm{D}}x$$\n\n$$=2\\mathrm{e}^{x}\\cdot\\frac{1}{\\mathrm{D}}\\cdot\\frac{1}{\\mathrm{D}-1}x=2\\mathrm{e}^{x}\\cdot\\frac{1}{\\mathrm{D}}\\cdot(-1-\\mathrm{D})x=2\\mathrm{e}^{x}\\cdot\\left(-\\frac{1}{\\mathrm{D}}-1\\right)x$$\n\n$$=2\\mathrm{e}^{x}\\cdot\\left(-\\frac{1}{2}x^{2}-x\\right)=-x(x+2)\\mathrm{e}^{x} .$$"
         }
       ]
     }
