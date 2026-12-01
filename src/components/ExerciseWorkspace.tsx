@@ -87,6 +87,8 @@ function QuestionCard({
   const [showAnswer, setShowAnswer] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
 
+  const isMathQuestion =
+    question.type === 'calc' || question.type === 'proof' || question.type === 'solve';
   const isChoice = question.type === 'choice' && Boolean(question.options?.length);
   const status = attempt?.status;
   const hasNote = Boolean(attempt?.note && attempt.note.length > 0);
@@ -99,7 +101,7 @@ function QuestionCard({
   };
 
   const answerSourceLabel =
-    question.answerSource === 'appendix' ? '教材附录 B 原答案' : '参考答案（教材附录未附）';
+    question.answerSource === 'appendix' ? '教材原答案' : '参考解答（教材未附）';
 
   const statusTag =
     status === 'correct' ? (
@@ -253,7 +255,7 @@ function QuestionCard({
             />
           ) : (
             <textarea
-              rows={question.type === 'coding' ? 6 : 3}
+              rows={question.type === 'coding' ? 6 : isMathQuestion ? 5 : 3}
               disabled={disabled}
               value={attempt?.userAnswer ?? ''}
               onChange={(e) => onDraft(question.id, e.target.value)}
@@ -262,9 +264,15 @@ function QuestionCard({
                   ? '写下各空要填写的语句（自动云端保存草稿）'
                   : question.type === 'analysis'
                     ? '写下你推导的程序输出结果…'
-                    : '写下核心类定义、函数思路或完整 C++ 代码…'
+                    : isMathQuestion
+                      ? '写下解题思路与关键步骤（草稿自动同步云端）'
+                      : '写下核心类定义、函数思路或完整 C++ 代码…'
               }
-              className="field resize-y font-mono !text-[13px] leading-relaxed"
+              className={
+                isMathQuestion
+                  ? 'field resize-y !text-[13px] leading-relaxed'
+                  : 'field resize-y font-mono !text-[13px] leading-relaxed'
+              }
             />
           )}
 
