@@ -17,6 +17,18 @@ export const ZIKAO_EXERCISE_COURSES: ExerciseCourseMeta[] = [
       return mod.default as ExerciseCourseBank;
     },
   },
+  {
+    courseId: 'ds13003',
+    examType: 'zikao',
+    code: '13003',
+    name: '数据结构与算法',
+    subtitle: '2024年版 · 辛运帏 陈朔鹰（全 8 章课后习题）',
+    sourceNote: '教材全部课后习题；教材未附答案，均为参考解答（C++ 描述，算法题附完整实现）',
+    loader: async () => {
+      const mod = await import('./ds13003.json');
+      return mod.default as ExerciseCourseBank;
+    },
+  },
 ];
 
 /**
