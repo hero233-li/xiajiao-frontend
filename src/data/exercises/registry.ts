@@ -29,6 +29,18 @@ export const ZIKAO_EXERCISE_COURSES: ExerciseCourseMeta[] = [
       return mod.default as ExerciseCourseBank;
     },
   },
+  {
+    courseId: 'se13005',
+    examType: 'zikao',
+    code: '13005',
+    name: '软件工程',
+    subtitle: '2024年版 · 张琼声（全 7 章课后习题）',
+    sourceNote: '教材全部课后习题；教材未附答案，均为依据正文归纳的参考解答（选择题标注依据页码）',
+    loader: async () => {
+      const mod = await import('./se13005.json');
+      return mod.default as ExerciseCourseBank;
+    },
+  },
 ];
 
 /**
