@@ -6,6 +6,8 @@ import {
   GraduationCap,
   Languages,
   ListChecks,
+  MessageSquare,
+  UserRound,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -77,6 +79,8 @@ export const navGroups: { title: string; items: NavItem[] }[] = [
         icon: Award,
         children: [{ to: '/other/ai-trainer', label: '人工智能训练师' }],
       },
+      { to: '/ai', label: 'AI对话', icon: MessageSquare },
+      { to: '/me', label: '我的', icon: UserRound },
     ],
   },
 ];

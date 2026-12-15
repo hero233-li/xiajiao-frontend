@@ -1,0 +1,353 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  Bot,
+  Database,
+  LogOut,
+  Menu,
+  RefreshCw,
+  Server,
+  ShieldCheck,
+  type LucideIcon,
+} from 'lucide-react';
+import { authApi, getPersist, type ApiEnvelope, type User } from '../lib/api';
+import { DSH_IS_SAME_ORIGIN, DSH_WEB_URL } from '../lib/dsh';
+import { useSession } from '../lib/useSession';
+import { useStudyTracker, type SyncState } from '../lib/studyTracker';
+import { useOpenNavDrawer } from '../app/NavDrawerContext';
+
+type ProbeState = 'checking' | 'up' | 'warn' | 'down';
+
+interface Probe {
+  state: ProbeState;
+  latencyMs?: number;
+  detail?: string;
+}
+
+const CHECKING: Probe = { state: 'checking' };
+
+const SYNC_LABEL: Record<SyncState, string> = {
+  loading: '正在同步',
+  ready: '已同步',
+  saving: '保存中',
+  saved: '已保存',
+  offline: '离线（本地暂存）',
+};
+
+function errorText(error: unknown) {
+  if ((error as { name?: string } | null)?.name === 'AbortError') return '请求超时';
+  return error instanceof Error && error.message ? error.message : '无法连接';
+}
+
+async function fetchEnvelope<T>(path: string, timeoutMs = 6000): Promise<T> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(`/api/v1${path}`, {
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    const body = (await res.json().catch(() => null)) as ApiEnvelope<T> | null;
+    if (!res.ok || !body || body.code !== 0) {
+      throw new Error(body?.message || (res.status === 503 ? '服务暂不可用' : `HTTP ${res.status}`));
+    }
+    return body.data;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+async function probeApi(): Promise<Probe> {
+  const started = performance.now();
+  try {
+    const data = await fetchEnvelope<{ status: string }>('/health');
+    const latencyMs = Math.round(performance.now() - started);
+    return data.status === 'UP'
+      ? { state: 'up', latencyMs }
+      : { state: 'warn', latencyMs, detail: `状态 ${data.status}` };
+  } catch (error) {
+    return { state: 'down', detail: errorText(error) };
+  }
+}
+
+async function probeDatabase(): Promise<Probe> {
+  const started = performance.now();
+  try {
+    const data = await fetchEnvelope<{ status: string; database: string }>('/health/readiness');
+    const latencyMs = Math.round(performance.now() - started);
+    const ready = data.status === 'UP' && data.database === 'UP';
+    return ready
+      ? { state: 'up', latencyMs, detail: '数据库就绪' }
+      : { state: 'warn', latencyMs, detail: `数据库 ${data.database}` };
+  } catch (error) {
+    return { state: 'down', detail: errorText(error) };
+  }
+}
+
+async function probeDsh(): Promise<Probe> {
+  const started = performance.now();
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 6000);
+  try {
+    const res = await fetch(DSH_WEB_URL, {
+      method: 'HEAD',
+      cache: 'no-store',
+      credentials: 'include',
+      signal: controller.signal,
+      ...(DSH_IS_SAME_ORIGIN ? {} : { mode: 'no-cors' as const }),
+    });
+    const latencyMs = Math.round(performance.now() - started);
+    if (!DSH_IS_SAME_ORIGIN || res.type === 'opaque') return { state: 'up', latencyMs, detail: '在线' };
+    if (res.ok) return { state: 'up', latencyMs, detail: '在线 · 已登录' };
+    if (res.status === 401 || res.status === 403) {
+      return { state: 'up', latencyMs, detail: '在线 · 需登录' };
+    }
+    return { state: 'down', latencyMs, detail: `HTTP ${res.status}` };
+  } catch (error) {
+    return { state: 'down', detail: errorText(error) };
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+function overallStatus(api: Probe, db: Probe, dsh: Probe) {
+  if ([api, db, dsh].some((probe) => probe.state === 'checking')) {
+    return { label: '检测中', tone: 'neutral' as const };
+  }
+  if (api.state === 'down') return { label: '服务异常', tone: 'danger' as const };
+  if (db.state === 'down' || dsh.state === 'down') return { label: '部分异常', tone: 'warn' as const };
+  if (api.state === 'warn' || db.state === 'warn') return { label: '需要关注', tone: 'warn' as const };
+  return { label: '运行正常', tone: 'ok' as const };
+}
+
+function AccountRow({
+  label,
+  value,
+  tone,
+}: {
+  label: string;
+  value: string;
+  tone?: string;
+}) {
+  return (
+    <div className="flex items-start justify-between gap-4 py-2.5 text-[13px]">
+      <dt className="text-muted shrink-0">{label}</dt>
+      <dd className={`min-w-0 break-words text-right ${tone ?? 'text-ink'}`}>{value}</dd>
+    </div>
+  );
+}
+
+const PROBE_META: Record<ProbeState, { label: string; dot: string; text: string }> = {
+  checking: { label: '检测中', dot: 'bg-[var(--slate-8)]', text: 'text-muted' },
+  up: { label: '在线', dot: 'bg-success', text: 'text-success-ink' },
+  warn: { label: '注意', dot: 'bg-warn', text: 'text-warn' },
+  down: { label: '离线', dot: 'bg-danger-solid', text: 'text-danger-ink' },
+};
+
+function StatusRow({
+  icon: Icon,
+  label,
+  probe,
+}: {
+  icon: LucideIcon;
+  label: string;
+  probe: Probe;
+}) {
+  const meta = PROBE_META[probe.state];
+  return (
+    <div className="flex items-start gap-3 py-3">
+      <span className="bg-brand-soft text-brand-ink mt-0.5 grid size-9 shrink-0 place-items-center rounded-full">
+        <Icon size={16} strokeWidth={1.8} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+          <span className="text-ink text-[14px] font-medium">{label}</span>
+          <span className={`inline-flex items-center gap-1 text-[12px] font-medium ${meta.text}`}>
+            <span className={`size-1.5 rounded-full ${meta.dot}`} />
+            {meta.label}
+          </span>
+        </div>
+        {probe.detail ? <p className="text-muted mt-0.5 break-words text-[12px]">{probe.detail}</p> : null}
+      </div>
+      <span className="text-secondary shrink-0 pt-0.5 text-[12px] tabular-nums">
+        {probe.latencyMs != null ? `${probe.latencyMs} ms` : '—'}
+      </span>
+    </div>
+  );
+}
+
+export function MyPage() {
+  const session = useSession();
+  const cachedUser = session?.user ?? null;
+  const navigate = useNavigate();
+  const openDrawer = useOpenNavDrawer();
+  const { syncState } = useStudyTracker();
+
+  const [profile, setProfile] = useState<User | null>(cachedUser);
+  const [api, setApi] = useState<Probe>(CHECKING);
+  const [db, setDb] = useState<Probe>(CHECKING);
+  const [dsh, setDsh] = useState<Probe>(CHECKING);
+  const [checkedAt, setCheckedAt] = useState<Date | null>(null);
+  const [checking, setChecking] = useState(false);
+  const runningRef = useRef(false);
+
+  const user = profile ?? cachedUser;
+
+  const check = useCallback(async () => {
+    if (runningRef.current) return;
+    runningRef.current = true;
+    setChecking(true);
+    try {
+      const [nextApi, nextDb, nextDsh] = await Promise.all([probeApi(), probeDatabase(), probeDsh()]);
+      setApi(nextApi);
+      setDb(nextDb);
+      setDsh(nextDsh);
+      setCheckedAt(new Date());
+    } finally {
+      setChecking(false);
+      runningRef.current = false;
+    }
+  }, []);
+
+  useEffect(() => {
+    void check();
+    const timer = window.setInterval(() => void check(), 30_000);
+    return () => window.clearInterval(timer);
+  }, [check]);
+
+  useEffect(() => {
+    let cancelled = false;
+    authApi
+      .me()
+      .then((next) => {
+        if (!cancelled) setProfile(next);
+      })
+      .catch(() => {
+        /* 离线时保留本地缓存资料。 */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function signOut() {
+    await authApi.signOut();
+    navigate('/login', { replace: true });
+  }
+
+  const initial = (user?.username ?? '?').slice(0, 1).toUpperCase();
+  const overall = overallStatus(api, db, dsh);
+  const overallTone =
+    overall.tone === 'ok'
+      ? 'bg-success-soft text-success-ink'
+      : overall.tone === 'danger'
+        ? 'bg-danger-soft text-danger-ink'
+        : overall.tone === 'warn'
+          ? 'bg-warn-soft text-warn'
+          : 'bg-surface-2 text-secondary';
+  const syncTone =
+    syncState === 'offline' ? 'text-warn' : syncState === 'ready' || syncState === 'saved' ? 'text-success-ink' : 'text-secondary';
+
+  return (
+    <div className="flex flex-col gap-4 pb-2">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="page-title">我的</h1>
+          <p className="page-note">账号信息与服务器运行状态</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => void check()}
+          disabled={checking}
+          aria-label="刷新服务器状态"
+          className="pill min-h-11 shrink-0 px-3 text-[13px]"
+        >
+          <RefreshCw size={15} strokeWidth={1.8} className={checking ? 'animate-spin' : ''} />
+          {checking ? '检测中' : '刷新'}
+        </button>
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section className="glass p-4 sm:p-5" aria-labelledby="account-heading">
+          <div className="flex items-center gap-3">
+            <span className="bg-brand-soft text-brand-ink grid size-12 shrink-0 place-items-center rounded-full text-[17px] font-semibold">
+              {initial}
+            </span>
+            <div className="min-w-0 flex-1">
+              <h2 id="account-heading" className="text-ink truncate text-[16px] font-semibold">
+                {user?.username ?? '未登录'}
+              </h2>
+              <p className="text-muted mt-0.5 text-[12px]">
+                {user?.role === 'ADMIN' ? '管理员' : '学员'} · 已登录
+              </p>
+            </div>
+            <span className="bg-success-soft text-success-ink inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-medium">
+              <ShieldCheck size={13} strokeWidth={1.8} /> 正常
+            </span>
+          </div>
+
+          <dl className="hairline-t divide-line/70 mt-4 divide-y">
+            <AccountRow label="用户名" value={user?.username ?? '—'} />
+            <AccountRow label="邮箱" value={user?.email || '未绑定'} />
+            <AccountRow label="账号角色" value={user?.role === 'ADMIN' ? '管理员' : '学员'} />
+            <AccountRow
+              label="登录状态"
+              value={`已登录 · ${getPersist() ? '自动登录' : '仅当前标签页'}`}
+            />
+            <AccountRow label="学习数据" value={SYNC_LABEL[syncState]} tone={syncTone} />
+          </dl>
+
+          <button
+            type="button"
+            onClick={() => void signOut()}
+            className="pill text-danger-ink mt-4 min-h-11 w-full px-4 text-[13px]"
+          >
+            <LogOut size={15} strokeWidth={1.8} /> 退出登录
+          </button>
+        </section>
+
+        <section className="glass p-4 sm:p-5" aria-labelledby="server-heading">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="bg-brand-soft text-brand-ink grid size-9 shrink-0 place-items-center rounded-full">
+                <Server size={16} strokeWidth={1.8} />
+              </span>
+              <div>
+                <h2 id="server-heading" className="text-ink text-[16px] font-semibold">
+                  服务器监测
+                </h2>
+                <p className="text-muted text-[12px]">主站、数据库与 AI 对话服务</p>
+              </div>
+            </div>
+            <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium ${overallTone}`}>
+              <span className="size-1.5 rounded-full bg-current" />
+              {overall.label}
+            </span>
+          </div>
+
+          <div className="hairline-t divide-line/70 mt-4 divide-y">
+            <StatusRow icon={Server} label="主站接口" probe={api} />
+            <StatusRow icon={Database} label="数据库" probe={db} />
+            <StatusRow icon={Bot} label="AI 对话（DSH）" probe={dsh} />
+          </div>
+
+          <div className="text-muted mt-3 flex flex-wrap items-center justify-between gap-1 text-[12px]">
+            <span>每 30 秒自动检测</span>
+            <span className="tabular-nums">
+              最近检测：{checkedAt ? checkedAt.toLocaleTimeString('zh-CN', { hour12: false }) : '—'}
+            </span>
+          </div>
+        </section>
+      </div>
+
+      <button
+        type="button"
+        onClick={openDrawer}
+        className="pill min-h-11 w-full px-4 text-[13px] lg:hidden"
+      >
+        <Menu size={16} strokeWidth={1.8} /> 全部学习入口
+      </button>
+
+    </div>
+  );
+}

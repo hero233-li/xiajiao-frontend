@@ -1,18 +1,19 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  BookOpen,
   CalendarCheck,
   Languages,
   ListChecks,
   LogOut,
-  Menu,
+  MessageSquare,
   Moon,
   Sun,
+  UserRound,
   X,
 } from 'lucide-react';
 import { authApi } from '../lib/api';
 import { applyTheme, initialTheme } from '../lib/theme';
+import { NavDrawerContext } from './NavDrawerContext';
 import { DesktopSidebar, NavTree, BrandLink } from './Sidebar';
 import { SiteFooter } from './SiteFooter';
 import { useUser } from '../lib/useSession';
@@ -20,19 +21,13 @@ import { useUser } from '../lib/useSession';
 const MOBILE_TABS = [
   { to: '/today', label: '备考', icon: CalendarCheck, active: (p: string) => p === '/today' },
   { to: '/tasks/daily', label: '任务', icon: ListChecks, active: (p: string) => p.startsWith('/tasks') },
-  { to: '/zikao/courses', label: '自考', icon: BookOpen, active: (p: string) => p.startsWith('/zikao') },
+  { to: '/ai', label: 'AI对话', icon: MessageSquare, active: (p: string) => p.startsWith('/ai') },
   { to: '/english/schedule', label: '英语', icon: Languages, active: (p: string) => p.startsWith('/english') },
+  { to: '/me', label: '我的', icon: UserRound, active: (p: string) => p === '/me' },
 ];
 
-function MobileTabBar({
-  onOpenMenu,
-  menuButtonRef,
-}: {
-  onOpenMenu: () => void;
-  menuButtonRef: RefObject<HTMLButtonElement>;
-}) {
+function MobileTabBar() {
   const { pathname } = useLocation();
-  const menuActive = !MOBILE_TABS.some((tab) => tab.active(pathname));
   const itemClass = (active: boolean) =>
     `flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-[18px] px-1 py-1 text-[12px] leading-none transition-colors duration-[var(--duration)] ease-[var(--ease-out)] ${
       active
@@ -61,17 +56,6 @@ function MobileTabBar({
             </Link>
           );
         })}
-        <button
-          ref={menuButtonRef}
-          type="button"
-          onClick={onOpenMenu}
-          aria-label="打开全部导航"
-          aria-haspopup="dialog"
-          className={itemClass(menuActive)}
-        >
-          <Menu size={19} strokeWidth={menuActive ? 2 : 1.75} />
-          <span>全部</span>
-        </button>
       </div>
     </nav>
   );
@@ -85,7 +69,6 @@ export function AppShell() {
   const [dark, setDark] = useState(() => initialTheme());
   const accountRef = useRef<HTMLDivElement | null>(null);
   const drawerRef = useRef<HTMLDialogElement | null>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!accountOpen) return;
@@ -134,9 +117,11 @@ export function AppShell() {
   }
 
   const initial = (user?.username ?? '?').slice(0, 1).toUpperCase();
+  const isAi = pathname.startsWith('/ai');
 
   return (
-    <div className="min-h-dvh">
+    <NavDrawerContext.Provider value={openDrawer}>
+      <div className={isAi ? 'flex h-dvh flex-col overflow-hidden' : 'min-h-dvh'}>
       <header
         className="sticky top-0 z-30 px-4 pb-1.5 sm:px-6 lg:hidden"
         style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))' }}
@@ -192,26 +177,27 @@ export function AppShell() {
         </div>
       </header>
 
-      <div className="app-main-wrap mx-auto flex w-full max-w-[1440px] flex-1 items-start gap-6 px-4 sm:px-6 lg:px-8">
+      <div
+        className={`app-main-wrap mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 gap-6 ${
+          isAi ? 'items-stretch px-0 lg:px-8' : 'items-start px-4 sm:px-6 lg:px-8'
+        }`}
+      >
         <DesktopSidebar user={user} dark={dark} onToggleTheme={toggleTheme} onSignOut={() => void signOut()} />
 
-        <div className="min-w-0 flex-1 lg:pt-5">
-          <main>
+        <div className={`min-w-0 flex-1 lg:pt-5 ${isAi ? 'flex min-h-0 flex-col' : ''}`}>
+          <main className={isAi ? 'flex min-h-0 flex-1 flex-col' : undefined}>
             <Outlet />
           </main>
-          <SiteFooter />
+          {!isAi && <SiteFooter />}
         </div>
       </div>
 
-      <MobileTabBar onOpenMenu={openDrawer} menuButtonRef={menuButtonRef} />
+      <MobileTabBar />
 
       <dialog
         ref={drawerRef}
         aria-label="全部导航"
         className="nav-drawer lg:hidden"
-        onClose={() => {
-          if (menuButtonRef.current?.offsetParent) menuButtonRef.current.focus();
-        }}
         onClick={(e) => {
           if (e.target === e.currentTarget) e.currentTarget.close();
         }}
@@ -249,6 +235,7 @@ export function AppShell() {
           </div>
         </div>
       </dialog>
-    </div>
+      </div>
+    </NavDrawerContext.Provider>
   );
 }
