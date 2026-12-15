@@ -3,6 +3,7 @@
  * ICP 与公安备案的号码沿用原站，勿改；公安备案的图标是国家平台要求备案时同步展示的。
  */
 export function SiteFooter() {
+  const base = import.meta.env.BASE_URL;
   return (
     <footer className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 pt-6 pb-10 text-[12px] sm:px-6">
       <span className="text-muted">菲比啾比卷卷卷</span>
@@ -20,7 +21,7 @@ export function SiteFooter() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <img src="/public-security-beian.png" alt="" width={16} height={16} />
+        <img src={`${base}public-security-beian.png`} alt="" width={16} height={16} />
         川公网安备51011202001535号
       </a>
     </footer>

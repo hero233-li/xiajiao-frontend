@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "build:apk": "tsc --noEmit -p tsconfig.json && vite build --base=/apk/ --outDir=dist-apk",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },

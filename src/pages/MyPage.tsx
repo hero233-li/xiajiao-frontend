@@ -10,6 +10,7 @@ import {
   RefreshCw,
   Server,
   ShieldCheck,
+  Smartphone,
   type LucideIcon,
 } from 'lucide-react';
 import { authApi, getPersist, type ApiEnvelope, type User } from '../lib/api';
@@ -470,6 +471,26 @@ export function MyPage() {
           </div>
         </section>
       </div>
+
+      <section className="glass flex flex-wrap items-center gap-3 p-4 sm:p-5" aria-labelledby="android-heading">
+        <span className="bg-brand-soft text-brand-ink grid size-9 shrink-0 place-items-center rounded-full">
+          <Smartphone size={16} strokeWidth={1.8} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h2 id="android-heading" className="text-ink text-[15px] font-semibold">
+            安卓客户端
+          </h2>
+          <p className="text-muted mt-0.5 text-[12px]">安装包与网页版分开部署，网页改动不会影响 APK</p>
+        </div>
+        <a
+          href="/apk/downloads/xiajiao.apk"
+          download
+          className="pill min-h-11 shrink-0 px-4 text-[13px]"
+          aria-label="下载安卓 APK 安装包"
+        >
+          下载 APK
+        </a>
+      </section>
 
       <button
         type="button"
