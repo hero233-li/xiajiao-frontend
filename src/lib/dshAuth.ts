@@ -1,5 +1,5 @@
 import { request } from './api';
-import { DSH_IS_SAME_ORIGIN, DSH_WEB_URL } from './dsh';
+import { DSH_IS_SAME_ORIGIN, DSH_LOGIN_PATH, DSH_WEB_URL } from './dsh';
 
 const STORAGE_KEY = 'xj.dsh.launch-url';
 
@@ -40,7 +40,7 @@ export function fetchDshLaunchUrl(): Promise<string> {
   if (!DSH_IS_SAME_ORIGIN) return Promise.resolve(DSH_WEB_URL);
   if (!pending) {
     pending = request
-      .get<{ token: string }>('/ai/dsh-login')
+      .get<{ token: string }>(DSH_LOGIN_PATH)
       .then(({ token }) => {
         const url = buildLaunchUrl(token);
         storeUrl(url);

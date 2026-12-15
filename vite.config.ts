@@ -20,6 +20,19 @@ export default defineConfig(({ mode }) => {
         '/api': { target, changeOrigin: true },
         // 实践演练的 AI 批改：本地开发也走线上同一条反代，不必在 Mac 上再起一套批改服务。
         '/lab-grade': { target, changeOrigin: true },
+        // APK 专用 DSH 实例；必须在 /dsh 之前，避免被更短的前缀先匹配。
+        '/dsh-apk': {
+          target: dshTarget,
+          changeOrigin: true,
+          ws: true,
+          configure: (proxy) => {
+            proxy.on('proxyReq', (proxyReq) => proxyReq.setHeader('origin', dshOrigin));
+            proxy.on('proxyReqWs', (proxyReq) => proxyReq.setHeader('origin', dshOrigin));
+          },
+          ...(dshTargetIsLocal
+            ? { rewrite: (path: string) => path.replace(/^\/dsh-apk/, '') || '/' }
+            : {}),
+        },
         // DSH Web 与线上 Nginx 一样去掉 /dsh 前缀；保留 Host/Origin，DSH 才认得出同源会话。
         '/dsh': {
           target: dshTarget,
