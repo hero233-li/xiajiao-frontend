@@ -17,7 +17,6 @@ import { EnglishSchedulePage } from '../pages/english/EnglishSchedulePage';
 import { RoadmapPage } from '../pages/code/RoadmapPage';
 import { TrackPage } from '../pages/code/TrackPage';
 import { AiTrainerPage } from '../pages/other/AiTrainerPage';
-import { AiPage } from '../pages/AiPage';
 import { MyPage } from '../pages/MyPage';
 
 function RequireAuth() {
@@ -31,6 +30,10 @@ function RequireAuth() {
 
 function NotFound() {
   return <Placeholder title="页面不存在" note="地址可能已经调整，请从左侧导航重新进入。" />;
+}
+
+function AiRoute() {
+  return null;
 }
 
 export function App() {
@@ -86,7 +89,7 @@ export function App() {
           }
         />
         <Route path="/other/ai-trainer" element={<AiTrainerPage />} />
-        <Route path="/ai" element={<AiPage />} />
+        <Route path="/ai" element={<AiRoute />} />
         <Route path="/me" element={<MyPage />} />
         <Route path="/exams" element={<Placeholder title="历年试卷" note="试卷列表、成绩与工作台。" />} />
         <Route path="/settings" element={<Placeholder title="设置" note="账号与偏好。" />} />

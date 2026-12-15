@@ -17,6 +17,8 @@ import { NavDrawerContext } from './NavDrawerContext';
 import { DesktopSidebar, NavTree, BrandLink } from './Sidebar';
 import { SiteFooter } from './SiteFooter';
 import { useUser } from '../lib/useSession';
+import { AiPage } from '../pages/AiPage';
+import { prefetchDshLaunchUrl } from '../lib/dshAuth';
 
 const MOBILE_TABS = [
   { to: '/today', label: '备考', icon: CalendarCheck, active: (p: string) => p === '/today' },
@@ -67,8 +69,13 @@ export function AppShell() {
   const { pathname } = useLocation();
   const [accountOpen, setAccountOpen] = useState(false);
   const [dark, setDark] = useState(() => initialTheme());
+  const [aiMounted, setAiMounted] = useState(() => pathname.startsWith('/ai'));
   const accountRef = useRef<HTMLDivElement | null>(null);
   const drawerRef = useRef<HTMLDialogElement | null>(null);
+
+  useEffect(() => {
+    prefetchDshLaunchUrl();
+  }, []);
 
   useEffect(() => {
     if (!accountOpen) return;
@@ -118,6 +125,10 @@ export function AppShell() {
 
   const initial = (user?.username ?? '?').slice(0, 1).toUpperCase();
   const isAi = pathname.startsWith('/ai');
+
+  useEffect(() => {
+    if (isAi) setAiMounted(true);
+  }, [isAi]);
 
   return (
     <NavDrawerContext.Provider value={openDrawer}>
@@ -187,6 +198,7 @@ export function AppShell() {
         <div className={`min-w-0 flex-1 lg:pt-5 ${isAi ? 'flex min-h-0 flex-col' : ''}`}>
           <main className={isAi ? 'flex min-h-0 flex-1 flex-col' : undefined}>
             <Outlet />
+            {aiMounted || isAi ? <AiPage active={isAi} /> : null}
           </main>
           {!isAi && <SiteFooter />}
         </div>
