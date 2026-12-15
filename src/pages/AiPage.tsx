@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Bot, KeyRound, Loader2, RefreshCw, ShieldAlert, WifiOff } from 'lucide-react';
 import { DSH_IS_SAME_ORIGIN, DSH_WEB_URL } from '../lib/dsh';
+import { request } from '../lib/api';
 
 type DshState = 'checking' | 'ready' | 'auth' | 'offline';
 
@@ -8,6 +9,8 @@ export function AiPage() {
   const [state, setState] = useState<DshState>('checking');
   const [token, setToken] = useState('');
   const [authError, setAuthError] = useState('');
+  const [launchUrl, setLaunchUrl] = useState<string | null>(null);
+  const [autoError, setAutoError] = useState('');
 
   const check = useCallback(async () => {
     setState('checking');
@@ -22,9 +25,26 @@ export function AiPage() {
         credentials: 'include',
         cache: 'no-store',
       });
-      if (res.ok) setState('ready');
-      else if (res.status === 401 || res.status === 403) setState('auth');
-      else setState('offline');
+      if (res.ok) {
+        setState('ready');
+        return;
+      }
+      if (res.status === 401 || res.status === 403) {
+        // 主站已登录时，向后端换取 DSH 当前启动令牌；iframe 加载一次即可写入 DSH 会话 cookie。
+        try {
+          const { token: launchToken } = await request.get<{ token: string }>('/ai/dsh-login');
+          const target = new URL(DSH_WEB_URL, window.location.origin);
+          target.searchParams.set('token', launchToken);
+          setLaunchUrl(target.toString());
+          setAutoError('');
+          setState('ready');
+        } catch (error) {
+          setAutoError(error instanceof Error ? error.message : '');
+          setState('auth');
+        }
+        return;
+      }
+      setState('offline');
     } catch {
       setState('offline');
     }
@@ -78,7 +98,7 @@ export function AiPage() {
         style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
       >
         <iframe
-          src={DSH_WEB_URL}
+          src={launchUrl ?? DSH_WEB_URL}
           title="AI 对话 · DeepSeekRuntime"
           className="min-h-0 w-full flex-1 border-0 bg-white"
           allow="clipboard-read; clipboard-write; microphone; autoplay"
@@ -112,7 +132,9 @@ export function AiPage() {
         </h1>
         <p className="text-secondary mt-2 text-[13px] leading-relaxed">
           {isAuth
-            ? 'AI 对话由站内 DSH Web 提供。当前浏览器还没有 DSH 登录态，完成一次认证后即可在这里直接对话。'
+            ? autoError
+              ? '自动进入 AI 对话没有成功，请确认主站登录态有效后重新检测；也可以手动粘贴服务器提供的 DSH 令牌。'
+              : 'AI 对话由站内 DSH Web 提供。请先确认主站已登录，再重新检测。'
             : isOffline
               ? '暂时无法连接到 DSH Web。请稍后重试，或确认服务器上的 dsh web 服务正在运行。'
               : `正在检测 ${DSH_WEB_URL} 的可用状态。`}

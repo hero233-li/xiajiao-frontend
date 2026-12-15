@@ -3,7 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import {
   Bot,
   Database,
+  HardDrive,
   LogOut,
+  MemoryStick,
   Menu,
   RefreshCw,
   Server,
@@ -24,7 +26,25 @@ interface Probe {
   detail?: string;
 }
 
+interface ResourceUsage {
+  usedBytes: number;
+  totalBytes: number;
+  percent: number;
+}
+
+interface SystemMetrics {
+  status: string;
+  memory: ResourceUsage | null;
+  disk: ResourceUsage | null;
+}
+
+interface SystemProbe extends Probe {
+  memory?: ResourceUsage | null;
+  disk?: ResourceUsage | null;
+}
+
 const CHECKING: Probe = { state: 'checking' };
+const CHECKING_SYSTEM: SystemProbe = { state: 'checking' };
 
 const SYNC_LABEL: Record<SyncState, string> = {
   loading: '正在同步',
@@ -110,13 +130,43 @@ async function probeDsh(): Promise<Probe> {
   }
 }
 
-function overallStatus(api: Probe, db: Probe, dsh: Probe) {
-  if ([api, db, dsh].some((probe) => probe.state === 'checking')) {
+async function probeSystem(): Promise<SystemProbe> {
+  const started = performance.now();
+  try {
+    const data = await fetchEnvelope<SystemMetrics>('/health/system');
+    const latencyMs = Math.round(performance.now() - started);
+    const missing = !data.memory || !data.disk;
+    return {
+      state: data.status === 'UP' && !missing ? 'up' : 'warn',
+      latencyMs,
+      memory: data.memory,
+      disk: data.disk,
+      detail: missing ? '部分资源指标不可用' : data.status === 'UP' ? undefined : `状态 ${data.status}`,
+    };
+  } catch (error) {
+    return { state: 'down', detail: errorText(error) };
+  }
+}
+
+function formatBytes(bytes: number) {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+  const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+  const exponent = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+  const value = bytes / 1024 ** exponent;
+  return `${value >= 10 || exponent === 0 ? value.toFixed(0) : value.toFixed(1)} ${units[exponent]}`;
+}
+
+function overallStatus(api: Probe, db: Probe, dsh: Probe, system: SystemProbe) {
+  if ([api, db, dsh, system].some((probe) => probe.state === 'checking')) {
     return { label: '检测中', tone: 'neutral' as const };
   }
   if (api.state === 'down') return { label: '服务异常', tone: 'danger' as const };
-  if (db.state === 'down' || dsh.state === 'down') return { label: '部分异常', tone: 'warn' as const };
-  if (api.state === 'warn' || db.state === 'warn') return { label: '需要关注', tone: 'warn' as const };
+  if (db.state === 'down' || dsh.state === 'down' || system.state === 'down') {
+    return { label: '部分异常', tone: 'warn' as const };
+  }
+  if (api.state === 'warn' || db.state === 'warn' || system.state === 'warn') {
+    return { label: '需要关注', tone: 'warn' as const };
+  }
   return { label: '运行正常', tone: 'ok' as const };
 }
 
@@ -176,6 +226,66 @@ function StatusRow({
   );
 }
 
+function UsageRow({
+  icon: Icon,
+  label,
+  usage,
+  checking,
+  detail,
+}: {
+  icon: LucideIcon;
+  label: string;
+  usage?: ResourceUsage | null;
+  checking: boolean;
+  detail?: string;
+}) {
+  const percent = usage ? Math.min(100, Math.max(0, usage.percent)) : null;
+  const fill =
+    percent == null
+      ? 'bg-[var(--slate-8)]'
+      : percent >= 90
+        ? 'bg-danger-solid'
+        : percent >= 75
+          ? 'bg-warn'
+          : 'bg-brand';
+
+  return (
+    <div className="flex items-start gap-3 py-3">
+      <span className="bg-brand-soft text-brand-ink mt-0.5 grid size-9 shrink-0 place-items-center rounded-full">
+        <Icon size={16} strokeWidth={1.8} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-ink text-[14px] font-medium">{label}</span>
+          <span className="text-ink shrink-0 text-[13px] font-semibold tabular-nums">
+            {percent != null ? `${Math.round(percent)}%` : checking ? '检测中' : '—'}
+          </span>
+        </div>
+        <div
+          role="progressbar"
+          aria-label={`${label}占用率`}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent ?? undefined}
+          className="bg-surface-2 mt-2 h-1.5 overflow-hidden rounded-full"
+        >
+          <div
+            className={`h-full rounded-full transition-[width] duration-500 ${fill}`}
+            style={{ width: `${percent ?? 0}%` }}
+          />
+        </div>
+        <p className="text-muted mt-1 text-[12px] tabular-nums">
+          {usage
+            ? `已用 ${formatBytes(usage.usedBytes)} / 共 ${formatBytes(usage.totalBytes)}`
+            : checking
+              ? '读取中…'
+              : detail || '无法读取'}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function MyPage() {
   const session = useSession();
   const cachedUser = session?.user ?? null;
@@ -187,6 +297,7 @@ export function MyPage() {
   const [api, setApi] = useState<Probe>(CHECKING);
   const [db, setDb] = useState<Probe>(CHECKING);
   const [dsh, setDsh] = useState<Probe>(CHECKING);
+  const [system, setSystem] = useState<SystemProbe>(CHECKING_SYSTEM);
   const [checkedAt, setCheckedAt] = useState<Date | null>(null);
   const [checking, setChecking] = useState(false);
   const runningRef = useRef(false);
@@ -198,10 +309,16 @@ export function MyPage() {
     runningRef.current = true;
     setChecking(true);
     try {
-      const [nextApi, nextDb, nextDsh] = await Promise.all([probeApi(), probeDatabase(), probeDsh()]);
+      const [nextApi, nextDb, nextDsh, nextSystem] = await Promise.all([
+        probeApi(),
+        probeDatabase(),
+        probeDsh(),
+        probeSystem(),
+      ]);
       setApi(nextApi);
       setDb(nextDb);
       setDsh(nextDsh);
+      setSystem(nextSystem);
       setCheckedAt(new Date());
     } finally {
       setChecking(false);
@@ -236,7 +353,7 @@ export function MyPage() {
   }
 
   const initial = (user?.username ?? '?').slice(0, 1).toUpperCase();
-  const overall = overallStatus(api, db, dsh);
+  const overall = overallStatus(api, db, dsh, system);
   const overallTone =
     overall.tone === 'ok'
       ? 'bg-success-soft text-success-ink'
@@ -316,7 +433,7 @@ export function MyPage() {
                 <h2 id="server-heading" className="text-ink text-[16px] font-semibold">
                   服务器监测
                 </h2>
-                <p className="text-muted text-[12px]">主站、数据库与 AI 对话服务</p>
+                <p className="text-muted text-[12px]">主站、数据库、AI 对话与资源占用</p>
               </div>
             </div>
             <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium ${overallTone}`}>
@@ -329,6 +446,20 @@ export function MyPage() {
             <StatusRow icon={Server} label="主站接口" probe={api} />
             <StatusRow icon={Database} label="数据库" probe={db} />
             <StatusRow icon={Bot} label="AI 对话（DSH）" probe={dsh} />
+            <UsageRow
+              icon={MemoryStick}
+              label="内存"
+              usage={system.memory}
+              checking={system.state === 'checking'}
+              detail={system.detail}
+            />
+            <UsageRow
+              icon={HardDrive}
+              label="磁盘"
+              usage={system.disk}
+              checking={system.state === 'checking'}
+              detail={system.detail}
+            />
           </div>
 
           <div className="text-muted mt-3 flex flex-wrap items-center justify-between gap-1 text-[12px]">
