@@ -1,29 +1,101 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, Outlet, useNavigate } from 'react-router-dom';
-import { LogOut, Moon, Sun } from 'lucide-react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import {
+  BookOpen,
+  CalendarCheck,
+  Languages,
+  ListChecks,
+  LogOut,
+  Menu,
+  Moon,
+  Sun,
+  X,
+} from 'lucide-react';
 import { authApi } from '../lib/api';
 import { applyTheme, initialTheme } from '../lib/theme';
-import qGirl from '../assets/q-girl.svg';
-import { Sidebar } from './Sidebar';
+import { DesktopSidebar, NavTree, BrandLink } from './Sidebar';
 import { SiteFooter } from './SiteFooter';
 import { useUser } from '../lib/useSession';
+
+const MOBILE_TABS = [
+  { to: '/today', label: '备考', icon: CalendarCheck, active: (p: string) => p === '/today' },
+  { to: '/tasks/daily', label: '任务', icon: ListChecks, active: (p: string) => p.startsWith('/tasks') },
+  { to: '/zikao/courses', label: '自考', icon: BookOpen, active: (p: string) => p.startsWith('/zikao') },
+  { to: '/english/schedule', label: '英语', icon: Languages, active: (p: string) => p.startsWith('/english') },
+];
+
+function MobileTabBar({
+  onOpenMenu,
+  menuButtonRef,
+}: {
+  onOpenMenu: () => void;
+  menuButtonRef: RefObject<HTMLButtonElement>;
+}) {
+  const { pathname } = useLocation();
+  const menuActive = !MOBILE_TABS.some((tab) => tab.active(pathname));
+  const itemClass = (active: boolean) =>
+    `flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-[18px] px-1 py-1 text-[12px] leading-none transition-colors duration-[var(--duration)] ease-[var(--ease-out)] ${
+      active
+        ? 'bg-brand-soft text-brand-ink font-medium'
+        : 'text-secondary hover:bg-glass-fill-quiet hover:text-ink'
+    }`;
+
+  return (
+    <nav
+      aria-label="快捷导航"
+      className="fixed left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-[430px] -translate-x-1/2 lg:hidden"
+      style={{ bottom: 'max(0.65rem, env(safe-area-inset-bottom, 0px))' }}
+    >
+      <div className="glass-panel flex items-stretch gap-1 rounded-[26px] p-1.5">
+        {MOBILE_TABS.map(({ to, label, icon: Icon, active }) => {
+          const isActive = active(pathname);
+          return (
+            <Link
+              key={to}
+              to={to}
+              aria-current={isActive ? 'page' : undefined}
+              className={itemClass(isActive)}
+            >
+              <Icon size={19} strokeWidth={isActive ? 2 : 1.75} />
+              <span>{label}</span>
+            </Link>
+          );
+        })}
+        <button
+          ref={menuButtonRef}
+          type="button"
+          onClick={onOpenMenu}
+          aria-label="打开全部导航"
+          aria-haspopup="dialog"
+          className={itemClass(menuActive)}
+        >
+          <Menu size={19} strokeWidth={menuActive ? 2 : 1.75} />
+          <span>全部</span>
+        </button>
+      </div>
+    </nav>
+  );
+}
 
 export function AppShell() {
   const user = useUser();
   const navigate = useNavigate();
-  const [sheetOpen, setSheetOpen] = useState(false);
+  const { pathname } = useLocation();
+  const [accountOpen, setAccountOpen] = useState(false);
   const [dark, setDark] = useState(() => initialTheme());
-  const menuRef = useRef<HTMLDivElement | null>(null);
+  const accountRef = useRef<HTMLDivElement | null>(null);
+  const drawerRef = useRef<HTMLDialogElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!sheetOpen) return;
+    if (!accountOpen) return;
     const onDown = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setSheetOpen(false);
+      if (accountRef.current && !accountRef.current.contains(e.target as Node)) {
+        setAccountOpen(false);
       }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSheetOpen(false);
+      if (e.key === 'Escape') setAccountOpen(false);
     };
     document.addEventListener('mousedown', onDown);
     window.addEventListener('keydown', onKey);
@@ -31,12 +103,29 @@ export function AppShell() {
       document.removeEventListener('mousedown', onDown);
       window.removeEventListener('keydown', onKey);
     };
-  }, [sheetOpen]);
+  }, [accountOpen]);
+
+  useEffect(() => {
+    setAccountOpen(false);
+    if (drawerRef.current?.open) drawerRef.current.close();
+  }, [pathname]);
 
   function toggleTheme() {
     const next = !dark;
     setDark(next);
     applyTheme(next);
+  }
+
+  function openDrawer() {
+    setAccountOpen(false);
+    if (!drawerRef.current?.open) {
+      drawerRef.current?.showModal();
+      drawerRef.current?.querySelector<HTMLButtonElement>('button[aria-label="关闭导航"]')?.focus();
+    }
+  }
+
+  function closeDrawer() {
+    drawerRef.current?.close();
   }
 
   async function signOut() {
@@ -47,78 +136,119 @@ export function AppShell() {
   const initial = (user?.username ?? '?').slice(0, 1).toUpperCase();
 
   return (
-    <div className="flex min-h-full flex-col">
-      <header className="mx-auto flex w-full max-w-[1380px] items-center justify-between px-4 pt-5 pb-4 sm:px-6 lg:px-8">
-        <Link to="/today" className="text-ink flex items-center gap-2.5 text-[15px] font-semibold tracking-tight">
-          <span
-            className="grid size-9 place-items-center overflow-hidden rounded-full shadow-[0_0_0_2px_#fff,0_6px_16px_rgba(15,23,42,0.12)]"
-            style={{ background: 'linear-gradient(160deg, var(--blue-2) 0%, var(--iris-3) 100%)' }}
-          >
-            <img src={qGirl} alt="" className="size-full object-cover" draggable={false} />
-          </span>
-          菲比啾比卷卷卷
-        </Link>
+    <div className="min-h-dvh">
+      <header
+        className="sticky top-0 z-30 px-4 pb-1.5 sm:px-6 lg:hidden"
+        style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))' }}
+      >
+        <div className="glass-panel flex items-center justify-between gap-2 rounded-full py-1.5 pr-1.5 pl-2">
+          <BrandLink />
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={dark ? '切换到浅色模式' : '切换到深色模式'}
-            title={dark ? '浅色模式' : '深色模式'}
-            className="pill size-9 justify-center p-0 text-secondary hover:text-ink"
-          >
-            {dark ? <Sun size={15} strokeWidth={1.8} /> : <Moon size={15} strokeWidth={1.8} />}
-          </button>
-
-          <div ref={menuRef} className="relative">
+          <div className="flex items-center gap-1">
             <button
               type="button"
-              onClick={() => setSheetOpen((v) => !v)}
-              aria-expanded={sheetOpen}
-              className="pill h-9 gap-2 px-2 text-[13px]"
+              onClick={toggleTheme}
+              aria-label={dark ? '切换到浅色模式' : '切换到深色模式'}
+              title={dark ? '浅色模式' : '深色模式'}
+              className="pill size-11 justify-center p-0 text-secondary hover:text-ink"
             >
-              <span className="bg-brand-soft text-brand-ink grid size-6 place-items-center rounded-full text-[12px] font-semibold">
-                {initial}
-              </span>
-              <span className="text-ink hidden max-w-[7rem] truncate pr-1 sm:inline">
-                {user?.username ?? '未登录'}
-              </span>
+              {dark ? <Sun size={16} strokeWidth={1.8} /> : <Moon size={16} strokeWidth={1.8} />}
             </button>
 
-            {sheetOpen && (
-              <div className="glass-panel absolute top-11 right-0 z-30 w-48 p-1.5">
-                <p className="text-muted truncate px-3 pt-1.5 pb-2 text-[12px]">
-                  {user?.role === 'ADMIN' ? '管理员' : '学员'}
-                </p>
-                <div className="hairline-t pt-1">
-                  <button
-                    type="button"
-                    onClick={() => void signOut()}
-                    className="text-secondary hover:bg-surface-2/70 hover:text-ink flex w-full items-center gap-2 rounded-[14px] px-3 py-2 text-[13px] transition-colors"
-                  >
-                    <LogOut size={15} strokeWidth={1.8} /> 退出登录
-                  </button>
+            <div ref={accountRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setAccountOpen((v) => !v)}
+                aria-expanded={accountOpen}
+                aria-label="账号菜单"
+                className="pill h-11 gap-2 px-2 text-[13px]"
+              >
+                <span className="bg-brand-soft text-brand-ink grid size-7 place-items-center rounded-full text-[12px] font-semibold">
+                  {initial}
+                </span>
+                <span className="text-ink hidden max-w-[6rem] truncate pr-1 sm:inline">
+                  {user?.username ?? '未登录'}
+                </span>
+              </button>
+
+              {accountOpen ? (
+                <div className="glass-panel absolute top-12 right-0 z-30 w-48 p-1.5">
+                  <p className="text-muted truncate px-3 pt-1.5 pb-2 text-[12px]">
+                    {user?.role === 'ADMIN' ? '管理员' : '学员'}
+                  </p>
+                  <div className="hairline-t pt-1">
+                    <button
+                      type="button"
+                      onClick={() => void signOut()}
+                      className="text-secondary hover:bg-surface-2/70 hover:text-ink flex min-h-11 w-full items-center gap-2 rounded-[14px] px-3 text-[13px] transition-colors"
+                    >
+                      <LogOut size={15} strokeWidth={1.8} /> 退出登录
+                    </button>
+                  </div>
                 </div>
-              </div>
-            )}
+              ) : null}
+            </div>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1380px] px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-4 lg:grid-cols-[216px_minmax(0,1fr)] lg:gap-5">
-          <div className="lg:sticky lg:top-5">
-            <Sidebar />
-          </div>
-          <div className="min-w-0">
+      <div className="app-main-wrap mx-auto flex w-full max-w-[1440px] flex-1 items-start gap-6 px-4 sm:px-6 lg:px-8">
+        <DesktopSidebar user={user} dark={dark} onToggleTheme={toggleTheme} onSignOut={() => void signOut()} />
+
+        <div className="min-w-0 flex-1 lg:pt-5">
+          <main>
             <Outlet />
+          </main>
+          <SiteFooter />
+        </div>
+      </div>
+
+      <MobileTabBar onOpenMenu={openDrawer} menuButtonRef={menuButtonRef} />
+
+      <dialog
+        ref={drawerRef}
+        aria-label="全部导航"
+        className="nav-drawer lg:hidden"
+        onClose={() => {
+          if (menuButtonRef.current?.offsetParent) menuButtonRef.current.focus();
+        }}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close();
+        }}
+      >
+        <div className="glass-panel nav-drawer__sheet">
+          <div className="flex items-center justify-between gap-2 px-3 pt-3 pb-1">
+            <p className="text-ink text-[15px] font-semibold">全部入口</p>
+            <form method="dialog">
+              <button type="submit" aria-label="关闭导航" className="pill size-11 justify-center p-0">
+                <X size={17} strokeWidth={1.8} />
+              </button>
+            </form>
+          </div>
+
+          <div className="hairline-t mt-1 px-1.5 py-2">
+            <NavTree variant="drawer" onNavigate={closeDrawer} />
+          </div>
+
+          <div className="hairline-t mt-1 flex items-center gap-2 px-2 pt-2 pb-1">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="pill text-secondary min-h-11 flex-1 px-3 text-[13px]"
+            >
+              {dark ? <Sun size={16} strokeWidth={1.8} /> : <Moon size={16} strokeWidth={1.8} />}
+              {dark ? '浅色模式' : '深色模式'}
+            </button>
+            <button
+              type="button"
+              onClick={() => void signOut()}
+              className="pill text-secondary min-h-11 flex-1 px-3 text-[13px]"
+            >
+              <LogOut size={16} strokeWidth={1.8} /> 退出登录
+            </button>
           </div>
         </div>
-      </main>
-
-      <div className="mt-auto">
-        <SiteFooter />
-      </div>
+      </dialog>
     </div>
   );
 }
