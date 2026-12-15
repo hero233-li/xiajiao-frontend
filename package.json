@@ -16,6 +16,7 @@
     "@radix-ui/colors": "^3.0.0",
     "@tanstack/react-query": "5.104.0",
     "axios": "1.20.0",
+    "katex": "^0.19.1",
     "lucide-react": "^1.49.0",
     "prettier": "^3.9.10",
     "prettier-plugin-java": "^2.11.0",
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",
+    "@types/katex": "^0.16.8",
     "@types/node": "22.20.4",
     "@types/react": "18.3.31",
     "@types/react-dom": "18.3.7",

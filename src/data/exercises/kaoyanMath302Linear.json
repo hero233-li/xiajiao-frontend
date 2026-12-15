@@ -1,0 +1,1414 @@
+{
+  "courseId": "ky-math302",
+  "examType": "kaoyan",
+  "code": "302",
+  "name": "数学二",
+  "textbook": "张宇《考研数学基础 30 讲》线性代数 9 讲（数学二范围：第 1–6 讲为主，全书例题）",
+  "chapters": [
+    {
+      "id": "ky302-linear-ch1",
+      "no": 1,
+      "title": "第1讲 行列式",
+      "shortTitle": "第1讲 行列式",
+      "pdfPages": "11-18",
+      "questions": [
+        {
+          "id": "ky302-linear-ch1-ex01",
+          "type": "fill",
+          "sectionTitle": "例题·一、具体型行列式的计算：$a_{ij}$ 已给出",
+          "no": 1,
+          "stem": "已知 $f(x)=\\begin{vmatrix}2x+1&3&2x+1&1\\\\2x&-3&4x&-2\\\\2x+1&2&2x+1&1\\\\2x&-4&4x&-2\\end{vmatrix}$，$g(x)=\\begin{vmatrix}2x+1&1&2x+1&3\\\\5x+1&-2&4x&-3\\\\0&1&2x+1&2\\\\2x&-2&4x&-4\\end{vmatrix}$，则方程 $f(x)=g(x)$ 的不同的根的个数为 ______．",
+          "answer": "2",
+          "answerSource": "appendix",
+          "explanation": "$f(x)=\\begin{vmatrix}2x+1&3&2x+1&1\\\\2x&-3&4x&-2\\\\0&-1&0&0\\\\2x&-4&4x&-2\\end{vmatrix}=\\begin{vmatrix}2x+1&3&2x+1&1\\\\2x&-3&4x&-2\\\\0&-1&0&0\\\\0&-1&0&0\\end{vmatrix}=\\begin{vmatrix}2x+1&3&2x+1&1\\\\2x&-3&4x&-2\\\\0&-1&0&0\\\\0&0&0&0\\end{vmatrix}=0$，$$g(x)=\\begin{vmatrix}2x+1&1&2x+1&3\\\\9x+3&0&8x+2&3\\\\-2x-1&0&0&-1\\\\6x+2&0&8x+2&2\\end{vmatrix}=-\\begin{vmatrix}9x+3&8x+2&3\\\\-2x-1&0&-1\\\\6x+2&8x+2&2\\end{vmatrix}=-\\begin{vmatrix}3x+1&0&1\\\\-2x-1&0&-1\\\\6x+2&8x+2&2\\end{vmatrix}=-x(8x+2)，$$所以 $-x(8x+2)=0$，有两个不相等的根．"
+        },
+        {
+          "id": "ky302-linear-ch1-ex02",
+          "type": "fill",
+          "sectionTitle": "例题·一、具体型行列式的计算：$a_{ij}$ 已给出",
+          "no": 2,
+          "stem": "已知线性方程组 $\\begin{cases}ax_1+x_3=1,\\\\x_1+ax_2+x_3=0,\\\\x_1+2x_2+ax_3=0,\\\\ax_1+bx_2=2\\end{cases}$ 有解，其中 $a$，$b$ 为常数．若 $\\begin{vmatrix}a&0&1\\\\1&a&1\\\\1&2&a\\end{vmatrix}=4$，则 $\\begin{vmatrix}1&a&1\\\\1&2&a\\\\a&b&0\\end{vmatrix}=$ ______．",
+          "answer": "8",
+          "answerSource": "appendix",
+          "explanation": "由于 $\\begin{vmatrix}a&0&1\\\\1&a&1\\\\1&2&a\\end{vmatrix}=4\\neq 0$，则 $r\\begin{bmatrix}a&0&1\\\\1&a&1\\\\1&2&a\\\\a&b&0\\end{bmatrix}=3$，又已知方程组有解，则 $r\\begin{bmatrix}a&0&1&1\\\\1&a&1&0\\\\1&2&a&0\\\\a&b&0&2\\end{bmatrix}=3$，即 $$\\begin{vmatrix}a&0&1&1\\\\1&a&1&0\\\\1&2&a&0\\\\a&b&0&2\\end{vmatrix}=0，$$有 $$-\\begin{vmatrix}1&a&1\\\\1&2&a\\\\a&b&0\\end{vmatrix}+2\\begin{vmatrix}a&0&1\\\\1&a&1\\\\1&2&a\\end{vmatrix}=0，$$故 $\\begin{vmatrix}1&a&1\\\\1&2&a\\\\a&b&0\\end{vmatrix}=8$．"
+        },
+        {
+          "id": "ky302-linear-ch1-ex03",
+          "type": "fill",
+          "sectionTitle": "例题·一、具体型行列式的计算：$a_{ij}$ 已给出",
+          "no": 3,
+          "stem": "设 $\\alpha=[x_1,x_2,\\cdots,x_n]^{\\mathrm{T}}\\neq \\mathbf{0}$，则 $|\\alpha\\alpha^{\\mathrm{T}}+E|=$ ______．",
+          "answer": "$1+\\sum\\limits_{i=1}^{n}x_i^2$",
+          "answerSource": "appendix",
+          "explanation": "法一 $$|\\alpha\\alpha^{\\mathrm{T}}+E|=\\begin{vmatrix}1+x_1^2&x_1x_2&\\cdots&x_1x_n\\\\x_2x_1&1+x_2^2&\\cdots&x_2x_n\\\\\\vdots&\\vdots&&\\vdots\\\\x_nx_1&x_nx_2&\\cdots&1+x_n^2\\end{vmatrix}\\overset{(*)}{=}\\begin{vmatrix}1&x_1&x_2&\\cdots&x_n\\\\0&1+x_1^2&x_1x_2&\\cdots&x_1x_n\\\\0&x_2x_1&1+x_2^2&\\cdots&x_2x_n\\\\\\vdots&\\vdots&\\vdots&&\\vdots\\\\0&x_nx_1&x_nx_2&\\cdots&1+x_n^2\\end{vmatrix}_{n+1}$$（$(*)$ 处来自加边法），$$=\\begin{vmatrix}1&x_1&x_2&\\cdots&x_n\\\\-x_1&1&0&\\cdots&0\\\\-x_2&0&1&\\cdots&0\\\\\\vdots&\\vdots&\\vdots&&\\vdots\\\\-x_n&0&0&\\cdots&1\\end{vmatrix}_{n+1}=\\begin{vmatrix}1+\\sum\\limits_{i=1}^{n}x_i^2&x_1&\\cdots&x_n\\\\0&1&\\cdots&0\\\\\\vdots&\\vdots&&\\vdots\\\\0&0&\\cdots&1\\end{vmatrix}=1+\\sum\\limits_{i=1}^{n}x_i^2.$$法二 因为 $\\alpha\\alpha^{\\mathrm{T}}$ 的特征值为 $\\sum\\limits_{i=1}^{n}x_i^2,0,0,\\cdots,0$，这里有 $n-1$ 个特征值 $0$，于是 $\\alpha\\alpha^{\\mathrm{T}}+E$ 的特征值为 $1+\\sum\\limits_{i=1}^{n}x_i^2,1,1,\\cdots,1$，这里有 $n-1$ 个特征值 $1$．再由第 7 讲的“一、（2）”知，$|\\alpha\\alpha^{\\mathrm{T}}+E|=\\left(1+\\sum\\limits_{i=1}^{n}x_i^{2}\\right)\\times 1\\times 1\\times\\cdots\\times 1=1+\\sum\\limits_{i=1}^{n}x_i^{2}$．"
+        },
+        {
+          "id": "ky302-linear-ch1-ex04",
+          "type": "fill",
+          "sectionTitle": "例题·一、具体型行列式的计算：$a_{ij}$ 已给出",
+          "no": 4,
+          "stem": "$$D_n=\\begin{vmatrix}b&-1&0&\\cdots&0&0\\\\0&b&-1&\\cdots&0&0\\\\\\vdots&\\vdots&\\vdots&&\\vdots&\\vdots\\\\0&0&0&\\cdots&b&-1\\\\a_n&a_{n-1}&a_{n-2}&\\cdots&a_2&b+a_1\\end{vmatrix}=$$ ______．",
+          "answer": "$b^n+a_1b^{n-1}+a_2b^{n-2}+\\cdots+a_{n-1}b+a_n$",
+          "answerSource": "appendix",
+          "explanation": "递推法．按第 1 列展开，得 $$D_n=b\\begin{vmatrix}b&-1&0&\\cdots&0&0\\\\0&b&-1&\\cdots&0&0\\\\\\vdots&\\vdots&\\vdots&&\\vdots&\\vdots\\\\a_{n-1}&a_{n-2}&a_{n-3}&\\cdots&a_2&b+a_1\\end{vmatrix}_{n-1}+(-1)^{n+1}a_n\\begin{vmatrix}-1&0&\\cdots&0&0\\\\b&-1&\\cdots&0&0\\\\\\vdots&\\vdots&&\\vdots&\\vdots\\\\0&0&\\cdots&b&-1\\end{vmatrix}_{n-1}=bD_{n-1}+a_n.$$下面做递推，得 $$D_n=bD_{n-1}+a_n=b(bD_{n-2}+a_{n-1})+a_n=b^2D_{n-2}+a_{n-1}b+a_n$$ $$=b^2(bD_{n-3}+a_{n-2})+a_{n-1}b+a_n=\\cdots=b^{n-1}D_1+a_2b^{n-2}+\\cdots+a_{n-1}b+a_n，$$其中 $D_1=b+a_1$，故 $D_n=b^n+a_1b^{n-1}+a_2b^{n-2}+\\cdots+a_{n-1}b+a_n$．"
+        },
+        {
+          "id": "ky302-linear-ch1-ex05",
+          "type": "proof",
+          "sectionTitle": "例题·一、具体型行列式的计算：$a_{ij}$ 已给出",
+          "no": 5,
+          "stem": "证明：$n$ 阶行列式 $$D_n=\\begin{vmatrix}2a&1&0&\\cdots&0&0\\\\a^2&2a&1&\\cdots&0&0\\\\0&a^2&2a&\\cdots&0&0\\\\\\vdots&\\vdots&\\vdots&&\\vdots&\\vdots\\\\0&0&0&\\cdots&2a&1\\\\0&0&0&\\cdots&a^2&2a\\end{vmatrix}=(n+1)a^n.$$",
+          "answer": "$D_n=(n+1)a^n$",
+          "answerSource": "appendix",
+          "explanation": "用第二数学归纳法．当 $n=1$ 时，$D_1=2a=(1+1)a^1$，命题成立．当 $n=2$ 时，$D_2=\\begin{vmatrix}2a&1\\\\a^2&2a\\end{vmatrix}=4a^2-a^2=3a^2=(2+1)a^2$，命题成立．假设当 $n<k$ 时命题成立，则当 $n=k(\\geqslant 3)$ 时，$D_k$ 按第 1 列展开，得 $$D_k=2aD_{k-1}+(-1)^{1+2}a^2\\begin{vmatrix}1&0&0&\\cdots&0&0\\\\a^2&2a&1&\\cdots&0&0\\\\0&a^2&2a&\\cdots&0&0\\\\\\vdots&\\vdots&\\vdots&&\\vdots&\\vdots\\\\0&0&0&\\cdots&2a&1\\\\0&0&0&\\cdots&a^2&2a\\end{vmatrix}_{k-1}$$ $$=2aD_{k-1}-a^2D_{k-2}=2a(k-1+1)a^{k-1}-a^2(k-2+1)a^{k-2}=(k+1)a^k，$$得证，命题成立．"
+        },
+        {
+          "id": "ky302-linear-ch1-ex06",
+          "type": "fill",
+          "sectionTitle": "例题·二、抽象型行列式的计算：$a_{ij}$ 未给出",
+          "no": 6,
+          "stem": "设 $A$，$B$ 为 $n$ 阶正交矩阵，则 $n$ 为奇数时，$|(A-B)(A+B)|=$ ______．",
+          "answer": "0",
+          "answerSource": "appendix",
+          "explanation": "$$|(A-B)(A+B)|=|(A-B)^{\\mathrm{T}}(A+B)|=|A^{\\mathrm{T}}A-B^{\\mathrm{T}}A+A^{\\mathrm{T}}B-B^{\\mathrm{T}}B|=|A^{\\mathrm{T}}B-B^{\\mathrm{T}}A|，$$又 $|(A-B)(A+B)|=|(A+B)^{\\mathrm{T}}(A-B)|=(-1)^n|A^{\\mathrm{T}}B-B^{\\mathrm{T}}A|$，故当 $n$ 为奇数时，$|(A-B)(A+B)|=0$．"
+        },
+        {
+          "id": "ky302-linear-ch1-ex07",
+          "type": "fill",
+          "sectionTitle": "例题·二、抽象型行列式的计算：$a_{ij}$ 未给出",
+          "no": 7,
+          "stem": "设 $A$ 是 4 阶矩阵，且其伴随矩阵 $A^{*}$ 的特征值为 $1$，$-1$，$-2$，$4$，则 $|A^3+2A^2-A-3E|=$ ______．",
+          "answer": "$-\\dfrac{253}{8}$",
+          "answerSource": "appendix",
+          "explanation": "由于 $|A^{*}|=1\\times(-1)\\times(-2)\\times 4=8\\neq 0$，可知 $A^{*}$ 可逆，于是 $A$ 可逆．又 $|A^{*}|=|A|^{n-1}=|A|^3=8$，得 $|A|=2$．故 $A$ 的特征值 $\\lambda_{A}=\\dfrac{|A|}{\\lambda_{A^{*}}}$，即为 $2$，$-2$，$-1$，$\\dfrac{1}{2}$．设 $f(A)=A^3+2A^2-A-3E$，则 $f(A)$ 的特征值为 $$f(2)=2^3+2\\times 2^2-2-3=11，$$ $$f(-2)=(-2)^3+2\\times(-2)^2+2-3=-1，$$ $$f(-1)=-1+2+1-3=-1，$$ $$f\\left(\\dfrac{1}{2}\\right)=\\left(\\dfrac{1}{2}\\right)^3+2\\times\\left(\\dfrac{1}{2}\\right)^2-\\dfrac{1}{2}-3=-\\dfrac{23}{8}，$$故 $$|A^3+2A^2-A-3E|=f(2)\\cdot f(-2)\\cdot f(-1)\\cdot f\\left(\\dfrac{1}{2}\\right)=-\\dfrac{253}{8}.$$"
+        },
+        {
+          "id": "ky302-linear-ch1-ex08",
+          "type": "calc",
+          "sectionTitle": "例题·二、抽象型行列式的计算：$a_{ij}$ 未给出",
+          "no": 8,
+          "stem": "设 $A=k\\begin{bmatrix}1&a&a&\\cdots&a\\\\a&1&a&\\cdots&a\\\\\\vdots&\\vdots&\\vdots&&\\vdots\\\\a&a&a&\\cdots&1\\end{bmatrix}_{n\\times n}$，$0<a\\leqslant 1$，$k>0$，求 $A$ 的最大特征值．",
+          "answer": "$k[1+(n-1)a]$",
+          "answerSource": "appendix",
+          "explanation": "$$|\\lambda E-A|=\\begin{vmatrix}\\lambda-k&-ka&\\cdots&-ka\\\\-ka&\\lambda-k&\\cdots&-ka\\\\\\vdots&\\vdots&&\\vdots\\\\-ka&-ka&\\cdots&\\lambda-k\\end{vmatrix}=[\\lambda-k+(n-1)(-ka)](\\lambda-k+ka)^{n-1}=0，$$（此处用了公式 $\\begin{vmatrix}a&b&\\cdots&b\\\\b&a&\\cdots&b\\\\\\vdots&\\vdots&&\\vdots\\\\b&b&\\cdots&a\\end{vmatrix}=[a+(n-1)b](a-b)^{n-1}$）故 $\\lambda_1=k+(n-1)ka=k[1+(n-1)a]$（单根），$\\lambda_2=k-ka=k(1-a)$（$n-1$ 重）．由 $1+(n-1)a>1-a$，$k>0$，故最大特征值为 $k[1+(n-1)a]$．"
+        }
+      ]
+    },
+    {
+      "id": "ky302-linear-ch2",
+      "no": 2,
+      "title": "第2讲 余子式和代数余子式的计算",
+      "shortTitle": "第2讲 余子式",
+      "pdfPages": "19-22",
+      "questions": [
+        {
+          "id": "ky302-linear-ch2-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·一、用行列式",
+          "no": 1,
+          "stem": "设 $\\begin{vmatrix}2&1&0&-1\\\\-1&2&-5&3\\\\3&0&a&b\\\\1&-3&5&0\\end{vmatrix}=A_{41}-A_{42}+A_{43}+10$，其中 $A_{ij}$ 为元素 $a_{ij}$ 的代数余子式，则 $a$，$b$ 的值为（　　）",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "$$A_{41}-A_{42}+A_{43}=1\\cdot A_{41}+(-1)\\cdot A_{42}+1\\cdot A_{43}+0\\cdot A_{44}=\\begin{vmatrix}2&1&0&-1\\\\-1&2&-5&3\\\\3&0&a&b\\\\1&-1&1&0\\end{vmatrix}，$$故 $$\\begin{vmatrix}2&1&0&-1\\\\-1&2&-5&3\\\\3&0&a&b\\\\1&-3&5&0\\end{vmatrix}-(A_{41}-A_{42}+A_{43})=\\begin{vmatrix}2&1&0&-1\\\\-1&2&-5&3\\\\3&0&a&b\\\\1&-3&5&0\\end{vmatrix}-\\begin{vmatrix}2&1&0&-1\\\\-1&2&-5&3\\\\3&0&a&b\\\\1&-1&1&0\\end{vmatrix}$$ $$=\\begin{vmatrix}2&1&0&-1\\\\-1&2&-5&3\\\\3&0&a&b\\\\0&-2&4&0\\end{vmatrix}=\\begin{vmatrix}2&1&2&-1\\\\-1&2&-1&3\\\\3&0&a&b\\\\0&-2&0&0\\end{vmatrix}=(-2)\\begin{vmatrix}2&2&-1\\\\-1&-1&3\\\\3&a&b\\end{vmatrix}$$ $$=(-2)\\begin{vmatrix}0&0&5\\\\-1&-1&3\\\\0&a-3&b+9\\end{vmatrix}=10(a-3)=10，$$所以 $a=4$，$b$ 为任意常数．故选（C）．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$a=4$，$b=1$"
+            },
+            {
+              "key": "B",
+              "text": "$a=1$，$b=4$"
+            },
+            {
+              "key": "C",
+              "text": "$a=4$，$b$ 为任意常数"
+            },
+            {
+              "key": "D",
+              "text": "$a=1$，$b$ 为任意常数"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch2-ex02",
+          "type": "fill",
+          "sectionTitle": "例题·二、用矩阵",
+          "no": 2,
+          "stem": "设 $A=\\begin{bmatrix}0&0&0&5&6\\\\0&0&0&7&8\\\\1&2&3&0&0\\\\0&1&4&0&0\\\\0&0&1&0&0\\end{bmatrix}$，则 $|A|$ 中所有元素的代数余子式之和为 ______．",
+          "answer": "-4",
+          "answerSource": "appendix",
+          "explanation": "将 $A$ 分块，记 $B=\\begin{bmatrix}5&6\\\\7&8\\end{bmatrix}$，$C=\\begin{bmatrix}1&2&3\\\\0&1&4\\\\0&0&1\\end{bmatrix}$，则 $A=\\begin{bmatrix}O&B\\\\C&O\\end{bmatrix}$，$A^{-1}=\\begin{bmatrix}O&C^{-1}\\\\B^{-1}&O\\end{bmatrix}$，其中 $B^{-1}=\\begin{bmatrix}-4&3\\\\\\dfrac{7}{2}&-\\dfrac{5}{2}\\end{bmatrix}$，$C^{-1}=\\begin{bmatrix}1&-2&5\\\\0&1&-4\\\\0&0&1\\end{bmatrix}$，于是 $|A|=(-1)^{2\\times 3}|B||C|=(-2)\\times 1=-2$，且 $$A^{*}=|A|A^{-1}=-2\\begin{bmatrix}O&C^{-1}\\\\B^{-1}&O\\end{bmatrix}=-2\\begin{bmatrix}0&0&1&-2&5\\\\0&0&0&1&-4\\\\0&0&0&0&1\\\\-4&3&0&0&0\\\\\\dfrac{7}{2}&-\\dfrac{5}{2}&0&0&0\\end{bmatrix}，$$故 $|A|$ 中所有元素的代数余子式之和为 $\\sum\\limits_{i=1}^{5}\\sum\\limits_{j=1}^{5}A_{ij}=-2\\times 2=-4$．"
+        },
+        {
+          "id": "ky302-linear-ch2-ex03",
+          "type": "fill",
+          "sectionTitle": "例题·三、用特征值",
+          "no": 3,
+          "stem": "已知 $3$ 阶方阵 $A$ 的特征值为 $-1$，$2$，$3$，则 $A_{11}+A_{22}+A_{33}=$ ______．",
+          "answer": "1",
+          "answerSource": "appendix",
+          "explanation": "记 $\\lambda_1=-1$，$\\lambda_2=2$，$\\lambda_3=3$，由上述公式，有 $$A_{11}+A_{22}+A_{33}=\\mathrm{tr}(A^{*})=\\lambda_1^{*}+\\lambda_2^{*}+\\lambda_3^{*}=\\lambda_2\\lambda_3+\\lambda_1\\lambda_3+\\lambda_1\\lambda_2$$ $$=2\\times 3+(-1)\\times 3+(-1)\\times 2=6-3-2=1.$$"
+        },
+        {
+          "id": "ky302-linear-ch2-ex04",
+          "type": "fill",
+          "sectionTitle": "例题·三、用特征值",
+          "no": 4,
+          "stem": "设 $A=(a_{ij})$ 为 $3$ 阶矩阵，$A_{ij}$ 为元素 $a_{ij}$ 的代数余子式．若 $A^{-1}$ 的每行元素之和均为 $2$，且 $|A|=3$，则 $A_{13}+A_{23}+A_{33}=$ ______．",
+          "answer": "6",
+          "answerSource": "appendix",
+          "explanation": "由 $A^{-1}\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}=2\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$，得 $A^{-1}$ 的一个特征值为 $2$，故 $A$ 的一个特征值为 $\\lambda=\\dfrac{1}{2}$，其对应的特征向量为 $\\alpha=\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$，则 $A^{*}$ 的一个特征值为 $\\dfrac{|A|}{\\lambda}=6$，其对应的特征向量也为 $\\alpha=\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$．由 $A^{*}\\alpha=\\dfrac{|A|}{\\lambda}\\alpha$，$A^{*}=\\begin{bmatrix}A_{11}&A_{21}&A_{31}\\\\A_{12}&A_{22}&A_{32}\\\\A_{13}&A_{23}&A_{33}\\end{bmatrix}$，得 $$A^{*}\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}=\\begin{bmatrix}A_{11}+A_{21}+A_{31}\\\\A_{12}+A_{22}+A_{32}\\\\A_{13}+A_{23}+A_{33}\\end{bmatrix}=6\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}=\\begin{bmatrix}6\\\\6\\\\6\\end{bmatrix}，$$即 $A_{13}+A_{23}+A_{33}=6$．"
+        }
+      ]
+    },
+    {
+      "id": "ky302-linear-ch3",
+      "no": 3,
+      "title": "第3讲 矩阵运算",
+      "shortTitle": "第3讲 矩阵运算",
+      "pdfPages": "23-49",
+      "questions": [
+        {
+          "id": "ky302-linear-ch3-ex01",
+          "type": "proof",
+          "sectionTitle": "例题·二、证 $A=O$",
+          "no": 1,
+          "stem": "设 $A$ 为 3 阶实矩阵，$(A^{\\mathrm{T}}-A)A=O$，证明 $A=A^{\\mathrm{T}}$．",
+          "answer": "$A=A^{\\mathrm{T}}$",
+          "answerSource": "appendix",
+          "explanation": "【证】令 $B=A^{\\mathrm{T}}-A$，则 $$BB^{\\mathrm{T}}=(A^{\\mathrm{T}}-A)(A-A^{\\mathrm{T}})=A^{\\mathrm{T}}A-(A^{\\mathrm{T}})^{2}-A^{2}+AA^{\\mathrm{T}}=AA^{\\mathrm{T}}-(A^{\\mathrm{T}})^{2}=AA^{\\mathrm{T}}-(A^{2})^{\\mathrm{T}}=AA^{\\mathrm{T}}-A^{\\mathrm{T}}A，$$故 $\\mathrm{tr}(BB^{\\mathrm{T}})=\\mathrm{tr}(AA^{\\mathrm{T}})-\\mathrm{tr}(A^{\\mathrm{T}}A)=0$，因此 $B=O$，即 $A=A^{\\mathrm{T}}$．"
+        },
+        {
+          "id": "ky302-linear-ch3-ex02",
+          "type": "fill",
+          "sectionTitle": "例题·三、计算 $A^{n}$",
+          "no": 2,
+          "stem": "设 $A=\\begin{bmatrix}2&6&-4\\\\-1&-3&2\\\\3&9&-6\\end{bmatrix}$，则 $A^{10}=$ ______．",
+          "answer": "$-7^{9}\\begin{bmatrix}2&6&-4\\\\-1&-3&2\\\\3&9&-6\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $-7^{9}\\begin{bmatrix}2&6&-4\\\\-1&-3&2\\\\3&9&-6\\end{bmatrix}$．由题可得 $A=\\begin{bmatrix}2\\\\-1\\\\3\\end{bmatrix}[1,3,-2]$，故 $$A^{10}=\\begin{bmatrix}2\\\\-1\\\\3\\end{bmatrix}[1,3,-2]\\begin{bmatrix}2\\\\-1\\\\3\\end{bmatrix}[1,3,-2]\\cdots\\begin{bmatrix}2\\\\-1\\\\3\\end{bmatrix}[1,3,-2]=(-7)^{9}A=-7^{9}\\begin{bmatrix}2&6&-4\\\\-1&-3&2\\\\3&9&-6\\end{bmatrix}.$$"
+        },
+        {
+          "id": "ky302-linear-ch3-ex03",
+          "type": "fill",
+          "sectionTitle": "例题·三、计算 $A^{n}$",
+          "no": 3,
+          "stem": "若 $A=\\begin{bmatrix}1&a&b\\\\0&1&a\\\\0&0&1\\end{bmatrix}$，则当 $n\\geqslant 2$ 时，$A^{n}=$ ______．",
+          "answer": "$\\begin{bmatrix}1&na&C_n^2a^2+nb\\\\0&1&na\\\\0&0&1\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $\\begin{bmatrix}1&na&C_n^2a^2+nb\\\\0&1&na\\\\0&0&1\\end{bmatrix}$．试算 $$A^{2}=\\begin{bmatrix}1&2a&a^2+2b\\\\0&1&2a\\\\0&0&1\\end{bmatrix},\\quad A^{3}=\\begin{bmatrix}1&3a&C_3^2a^2+3b\\\\0&1&3a\\\\0&0&1\\end{bmatrix},\\quad\\cdots,$$归纳得，当 $n\\geqslant 2$ 时，$A^{n}=\\begin{bmatrix}1&na&C_n^2a^2+nb\\\\0&1&na\\\\0&0&1\\end{bmatrix}$．"
+        },
+        {
+          "id": "ky302-linear-ch3-ex04",
+          "type": "fill",
+          "sectionTitle": "例题·三、计算 $A^{n}$",
+          "no": 4,
+          "stem": "设 $A=\\begin{bmatrix}\\frac{1}{2}&-\\frac{\\sqrt{3}}{2}\\\\\\frac{\\sqrt{3}}{2}&\\frac{1}{2}\\end{bmatrix}$，则 $A^{11}=$ ______．",
+          "answer": "$A^{-1}=\\begin{bmatrix}\\frac{1}{2}&\\frac{\\sqrt{3}}{2}\\\\-\\frac{\\sqrt{3}}{2}&\\frac{1}{2}\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】已知 $A=\\begin{bmatrix}\\frac{1}{2}&-\\frac{\\sqrt{3}}{2}\\\\\\frac{\\sqrt{3}}{2}&\\frac{1}{2}\\end{bmatrix}=\\begin{bmatrix}\\cos\\frac{\\pi}{3}&-\\sin\\frac{\\pi}{3}\\\\\\sin\\frac{\\pi}{3}&\\cos\\frac{\\pi}{3}\\end{bmatrix}$，$\\theta=\\frac{\\pi}{3}$，于是 $A^{3}=\\begin{bmatrix}-1&0\\\\0&-1\\end{bmatrix}$，$A^{6}=\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$，$A^{-1}=\\begin{bmatrix}\\frac{1}{2}&\\frac{\\sqrt{3}}{2}\\\\-\\frac{\\sqrt{3}}{2}&\\frac{1}{2}\\end{bmatrix}$（顺时针旋转 $\\frac{\\pi}{3}$），故 $A^{11}=A^{12}A^{-1}=A^{-1}$，$A^{-11}=(A^{11})^{-1}=(A^{-1})^{-1}=A$．"
+        },
+        {
+          "id": "ky302-linear-ch3-ex05",
+          "type": "fill",
+          "sectionTitle": "例题·三、计算 $A^{n}$",
+          "no": 5,
+          "stem": "设 $A=\\begin{bmatrix}1&1&-1\\\\0&1&1\\\\0&0&1\\end{bmatrix}$，则 $A^{10}=$ ______．",
+          "answer": "$\\begin{bmatrix}1&10&35\\\\0&1&10\\\\0&0&1\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $\\begin{bmatrix}1&10&35\\\\0&1&10\\\\0&0&1\\end{bmatrix}$．记 $A=E+B$，其中 $B=\\begin{bmatrix}0&1&-1\\\\0&0&1\\\\0&0&0\\end{bmatrix}$，$B^{2}=\\begin{bmatrix}0&0&1\\\\0&0&0\\\\0&0&0\\end{bmatrix}$，$B^{3}=O$，则 $$A^{10}=(E+B)^{10}=E^{10}+10E^{9}B+\\frac{10\\times 9}{2}E^{8}B^{2}=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{bmatrix}+\\begin{bmatrix}0&10&-10\\\\0&0&10\\\\0&0&0\\end{bmatrix}+\\begin{bmatrix}0&0&45\\\\0&0&0\\\\0&0&0\\end{bmatrix}=\\begin{bmatrix}1&10&35\\\\0&1&10\\\\0&0&1\\end{bmatrix}.$$【注】因为 $A$ 只有 1 个线性无关的特征向量，所以不可相似对角化，故不能用 $A^{n}=P\\Lambda^{n}P^{-1}$ 求 $A^{n}$．"
+        },
+        {
+          "id": "ky302-linear-ch3-ex06",
+          "type": "fill",
+          "sectionTitle": "例题·三、计算 $A^{n}$",
+          "no": 6,
+          "stem": "$\\begin{bmatrix}1&0\\\\-1&1\\end{bmatrix}^{3}\\begin{bmatrix}1&2\\\\-1&3\\end{bmatrix}\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}^{-5}=$ ______．",
+          "answer": "$\\begin{bmatrix}2&1\\\\-3&-4\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $\\begin{bmatrix}2&1\\\\-3&-4\\end{bmatrix}$．记 $A=\\begin{bmatrix}1&2\\\\-1&3\\end{bmatrix}$，$B=\\begin{bmatrix}1&0\\\\-1&1\\end{bmatrix}$，$C=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}$，则 $B^{3}A$ 是将 $A$ 的第 1 行的 $(-1)$ 倍加到第 2 行，重复 3 次，故 $B^{3}A=\\begin{bmatrix}1&2\\\\-4&-3\\end{bmatrix}$．又 $C^{-5}=(C^{5})^{-1}=C^{5}$，故 $B^{3}AC^{-5}$ 是将 $B^{3}A$ 的第 1 列与第 2 列互换，重复 5 次，即只互换 1 次，故 原式 $=B^{3}AC^{5}=\\begin{bmatrix}2&1\\\\-3&-4\\end{bmatrix}$．"
+        },
+        {
+          "id": "ky302-linear-ch3-ex07",
+          "type": "fill",
+          "sectionTitle": "例题·三、计算 $A^{n}$",
+          "no": 7,
+          "stem": "设 $A$，$B$，$C$ 均是 3 阶矩阵，且满足 $AB=B^{2}-BC$，其中 $B=\\begin{bmatrix}1&1&1\\\\0&1&1\\\\0&0&1\\end{bmatrix}$，$C=\\begin{bmatrix}0&1&1\\\\0&0&1\\\\0&0&1\\end{bmatrix}$，则 $A^{99}=$ ______．",
+          "answer": "$\\begin{bmatrix}1&0&-1\\\\0&1&-1\\\\0&0&0\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $\\begin{bmatrix}1&0&-1\\\\0&1&-1\\\\0&0&0\\end{bmatrix}$．由 $|B|=\\begin{vmatrix}1&1&1\\\\0&1&1\\\\0&0&1\\end{vmatrix}=1\\neq 0$，知 $B$ 可逆，且由 $AB=B^{2}-BC=B(B-C)$，得 $A=B(B-C)B^{-1}$．于是 $$A^{99}=B(B-C)B^{-1}B(B-C)B^{-1}\\cdots B(B-C)B^{-1}=B(B-C)^{99}B^{-1}.$$又由 $$[B,E]=\\begin{bmatrix}1&1&1&1&0&0\\\\0&1&1&0&1&0\\\\0&0&1&0&0&1\\end{bmatrix}\\to\\begin{bmatrix}1&0&0&1&-1&0\\\\0&1&0&0&1&-1\\\\0&0&1&0&0&1\\end{bmatrix}=[E,B^{-1}]，$$得 $B^{-1}=\\begin{bmatrix}1&-1&0\\\\0&1&-1\\\\0&0&1\\end{bmatrix}$．又 $B-C=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&0\\end{bmatrix}$，故 $(B-C)^{99}=B-C$，$$A^{99}=B(B-C)^{99}B^{-1}=\\begin{bmatrix}1&1&1\\\\0&1&1\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&0\\end{bmatrix}\\begin{bmatrix}1&-1&0\\\\0&1&-1\\\\0&0&1\\end{bmatrix}=\\begin{bmatrix}1&0&-1\\\\0&1&-1\\\\0&0&0\\end{bmatrix}.$$"
+        },
+        {
+          "id": "ky302-linear-ch3-ex08",
+          "type": "choice",
+          "sectionTitle": "例题·四、$A^{\\mathrm{T}}A$，$A^{*}$，$A^{-1}$ 与初等矩阵",
+          "no": 8,
+          "stem": "设 $A$，$B$ 为 $n$ 阶矩阵，则以下结论中，正确的个数是（　　）．①若 $AB=BA$，则 $A^{*}B=BA^{*}$；②若 $A$ 与 $B$ 等价，则 $A^{*}$ 与 $B^{*}$ 等价；③若 $A$ 与 $B$ 相似，则 $A^{*}$ 与 $B^{*}$ 相似；④若 $A$ 与 $B$ 合同，则 $A^{*}$ 与 $B^{*}$ 合同．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "【解】应选 (D)．对于①，当 $A$ 可逆时，在等式 $AB=BA$ 两端左边乘 $A^{*}$ 且右边乘 $A^{*}$，得 $A^{*}ABA^{*}=A^{*}BAA^{*}$，由 $AA^{*}=A^{*}A=|A|E$，可得 $|A|BA^{*}=|A|A^{*}B$．又 $|A|\\neq 0$，得 $BA^{*}=A^{*}B$．当 $A$ 不可逆时，令 $A_{1}=A+tE$，使得 $|A+tE|\\neq 0$，即 $A+tE$ 可逆．此时由上述结论知，当 $(A+tE)B=B(A+tE)$ 时，$(A+tE)^{*}B=B(A+tE)^{*}$，令 $t\\to 0$，得 $A^{*}B=BA^{*}$，故①正确．对于②，若 $A$ 与 $B$ 等价，则 $r(A)=r(B)$，故 $r(A^{*})=r(B^{*})$，所以 $A^{*}$ 与 $B^{*}$ 等价，故②正确．对于③，由 $A$ 与 $B$ 相似，有 $A+tE$ 与 $B+tE$ 相似，即存在可逆矩阵 $P$，使得 $P^{-1}(A+tE)P=B+tE$，故 $(P^{-1}(A+tE)P)^{*}=(B+tE)^{*}$，即 $P^{*}(A+tE)^{*}(P^{-1})^{*}=(B+tE)^{*}$，也即 $(P^{*})^{-1}(A+tE)^{*}P^{*}=(B+tE)^{*}$，令 $t\\to 0$，得 $(P^{*})^{-1}A^{*}P^{*}=B^{*}$，故③正确．对于④，当 $A$ 可逆时，由 $A$ 与 $B$ 合同，可知 $B$ 可逆，则存在可逆矩阵 $C$，使得 $C^{\\mathrm{T}}AC=B$，等式两边同时取逆得 $B^{-1}=C^{-1}A^{-1}(C^{-1})^{\\mathrm{T}}$，则 $$\\frac{|A|}{|B|}B^{*}B^{-1}=C^{-1}|A|A^{-1}(C^{-1})^{\\mathrm{T}},$$即 $\\frac{|A|}{|B|}B^{*}=C^{-1}A^{*}(C^{-1})^{\\mathrm{T}}$，可知 $A^{*}$ 与 $\\frac{|A|}{|B|}B^{*}$ 合同，又 $\\frac{|A|}{|B|}B^{*}$ 与 $B^{*}$ 合同，由合同的传递性，可得 $A^{*}$ 与 $B^{*}$ 合同．当 $A$ 不可逆时，$B$ 也不可逆，令 $A_{1}=A+tE$，$B_{1}=B+tE$，使得 $A_{1}$，$B_{1}$ 可逆．由 $A$ 与 $B$ 合同可得 $A_{1}$ 与 $B_{1}$ 合同，故 $A_{1}^{*}$ 与 $B_{1}^{*}$ 合同．因 $A_{1}^{*}$，$B_{1}^{*}$ 均是 $t$ 的连续函数，令 $t\\to 0$，有 $A^{*}$ 与 $B^{*}$ 合同，可知④正确．故正确的个数为 4，应选 (D)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "1"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "3"
+            },
+            {
+              "key": "D",
+              "text": "4"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch3-ex09",
+          "type": "choice",
+          "sectionTitle": "例题·四、$A^{\\mathrm{T}}A$，$A^{*}$，$A^{-1}$ 与初等矩阵",
+          "no": 9,
+          "stem": "设 $A$，$B$ 为 $n$（$n\\geqslant 2$）阶可逆矩阵，则下列说法中不正确的是（　　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "【解】应选 (D)．对于选项 (D)，$$\\begin{bmatrix}A&O\\\\C&B\\end{bmatrix}\\begin{bmatrix}|B|A^{*}&O\\\\-A^{*}CB^{*}&|A|B^{*}\\end{bmatrix}=\\begin{bmatrix}|A||B|E&O\\\\|B|CA^{*}-BA^{*}CB^{*}&|A||B|E\\end{bmatrix}\\neq\\begin{bmatrix}A&O\\\\C&B\\end{bmatrix}\\begin{bmatrix}E_n&O\\\\O&E_n\\end{bmatrix},$$则只有 (D) 选项不满足伴随矩阵的性质，故本题选 (D)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\begin{bmatrix}A&O\\\\O&B\\end{bmatrix}^{*}=\\begin{bmatrix}|B|A^{*}&O\\\\O&|A|B^{*}\\end{bmatrix}$"
+            },
+            {
+              "key": "B",
+              "text": "$\\begin{bmatrix}O&A\\\\B&O\\end{bmatrix}^{*}=(-1)^{n^{2}}\\begin{bmatrix}O&|A|B^{*}\\\\|B|A^{*}&O\\end{bmatrix}$"
+            },
+            {
+              "key": "C",
+              "text": "$\\begin{bmatrix}A&C\\\\O&B\\end{bmatrix}^{*}=\\begin{bmatrix}|B|A^{*}&-A^{*}CB^{*}\\\\O&|A|B^{*}\\end{bmatrix}$"
+            },
+            {
+              "key": "D",
+              "text": "$\\begin{bmatrix}A&O\\\\C&B\\end{bmatrix}^{*}=\\begin{bmatrix}|B|A^{*}&O\\\\-A^{*}CB^{*}&|A|B^{*}\\end{bmatrix}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch3-ex10",
+          "type": "fill",
+          "sectionTitle": "例题·四、$A^{\\mathrm{T}}A$，$A^{*}$，$A^{-1}$ 与初等矩阵",
+          "no": 10,
+          "stem": "已知 3 阶行列式 $|A|$ 的元素 $a_{ij}$ 均为实数，且 $a_{ij}$ 不全为 0．若 $a_{ij}=-A_{ij}$（$i$，$j=1$，2，3），其中 $A_{ij}$ 是 $a_{ij}$ 的代数余子式，则 $|A|=$ ______．",
+          "answer": "$-1$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $-1$．由 $A^{\\mathrm{T}}=\\begin{bmatrix}a_{11}&a_{21}&a_{31}\\\\a_{12}&a_{22}&a_{32}\\\\a_{13}&a_{23}&a_{33}\\end{bmatrix}$，$A^{*}=\\begin{bmatrix}A_{11}&A_{21}&A_{31}\\\\A_{12}&A_{22}&A_{32}\\\\A_{13}&A_{23}&A_{33}\\end{bmatrix}$，$a_{ij}=-A_{ij}$，得 $A^{*}=-A^{\\mathrm{T}}$．于是 $|A^{*}|=|-A^{\\mathrm{T}}|$，即 $|A|^{3-1}=(-1)^{3}|A|$，也即 $|A|^{2}=-|A|$，故 $|A|(|A|+1)=0$．由 $a_{ij}$ 不全为 0 知，存在 $a_{kj}\\neq 0$，将行列式 $|A|$ 按第 $k$ 行展开，得 $|A|=a_{k1}A_{k1}+a_{k2}A_{k2}+a_{k3}A_{k3}=-a_{k1}^{2}-a_{k2}^{2}-a_{k3}^{2}<0$，故由上式知，$|A|=-1$．"
+        },
+        {
+          "id": "ky302-linear-ch3-ex11",
+          "type": "fill",
+          "sectionTitle": "例题·四、$A^{\\mathrm{T}}A$，$A^{*}$，$A^{-1}$ 与初等矩阵",
+          "no": 11,
+          "stem": "设 $n$ 阶矩阵 $A$ 满足 $|A|=1$，其元素 $a_{ij}=-a_{ji}$，$i$，$j=1$，2，$\\cdots$，$n$，$n$ 维列向量 $x=[1,1,\\cdots,1]^{\\mathrm{T}}$，则 $x^{\\mathrm{T}}A^{*}x=$ ______．",
+          "answer": "$0$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 0．由 $a_{ij}=-a_{ji}$，有 $A^{\\mathrm{T}}=-A$，故 $|A^{\\mathrm{T}}|=(-1)^{n}|A|$，当 $n$ 为奇数时，$|A|=0$，与题设矛盾，故 $n$ 为偶数．于是 $$(A^{*})^{\\mathrm{T}}=(A^{\\mathrm{T}})^{*}=(-A)^{*}=(-1)^{n-1}A^{*}=-A^{*}，$$故 $A_{ij}=-A_{ji}$，$i$，$j=1$，$2$，$\\cdots$，$n$．于是 $$x^{\\mathrm{T}}A^{*}x=[1,1,\\cdots,1](A_{ij})_{n\\times n}\\begin{bmatrix}1\\\\1\\\\\\vdots\\\\1\\end{bmatrix}=\\sum_{j=1}^{n}\\sum_{i=1}^{n}A_{ij}=0.$$【注】$(-A)^{*}=|-A|(-A)^{-1}=(-1)^{n}|A|(-1)^{-1}A^{-1}=(-1)^{n-1}|A|A^{-1}=(-1)^{n-1}A^{*}$．"
+        },
+        {
+          "id": "ky302-linear-ch3-ex12",
+          "type": "fill",
+          "sectionTitle": "例题·四、$A^{\\mathrm{T}}A$，$A^{*}$，$A^{-1}$ 与初等矩阵",
+          "no": 12,
+          "stem": "设 $n$ 阶方阵 $A$ 满足 $A^{3}-2A^{2}+3A-4E=O$，则 $(A-E)^{-1}=$ ______．",
+          "answer": "$\\frac{1}{2}(A^{2}-A+2E)$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $\\frac{1}{2}(A^{2}-A+2E)$．由长除法，得 $A^{3}-2A^{2}+3A-4E=(A-E)(A^{2}-A+2E)-2E$，即 $(A-E)(A^{2}-A+2E)-2E=O$，所以 $(A-E)\\left[\\frac{1}{2}(A^{2}-A+2E)\\right]=E$，故 $(A-E)^{-1}=\\frac{1}{2}(A^{2}-A+2E)$．"
+        },
+        {
+          "id": "ky302-linear-ch3-ex13",
+          "type": "fill",
+          "sectionTitle": "例题·四、$A^{\\mathrm{T}}A$，$A^{*}$，$A^{-1}$ 与初等矩阵",
+          "no": 13,
+          "stem": "设 $A=\\begin{bmatrix}0&1&\\cdots&1\\\\1&\\ddots&\\ddots&\\vdots\\\\\\vdots&\\ddots&\\ddots&1\\\\1&\\cdots&1&0\\end{bmatrix}_n$，则 $A^{-1}=$ ______．",
+          "answer": "$\\frac{1}{n-1}\\begin{bmatrix}2-n&1&\\cdots&1\\\\1&2-n&\\cdots&1\\\\\\vdots&\\vdots&&\\vdots\\\\1&1&\\cdots&2-n\\end{bmatrix}_n$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $\\frac{1}{n-1}\\begin{bmatrix}2-n&1&\\cdots&1\\\\1&2-n&\\cdots&1\\\\\\vdots&\\vdots&&\\vdots\\\\1&1&\\cdots&2-n\\end{bmatrix}_n$．$A=\\begin{bmatrix}1\\\\\\vdots\\\\1\\end{bmatrix}[1,\\cdots,1]-E=aa^{\\mathrm{T}}-E$，$$(aa^{\\mathrm{T}}-E)(kaa^{\\mathrm{T}}-E)=kaa^{\\mathrm{T}}aa^{\\mathrm{T}}-(1+k)aa^{\\mathrm{T}}+E=[k(n-1)-1]aa^{\\mathrm{T}}+E.$$当 $k=\\frac{1}{n-1}$ 时，$A\\left(\\frac{aa^{\\mathrm{T}}}{n-1}-E\\right)=E$，故 $A^{-1}=\\frac{aa^{\\mathrm{T}}}{n-1}-E=\\frac{1}{n-1}\\begin{bmatrix}2-n&1&\\cdots&1\\\\1&2-n&\\cdots&1\\\\\\vdots&\\vdots&&\\vdots\\\\1&1&\\cdots&2-n\\end{bmatrix}_n$．"
+        },
+        {
+          "id": "ky302-linear-ch3-ex14",
+          "type": "choice",
+          "sectionTitle": "例题·四、$A^{\\mathrm{T}}A$，$A^{*}$，$A^{-1}$ 与初等矩阵",
+          "no": 14,
+          "stem": "设 $A$ 为 $n$ 阶非零矩阵，$E$ 为 $n$ 阶单位矩阵，若 $A^{3}=O$，则（　　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "【解】应选 (C)．法一 因为 $A^{3}=O$，故 $E=E\\pm A^{3}=(E\\pm A)(E\\mp A+A^{2})$，即分别存在矩阵 $E-A+A^{2}$ 和 $E+A+A^{2}$，使得 $$(E+A)(E-A+A^{2})=E,\\quad (E-A)(E+A+A^{2})=E,$$可知 $E-A$ 与 $E+A$ 都是可逆的，所以应选 (C)．法二 设 $\\lambda$ 是 $A$ 的实特征值，由 $A^{3}=O$，得 $\\lambda^{3}=0$，故 $\\lambda=0$，所以 $A$ 的实特征值只有 0．于是 $E-A$ 的实特征值只有 1，$E+A$ 的实特征值只有 1，故二者均可逆，应选 (C)．【注】法一是利用定义，法二是说明 0 不是特征值．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$E-A$ 不可逆，$E+A$ 不可逆"
+            },
+            {
+              "key": "B",
+              "text": "$E-A$ 不可逆，$E+A$ 可逆"
+            },
+            {
+              "key": "C",
+              "text": "$E-A$ 可逆，$E+A$ 可逆"
+            },
+            {
+              "key": "D",
+              "text": "$E-A$ 可逆，$E+A$ 不可逆"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch3-ex15",
+          "type": "choice",
+          "sectionTitle": "例题·四、$A^{\\mathrm{T}}A$，$A^{*}$，$A^{-1}$ 与初等矩阵",
+          "no": 15,
+          "stem": "设 $A$ 是 3 阶可逆矩阵，交换 $A$ 的第 1 列和第 2 列得到 $B$，$A^{*}$，$B^{*}$ 分别是 $A$，$B$ 的伴随矩阵，则 $B^{*}$ 可由（　　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "【解】应选 (D)．交换 $A$ 的第 1 列和第 2 列得到 $B$，即 $B=AE_{12}$，则 $$B^{*}=(AE_{12})^{*}=E_{12}^{*}A^{*}=-E_{12}A^{*}=E_{12}(-A^{*})，$$故 $B^{*}$ 可由 $-A^{*}$ 的第 1 行与第 2 行互换得到，应选 (D)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$A^{*}$ 的第 1 列与第 2 列互换得到"
+            },
+            {
+              "key": "B",
+              "text": "$A^{*}$ 的第 1 行与第 2 行互换得到"
+            },
+            {
+              "key": "C",
+              "text": "$-A^{*}$ 的第 1 列与第 2 列互换得到"
+            },
+            {
+              "key": "D",
+              "text": "$-A^{*}$ 的第 1 行与第 2 行互换得到"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch3-ex16",
+          "type": "fill",
+          "sectionTitle": "例题·四、$A^{\\mathrm{T}}A$，$A^{*}$，$A^{-1}$ 与初等矩阵",
+          "no": 16,
+          "stem": "设 $P=\\begin{bmatrix}1&1&3\\\\1&2&2\\\\0&0&2\\end{bmatrix}$，且 $P^{-1}AP=\\begin{bmatrix}-1&0&0\\\\0&-2&0\\\\0&0&0\\end{bmatrix}$，则 $A^{99}=$ ______．",
+          "answer": "$\\begin{bmatrix}2^{99}-2&1-2^{99}&2-2^{98}\\\\2^{100}-2&1-2^{100}&2-2^{99}\\\\0&0&0\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $\\begin{bmatrix}2^{99}-2&1-2^{99}&2-2^{98}\\\\2^{100}-2&1-2^{100}&2-2^{99}\\\\0&0&0\\end{bmatrix}$．令 $B=\\begin{bmatrix}-1&0&0\\\\0&-2&0\\\\0&0&0\\end{bmatrix}$，由于 $P^{-1}AP=B$，则有 $P^{-1}A^{99}P=B^{99}$，即 $A^{99}P=PB^{99}$．又 $$PB^{99}=\\begin{bmatrix}1&1&3\\\\1&2&2\\\\0&0&2\\end{bmatrix}\\begin{bmatrix}(-1)^{99}&0&0\\\\0&(-2)^{99}&0\\\\0&0&0\\end{bmatrix}=\\begin{bmatrix}-1&-2^{99}&0\\\\-1&-2^{100}&0\\\\0&0&0\\end{bmatrix}，$$对 $\\begin{bmatrix}P\\\\PB^{99}\\end{bmatrix}$ 进行初等列变换，得 $$A^{99}=\\begin{bmatrix}2^{99}-2&1-2^{99}&2-2^{98}\\\\2^{100}-2&1-2^{100}&2-2^{99}\\\\0&0&0\\end{bmatrix}.$$"
+        },
+        {
+          "id": "ky302-linear-ch3-ex17",
+          "type": "solve",
+          "sectionTitle": "例题·四、$A^{\\mathrm{T}}A$，$A^{*}$，$A^{-1}$ 与初等矩阵",
+          "no": 17,
+          "stem": "已知矩阵 $A=\\begin{bmatrix}1&1&1&1\\\\1&1&1&1\\\\2&1&0&-1\\\\-1&0&1&2\\end{bmatrix}$，$B=\\begin{bmatrix}1&1\\\\1&1\\\\0&1\\\\1&0\\end{bmatrix}$，且 $A=BC$．(1) 求矩阵 $C$；(2) 计算 $A^{10}$．",
+          "answer": "$C=\\begin{bmatrix}-1&0&1&2\\\\2&1&0&-1\\end{bmatrix}$；$A^{10}=\\begin{bmatrix}3^{9}&3^{9}&3^{9}&3^{9}\\\\3^{9}&3^{9}&3^{9}&3^{9}\\\\3^{9}+1&3^{9}&3^{9}-1&3^{9}-2\\\\-1&0&1&2\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) $A=\\begin{bmatrix}1&1&1&1\\\\1&1&1&1\\\\2&1&0&-1\\\\-1&0&1&2\\end{bmatrix}\\xlongequal{\\text{记}}[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]$，对 $[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]$ 进行初等行变换，即 $$[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]\\to\\begin{bmatrix}1&0&-1&-2\\\\0&1&2&3\\\\0&0&0&0\\\\0&0&0&0\\end{bmatrix}.$$因为 $B=[\\alpha_3,\\alpha_2]$，所以取 $\\alpha_2$，$\\alpha_3$ 作为 $\\alpha_1$，$\\alpha_2$，$\\alpha_3$，$\\alpha_4$ 的一个极大线性无关组，且 $\\alpha_1=-\\alpha_3+2\\alpha_2$，$\\alpha_4=2\\alpha_3-\\alpha_2$，故 $$A=[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]=[\\alpha_3,\\alpha_2]\\begin{bmatrix}-1&0&1&2\\\\2&1&0&-1\\end{bmatrix}=BC,$$于是 $C=\\begin{bmatrix}-1&0&1&2\\\\2&1&0&-1\\end{bmatrix}$．(2) 由于 $CB=\\begin{bmatrix}-1&0&1&2\\\\2&1&0&-1\\end{bmatrix}\\begin{bmatrix}1&1\\\\1&1\\\\0&1\\\\1&0\\end{bmatrix}=\\begin{bmatrix}1&0\\\\2&3\\end{bmatrix}$，则由 $$|\\lambda E-CB|=\\begin{vmatrix}\\lambda-1&0\\\\-2&\\lambda-3\\end{vmatrix}=(\\lambda-1)(\\lambda-3)=0,$$解得 $\\lambda_1=1$，$\\lambda_2=3$．当 $\\lambda_1=1$ 时，由 $(E-CB)x=0$，解得 $\\xi_1=\\begin{bmatrix}1\\\\-1\\end{bmatrix}$；当 $\\lambda_2=3$ 时，由 $(3E-CB)x=0$，解得 $\\xi_2=\\begin{bmatrix}0\\\\1\\end{bmatrix}$．令 $P=\\begin{bmatrix}1&0\\\\-1&1\\end{bmatrix}$，使得 $P^{-1}CBP=\\begin{bmatrix}1&0\\\\0&3\\end{bmatrix}$，即 $CB=P\\begin{bmatrix}1&0\\\\0&3\\end{bmatrix}P^{-1}$，$$(CB)^{9}=P\\begin{bmatrix}1&0\\\\0&3\\end{bmatrix}^{9}P^{-1}=\\begin{bmatrix}1&0\\\\-1&1\\end{bmatrix}\\begin{bmatrix}1&0\\\\0&3^{9}\\end{bmatrix}\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix}=\\begin{bmatrix}1&0\\\\3^{9}-1&3^{9}\\end{bmatrix},$$故 $$A^{10}=(BC)^{10}=B(CB)^{9}C=\\begin{bmatrix}1&1\\\\1&1\\\\0&1\\\\1&0\\end{bmatrix}\\begin{bmatrix}1&0\\\\3^{9}-1&3^{9}\\end{bmatrix}\\begin{bmatrix}-1&0&1&2\\\\2&1&0&-1\\end{bmatrix}$$ $$=\\begin{bmatrix}3^{9}&3^{9}\\\\3^{9}&3^{9}\\\\3^{9}-1&3^{9}\\\\1&0\\end{bmatrix}\\begin{bmatrix}-1&0&1&2\\\\2&1&0&-1\\end{bmatrix}=\\begin{bmatrix}3^{9}&3^{9}&3^{9}&3^{9}\\\\3^{9}&3^{9}&3^{9}&3^{9}\\\\3^{9}+1&3^{9}&3^{9}-1&3^{9}-2\\\\-1&0&1&2\\end{bmatrix}.$$"
+        },
+        {
+          "id": "ky302-linear-ch3-ex18",
+          "type": "choice",
+          "sectionTitle": "例题·五、分块矩阵",
+          "no": 18,
+          "stem": "设 $A$，$B$ 为 $n$ 阶矩阵，记 $r(X)$ 为矩阵 $X$ 的秩，$[X,Y]$ 表示分块矩阵，则（　　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "【解】应选 (A)．法一 一方面，$A$ 是 $[A,AB]$ 的子矩阵，因此 $r([A,AB])\\geqslant r(A)$．另一方面，$[A,AB]$ 是 $A$ 与 $[E,B]$ 的乘积，即 $[A,AB]=A[E,B]$，因此 $r([A,AB])\\leqslant r(A)$，故 $r([A,AB])=r(A)$，选 (A)．法二 设 $C=AB$，则 $C$ 的列向量可由 $A$ 的列向量组线性表示，故 $r([A,AB])=r([A,C])=r(A)$，选 (A)．【注】(1) 在法一中，$[A,AB]=A[E,B]$，但是 $[A,BA]\\neq[E,B]A$，因为不满足乘法规则．(2) 对于选项 (B)，(C)，(D)，可举出反例．取 $A=\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}$，$B=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}$，则 $BA=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}=\\begin{bmatrix}0&0\\\\1&0\\end{bmatrix}$，从而 $r(A)=1$，$r([A,BA])=r\\left(\\begin{bmatrix}1&0&0&0\\\\0&0&1&0\\end{bmatrix}\\right)=2$，有 $r(A)\\neq r([A,BA])$，知选项 (B) 错误；取 $A=\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}$，$B=\\begin{bmatrix}0&0\\\\1&0\\end{bmatrix}$，则 $r(A)=r(B)=1$，而 $r([A,B])=r\\left(\\begin{bmatrix}1&0&0&0\\\\0&0&1&0\\end{bmatrix}\\right)=2\\neq\\max\\{r(A),r(B)\\}$，知选项 (C) 错误；取 $A=\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}$，$B=\\begin{bmatrix}0&1\\\\0&0\\end{bmatrix}$，则 $r([A,B])=r\\left(\\begin{bmatrix}1&0&0&1\\\\0&0&0&0\\end{bmatrix}\\right)=1$，而 $r([A^{\\mathrm{T}},B^{\\mathrm{T}}])=r\\left(\\begin{bmatrix}1&0&0&0\\\\0&0&1&0\\end{bmatrix}\\right)=2\\neq r([A,B])$，知选项 (D) 也错误．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$r([A,AB])=r(A)$"
+            },
+            {
+              "key": "B",
+              "text": "$r([A,BA])=r(A)$"
+            },
+            {
+              "key": "C",
+              "text": "$r([A,B])=\\max\\{r(A),r(B)\\}$"
+            },
+            {
+              "key": "D",
+              "text": "$r([A,B])=r([A^{\\mathrm{T}},B^{\\mathrm{T}}])$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch3-ex19",
+          "type": "solve",
+          "sectionTitle": "例题·六、求解矩阵方程",
+          "no": 19,
+          "stem": "已知 $a$ 是常数，且矩阵 $A=\\begin{bmatrix}1&2&a\\\\1&3&0\\\\2&7&-a\\end{bmatrix}$ 可经初等列变换化为矩阵 $B=\\begin{bmatrix}1&a&2\\\\0&1&1\\\\-1&1&1\\end{bmatrix}$．(1) 求 $a$；(2) 求满足 $AP=B$ 的可逆矩阵 $P$．",
+          "answer": "$a=2$；$P=\\begin{bmatrix}3-6k_1&4-6k_2&4-6k_3\\\\-1+2k_1&-1+2k_2&-1+2k_3\\\\k_1&k_2&k_3\\end{bmatrix}$，其中 $k_1$，$k_2$，$k_3$ 为任意常数，且 $k_2\\neq k_3$",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) 对矩阵 $A$，$B$ 分别施以初等行变换，得 $$A=\\begin{bmatrix}1&2&a\\\\1&3&0\\\\2&7&-a\\end{bmatrix}\\to\\begin{bmatrix}1&2&a\\\\0&1&-a\\\\0&3&-3a\\end{bmatrix}\\to\\begin{bmatrix}1&0&3a\\\\0&1&-a\\\\0&0&0\\end{bmatrix},$$ $$B=\\begin{bmatrix}1&a&2\\\\0&1&1\\\\-1&1&1\\end{bmatrix}\\to\\begin{bmatrix}1&a&2\\\\0&1&1\\\\0&a+1&3\\end{bmatrix}\\to\\begin{bmatrix}1&0&2-a\\\\0&1&1\\\\0&0&2-a\\end{bmatrix}\\to\\begin{bmatrix}1&0&0\\\\0&1&1\\\\0&0&2-a\\end{bmatrix},$$由题设知 $r(A)=r(B)$，故 $a=2$．(2) 由 (1) 知 $a=2$．对矩阵 $[A,B]$ 施以初等行变换，得 $$[A,B]=\\begin{bmatrix}1&2&2&1&2&2\\\\1&3&0&0&1&1\\\\2&7&-2&-1&1&1\\end{bmatrix}\\to\\begin{bmatrix}1&2&2&1&2&2\\\\0&1&-2&-1&-1&-1\\\\0&3&-6&-3&-3&-3\\end{bmatrix}\\to\\begin{bmatrix}1&0&6&3&4&4\\\\0&1&-2&-1&-1&-1\\\\0&0&0&0&0&0\\end{bmatrix}.$$记 $B=[\\beta_1,\\beta_2,\\beta_3]$，由于 $$A\\begin{bmatrix}-6\\\\2\\\\1\\end{bmatrix}=0,\\quad A\\begin{bmatrix}3\\\\-1\\\\0\\end{bmatrix}=\\beta_1,\\quad A\\begin{bmatrix}4\\\\-1\\\\0\\end{bmatrix}=\\beta_2,\\quad A\\begin{bmatrix}4\\\\-1\\\\0\\end{bmatrix}=\\beta_3,$$故 $AX=B$ 的解为 $$X=\\begin{bmatrix}3-6k_1&4-6k_2&4-6k_3\\\\-1+2k_1&-1+2k_2&-1+2k_3\\\\k_1&k_2&k_3\\end{bmatrix},$$其中 $k_1$，$k_2$，$k_3$ 为任意常数．当 $k_2\\neq k_3$ 时，$X$ 可逆，因此满足 $AP=B$ 的可逆矩阵为 $$P=\\begin{bmatrix}3-6k_1&4-6k_2&4-6k_3\\\\-1+2k_1&-1+2k_2&-1+2k_3\\\\k_1&k_2&k_3\\end{bmatrix},$$其中 $k_1$，$k_2$，$k_3$ 为任意常数，且 $k_2\\neq k_3$．"
+        },
+        {
+          "id": "ky302-linear-ch3-ex20",
+          "type": "solve",
+          "sectionTitle": "例题·六、求解矩阵方程",
+          "no": 20,
+          "stem": "设 $A=\\begin{bmatrix}0&1&2\\\\0&0&3\\\\0&0&0\\end{bmatrix}$．(1) 求可逆矩阵 $P$，使得 $P^{-1}AP=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{bmatrix}$．(2) 是否存在 3 阶矩阵 $B$，使得 $B^{2}=A$？若存在，求出 $B$；若不存在，说明理由．",
+          "answer": "$P=\\begin{bmatrix}1&0&0\\\\0&1&-\\frac{2}{3}\\\\0&0&\\frac{1}{3}\\end{bmatrix}$；不存在 3 阶矩阵 $B$ 使得 $B^{2}=A$",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) 令 $P=[\\xi_1,\\xi_2,\\xi_3]$，由于 $AP=P\\begin{bmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{bmatrix}$，因此 $A\\xi_1=0$，$A\\xi_2=\\xi_1$，$A\\xi_3=\\xi_2$．解方程组 $Ax=0$，得线性无关解向量 $\\xi_1=[1,0,0]^{\\mathrm{T}}$；解方程组 $Ax=\\xi_1$，得线性无关解向量 $\\xi_2=[0,1,0]^{\\mathrm{T}}$；解方程组 $Ax=\\xi_2$，得线性无关解向量 $\\xi_3=\\left[0,-\\frac{2}{3},\\frac{1}{3}\\right]^{\\mathrm{T}}$．故 $P=\\begin{bmatrix}1&0&0\\\\0&1&-\\frac{2}{3}\\\\0&0&\\frac{1}{3}\\end{bmatrix}$，可逆，且使得 $P^{-1}AP=\\begin{bmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{bmatrix}$．(2) 若存在 $B=(x_{ij})_{3\\times 3}$ 满足 $B^{2}=A$，则 $BA=BB^{2}=B^{2}B=AB$，即 $$\\begin{bmatrix}x_{11}&x_{12}&x_{13}\\\\x_{21}&x_{22}&x_{23}\\\\x_{31}&x_{32}&x_{33}\\end{bmatrix}\\begin{bmatrix}0&1&2\\\\0&0&3\\\\0&0&0\\end{bmatrix}=\\begin{bmatrix}0&1&2\\\\0&0&3\\\\0&0&0\\end{bmatrix}\\begin{bmatrix}x_{11}&x_{12}&x_{13}\\\\x_{21}&x_{22}&x_{23}\\\\x_{31}&x_{32}&x_{33}\\end{bmatrix},$$整理得 $$\\begin{bmatrix}0&x_{11}&2x_{11}+3x_{12}\\\\0&x_{21}&2x_{21}+3x_{22}\\\\0&x_{31}&2x_{31}+3x_{32}\\end{bmatrix}=\\begin{bmatrix}x_{21}+2x_{31}&x_{22}+2x_{32}&x_{23}+2x_{33}\\\\3x_{31}&3x_{32}&3x_{33}\\\\0&0&0\\end{bmatrix},$$令各元素对应相等，故 $B=\\begin{bmatrix}x_{11}&x_{12}&x_{13}\\\\0&x_{11}&3x_{12}\\\\0&0&x_{11}\\end{bmatrix}$．由 $B^{2}=A$，即 $$\\begin{bmatrix}x_{11}^{2}&2x_{11}x_{12}&2x_{11}x_{13}+3x_{12}^{2}\\\\0&x_{11}^{2}&6x_{11}x_{12}\\\\0&0&x_{11}^{2}\\end{bmatrix}=\\begin{bmatrix}0&1&2\\\\0&0&3\\\\0&0&0\\end{bmatrix},$$由 $x_{11}^{2}=0$，$x_{11}x_{12}=\\frac{1}{2}\\neq 0$，矛盾，可知不存在 3 阶矩阵 $B$，使得 $B^{2}=A$．"
+        }
+      ]
+    },
+    {
+      "id": "ky302-linear-ch4",
+      "no": 4,
+      "title": "第4讲 矩阵的秩",
+      "shortTitle": "第4讲 矩阵的秩",
+      "pdfPages": "50-57",
+      "questions": [
+        {
+          "id": "ky302-linear-ch4-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·二、公式",
+          "no": 1,
+          "stem": "设 $A$ 为 $4\\times 3$ 矩阵，$B$ 为 3 阶方阵，若 $r(A)=3$，则（　　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "【解】应选 (A)．由下面的公式 6 与公式 8，知 $$r(A)+r(B)-3\\leqslant r(AB)\\leqslant \\min\\{r(A),r(B)\\}.$$当 $r(A)=3$ 时，由上式得 $$3+r(B)-3\\leqslant r(AB)\\leqslant r(B),$$故有 $r(AB)=r(B)$，又满足 $Bx=0$ 的解必是 $ABx=0$ 的解，故 $ABx=0$ 与 $Bx=0$ 同解．故选 (A)．【注】若 $r(B)=3$，同样由上式可得 $$r(A)+3-3\\leqslant r(AB)\\leqslant r(A),$$故有 $r(AB)=r(A)$，则 $r(B^{\\mathrm{T}}A^{\\mathrm{T}})=r(A^{\\mathrm{T}})$，$B^{\\mathrm{T}}A^{\\mathrm{T}}x=0$ 与 $A^{\\mathrm{T}}x=0$ 同解．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$ABx=0$ 与 $Bx=0$ 同解"
+            },
+            {
+              "key": "B",
+              "text": "$ABx=0$ 与 $Ax=0$ 同解"
+            },
+            {
+              "key": "C",
+              "text": "$B^{\\mathrm{T}}A^{\\mathrm{T}}x=0$ 与 $A^{\\mathrm{T}}x=0$ 同解"
+            },
+            {
+              "key": "D",
+              "text": "$B^{\\mathrm{T}}A^{\\mathrm{T}}x=0$ 与 $B^{\\mathrm{T}}x=0$ 同解"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch4-ex02",
+          "type": "choice",
+          "sectionTitle": "例题·二、公式",
+          "no": 2,
+          "stem": "设 $B$ 是 $n$ 阶矩阵，$C$ 是 $n\\times m$ 矩阵，且 $r(C)=n$，则下列结论：①若 $BC=O$，则 $B=O$；②若 $BC=C$，则 $B=E$；③若 $BC=O$，则 $1\\leqslant r(B)<n$；④若 $BC=C$，则 $r(B)=n$．所有正确结论的序号为（　　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "【解】应选 (A)．对于①，$BC=O=OC$，由公式 5 得 $B=O$；对于②，$BC=C=EC$，由公式 5 得 $B=E$；对于③，由①可知③错误；对于④，由②可知④正确．",
+          "options": [
+            {
+              "key": "A",
+              "text": "①②④"
+            },
+            {
+              "key": "B",
+              "text": "②④"
+            },
+            {
+              "key": "C",
+              "text": "①③④"
+            },
+            {
+              "key": "D",
+              "text": "③④"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch4-ex03",
+          "type": "fill",
+          "sectionTitle": "例题·二、公式",
+          "no": 3,
+          "stem": "设 $A$，$B$ 分别为 $3\\times 2$ 和 $2\\times 3$ 实矩阵，若 $AB=\\begin{bmatrix}8&0&-4\\\\-\\frac{3}{2}&9&-6\\\\-2&0&1\\end{bmatrix}$，则 $BA=$ ______．",
+          "answer": "$\\begin{bmatrix}9&0\\\\0&9\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $\\begin{bmatrix}9&0\\\\0&9\\end{bmatrix}$．因 $|AB|=0$，$r(AB)=2$，又 $2\\leqslant r(A)$，$r(B)\\leqslant 2$，故 $r(A)=r(B)=2$，即 $A$ 列满秩，$B$ 行满秩．又由 $ABAB=9AB$，$A$ 列满秩，有 $BAB=9B$．又 $B$ 行满秩，故有 $BA=9E_{2}=\\begin{bmatrix}9&0\\\\0&9\\end{bmatrix}$．"
+        },
+        {
+          "id": "ky302-linear-ch4-ex04",
+          "type": "choice",
+          "sectionTitle": "例题·二、公式",
+          "no": 4,
+          "stem": "已知 $n$ 阶矩阵 $A$，$B$，$C$ 满足 $ABC=O$，$E$ 为 $n$ 阶单位矩阵，记矩阵 $\\begin{bmatrix}O&A\\\\BC&E\\end{bmatrix}$，$\\begin{bmatrix}AB&C\\\\O&E\\end{bmatrix}$，$\\begin{bmatrix}E&AB\\\\AB&O\\end{bmatrix}$ 的秩分别为 $r_1$，$r_2$，$r_3$，则（　　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "【解】应选 (B)．对于 $\\begin{bmatrix}O&A\\\\BC&E\\end{bmatrix}$，将分块矩阵的第 2 行的 $(-A)$ 倍加至第 1 行，即 $$\\begin{bmatrix}E&-A\\\\O&E\\end{bmatrix}\\begin{bmatrix}O&A\\\\BC&E\\end{bmatrix}=\\begin{bmatrix}-ABC&O\\\\BC&E\\end{bmatrix}=\\begin{bmatrix}O&O\\\\BC&E\\end{bmatrix}，$$其秩 $r_1=n$；对于 $\\begin{bmatrix}AB&C\\\\O&E\\end{bmatrix}$，其秩 $r_2=r(AB)+n$；对于 $\\begin{bmatrix}E&AB\\\\AB&O\\end{bmatrix}$，先将第 1 行的 $(-AB)$ 倍加至第 2 行，得 $\\begin{bmatrix}E&AB\\\\O&-ABAB\\end{bmatrix}$，其秩 $r_3=r(-ABAB)+n$．又由于 $r(AB)\\geqslant r(-ABAB)\\geqslant 0$，于是 $r_1\\leqslant r_3\\leqslant r_2$，故选 (B)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$r_1\\leqslant r_2\\leqslant r_3$"
+            },
+            {
+              "key": "B",
+              "text": "$r_1\\leqslant r_3\\leqslant r_2$"
+            },
+            {
+              "key": "C",
+              "text": "$r_3\\leqslant r_1\\leqslant r_2$"
+            },
+            {
+              "key": "D",
+              "text": "$r_2\\leqslant r_1\\leqslant r_3$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch4-ex05",
+          "type": "fill",
+          "sectionTitle": "例题·二、公式",
+          "no": 5,
+          "stem": "设 $A$，$B$ 分别为 $m\\times n$ 与 $n\\times m$ 矩阵，$C$ 为 $n$ 阶可逆矩阵，且 $r(A)=r<n$，$A(C+BA)=O$，则 $r(C+BA)=$ ______．",
+          "answer": "$n-r$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $n-r$．因 $A(C+BA)=O$，故 $$r(A)+r(C+BA)\\leqslant n,$$又 $r(A)=r$，于是 $$r(C+BA)\\leqslant n-r,$$且 $$r(C+BA)=r[C-(-BA)]\\geqslant r(C)-r(BA)\\geqslant r(C)-r(A)=n-r,$$故 $r(C+BA)=n-r$．"
+        },
+        {
+          "id": "ky302-linear-ch4-ex06",
+          "type": "choice",
+          "sectionTitle": "例题·二、公式",
+          "no": 6,
+          "stem": "设 3 阶矩阵 $A$，$B$，$C$ 满足 $r(A)+r(B)+r(C)=r(ABC)+2n$，给出下列四个结论：①$r(ABC)+n=r(AB)+r(C)$；②$r(AB)+n=r(A)+r(B)$；③$r(A)=r(B)=r(C)=n$；④$r(AB)=r(BC)=n$．所有正确结论的序号是（　　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "【解】应选 (A)．法一 由于 $$r(A)+r(B)+r(C)=r(ABC)+2n\\geqslant r(AB)+r(C)-n+2n\\geqslant r(A)+r(B)-n+r(C)-n+2n=r(A)+r(B)+r(C),$$故 $r(ABC)+2n=r(AB)+r(C)+n$，$r(A)+r(B)+r(C)=r(AB)+r(C)+n$，可得 $r(ABC)+n=r(AB)+r(C)$，$r(A)+r(B)=r(AB)+n$，则①②正确．综上，选 (A)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "①②"
+            },
+            {
+              "key": "B",
+              "text": "①③"
+            },
+            {
+              "key": "C",
+              "text": "②④"
+            },
+            {
+              "key": "D",
+              "text": "③④"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch4-ex07",
+          "type": "proof",
+          "sectionTitle": "例题·二、公式",
+          "no": 7,
+          "stem": "设矩阵 $A_{m\\times n}$，$B_{n\\times s}$ 满足 $r(AB)=r(B)$，证明：对任意矩阵 $C_{s\\times t}$，有 $r(ABC)=r(BC)$．",
+          "answer": "证明见解析（$r(ABC)=r(BC)$）",
+          "answerSource": "appendix",
+          "explanation": "【证】由 $r(ABC)\\geqslant r(AB)+r(BC)-r(B)$，且 $r(AB)=r(B)$，有 $r(ABC)\\geqslant r(BC)$．又 $r(ABC)\\leqslant r(BC)$，故 $r(ABC)=r(BC)$．【注】此证法极简．若研究 $ABCx=0$ 与 $BCx=0$ 同解，亦可得证，但不如此证法简便．"
+        },
+        {
+          "id": "ky302-linear-ch4-ex08",
+          "type": "choice",
+          "sectionTitle": "例题·二、公式",
+          "no": 8,
+          "stem": "设 $A$，$B$ 为 $n$ 阶实矩阵，下列结论不成立的是（　　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "【解】应选 (C)．由矩阵的秩的性质知，$r(A)=r(A^{\\mathrm{T}})=r(AA^{\\mathrm{T}})=r(A^{\\mathrm{T}}A)$．故 $r\\left(\\begin{bmatrix}A&O\\\\O&A^{\\mathrm{T}}A\\end{bmatrix}\\right)=2r(A)$，选项 (B) 成立．在 $\\begin{bmatrix}A&AB\\\\O&A^{\\mathrm{T}}\\end{bmatrix}$ 中，$AB$ 的列向量组可由 $A$ 的列向量组线性表示，故 $\\begin{bmatrix}A&AB\\\\O&A^{\\mathrm{T}}\\end{bmatrix}\\to\\begin{bmatrix}A&O\\\\O&A^{\\mathrm{T}}\\end{bmatrix}$，故 $r\\left(\\begin{bmatrix}A&AB\\\\O&A^{\\mathrm{T}}\\end{bmatrix}\\right)=2r(A)$，选项 (A) 成立．同理，选项 (D) 也成立．而选项 (C)，取 $A=\\begin{bmatrix}0&1\\\\0&1\\end{bmatrix}$，$B=\\begin{bmatrix}0&0\\\\1&1\\end{bmatrix}$，$r\\left(\\begin{bmatrix}A&BA\\\\O&AA^{\\mathrm{T}}\\end{bmatrix}\\right)=r\\left(\\begin{bmatrix}0&1&0&0\\\\0&1&0&2\\\\0&0&1&1\\\\0&0&1&1\\end{bmatrix}\\right)=3\\neq 2r(A)$．故选 (C)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$r\\left(\\begin{bmatrix}A&AB\\\\O&A^{\\mathrm{T}}\\end{bmatrix}\\right)=2r(A)$"
+            },
+            {
+              "key": "B",
+              "text": "$r\\left(\\begin{bmatrix}A&O\\\\O&A^{\\mathrm{T}}A\\end{bmatrix}\\right)=2r(A)$"
+            },
+            {
+              "key": "C",
+              "text": "$r\\left(\\begin{bmatrix}A&BA\\\\O&AA^{\\mathrm{T}}\\end{bmatrix}\\right)=2r(A)$"
+            },
+            {
+              "key": "D",
+              "text": "$r\\left(\\begin{bmatrix}A&O\\\\BA&A^{\\mathrm{T}}\\end{bmatrix}\\right)=2r(A)$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch4-ex09",
+          "type": "choice",
+          "sectionTitle": "例题·二、公式",
+          "no": 9,
+          "stem": "设 $A$ 为 4 阶矩阵，$A^{*}$ 为 $A$ 的伴随矩阵，若 $A(A-A^{*})=O$ 且 $A\\neq A^{*}$，则 $r(A)$ 取值为（　　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "【解】应选 (D)．由题意可知 $A(A-A^{*})=O$，故 $r(A)+r(A-A^{*})\\leqslant 4$．又 $A\\neq A^{*}$，故 $A-A^{*}\\neq O$，即 $r(A-A^{*})\\geqslant 1$，因此 $r(A)\\leqslant 3$．又 $A(A-A^{*})=A^{2}-AA^{*}=A^{2}-|A|E=A^{2}=O$，则 $r(A)+r(A)\\leqslant 4$，于是 $r(A)\\leqslant 2$，此时 $r(A^{*})=0$，故 $A^{*}=O$，又 $A\\neq A^{*}$，所以 $r(A)\\geqslant 1$，故 $r(A)=1$ 或 2．",
+          "options": [
+            {
+              "key": "A",
+              "text": "0 或 1"
+            },
+            {
+              "key": "B",
+              "text": "1 或 3"
+            },
+            {
+              "key": "C",
+              "text": "2 或 3"
+            },
+            {
+              "key": "D",
+              "text": "1 或 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ky302-linear-ch5",
+      "no": 5,
+      "title": "第5讲 线性方程组",
+      "shortTitle": "第5讲 线性方程组",
+      "pdfPages": "58-72",
+      "questions": [
+        {
+          "id": "ky302-linear-ch5-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 1,
+          "stem": "设 $A$ 是秩为 2 的 $2\\times 5$ 矩阵，$B$ 是秩为 3 的 $3\\times 5$ 矩阵，若 $AB^{\\mathrm{T}}=O$，则对于齐次线性方程组 $Ax=0$ 的任一非零解 $b$ 有（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "由题可得 $r(A)=2$，$r(B)=r(B^{\\mathrm{T}})=3$．又由于 $AB^{\\mathrm{T}}=O$，即矩阵 $B$ 的每一行的转置均为齐次线性方程组 $Ax=0$ 的解，且 $Ax=0$ 的基础解系中所含解向量的个数 $s=5-2=3$．而矩阵 $B$ 的三个行向量线性无关，故转置所对应的三个列向量是 $Ax=0$ 的一个基础解系．$b$ 为 $Ax=0$ 的任一非零解，且 $b\\neq 0$，于是 $b$ 可由矩阵 $B$ 的三个行向量的转置线性表示，即 $B^{\\mathrm{T}}y=b$ 有解，且 $r(B^{\\mathrm{T}})=r([B^{\\mathrm{T}},b])=3$，$B^{\\mathrm{T}}y=b$ 有唯一解．取 $A=\\begin{bmatrix}1&0&0&0&0\\\\0&1&0&0&0\\end{bmatrix}$，$B=\\begin{bmatrix}0&0&1&0&0\\\\0&0&0&1&0\\\\0&0&0&0&1\\end{bmatrix}$，$b=\\begin{bmatrix}0\\\\0\\\\1\\\\0\\\\0\\end{bmatrix}$，则 $r([A^{\\mathrm{T}},b])\\neq r(A^{\\mathrm{T}})$，$r([B^{\\mathrm{T}},b])=r(B^{\\mathrm{T}})=3$，故选项 (A)，(B)，(D) 错误．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$A^{\\mathrm{T}}y=b$ 有唯一解"
+            },
+            {
+              "key": "B",
+              "text": "$A^{\\mathrm{T}}y=b$ 有无穷多解"
+            },
+            {
+              "key": "C",
+              "text": "$B^{\\mathrm{T}}y=b$ 有唯一解"
+            },
+            {
+              "key": "D",
+              "text": "$B^{\\mathrm{T}}y=b$ 有无穷多解"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch5-ex02",
+          "type": "choice",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 2,
+          "stem": "设 2 阶矩阵 $A$ 满足 $a_{ij}+a_{ji}=0$，$i,j=1,2$．实矩阵 $P=[\\alpha,A\\alpha]$，其中 $A\\alpha$ 为非零列向量，则（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "由 $a_{ij}+a_{ji}=0$，知 $A^{\\mathrm{T}}=-A$，于是 $\\alpha^{\\mathrm{T}}A\\alpha=(\\alpha^{\\mathrm{T}}A\\alpha)^{\\mathrm{T}}=\\alpha^{\\mathrm{T}}A^{\\mathrm{T}}\\alpha=-\\alpha^{\\mathrm{T}}A\\alpha$，即 $\\alpha^{\\mathrm{T}}A\\alpha=0$，$\\alpha$ 与 $A\\alpha$ 正交，即 $P=[\\alpha,A\\alpha]$ 可逆．对于选项 (A)，因为 $A^{\\mathrm{T}}=-A$，可得 $A+A^{\\mathrm{T}}=O$，也即 $\\begin{bmatrix}A+A^{\\mathrm{T}}&O\\\\E&P\\end{bmatrix}x=\\begin{bmatrix}O&O\\\\E&P\\end{bmatrix}x=0$．显然系数矩阵 $\\begin{bmatrix}O&O\\\\E&P\\end{bmatrix}$ 不满秩，于是 $\\begin{bmatrix}A+A^{\\mathrm{T}}&O\\\\E&P\\end{bmatrix}x=0$ 有无穷多解．同理，对于选项 (C)，$\\begin{bmatrix}O&A+A^{\\mathrm{T}}\\\\P&E\\end{bmatrix}x=\\begin{bmatrix}O&O\\\\P&E\\end{bmatrix}x=\\begin{bmatrix}\\alpha\\\\A\\alpha\\end{bmatrix}$，而又因为 $\\alpha$ 为非零向量，其增广矩阵的秩 $r\\begin{bmatrix}O&O&\\vdots&\\alpha\\\\P&E&\\vdots&A\\alpha\\end{bmatrix}>r\\begin{bmatrix}O&O\\\\P&E\\end{bmatrix}$，可知 $\\begin{bmatrix}O&A+A^{\\mathrm{T}}\\\\P&E\\end{bmatrix}x=\\begin{bmatrix}\\alpha\\\\A\\alpha\\end{bmatrix}$ 无解．此外，由题意可知 $A=\\begin{bmatrix}0&a\\\\-a&0\\end{bmatrix}(a\\neq 0)$，则 $|A+E|=\\begin{vmatrix}1&a\\\\-a&1\\end{vmatrix}=1+a^2\\neq 0$．故 $\\begin{vmatrix}A+E&O\\\\E&P\\end{vmatrix}=|A+E||P|\\neq 0$，选项 (B) 只有零解，同理选项 (D) 有唯一解．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\begin{bmatrix}A+A^{\\mathrm{T}}&O\\\\E&P\\end{bmatrix}x=0$ 只有零解"
+            },
+            {
+              "key": "B",
+              "text": "$\\begin{bmatrix}A+E&O\\\\E&P\\end{bmatrix}x=0$ 有非零解"
+            },
+            {
+              "key": "C",
+              "text": "$\\begin{bmatrix}O&A+A^{\\mathrm{T}}\\\\P&E\\end{bmatrix}x=\\begin{bmatrix}\\alpha\\\\A\\alpha\\end{bmatrix}$ 有无穷多解"
+            },
+            {
+              "key": "D",
+              "text": "$\\begin{bmatrix}O&A+E\\\\P&E\\end{bmatrix}x=\\begin{bmatrix}\\alpha\\\\A\\alpha\\end{bmatrix}$ 有唯一解"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch5-ex03",
+          "type": "solve",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 3,
+          "stem": "已知矩阵 $A=\\begin{bmatrix}2&1&-1\\\\1&-1&1\\\\4&5&-5\\end{bmatrix}$．（1）求一个秩为 1 的 3 阶矩阵 $C$，使得 $AC$ 为零矩阵；（2）证明：不存在秩为 2 的 3 阶矩阵 $C$，使得 $AC$ 为零矩阵．",
+          "answer": "（1）$C=\\begin{bmatrix}0&0&0\\\\1&1&1\\\\1&1&1\\end{bmatrix}$；（2）证明见解析",
+          "answerSource": "appendix",
+          "explanation": "（1）设 $a,b,c$ 不全为 0，且令 $C=\\begin{bmatrix}a&a&a\\\\b&b&b\\\\c&c&c\\end{bmatrix}$．由 $AC=O$，即 $\\begin{bmatrix}2&1&-1\\\\1&-1&1\\\\4&5&-5\\end{bmatrix}\\begin{bmatrix}a\\\\b\\\\c\\end{bmatrix}=0$，也即 $Ax=0$．对 $A$ 作初等行变换得 $$\\begin{bmatrix}2&1&-1\\\\1&-1&1\\\\4&5&-5\\end{bmatrix}\\to\\begin{bmatrix}1&2&-2\\\\1&-1&1\\\\4&5&-5\\end{bmatrix}\\to\\begin{bmatrix}1&2&-2\\\\0&-3&3\\\\0&-3&3\\end{bmatrix}\\to\\begin{bmatrix}1&2&-2\\\\0&1&-1\\\\0&0&0\\end{bmatrix}\\to\\begin{bmatrix}1&0&0\\\\0&1&-1\\\\0&0&0\\end{bmatrix},$$ 则可取 $[a,b,c]^{\\mathrm{T}}=[0,1,1]^{\\mathrm{T}}$，满足条件，故有 $C=\\begin{bmatrix}0&0&0\\\\1&1&1\\\\1&1&1\\end{bmatrix}$，$r(C)=1$，满足 $AC=O$．（2）由（1）可知，$r(A)=2$，设存在 3 阶矩阵 $C$，且 $r(C)=2$，满足 $AC=O$，则 $r(A)+r(C)\\leqslant 3$，得 $r(A)\\leqslant 1$，与 $r(A)=2$ 矛盾．于是不存在秩为 2 的 3 阶矩阵 $C$，使得 $AC$ 为零矩阵．"
+        },
+        {
+          "id": "ky302-linear-ch5-ex04",
+          "type": "calc",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 4,
+          "stem": "设矩阵 $A=\\begin{bmatrix}0&-1&2\\\\-1&0&2\\\\-1&-1&a\\end{bmatrix}$，已知 1 是 $A$ 的特征多项式的重根．（1）求 $a$ 的值；（2）求所有满足 $A\\alpha=\\alpha+\\beta$，$A^2\\alpha=\\alpha+2\\beta$ 的非零列向量 $\\alpha$，$\\beta$．",
+          "answer": "（1）$a=3$；（2）$\\beta=\\begin{bmatrix}k\\\\k\\\\k\\end{bmatrix}$，$\\alpha=\\begin{bmatrix}-k-p+2q\\\\p\\\\q\\end{bmatrix}$，其中 $k,p,q\\in\\mathbf{R}$ 且 $k\\neq 0$",
+          "answerSource": "appendix",
+          "explanation": "（1）$f(\\lambda)=|\\lambda E-A|=(\\lambda-1)[(\\lambda-a)(\\lambda+1)+4]$，因为 1 是 $A$ 的特征多项式的重根，故 $(1-a)(1+1)+4=0$，$a=3$．（2）法一　由（1）可知 $A=\\begin{bmatrix}0&-1&2\\\\-1&0&2\\\\-1&-1&3\\end{bmatrix}$，由 $A\\alpha=\\alpha+\\beta$，得 $2A\\alpha=2\\alpha+2\\beta$，与 $A^2\\alpha=\\alpha+2\\beta$ 联立得 $2A\\alpha-A^2\\alpha=\\alpha$，即 $(A-E)^2\\alpha=O$．易求得 $(A-E)^2=O$，故 $\\alpha$ 为任意的非零列向量，即 $\\alpha=[a_1,a_2,a_3]^{\\mathrm{T}}$，$a_1,a_2,a_3$ 不全为零，则 $$\\beta=(A-E)\\alpha=\\begin{bmatrix}-1&-1&2\\\\-1&-1&2\\\\-1&-1&2\\end{bmatrix}\\begin{bmatrix}a_1\\\\a_2\\\\a_3\\end{bmatrix}=\\begin{bmatrix}2a_3-a_1-a_2\\\\2a_3-a_1-a_2\\\\2a_3-a_1-a_2\\end{bmatrix},$$ 其中 $a_1+a_2\\neq 2a_3$．综上 $\\alpha=\\begin{bmatrix}a_1\\\\a_2\\\\a_3\\end{bmatrix}$，$\\beta=\\begin{bmatrix}2a_3-a_1-a_2\\\\2a_3-a_1-a_2\\\\2a_3-a_1-a_2\\end{bmatrix}$（$a_1,a_2,a_3$ 不全为零，$a_1+a_2\\neq 2a_3$）．法二　由题设得 $\\beta=A\\alpha-\\alpha$，$A^2\\alpha-A\\alpha=\\beta$，于是 $A\\beta=A^2\\alpha-A\\alpha=\\beta$，即 $(A-E)\\beta=O$．解线性方程组 $(E-A)x=0$，得两个线性无关的解向量 $\\alpha_1=\\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix}$，$\\alpha_2=\\begin{bmatrix}2\\\\0\\\\1\\end{bmatrix}$，因此 $\\beta=\\begin{bmatrix}-k+2l\\\\k\\\\l\\end{bmatrix}$，其中 $k,l$ 不同时为 0．再由题设，可知 $\\alpha$ 为线性方程组 $(A-E)x=\\beta$ 的非零解．对增广矩阵施以初等行变换，得 $$[A-E,\\beta]\\to\\begin{bmatrix}-1&-1&2&\\vdots&-k+2l\\\\0&0&0&\\vdots&2k-2l\\\\0&0&0&\\vdots&k-l\\end{bmatrix}.$$ 故 $(A-E)x=\\beta$ 当且仅当 $k=l\\neq 0$ 时有非零解．综上，满足方程组的非零列向量为 $\\beta=\\begin{bmatrix}k\\\\k\\\\k\\end{bmatrix}$，$\\alpha=\\begin{bmatrix}-k-p+2q\\\\p\\\\q\\end{bmatrix}$，其中 $k,p,q\\in\\mathbf{R}$ 且 $k\\neq 0$．"
+        },
+        {
+          "id": "ky302-linear-ch5-ex05",
+          "type": "choice",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 5,
+          "stem": "设 3 阶矩阵 $A$，$B$ 满足 $r(AB)=r(BA)+1$，则（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "因为 $r(AB)=r(BA)+1\\leqslant 3$，可得 $r(BA)\\leqslant 2$．若 $r(BA)=2$，则有 $|BA|=0$，而此时 $r(AB)=3$ 可得 $|AB|\\neq 0$，又因为 $|BA|=|AB|$，所以矛盾，故 $r(BA)\\leqslant 1$，进而可得 $$r\\begin{bmatrix}ABA\\\\BAB\\end{bmatrix}\\leqslant r(ABA)+r(BAB)\\leqslant r(BA)+r(BA)\\leqslant 2,$$ 则 $\\begin{bmatrix}ABA\\\\BAB\\end{bmatrix}x=0$ 有非零解，(D) 正确．排除法．取 $A=\\begin{bmatrix}1&0&0\\\\0&0&0\\\\0&0&0\\end{bmatrix}$，$B=\\begin{bmatrix}0&0&1\\\\0&0&0\\\\0&0&0\\end{bmatrix}$，则 $AB=\\begin{bmatrix}0&0&1\\\\0&0&0\\\\0&0&0\\end{bmatrix}$，$r(AB)=1$．$BA=\\begin{bmatrix}0&0&0\\\\0&0&0\\\\0&0&0\\end{bmatrix}$，$r(BA)=0$，满足 $r(AB)=r(BA)+1$．$A+B=\\begin{bmatrix}1&0&1\\\\0&0&0\\\\0&0&0\\end{bmatrix}$，$r(A+B)=1$，排除 (A)．$r(A)=r(B)=1$，排除 (B)．因为 $Ax=0$ 与 $Bx=0$ 组成的方程组为 $\\begin{cases}x_1=0,\\\\x_3=0,\\end{cases}$ 则非零解为 $k\\begin{bmatrix}0\\\\1\\\\0\\end{bmatrix}(k\\neq 0)$，排除 (C)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "方程组 $(A+B)x=0$ 只有零解"
+            },
+            {
+              "key": "B",
+              "text": "方程组 $Ax=0$ 与方程组 $Bx=0$ 均只有零解"
+            },
+            {
+              "key": "C",
+              "text": "方程组 $Ax=0$ 与方程组 $Bx=0$ 没有公共非零解"
+            },
+            {
+              "key": "D",
+              "text": "方程组 $ABAx=0$ 与方程组 $BABx=0$ 有公共非零解"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch5-ex06",
+          "type": "choice",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 6,
+          "stem": "设 $A$，$B$ 为 $n$ 阶矩阵，且 $A$ 满足 $A^2-A=3E$，则与 $\\begin{bmatrix}A\\\\B\\end{bmatrix}x=0$ 不同解的是（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "由题设可知，$A+E$ 可逆，$A-2E$ 可逆．对于选项 (A)，$\\begin{bmatrix}A-B\\\\A+AB\\end{bmatrix}=\\begin{bmatrix}E&-E\\\\E&A\\end{bmatrix}\\begin{bmatrix}A\\\\B\\end{bmatrix}$，其中 $\\begin{bmatrix}E&-E\\\\E&A\\end{bmatrix}\\to\\begin{bmatrix}E&-E\\\\O&A+E\\end{bmatrix}$，由 $\\begin{bmatrix}E&-E\\\\O&A+E\\end{bmatrix}$ 可逆，得 $\\begin{bmatrix}E&-E\\\\E&A\\end{bmatrix}$ 可逆，于是 $\\begin{bmatrix}A-B\\\\A+AB\\end{bmatrix}x=\\begin{bmatrix}E&-E\\\\E&A\\end{bmatrix}\\begin{bmatrix}A\\\\B\\end{bmatrix}x=0$ 与 $\\begin{bmatrix}A\\\\B\\end{bmatrix}x=0$ 同解．同理，对于选项 (B)，$\\begin{bmatrix}A+B\\\\A+AB-B\\end{bmatrix}=\\begin{bmatrix}E&E\\\\E&A-E\\end{bmatrix}\\begin{bmatrix}A\\\\B\\end{bmatrix}$，其中 $\\begin{bmatrix}E&E\\\\E&A-E\\end{bmatrix}\\to\\begin{bmatrix}E&E\\\\O&A-2E\\end{bmatrix}$，由 $\\begin{bmatrix}E&E\\\\O&A-2E\\end{bmatrix}$ 可逆，可知 $\\begin{bmatrix}A+B\\\\A+AB-B\\end{bmatrix}x=0$ 与 $\\begin{bmatrix}A\\\\B\\end{bmatrix}x=0$ 同解．对于选项 (C)，$\\begin{bmatrix}A-B\\\\2A+B\\end{bmatrix}=\\begin{bmatrix}E&-E\\\\2E&E\\end{bmatrix}\\begin{bmatrix}A\\\\B\\end{bmatrix}$，其中 $\\begin{bmatrix}E&-E\\\\2E&E\\end{bmatrix}\\to\\begin{bmatrix}E&-E\\\\3E&O\\end{bmatrix}$，由 $\\begin{bmatrix}E&-E\\\\3E&O\\end{bmatrix}$ 可逆，可知 $\\begin{bmatrix}A-B\\\\2A+B\\end{bmatrix}x=0$ 与 $\\begin{bmatrix}A\\\\B\\end{bmatrix}x=0$ 同解．对于选项 (D)，$\\begin{bmatrix}A+B\\\\BA+B^2\\end{bmatrix}=\\begin{bmatrix}E&E\\\\B&B\\end{bmatrix}\\begin{bmatrix}A\\\\B\\end{bmatrix}$，其中 $\\begin{bmatrix}E&E\\\\B&B\\end{bmatrix}\\to\\begin{bmatrix}E&O\\\\B&O\\end{bmatrix}$，由 $\\begin{bmatrix}E&O\\\\B&O\\end{bmatrix}$ 不可逆，可知 $\\begin{bmatrix}A+B\\\\BA+B^2\\end{bmatrix}x=0$ 与 $\\begin{bmatrix}A\\\\B\\end{bmatrix}x=0$ 不同解．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\begin{bmatrix}A-B\\\\A+AB\\end{bmatrix}x=0$"
+            },
+            {
+              "key": "B",
+              "text": "$\\begin{bmatrix}A+B\\\\A+AB-B\\end{bmatrix}x=0$"
+            },
+            {
+              "key": "C",
+              "text": "$\\begin{bmatrix}A-B\\\\2A+B\\end{bmatrix}x=0$"
+            },
+            {
+              "key": "D",
+              "text": "$\\begin{bmatrix}A+B\\\\BA+B^2\\end{bmatrix}x=0$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch5-ex07",
+          "type": "fill",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 7,
+          "stem": "设矩阵 $A=\\begin{bmatrix}4&2&-3\\\\a&3&-4\\\\b&5&-7\\end{bmatrix}$，若方程组 $A^2x=0$ 与 $Ax=0$ 不同解，则 $a-b=$ ______．",
+          "answer": "$-4$",
+          "answerSource": "appendix",
+          "explanation": "若 $A^2x=0$ 与 $Ax=0$ 同解，则三秩相等，即 $$r(A)=r(A^2)=r\\begin{bmatrix}A\\\\A^2\\end{bmatrix}.$$ 如果 $A$ 可逆，三秩显然相等，则 $A^2x=0$ 与 $Ax=0$ 同解，于是要想 $A^2x=0$ 与 $Ax=0$ 不同解，即 $A$ 不可逆，于是 $|A|=0$．根据行列式的倍加性质易得 $$|A|=\\begin{vmatrix}4&2&-3\\\\a&3&-4\\\\b&5&-7\\end{vmatrix}=\\begin{vmatrix}4&2&-1\\\\a&3&-1\\\\b&5&-2\\end{vmatrix}=\\begin{vmatrix}4&0&-1\\\\a&1&-1\\\\b&1&-2\\end{vmatrix}=4(-2+1)-(a-b),$$ 令 $|A|=0$，有 $a-b=-4$．"
+        },
+        {
+          "id": "ky302-linear-ch5-ex08",
+          "type": "solve",
+          "sectionTitle": "例题·二、线性方程组问题",
+          "no": 8,
+          "stem": "设矩阵 $A=\\begin{bmatrix}1&-1&0&-1\\\\1&1&0&3\\\\2&1&2&6\\end{bmatrix}$，$B=\\begin{bmatrix}1&0&1&2\\\\1&-1&a&a-1\\\\2&-3&2&-2\\end{bmatrix}$，向量 $\\alpha=\\begin{bmatrix}0\\\\2\\\\3\\end{bmatrix}$，$\\beta=\\begin{bmatrix}1\\\\0\\\\-1\\end{bmatrix}$．（1）证明：方程组 $Ax=\\alpha$ 的解均为方程组 $Bx=\\beta$ 的解；（2）若方程组 $Ax=\\alpha$ 与方程组 $Bx=\\beta$ 不同解，求 $a$ 的值．",
+          "answer": "（1）证明见解析；（2）$a=1$",
+          "answerSource": "appendix",
+          "explanation": "（1）对 $Ax=\\alpha$ 的增广矩阵施以初等行变换，有 $$[A,\\alpha]=\\begin{bmatrix}1&-1&0&-1&\\vdots&0\\\\1&1&0&3&\\vdots&2\\\\2&1&2&6&\\vdots&3\\end{bmatrix}\\to\\begin{bmatrix}1&0&0&1&\\vdots&1\\\\0&1&0&2&\\vdots&1\\\\0&0&1&1&\\vdots&0\\end{bmatrix},$$ 得 $Ax=\\alpha$ 的通解为 $$x=\\begin{bmatrix}1\\\\1\\\\0\\\\0\\end{bmatrix}+k\\begin{bmatrix}-1\\\\-2\\\\-1\\\\1\\end{bmatrix}=\\begin{bmatrix}1-k\\\\1-2k\\\\-k\\\\k\\end{bmatrix},$$ 其中 $k$ 为任意常数．将 $Ax=\\alpha$ 的通解代入 $Bx$ 得 $$Bx=\\begin{bmatrix}1&0&1&2\\\\1&-1&a&a-1\\\\2&-3&2&-2\\end{bmatrix}\\begin{bmatrix}1-k\\\\1-2k\\\\-k\\\\k\\end{bmatrix}=\\begin{bmatrix}1\\\\0\\\\-1\\end{bmatrix}=\\beta,$$ 所以方程组 $Ax=\\alpha$ 的解均为方程组 $Bx=\\beta$ 的解．（2）对 $Bx=\\beta$ 的增广矩阵施以初等行变换，有 $$[B,\\beta]=\\begin{bmatrix}1&0&1&2&\\vdots&1\\\\1&-1&a&a-1&\\vdots&0\\\\2&-3&2&-2&\\vdots&-1\\end{bmatrix}\\to\\begin{bmatrix}1&0&1&2&\\vdots&1\\\\0&1&1-a&3-a&\\vdots&1\\\\0&0&a-1&a-1&\\vdots&0\\end{bmatrix}.$$ 当 $a\\neq 1$ 时，再经初等行变换，有 $$[B,\\beta]\\to\\begin{bmatrix}1&0&0&1&\\vdots&1\\\\0&1&0&2&\\vdots&1\\\\0&0&1&1&\\vdots&0\\end{bmatrix},$$ 得方程组 $Bx=\\beta$ 的通解为 $$x=\\begin{bmatrix}1\\\\1\\\\0\\\\0\\end{bmatrix}+k\\begin{bmatrix}-1\\\\-2\\\\-1\\\\1\\end{bmatrix},$$ 其中 $k$ 为任意常数，所以方程组 $Ax=\\alpha$ 与方程组 $Bx=\\beta$ 同解．当 $a=1$ 时，经初等行变换，有 $$[B,\\beta]\\to\\begin{bmatrix}1&0&1&2&\\vdots&1\\\\0&1&0&2&\\vdots&1\\\\0&0&0&0&\\vdots&0\\end{bmatrix},$$ 知 $r([A,\\alpha])\\neq r([B,\\beta])$．所以方程组 $Ax=\\alpha$ 与方程组 $Bx=\\beta$ 不同解．综上可知，$a=1$．"
+        }
+      ]
+    },
+    {
+      "id": "ky302-linear-ch6",
+      "no": 6,
+      "title": "第6讲 向量组",
+      "shortTitle": "第6讲 向量组",
+      "pdfPages": "73-80",
+      "questions": [
+        {
+          "id": "ky302-linear-ch6-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·一、研究具体型向量关系",
+          "no": 1,
+          "stem": "已知向量 $\\alpha_1=\\begin{bmatrix}1\\\\2\\\\3\\end{bmatrix}$，$\\alpha_2=\\begin{bmatrix}2\\\\1\\\\1\\end{bmatrix}$，$\\beta_1=\\begin{bmatrix}2\\\\5\\\\9\\end{bmatrix}$，$\\beta_2=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$，若 $\\gamma$ 既可由 $\\alpha_1,\\alpha_2$ 线性表示，也可由 $\\beta_1,\\beta_2$ 线性表示，则 $\\gamma=$（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "由题意，设 $\\gamma=k_1\\alpha_1+k_2\\alpha_2=l_1\\beta_1+l_2\\beta_2$，即 $k_1\\alpha_1+k_2\\alpha_2-l_1\\beta_1-l_2\\beta_2=0$，记 $\\begin{cases}x_1=k_1,\\\\x_2=k_2,\\\\x_3=-l_1,\\\\x_4=-l_2,\\end{cases}$ 则 $x_1\\alpha_1+x_2\\alpha_2+x_3\\beta_1+x_4\\beta_2=0$，解得 $\\begin{cases}x_1=3k,\\\\x_2=-k,\\end{cases}k\\in\\mathbf{R}$，故 $\\gamma=3k\\begin{bmatrix}1\\\\2\\\\3\\end{bmatrix}-k\\begin{bmatrix}2\\\\1\\\\1\\end{bmatrix}=k\\begin{bmatrix}1\\\\5\\\\8\\end{bmatrix}$，$k\\in\\mathbf{R}$．故选 (D)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$k\\begin{bmatrix}3\\\\3\\\\4\\end{bmatrix}$，$k\\in\\mathbf{R}$"
+            },
+            {
+              "key": "B",
+              "text": "$k\\begin{bmatrix}3\\\\5\\\\10\\end{bmatrix}$，$k\\in\\mathbf{R}$"
+            },
+            {
+              "key": "C",
+              "text": "$k\\begin{bmatrix}-1\\\\1\\\\2\\end{bmatrix}$，$k\\in\\mathbf{R}$"
+            },
+            {
+              "key": "D",
+              "text": "$k\\begin{bmatrix}1\\\\5\\\\8\\end{bmatrix}$，$k\\in\\mathbf{R}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch6-ex02",
+          "type": "choice",
+          "sectionTitle": "例题·一、研究具体型向量关系",
+          "no": 2,
+          "stem": "设向量 $\\alpha_1=\\begin{bmatrix}a\\\\1\\\\-1\\\\1\\end{bmatrix}$，$\\alpha_2=\\begin{bmatrix}1\\\\1\\\\b\\\\a\\end{bmatrix}$，$\\alpha_3=\\begin{bmatrix}1\\\\a\\\\-1\\\\1\\end{bmatrix}$，若 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性相关，且其中任意两个向量均线性无关，则（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "$$[\\alpha_1,\\alpha_2,\\alpha_3]=\\begin{bmatrix}a&1&1\\\\1&1&a\\\\-1&b&-1\\\\1&a&1\\end{bmatrix}\\to\\begin{bmatrix}1&1&a\\\\0&1-a&1-a^2\\\\0&b+1&a-1\\\\0&a-1&1-a\\end{bmatrix}\\to\\begin{bmatrix}1&1&a\\\\0&1-a&1-a^2\\\\0&b+1&a-1\\\\0&0&2-a^2-a\\end{bmatrix},$$ 因为 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性相关，且其中任意两个向量均线性无关，则 $r(\\alpha_1,\\alpha_2,\\alpha_3)\\leqslant 2$，又 $r(\\alpha_i,\\alpha_j)=2(i\\neq j)$．于是 $r(\\alpha_1,\\alpha_2,\\alpha_3)=2$．①当 $a=1$ 时，$\\alpha_1$ 与 $\\alpha_3$ 线性相关，不满足题意；②当 $a\\neq 1$ 时，$$[\\alpha_1,\\alpha_2,\\alpha_3]\\to\\begin{bmatrix}1&1&a\\\\0&1&1+a\\\\0&b+1&a-1\\\\0&0&a+2\\end{bmatrix}\\to\\begin{bmatrix}1&1&a\\\\0&1&1+a\\\\0&0&-b(a+1)-2\\\\0&0&a+2\\end{bmatrix},$$ 要满足题意，则 $a+2=0$ 且 $-b(a+1)-2=0$，故 $\\begin{cases}a=-2,\\\\b=2.\\end{cases}$",
+          "options": [
+            {
+              "key": "A",
+              "text": "$a=1$，$b\\neq -1$"
+            },
+            {
+              "key": "B",
+              "text": "$a=1$，$b=-1$"
+            },
+            {
+              "key": "C",
+              "text": "$a\\neq -2$，$b=2$"
+            },
+            {
+              "key": "D",
+              "text": "$a=-2$，$b=2$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch6-ex03",
+          "type": "calc",
+          "sectionTitle": "例题·一、研究具体型向量关系",
+          "no": 3,
+          "stem": "设矩阵 $A=\\begin{bmatrix}1&-1&3&0&-1\\\\-1&0&-2&-a&-1\\\\1&1&a&2&3\\end{bmatrix}$ 的秩为 2．（1）求 $a$ 的值；（2）求 $A$ 的列向量组的一个极大线性无关组 $\\alpha,\\beta$，并求矩阵 $H$，使得 $A=GH$，其中 $G=[\\alpha,\\beta]$．",
+          "answer": "（1）$a=1$；（2）$\\alpha=\\alpha_1=[1,-1,1]^{\\mathrm{T}}$，$\\beta=\\alpha_2=[-1,0,1]^{\\mathrm{T}}$，$H=\\begin{bmatrix}1&0&2&1&1\\\\0&1&-1&1&2\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "（1）对 $A$ 施以初等行变换，得 $$A=\\begin{bmatrix}1&-1&3&0&-1\\\\-1&0&-2&-a&-1\\\\1&1&a&2&3\\end{bmatrix}\\to\\begin{bmatrix}1&-1&3&0&-1\\\\0&-1&1&-a&-2\\\\0&0&a-1&2(1-a)&0\\end{bmatrix}.$$ 由 $r(A)=2$，得 $a=1$．（2）记 $A=[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4,\\alpha_5]$，由（1），对 $A$ 施以初等行变换，得 $$A\\to\\begin{bmatrix}1&0&2&1&1\\\\0&1&-1&1&2\\\\0&0&0&0&0\\end{bmatrix}.$$ 取 $\\alpha=\\alpha_1$，$\\beta=\\alpha_2$，则 $\\alpha,\\beta$ 为 $A$ 的列向量组的一个极大线性无关组．因为 $\\alpha_3=2\\alpha_1-\\alpha_2$，$\\alpha_4=\\alpha_1+\\alpha_2$，$\\alpha_5=\\alpha_1+2\\alpha_2$，所以 $$A=[\\alpha_1,\\alpha_2,2\\alpha_1-\\alpha_2,\\alpha_1+\\alpha_2,\\alpha_1+2\\alpha_2]=[\\alpha,\\beta]\\begin{bmatrix}1&0&2&1&1\\\\0&1&-1&1&2\\end{bmatrix}.$$ 取 $H=\\begin{bmatrix}1&0&2&1&1\\\\0&1&-1&1&2\\end{bmatrix}$，则 $A=GH$．"
+        },
+        {
+          "id": "ky302-linear-ch6-ex04",
+          "type": "proof",
+          "sectionTitle": "例题·二、研究抽象型向量关系",
+          "no": 4,
+          "stem": "设 $A$ 为 $n$ 阶方阵，证明：（1）若 $A^{k-1}\\alpha\\neq 0$，$A^k\\alpha=0$，则 $\\alpha,A\\alpha,\\cdots,A^{k-1}\\alpha$（$k$ 为正整数）线性无关；（2）$r(A^{n+1})=r(A^n)$．",
+          "answer": "证明见解析",
+          "answerSource": "appendix",
+          "explanation": "（1）设存在一组数 $l_0,l_1,\\cdots,l_{k-1}$，使得 $$l_0\\alpha+l_1A\\alpha+\\cdots+l_{k-1}A^{k-1}\\alpha=0,$$ 在上式两端左边乘 $A^{k-1}$，得 $l_0A^{k-1}\\alpha+l_1A^k\\alpha+\\cdots+l_{k-1}A^{2(k-1)}\\alpha=0$．由 $A^k\\alpha=0$，得 $l_0A^{k-1}\\alpha=0$．又 $A^{k-1}\\alpha\\neq 0$，于是 $l_0=0$．同理，得 $l_1=\\cdots=l_{k-1}=0$．故 $\\alpha,A\\alpha,\\cdots,A^{k-1}\\alpha$ 线性无关．（2）设 $\\eta$ 为 $A^nx=0$ 的任一解，则 $A^n\\eta=0$，于是 $A^{n+1}\\eta=0$，即 $A^nx=0$ 的解均是 $A^{n+1}x=0$ 的解．设 $\\gamma$ 为 $A^{n+1}x=0$ 的任一解，即 $A^{n+1}\\gamma=0$．若 $A^n\\gamma\\neq 0$，则由（1）知，$\\gamma,A\\gamma,\\cdots,A^n\\gamma$ 线性无关．又由于 $n+1$ 个 $n$ 维向量必线性相关，矛盾，故 $A^n\\gamma=0$，即 $A^{n+1}x=0$ 的解均是 $A^nx=0$ 的解．两方程组同解，故 $r(A^{n+1})=r(A^n)$．"
+        },
+        {
+          "id": "ky302-linear-ch6-ex05",
+          "type": "fill",
+          "sectionTitle": "例题·二、研究抽象型向量关系",
+          "no": 5,
+          "stem": "设矩阵 $A=[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]$，若 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关，且 $\\alpha_1+\\alpha_2=\\alpha_3+\\alpha_4$，则方程组 $Ax=\\alpha_1+4\\alpha_4$ 的通解为 $x=$ ______．",
+          "answer": "$k\\begin{bmatrix}1\\\\1\\\\-1\\\\-1\\end{bmatrix}+\\begin{bmatrix}1\\\\0\\\\0\\\\4\\end{bmatrix}$，$k$ 为任意常数",
+          "answerSource": "appendix",
+          "explanation": "由于 $\\alpha_1+\\alpha_2=\\alpha_3+\\alpha_4$，故 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 线性相关，又 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关，则 $r(A)=3$．又 $\\alpha_1+\\alpha_2=\\alpha_3+\\alpha_4$，即 $\\alpha_1+\\alpha_2-\\alpha_3-\\alpha_4=0$，则 $[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]\\begin{bmatrix}1\\\\1\\\\-1\\\\-1\\end{bmatrix}=0$．由 $s=n-r(A)=4-3=1$ 得，$\\begin{bmatrix}1\\\\1\\\\-1\\\\-1\\end{bmatrix}$ 是 $Ax=0$ 的一个基础解系．由 $[\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4]\\begin{bmatrix}1\\\\0\\\\0\\\\4\\end{bmatrix}=\\alpha_1+4\\alpha_4$ 可得，$\\begin{bmatrix}1\\\\0\\\\0\\\\4\\end{bmatrix}$ 是 $Ax=\\alpha_1+4\\alpha_4$ 的一个特解．故 $Ax=\\alpha_1+4\\alpha_4$ 的通解为 $k\\begin{bmatrix}1\\\\1\\\\-1\\\\-1\\end{bmatrix}+\\begin{bmatrix}1\\\\0\\\\0\\\\4\\end{bmatrix}$，其中 $k$ 为任意常数．"
+        },
+        {
+          "id": "ky302-linear-ch6-ex06",
+          "type": "calc",
+          "sectionTitle": "例题·三、研究向量组等价",
+          "no": 6,
+          "stem": "求常数 $a$ 的值，使 $\\alpha_1=[1,1,a]^{\\mathrm{T}}$，$\\alpha_2=[1,a,1]^{\\mathrm{T}}$，$\\alpha_3=[a,1,1]^{\\mathrm{T}}$ 能由 $\\beta_1=[1,1,a]^{\\mathrm{T}}$，$\\beta_2=[-2,a,4]^{\\mathrm{T}}$，$\\beta_3=[-2,a,a]^{\\mathrm{T}}$ 线性表示，但 $\\beta_1,\\beta_2,\\beta_3$ 不能由 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性表示．",
+          "answer": "$a=1$",
+          "answerSource": "appendix",
+          "explanation": "$\\alpha_1,\\alpha_2,\\alpha_3$ 能由 $\\beta_1,\\beta_2,\\beta_3$ 线性表示，则 $r(\\alpha_1,\\alpha_2,\\alpha_3)\\leqslant r(\\beta_1,\\beta_2,\\beta_3)$．又 $\\beta_1,\\beta_2,\\beta_3$ 不能由 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性表示，故 $r(\\alpha_1,\\alpha_2,\\alpha_3)<r(\\beta_1,\\beta_2,\\beta_3)$．而 $r(\\beta_1,\\beta_2,\\beta_3)\\leqslant 3$，于是 $r(\\alpha_1,\\alpha_2,\\alpha_3)<3$，从而 $|\\alpha_1,\\alpha_2,\\alpha_3|=0$，解得 $a=1$ 或 $a=-2$．当 $a=1$ 时，$\\alpha_1=\\alpha_2=\\alpha_3=\\beta_1=[1,1,1]^{\\mathrm{T}}$，显然 $\\alpha_1,\\alpha_2,\\alpha_3$ 可由 $\\beta_1,\\beta_2,\\beta_3$ 线性表示，而此时 $\\beta_2=[-2,1,4]^{\\mathrm{T}}$ 不能由 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性表示，即 $a=1$ 符合题意．当 $a=-2$ 时，有 $$[\\beta_1,\\beta_2,\\beta_3,\\alpha_1,\\alpha_2,\\alpha_3]=\\begin{bmatrix}1&-2&-2&\\vdots&1&1&-2\\\\1&-2&-2&\\vdots&1&-2&1\\\\-2&4&-2&\\vdots&-2&1&1\\end{bmatrix}\\to\\begin{bmatrix}1&-2&-2&\\vdots&1&1&-2\\\\0&0&0&\\vdots&0&-3&3\\\\0&0&-6&\\vdots&0&3&-3\\end{bmatrix}\\to\\begin{bmatrix}1&-2&-2&\\vdots&1&1&-2\\\\0&0&-6&\\vdots&0&3&-3\\\\0&0&0&\\vdots&0&-3&3\\end{bmatrix},$$ 可知 $r(\\beta_1,\\beta_2,\\beta_3)=2$，而 $r(\\beta_1,\\beta_2,\\beta_3,\\alpha_2)=3$，故 $\\alpha_2$ 不能由向量组 $\\beta_1,\\beta_2,\\beta_3$ 线性表示，所以 $a=-2$ 不符合题意．综上所述，$a=1$．"
+        }
+      ]
+    },
+    {
+      "id": "ky302-linear-ch7",
+      "no": 7,
+      "title": "第7讲 特征值与特征向量",
+      "shortTitle": "第7讲 特征值",
+      "pdfPages": "81-86",
+      "questions": [
+        {
+          "id": "ky302-linear-ch7-ex01",
+          "type": "fill",
+          "sectionTitle": "例题·一、利用特征值命题",
+          "no": 1,
+          "stem": "设 $A$ 是 3 阶矩阵，$|A|=3$，且满足 $|A^{2}+2A|=0$，$|2A^{2}+A|=0$，则 $A_{11}+A_{22}+A_{33}=$ ______．",
+          "answer": "$-\\dfrac{13}{2}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $-\\dfrac{13}{2}$．\n\n由题设知，\n$$|A^{2}+2A|=|A(A+2E)|=|A||A+2E|=0,$$\n因 $|A|=3\\neq 0$，则 $|A+2E|=0$，故 $A$ 有特征值 $\\lambda_1=-2$．\n\n又\n$$|2A^{2}+A|=|A(2A+E)|=8|A|\\left|A+\\frac{1}{2}E\\right|=0,$$\n即 $\\left|A+\\dfrac{1}{2}E\\right|=0$，得 $A$ 有特征值 $\\lambda_2=-\\dfrac{1}{2}$．\n\n因 $|A|=3=\\lambda_1\\lambda_2\\lambda_3$，故 $\\lambda_3=3$．\n\n由本讲的“一、(3)①”知，$A^{*}$ 的特征值为 $\\dfrac{|A|}{\\lambda}$，故 $A^{*}$ 有特征值 $\\mu_1=-\\dfrac{3}{2}$，$\\mu_2=-6$，$\\mu_3=1$，由本讲的“一、(2)”知，\n$$A_{11}+A_{22}+A_{33}=\\mathrm{tr}(A^{*})=\\mu_1+\\mu_2+\\mu_3=-\\frac{3}{2}-6+1=-\\frac{13}{2}.$$"
+        },
+        {
+          "id": "ky302-linear-ch7-ex02",
+          "type": "choice",
+          "sectionTitle": "例题·一、利用特征值命题",
+          "no": 2,
+          "stem": "设 $A=\\begin{bmatrix}1&2\\\\5&4\\end{bmatrix}$，$P=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$，$B=P^{-1}A^{100}P$，则 $B+E$ 的线性无关的特征向量可以为（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(B)．\n\n设 $A$ 的特征向量为 $\\alpha$，因 $B=P^{-1}f(A)P$，故由本讲的“一、(3)①”知，$P^{-1}\\alpha$ 是 $B$ 的特征向量，从而也是 $B+E$ 的特征向量．\n\n由于\n$$|\\lambda E-A|=\\begin{vmatrix}\\lambda-1&-2\\\\-5&\\lambda-4\\end{vmatrix}=(\\lambda+1)(\\lambda-6)=0,$$\n故 $A$ 的特征值为 $\\lambda_1=-1$，$\\lambda_2=6$，容易求得 $A$ 的对应于特征值 $\\lambda_1=-1$ 与 $\\lambda_2=6$ 的线性无关的特征向量分别为\n$$\\begin{bmatrix}-1\\\\1\\end{bmatrix},\\quad \\begin{bmatrix}2\\\\5\\end{bmatrix}.$$\n由于 $P^{-1}=\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}$，故\n$$P^{-1}\\begin{bmatrix}-1\\\\1\\end{bmatrix}=\\begin{bmatrix}-2\\\\1\\end{bmatrix},\\quad P^{-1}\\begin{bmatrix}2\\\\5\\end{bmatrix}=\\begin{bmatrix}-3\\\\5\\end{bmatrix},$$\n于是，$B+E$ 的线性无关的特征向量可以为 $\\begin{bmatrix}-2\\\\1\\end{bmatrix}$，$\\begin{bmatrix}-3\\\\5\\end{bmatrix}$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\begin{bmatrix}0\\\\1\\end{bmatrix}$，$\\begin{bmatrix}7\\\\5\\end{bmatrix}$"
+            },
+            {
+              "key": "B",
+              "text": "$\\begin{bmatrix}-2\\\\1\\end{bmatrix}$，$\\begin{bmatrix}-3\\\\5\\end{bmatrix}$"
+            },
+            {
+              "key": "C",
+              "text": "$\\begin{bmatrix}1\\\\-1\\end{bmatrix}$，$\\begin{bmatrix}2\\\\5\\end{bmatrix}$"
+            },
+            {
+              "key": "D",
+              "text": "$\\begin{bmatrix}0\\\\1\\end{bmatrix}$，$\\begin{bmatrix}3\\\\2\\end{bmatrix}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch7-ex03",
+          "type": "choice",
+          "sectionTitle": "例题·二、利用特征向量命题",
+          "no": 3,
+          "stem": "已知 $P^{-1}AP=\\begin{bmatrix}1&0&0\\\\0&3&0\\\\0&0&3\\end{bmatrix}$，$\\alpha_1$ 是矩阵 $A$ 属于特征值 $\\lambda=1$ 的特征向量，$\\alpha_2$，$\\alpha_3$ 是矩阵 $A$ 属于特征值 $\\lambda=3$ 的线性无关的特征向量，则矩阵 $P$ 不可以是（　）．",
+          "answer": "D",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(D)．\n\n设 $P=[\\gamma_1,\\gamma_2,\\gamma_3]$，由 $P^{-1}AP=\\begin{bmatrix}a_1&0&0\\\\0&a_2&0\\\\0&0&a_3\\end{bmatrix}$ 得\n$$A[\\gamma_1,\\gamma_2,\\gamma_3]=[\\gamma_1,\\gamma_2,\\gamma_3]\\begin{bmatrix}a_1&0&0\\\\0&a_2&0\\\\0&0&a_3\\end{bmatrix},$$\n即 $[A\\gamma_1,A\\gamma_2,A\\gamma_3]=[a_1\\gamma_1,a_2\\gamma_2,a_3\\gamma_3]$．由此，$\\gamma_i$ 是矩阵 $A$ 属于特征值 $a_i$（$i=1,2,3$）的特征向量，又因矩阵 $P$ 可逆，因此，$\\gamma_1$，$\\gamma_2$，$\\gamma_3$ 线性无关．\n\n若 $\\alpha$ 是属于特征值 $\\lambda$ 的特征向量，则 $-2\\alpha$ 仍是属于特征值 $\\lambda$ 的特征向量，故(A)正确．\n\n若 $\\alpha$，$\\beta$ 是属于特征值 $\\lambda$ 的线性无关的特征向量，则非零向量 $k_1\\alpha+k_2\\beta$ 仍是属于特征值 $\\lambda$ 的特征向量．本题中，$\\alpha_2$，$\\alpha_3$ 是属于 $\\lambda=3$ 的线性无关的特征向量，故 $\\alpha_2+\\alpha_3$，$\\alpha_2-2\\alpha_3$ 仍是属于 $\\lambda=3$ 的特征向量，并且 $\\alpha_2+\\alpha_3$，$\\alpha_2-2\\alpha_3$ 线性无关，故(B)正确．\n\n关于(C)，因为 $\\alpha_2$，$\\alpha_3$ 均是 $\\lambda=3$ 的特征向量，所以 $\\alpha_2$，$\\alpha_3$ 谁在前谁在后均正确，即(C)正确．\n\n由于 $\\alpha_1$，$\\alpha_2$ 是不同特征值的特征向量，因此 $\\alpha_1+\\alpha_2$，$\\alpha_1-\\alpha_2$ 不再是矩阵 $A$ 的特征向量，故(D)不正确．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$[\\alpha_1,-2\\alpha_2,\\alpha_3]$"
+            },
+            {
+              "key": "B",
+              "text": "$[\\alpha_1,\\alpha_2+\\alpha_3,\\alpha_2-2\\alpha_3]$"
+            },
+            {
+              "key": "C",
+              "text": "$[\\alpha_1,\\alpha_3,\\alpha_2]$"
+            },
+            {
+              "key": "D",
+              "text": "$[\\alpha_1+\\alpha_2,\\alpha_1-\\alpha_2,\\alpha_3]$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch7-ex04",
+          "type": "calc",
+          "sectionTitle": "例题·三、利用矩阵方程命题",
+          "no": 4,
+          "stem": "设 $A$，$B$，$C$ 均是 3 阶矩阵，且满足 $(A+2E)B=O$，$CA^{\\mathrm{T}}=2C$，其中\n$$B=\\begin{bmatrix}1&2&3\\\\-1&1&0\\\\2&-1&1\\end{bmatrix},\\quad C=\\begin{bmatrix}1&-2&1\\\\-2&4&-2\\\\-1&2&-1\\end{bmatrix},$$\n求矩阵 $A$ 的特征值与特征向量．",
+          "answer": "$A$ 的特征值为 $\\lambda_1=\\lambda_2=-2$，$\\lambda_3=2$；属于 $\\lambda=-2$ 的全部特征向量为 $k_1\\begin{bmatrix}1\\\\-1\\\\2\\end{bmatrix}+k_2\\begin{bmatrix}2\\\\1\\\\-1\\end{bmatrix}$（$k_1$，$k_2$ 不全为零），属于 $\\lambda=2$ 的全部特征向量为 $k_3\\begin{bmatrix}1\\\\-2\\\\1\\end{bmatrix}$（$k_3\\neq0$）．",
+          "answerSource": "appendix",
+          "explanation": "【解】由 $(A+2E)B=O$ 知，$B$ 的列向量均是齐次线性方程组 $(A+2E)x=0$ 的解，其中第 1 列、第 2 列线性无关，故 $(A+2E)x=0$ 有非零解，则 $|A+2E|=0$，即 $A$ 有特征值 $\\lambda_1=\\lambda_2=-2$．\n\n由 $CA^{\\mathrm{T}}=2C$ 得 $A^{\\mathrm{T}}C^{\\mathrm{T}}=2C^{\\mathrm{T}}$，即 $C^{\\mathrm{T}}$ 的列向量均是齐次线性方程组 $(A^{\\mathrm{T}}-2E)x=0$ 的解，其第 1 列为 $[1,-2,-1]^{\\mathrm{T}}\\neq 0$，故 $|A^{\\mathrm{T}}-2E|=0$，即 $|A-2E|=0$，得 $A$ 有特征值 $\\lambda_3=2$．\n\n于是 $A$ 的特征值为 $\\lambda_1=\\lambda_2=-2$，$\\lambda_3=2$．\n\n记 $B=[\\beta_1,\\beta_2,\\beta_3]$，其中 $\\beta_1=[1,-1,2]^{\\mathrm{T}}$，$\\beta_2=[2,1,-1]^{\\mathrm{T}}$，$\\beta_3=\\beta_1+\\beta_2$，则 $\\beta_1$，$\\beta_2$ 是 $A$ 的属于特征值 $-2$ 的两个线性无关的特征向量，故属于 $\\lambda=-2$ 的全部特征向量为 $k_1\\beta_1+k_2\\beta_2$（$k_1$，$k_2$ 不全为零）．\n\n记 $C^{\\mathrm{T}}=[\\alpha_1,\\alpha_2,\\alpha_3]$，其中 $\\alpha_1=[1,-2,-1]^{\\mathrm{T}}$，$\\alpha_2=-2\\alpha_1$，$\\alpha_3=-\\alpha_1$，则 $\\alpha_1$ 是 $A$ 的属于特征值 $2$ 的特征向量，故属于 $\\lambda=2$ 的全部特征向量为 $k_3\\alpha_1$（$k_3\\neq0$）．"
+        }
+      ]
+    },
+    {
+      "id": "ky302-linear-ch8",
+      "no": 8,
+      "title": "第8讲 相似理论",
+      "shortTitle": "第8讲 相似理论",
+      "pdfPages": "87-98",
+      "questions": [
+        {
+          "id": "ky302-linear-ch8-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·一、化归相似对角化的基本局面",
+          "no": 1,
+          "stem": "设 $A$ 为 3 阶矩阵，$P$ 为 3 阶可逆矩阵，且 $P^{-1}AP=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&2\\end{bmatrix}$．若 $P=[\\alpha_1,\\alpha_2,\\alpha_3]$，$Q=[\\alpha_1+\\alpha_2,\\alpha_2,\\alpha_3]$，则 $Q^{-1}AQ=$（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(B)．\n\n由 $P^{-1}AP=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&2\\end{bmatrix}$ 知，矩阵 $A$ 可相似对角化，因而其相似变换矩阵 $P$ 的列向量 $\\alpha_1$，$\\alpha_2$，$\\alpha_3$ 分别是 $A$ 的属于特征值 $\\lambda_1=\\lambda_2=1$，$\\lambda_3=2$ 的特征向量．\n\n由于 $\\lambda_1=\\lambda_2=1$ 是 $A$ 的二重特征值，因而 $\\alpha_1+\\alpha_2$ 仍是 $A$ 的属于特征值 $1$ 的特征向量，即 $A(\\alpha_1+\\alpha_2)=1\\cdot(\\alpha_1+\\alpha_2)$，且 $\\alpha_1+\\alpha_2$ 与 $\\alpha_3$ 线性无关，从而有\n$$Q^{-1}AQ=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&2\\end{bmatrix},$$\n故选(B)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$\\begin{bmatrix}1&0&0\\\\0&2&0\\\\0&0&1\\end{bmatrix}$"
+            },
+            {
+              "key": "B",
+              "text": "$\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&2\\end{bmatrix}$"
+            },
+            {
+              "key": "C",
+              "text": "$\\begin{bmatrix}2&0&0\\\\0&1&0\\\\0&0&2\\end{bmatrix}$"
+            },
+            {
+              "key": "D",
+              "text": "$\\begin{bmatrix}2&0&0\\\\0&2&0\\\\0&1&1\\end{bmatrix}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch8-ex02",
+          "type": "choice",
+          "sectionTitle": "例题·二、用各种条件判 $A$ 能否相似对角化",
+          "no": 2,
+          "stem": "下列矩阵中不能相似于对角矩阵的是（　）．",
+          "answer": "A",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(A)．\n\n因矩阵 $D$ 是对称矩阵，故必相似于对角矩阵；矩阵 $C$ 有三个不同的特征值，故能相似于对角矩阵．\n\n矩阵 $A$，矩阵 $B$ 的特征值均为 $\\lambda_1=1$（二重），$\\lambda_2=2$（单根）．当 $\\lambda=1$ 时，$r(E-A)=2$，只对应一个线性无关的特征向量，故矩阵 $A$ 不能相似于对角矩阵；而当 $\\lambda=1$ 时，$r(E-B)=1$，有两个线性无关的特征向量，故矩阵 $B$ 能相似于对角矩阵，故选(A)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$A=\\begin{bmatrix}1&1&0\\\\0&1&0\\\\0&0&2\\end{bmatrix}$"
+            },
+            {
+              "key": "B",
+              "text": "$B=\\begin{bmatrix}1&0&0\\\\0&1&1\\\\0&0&2\\end{bmatrix}$"
+            },
+            {
+              "key": "C",
+              "text": "$C=\\begin{bmatrix}1&1&0\\\\0&2&1\\\\0&0&3\\end{bmatrix}$"
+            },
+            {
+              "key": "D",
+              "text": "$D=\\begin{bmatrix}1&0&0\\\\0&1&1\\\\0&1&2\\end{bmatrix}$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch8-ex03",
+          "type": "calc",
+          "sectionTitle": "例题·二、用各种条件判 $A$ 能否相似对角化",
+          "no": 3,
+          "stem": "设矩阵 $A=\\begin{bmatrix}2&1&0\\\\1&2&0\\\\1&a&b\\end{bmatrix}$ 仅有两个不同的特征值．若 $A$ 相似于对角矩阵，求 $a$，$b$ 的值，并求可逆矩阵 $P$，使得 $P^{-1}AP$ 为对角矩阵．",
+          "answer": "$a=b=1$ 时 $P=\\begin{bmatrix}-1&0&1\\\\1&0&1\\\\0&1&1\\end{bmatrix}$，$P^{-1}AP=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&3\\end{bmatrix}$；或 $a=-1$，$b=3$ 时 $P=\\begin{bmatrix}1&0&-1\\\\1&0&1\\\\0&1&1\\end{bmatrix}$，$P^{-1}AP=\\begin{bmatrix}3&0&0\\\\0&3&0\\\\0&0&1\\end{bmatrix}$．",
+          "answerSource": "appendix",
+          "explanation": "【解】因为\n$$|\\lambda E-A|=\\begin{vmatrix}\\lambda-2&-1&0\\\\-1&\\lambda-2&0\\\\-1&-a&\\lambda-b\\end{vmatrix}=(\\lambda-b)\\left[(\\lambda-2)^{2}-1\\right]=(\\lambda-b)(\\lambda-1)(\\lambda-3),$$\n所以 $A$ 的特征值为 $\\lambda_1=b$，$\\lambda_2=1$，$\\lambda_3=3$．\n\n因为矩阵 $A$ 仅有两个不同的特征值，所以 $\\lambda_1=\\lambda_2$ 或 $\\lambda_1=\\lambda_3$．\n\n①当 $\\lambda_1=\\lambda_2=1$ 时，有 $b=1$．因为 $A$ 相似于对角矩阵，所以 $r(E-A)=1$，故 $a=1$．\n\n解方程组 $(E-A)x=0$，得 $A$ 的对应于特征值 $1$ 的线性无关的特征向量 $\\xi_1=\\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix}$，$\\xi_2=\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}$；对于 $\\lambda_3=3$，解方程组 $(3E-A)x=0$，得 $A$ 的对应于特征值 $3$ 的特征向量 $\\xi_3=\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$．\n\n令 $P=[\\xi_1,\\xi_2,\\xi_3]=\\begin{bmatrix}-1&0&1\\\\1&0&1\\\\0&1&1\\end{bmatrix}$，则 $P^{-1}AP=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&3\\end{bmatrix}$．\n\n②当 $\\lambda_1=\\lambda_3=3$ 时，有 $b=3$．因为 $A$ 相似于对角矩阵，所以 $r(3E-A)=1$，故 $a=-1$．\n\n解方程组 $(3E-A)x=0$，得 $A$ 的对应于特征值 $3$ 的线性无关的特征向量 $\\eta_1=\\begin{bmatrix}1\\\\1\\\\0\\end{bmatrix}$，$\\eta_2=\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}$；对于 $\\lambda_2=1$，解方程组 $(E-A)x=0$，得 $A$ 的对应于特征值 $1$ 的特征向量 $\\eta_3=\\begin{bmatrix}-1\\\\1\\\\1\\end{bmatrix}$．\n\n令 $P=[\\eta_1,\\eta_2,\\eta_3]=\\begin{bmatrix}1&0&-1\\\\1&0&1\\\\0&1&1\\end{bmatrix}$，则 $P^{-1}AP=\\begin{bmatrix}3&0&0\\\\0&3&0\\\\0&0&1\\end{bmatrix}$．"
+        },
+        {
+          "id": "ky302-linear-ch8-ex04",
+          "type": "choice",
+          "sectionTitle": "例题·三、非对称矩阵 $A$ 与实对称矩阵 $A$ 相似对角化的异同",
+          "no": 4,
+          "stem": "设 $A$ 是 3 阶实矩阵，则“$A$ 是实对称矩阵”是“$A$ 有 3 个相互正交的特征向量”的（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(C)．\n\n充分性是显然的．实对称矩阵对应不同特征值的特征向量一定是正交的，同一特征值的线性无关的特征向量可进行施密特正交化处理，从而得到 3 个相互正交的特征向量．\n\n必要性：若 $A$ 有 3 个相互正交的特征向量 $\\eta_1$，$\\eta_2$，$\\eta_3$，令 $Q=[\\eta_1,\\eta_2,\\eta_3]$，则 $Q$ 为正交矩阵，且 $Q^{-1}AQ=\\Lambda$ 为对角矩阵，即 $A=Q\\Lambda Q^{\\mathrm{T}}$，故 $A^{\\mathrm{T}}=Q\\Lambda^{\\mathrm{T}}Q^{\\mathrm{T}}=Q\\Lambda Q^{\\mathrm{T}}=A$，即 $A$ 是实对称矩阵．",
+          "options": [
+            {
+              "key": "A",
+              "text": "充分非必要条件"
+            },
+            {
+              "key": "B",
+              "text": "必要非充分条件"
+            },
+            {
+              "key": "C",
+              "text": "充要条件"
+            },
+            {
+              "key": "D",
+              "text": "既非充分又非必要条件"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch8-ex05",
+          "type": "calc",
+          "sectionTitle": "例题·三、非对称矩阵 $A$ 与实对称矩阵 $A$ 相似对角化的异同",
+          "no": 5,
+          "stem": "设 $A$ 是 3 阶实对称矩阵，已知 $A$ 的每行元素之和为 3，且有二重特征值 $\\lambda_1=\\lambda_2=1$．求 $A$ 的全部特征值、特征向量，并求 $A^{n}$．",
+          "answer": "$\\lambda_1=\\lambda_2=1$，$\\lambda_3=3$；属于 $\\lambda=1$ 的全部特征向量为 $k_1\\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix}+k_2\\begin{bmatrix}-1\\\\0\\\\1\\end{bmatrix}$（$k_1$，$k_2$ 不全为零），属于 $\\lambda=3$ 的全部特征向量为 $k_3\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$（$k_3\\neq0$）；$$A^{n}=\\frac{1}{3}\\begin{bmatrix}2+3^{n}&-1+3^{n}&-1+3^{n}\\\\-1+3^{n}&2+3^{n}&-1+3^{n}\\\\-1+3^{n}&-1+3^{n}&2+3^{n}\\end{bmatrix}.$$",
+          "answerSource": "appendix",
+          "explanation": "【解】因 $A$ 的每行元素之和为 3，故 $A\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}=3\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$，即 $\\lambda_3=3$，对应的特征向量为 $\\xi_3=\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$．\n\n又 $A$ 为实对称矩阵，属于不同特征值的特征向量相互正交，设 $\\lambda_1=\\lambda_2=1$ 的特征向量为 $x=[x_1,x_2,x_3]^{\\mathrm{T}}$，则 $x_1+x_2+x_3=0$，解得 $\\xi_1=\\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix}$，$\\xi_2=\\begin{bmatrix}-1\\\\0\\\\1\\end{bmatrix}$．\n\n故 $A$ 的特征值为 $\\lambda_1=\\lambda_2=1$，$\\lambda_3=3$；属于 $\\lambda=1$ 的全部特征向量为 $k_1\\xi_1+k_2\\xi_2$（$k_1$，$k_2$ 不全为零），属于 $\\lambda=3$ 的全部特征向量为 $k_3\\xi_3$（$k_3\\neq0$）．\n\n法一　令 $P=[\\xi_1,\\xi_2,\\xi_3]=\\begin{bmatrix}-1&-1&1\\\\1&0&1\\\\0&1&1\\end{bmatrix}$，则 $P^{-1}=\\frac{1}{3}\\begin{bmatrix}-1&2&-1\\\\-1&-1&2\\\\1&1&1\\end{bmatrix}$，且 $P^{-1}AP=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&3\\end{bmatrix}$，于是\n$$A^{n}=P\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&3^{n}\\end{bmatrix}P^{-1}=\\frac{1}{3}\\begin{bmatrix}2+3^{n}&-1+3^{n}&-1+3^{n}\\\\-1+3^{n}&2+3^{n}&-1+3^{n}\\\\-1+3^{n}&-1+3^{n}&2+3^{n}\\end{bmatrix}.$$\n\n法二　将 $\\xi_1$，$\\xi_2$ 正交化、单位化，得 $\\eta_1=\\frac{1}{\\sqrt{2}}\\begin{bmatrix}1\\\\-1\\\\0\\end{bmatrix}$，$\\eta_2=\\frac{1}{\\sqrt{6}}\\begin{bmatrix}1\\\\1\\\\-2\\end{bmatrix}$，$\\eta_3=\\frac{1}{\\sqrt{3}}\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$，令 $Q=[\\eta_1,\\eta_2,\\eta_3]$，则 $Q^{\\mathrm{T}}AQ=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&3\\end{bmatrix}$，同样可得 $A^{n}$．\n\n法三　由 $A$ 为实对称矩阵且 $\\lambda_1=\\lambda_2=1$，$\\lambda_3=3$，可设 $A=Q\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&3\\end{bmatrix}Q^{\\mathrm{T}}$，再由 $A$ 的每行元素之和为 $3$ 定出 $A=\\begin{bmatrix}2&1&0\\\\1&2&0\\\\0&0&3\\end{bmatrix}$ 型的矩阵，进而求 $A^{n}$．"
+        },
+        {
+          "id": "ky302-linear-ch8-ex06",
+          "type": "solve",
+          "sectionTitle": "例题·四、$A$ 与 $B$ 相似",
+          "no": 6,
+          "stem": "若矩阵 $A$ 的伴随矩阵 $A^{*}=\\begin{bmatrix}3&2&-2\\\\0&-1&0\\\\a&2&-3\\end{bmatrix}$ 相似于矩阵 $B=\\begin{bmatrix}-1&0&0\\\\-2&1&0\\\\0&0&-1\\end{bmatrix}$，其中 $|A|>0$．\n\n(1) 求 $a$ 的值，并求可逆矩阵 $Q$，使得 $Q^{-1}A^{*}Q=B$；\n\n(2) 求 $A^{99}$．",
+          "answer": "(1) $a=4$，$Q=\\begin{bmatrix}0&1&1\\\\-2&0&0\\\\-1&1&2\\end{bmatrix}$；(2) $A^{99}=\\begin{bmatrix}3&2&-2\\\\0&-1&0\\\\4&2&-3\\end{bmatrix}$．",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) 由 $|\\lambda E-B|=\\begin{vmatrix}\\lambda+1&0&0\\\\2&\\lambda-1&0\\\\0&0&\\lambda+1\\end{vmatrix}=(\\lambda+1)^{2}(\\lambda-1)$ 知，$B$ 的特征值为 $-1$，$-1$，$1$．\n\n因 $A^{*}$ 与 $B$ 相似，故 $A^{*}$ 的特征值也为 $-1$，$-1$，$1$，于是\n$$|\\lambda E-A^{*}|=\\begin{vmatrix}\\lambda-3&-2&2\\\\0&\\lambda+1&0\\\\-a&-2&\\lambda+3\\end{vmatrix}=(\\lambda+1)\\left(\\lambda^{2}-9+2a\\right).$$\n令 $\\lambda^{2}-9+2a=(\\lambda+1)(\\lambda-1)=\\lambda^{2}-1$，得 $a=4$．\n\n当 $a=4$ 时，$A^{*}=\\begin{bmatrix}3&2&-2\\\\0&-1&0\\\\4&2&-3\\end{bmatrix}$．由 $(\\lambda E-A^{*})x=0$ 求得对应于 $\\lambda=-1$ 的线性无关的特征向量 $\\xi_1=\\begin{bmatrix}0\\\\-2\\\\-1\\end{bmatrix}$，$\\xi_2=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$；对应于 $\\lambda=1$ 的特征向量 $\\xi_3=\\begin{bmatrix}1\\\\0\\\\2\\end{bmatrix}$．令 $P_1=[\\xi_1,\\xi_2,\\xi_3]=\\begin{bmatrix}0&1&1\\\\-2&0&0\\\\-1&1&2\\end{bmatrix}$，则 $P_1^{-1}A^{*}P_1=\\begin{bmatrix}-1&0&0\\\\0&-1&0\\\\0&0&1\\end{bmatrix}$，取 $Q=P_1$，即得 $Q^{-1}A^{*}Q=B$．\n\n(2) 由 $A^{*}$ 的特征值为 $-1$，$-1$，$1$ 知 $|A^{*}|=1$，而 $|A^{*}|=|A|^{2}$，且 $|A|>0$，故 $|A|=1$．于是 $A^{*}=|A|A^{-1}=A^{-1}$，即 $A=(A^{*})^{-1}$，又 $|A^{*}|=1$，故 $A=A^{*}=\\begin{bmatrix}3&2&-2\\\\0&-1&0\\\\4&2&-3\\end{bmatrix}$，从而 $A^{99}=A=\\begin{bmatrix}3&2&-2\\\\0&-1&0\\\\4&2&-3\\end{bmatrix}$．"
+        },
+        {
+          "id": "ky302-linear-ch8-ex07",
+          "type": "choice",
+          "sectionTitle": "例题·五、相似对角化的应用",
+          "no": 7,
+          "stem": "设 $A$，$B$ 是可逆矩阵，且 $A$ 与 $B$ 相似，则下列结论错误的是（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(C)．\n\n因为 $A\\sim B$，所以 $A^{\\mathrm{T}}\\sim B^{\\mathrm{T}}$，$A^{*}\\sim B^{*}$，$A^{-1}\\sim B^{-1}$．当 $P^{-1}AP=B$ 且 $A$ 可逆时，若 $L(A)=af(A)+bA^{-1}+cA^{*}$，则 $P^{-1}L(A)P=L(B)$，即 $L(A)\\sim L(B)$，故(A)，(B)，(D)均正确．\n\n对于选项(C)，可举反例，设 $A=\\begin{bmatrix}1&0\\\\0&2\\end{bmatrix}$，$B=\\begin{bmatrix}1&1\\\\0&2\\end{bmatrix}$，则 $A+A^{\\mathrm{T}}=\\begin{bmatrix}2&0\\\\0&4\\end{bmatrix}$，$B+B^{\\mathrm{T}}=\\begin{bmatrix}2&1\\\\1&4\\end{bmatrix}$，显然 $A+A^{\\mathrm{T}}$ 和 $B+B^{\\mathrm{T}}$ 特征值不同，不相似，故(C)错误．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$A^{\\mathrm{T}}$ 与 $B^{\\mathrm{T}}$ 相似"
+            },
+            {
+              "key": "B",
+              "text": "$A^{2}+A^{-1}$ 与 $B^{2}+B^{-1}$ 相似"
+            },
+            {
+              "key": "C",
+              "text": "$A+A^{\\mathrm{T}}$ 与 $B+B^{\\mathrm{T}}$ 相似"
+            },
+            {
+              "key": "D",
+              "text": "$A^{*}-A^{-1}$ 与 $B^{*}-B^{-1}$ 相似"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch8-ex08",
+          "type": "calc",
+          "sectionTitle": "例题·五、相似对角化的应用",
+          "no": 8,
+          "stem": "已知数列 $\\{x_n\\}$，$\\{y_n\\}$，$\\{z_n\\}$ 满足 $x_0=-1$，$y_0=0$，$z_0=2$，且\n$$\\begin{cases}x_n=-2x_{n-1}+2z_{n-1},\\\\y_n=-2y_{n-1}-2z_{n-1},\\\\z_n=-6x_{n-1}-3y_{n-1}+3z_{n-1},\\end{cases}$$\n记 $\\alpha_n=\\begin{bmatrix}x_n\\\\y_n\\\\z_n\\end{bmatrix}$，写出满足 $\\alpha_n=A\\alpha_{n-1}$ 的矩阵 $A$，并求 $A^{n}$ 及 $x_n$，$y_n$，$z_n$（$n=1,2,\\cdots$）．",
+          "answer": "$A=\\begin{bmatrix}-2&0&2\\\\0&-2&-2\\\\-6&-3&3\\end{bmatrix}$；$$A^{n}=\\begin{bmatrix}-4-(-2)^{n}&-2-(-2)^{n}&2\\\\4-(-2)^{n+1}&2-(-2)^{n+1}&-2\\\\-6&-3&3\\end{bmatrix};$$ $x_n=8+(-2)^{n}$，$y_n=-8+(-2)^{n+1}$，$z_n=12$（$n=1,2,\\cdots$）．",
+          "answerSource": "appendix",
+          "explanation": "【解】由题设得\n$$\\begin{bmatrix}x_n\\\\y_n\\\\z_n\\end{bmatrix}=\\begin{bmatrix}-2&0&2\\\\0&-2&-2\\\\-6&-3&3\\end{bmatrix}\\begin{bmatrix}x_{n-1}\\\\y_{n-1}\\\\z_{n-1}\\end{bmatrix},$$\n得矩阵 $A=\\begin{bmatrix}-2&0&2\\\\0&-2&-2\\\\-6&-3&3\\end{bmatrix}$ 满足 $\\alpha_n=A\\alpha_{n-1}$．\n\n由\n$$|\\lambda E-A|=\\begin{vmatrix}\\lambda+2&0&-2\\\\0&\\lambda+2&2\\\\6&3&\\lambda-3\\end{vmatrix}=\\lambda(\\lambda-1)(\\lambda+2),$$\n所以矩阵 $A$ 的特征值为 $\\lambda_1=0$，$\\lambda_2=1$，$\\lambda_3=-2$．\n\n当 $\\lambda_1=0$ 时，解方程组 $(0E-A)x=0$，得特征向量 $\\xi_1=\\begin{bmatrix}1\\\\-1\\\\1\\end{bmatrix}$；\n\n当 $\\lambda_2=1$ 时，解方程组 $(E-A)x=0$，得特征向量 $\\xi_2=\\begin{bmatrix}2\\\\-2\\\\3\\end{bmatrix}$；\n\n当 $\\lambda_3=-2$ 时，解方程组 $(-2E-A)x=0$，得特征向量 $\\xi_3=\\begin{bmatrix}-1\\\\2\\\\0\\end{bmatrix}$．\n\n令 $P=[\\xi_1,\\xi_2,\\xi_3]=\\begin{bmatrix}1&2&-1\\\\-1&-2&2\\\\1&3&0\\end{bmatrix}$，则 $P^{-1}AP=\\begin{bmatrix}0&0&0\\\\0&1&0\\\\0&0&-2\\end{bmatrix}$，即 $A=P\\begin{bmatrix}0&0&0\\\\0&1&0\\\\0&0&-2\\end{bmatrix}P^{-1}$，从而得\n$$A^{n}=P\\begin{bmatrix}0&0&0\\\\0&1&0\\\\0&0&-2\\end{bmatrix}^{n}P^{-1}=\\begin{bmatrix}1&2&-1\\\\-1&-2&2\\\\1&3&0\\end{bmatrix}\\begin{bmatrix}0&0&0\\\\0&1&0\\\\0&0&(-2)^{n}\\end{bmatrix}\\begin{bmatrix}6&3&-2\\\\-2&-1&1\\\\1&1&0\\end{bmatrix}$$\n$$=\\begin{bmatrix}-4-(-2)^{n}&-2-(-2)^{n}&2\\\\4-(-2)^{n+1}&2-(-2)^{n+1}&-2\\\\-6&-3&3\\end{bmatrix}.$$\n\n由递推式 $\\alpha_n=A\\alpha_{n-1}$ 知 $\\alpha_n=A^{n}\\alpha_0$，其中 $\\alpha_0=\\begin{bmatrix}-1\\\\0\\\\2\\end{bmatrix}$，所以\n$$\\alpha_n=A^{n}\\alpha_0=\\begin{bmatrix}-4-(-2)^{n}&-2-(-2)^{n}&2\\\\4-(-2)^{n+1}&2-(-2)^{n+1}&-2\\\\-6&-3&3\\end{bmatrix}\\begin{bmatrix}-1\\\\0\\\\2\\end{bmatrix}=\\begin{bmatrix}8+(-2)^{n}\\\\-8+(-2)^{n+1}\\\\12\\end{bmatrix},$$\n故 $x_n=8+(-2)^{n}$，$y_n=-8+(-2)^{n+1}$，$z_n=12$（$n=1,2,\\cdots$）．"
+        },
+        {
+          "id": "ky302-linear-ch8-ex09",
+          "type": "fill",
+          "sectionTitle": "例题·六、正交矩阵及其使用",
+          "no": 9,
+          "stem": "设 $A$ 为 3 阶正交矩阵，它的第 1 行、第 1 列位置的元素是 1，又设 $\\beta=[1,0,0]^{\\mathrm{T}}$，则方程组 $Ax=\\beta$ 的解为 ______．",
+          "answer": "$x=\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $[1,0,0]^{\\mathrm{T}}$．\n\n当 $(i,j)\\neq(1,1)$ 时，设 $A$ 的元素为 $a_{ij}$．由 $A$ 为正交矩阵知，$A$ 的每一行、每一列均为单位向量，且两两正交．因 $a_{11}=1$，故 $A$ 的第 1 行其余元素全为 0，第 1 列其余元素也全为 0，即\n$$A=\\begin{bmatrix}1&0&0\\\\0&a_{22}&a_{23}\\\\0&a_{32}&a_{33}\\end{bmatrix}.$$\n又 $A$ 为正交矩阵，$A^{\\mathrm{T}}A=E$，故 $A^{-1}=A^{\\mathrm{T}}$，于是\n$$x=A^{-1}\\beta=A^{\\mathrm{T}}\\beta=\\begin{bmatrix}1&0&0\\\\0&a_{22}&a_{32}\\\\0&a_{23}&a_{33}\\end{bmatrix}\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}=\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}.$$"
+        }
+      ]
+    },
+    {
+      "id": "ky302-linear-ch9",
+      "no": 9,
+      "title": "第9讲 二次型",
+      "shortTitle": "第9讲 二次型",
+      "pdfPages": "99-114",
+      "questions": [
+        {
+          "id": "ky302-linear-ch9-ex01",
+          "type": "choice",
+          "sectionTitle": "例题·一、$f=x^{\\mathrm{T}}Ax$ 中 $A$ 的表示",
+          "no": 1,
+          "stem": "已知三元二次型表示为 $f(x)=x^{\\mathrm{T}}\\begin{bmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{bmatrix}x$，则 $f$ 的规范形为（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(B)．\n\n二次型的矩阵为\n$$A=\\frac{1}{2}\\left(\\begin{bmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{bmatrix}+\\begin{bmatrix}1&0&0\\\\1&1&0\\\\0&1&1\\end{bmatrix}\\right)=\\begin{bmatrix}1&\\frac{1}{2}&0\\\\\\frac{1}{2}&1&\\frac{1}{2}\\\\0&\\frac{1}{2}&1\\end{bmatrix},$$\n其各阶顺序主子式为 $\\Delta_1=1>0$，$\\Delta_2=\\frac{3}{4}>0$，$\\Delta_3=\\frac{1}{2}>0$，所以 $A$ 是正定矩阵，正惯性指数 $p=3$，因此二次型的规范形为 $y_1^2+y_2^2+y_3^2$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$y_1^2-y_2^2+y_3^2$"
+            },
+            {
+              "key": "B",
+              "text": "$y_1^2+y_2^2+y_3^2$"
+            },
+            {
+              "key": "C",
+              "text": "$y_1^2+y_2^2-y_3^2$"
+            },
+            {
+              "key": "D",
+              "text": "$y_1^2-y_2^2-y_3^2$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch9-ex02",
+          "type": "fill",
+          "sectionTitle": "例题·二、配方法与正交变换法的异同",
+          "no": 2,
+          "stem": "已知 $\\alpha_1=\\begin{bmatrix}1\\\\2\\end{bmatrix}$，$\\alpha_2=\\begin{bmatrix}a\\\\1\\end{bmatrix}$，$x=\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}$，若二次型 $f(x_1,x_2)=\\sum\\limits_{i=1}^{2}(\\alpha_i,x)^2$ 正定，其中 $(\\alpha_i,x)$ 表示向量 $\\alpha_i$，$x$ 的内积，则 $a$ 的取值范围是 ______．",
+          "answer": "$a\\neq\\dfrac{1}{2}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $a\\neq\\dfrac{1}{2}$．\n\n二次型 $f$ 的矩阵为\n$$A=\\alpha_1\\alpha_1^{\\mathrm{T}}+\\alpha_2\\alpha_2^{\\mathrm{T}}=\\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}+\\begin{bmatrix}a^2&a\\\\a&1\\end{bmatrix}=\\begin{bmatrix}1+a^2&2+a\\\\2+a&5\\end{bmatrix}.$$\n$f$ 正定 $\\Leftrightarrow$ $A$ 的各阶顺序主子式均大于零，而 $\\Delta_1=1+a^2>0$ 恒成立，\n$$\\Delta_2=\\begin{vmatrix}1+a^2&2+a\\\\2+a&5\\end{vmatrix}=5\\left(1+a^2\\right)-(2+a)^2=4a^2-4a+1=(2a-1)^2>0,$$\n故 $a\\neq\\dfrac{1}{2}$．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex03",
+          "type": "calc",
+          "sectionTitle": "例题·二、配方法与正交变换法的异同",
+          "no": 3,
+          "stem": "已知矩阵 $A=\\begin{bmatrix}4&1&-2\\\\1&1&1\\\\-2&1&a\\end{bmatrix}$ 与 $B=\\begin{bmatrix}k&0&0\\\\0&6&0\\\\0&0&0\\end{bmatrix}$ 合同．\n\n(1) 求 $a$ 的值及 $k$ 的取值范围；\n\n(2) 若存在正交矩阵 $Q$ 使得 $Q^{\\mathrm{T}}AQ=B$，求 $k$ 及 $Q$．",
+          "answer": "(1) $a=4$，$k\\in(0,+\\infty)$；(2) $k=3$，$Q=\\begin{bmatrix}\\frac{1}{\\sqrt3}&-\\frac{1}{\\sqrt2}&\\frac{1}{\\sqrt6}\\\\\\frac{1}{\\sqrt3}&0&-\\frac{2}{\\sqrt6}\\\\\\frac{1}{\\sqrt3}&\\frac{1}{\\sqrt2}&\\frac{1}{\\sqrt6}\\end{bmatrix}$．",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) 由已知，存在可逆矩阵 $P$ 使得 $P^{\\mathrm{T}}BP=A$，又 $|B|=0$，故 $|A|=3a-12=0$，解得 $a=4$．\n\n当 $a=4$ 时，\n$$f=4x_1^2+x_2^2+4x_3^2+2x_1x_2-4x_1x_3+2x_2x_3=\\left(2x_1+\\frac{1}{2}x_2-x_3\\right)^2+\\frac{3}{4}\\left(x_2+2x_3\\right)^2,$$\n故 $f$ 的正惯性指数为 $2$．因为 $A$ 与 $B$ 合同，所以 $B$ 对应二次型的正惯性指数也为 $2$，故 $k$ 的取值范围是 $(0,+\\infty)$．\n\n(2) 当 $k=3$ 时，$B=\\begin{bmatrix}3&0&0\\\\0&6&0\\\\0&0&0\\end{bmatrix}$．由\n$$|\\lambda E-A|=\\lambda(\\lambda-3)(\\lambda-6)=0$$\n得 $A$ 的特征值为 $\\lambda_1=3$，$\\lambda_2=6$，$\\lambda_3=0$，对应的线性无关的特征向量分别为 $\\xi_1=\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix}$，$\\xi_2=\\begin{bmatrix}-1\\\\0\\\\1\\end{bmatrix}$，$\\xi_3=\\begin{bmatrix}1\\\\-2\\\\1\\end{bmatrix}$，单位化后得\n$$\\eta_1=\\frac{1}{\\sqrt3}\\begin{bmatrix}1\\\\1\\\\1\\end{bmatrix},\\quad \\eta_2=\\frac{1}{\\sqrt2}\\begin{bmatrix}-1\\\\0\\\\1\\end{bmatrix},\\quad \\eta_3=\\frac{1}{\\sqrt6}\\begin{bmatrix}1\\\\-2\\\\1\\end{bmatrix}.$$\n令 $Q=[\\eta_1,\\eta_2,\\eta_3]$，则 $Q$ 是正交矩阵，且 $Q^{\\mathrm{T}}AQ=\\begin{bmatrix}3&0&0\\\\0&6&0\\\\0&0&0\\end{bmatrix}=B$．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex04",
+          "type": "choice",
+          "sectionTitle": "例题·二、配方法与正交变换法的异同",
+          "no": 4,
+          "stem": "$f(x_1,x_2,x_3)=-2x_1x_2-2x_1x_3+6x_2x_3$ 的正惯性指数为（　）．",
+          "answer": "C",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(C)．\n\n令 $x_1=y_1+y_2$，$x_2=y_1-y_2$，$x_3=y_3$，则\n$$f=-2y_1^2+2y_2^2+4y_1y_3-8y_2y_3=-2\\left(y_1-y_3\\right)^2+2\\left(y_2-2y_3\\right)^2-6y_3^2.$$\n再令 $z_1=y_1-y_3$，$z_2=y_2-2y_3$，$z_3=y_3$，则 $f=-2z_1^2+2z_2^2-6z_3^2$，故 $f$ 的正惯性指数为 $1$．",
+          "options": [
+            {
+              "key": "A",
+              "text": "3"
+            },
+            {
+              "key": "B",
+              "text": "2"
+            },
+            {
+              "key": "C",
+              "text": "1"
+            },
+            {
+              "key": "D",
+              "text": "0"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch9-ex06",
+          "type": "fill",
+          "sectionTitle": "例题·三、伪配方法",
+          "no": 6,
+          "stem": "设二次型 $f(x_1,x_2,x_3)=(x_1+x_2)^2+(x_2+x_3)^2+(ax_3+x_1)^2$ 正定，则 $a$ 的取值范围是 ______．",
+          "answer": "$a\\neq-1$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $a\\neq-1$．\n\n由于 $f(x_1,x_2,x_3)\\geqslant0$，且\n$$f(x_1,x_2,x_3)=0\\Leftrightarrow\\begin{cases}x_1+x_2=0,\\\\x_2+x_3=0,\\\\ax_3+x_1=0,\\end{cases}$$\n则方程组的系数行列式为\n$$\\begin{vmatrix}1&1&0\\\\0&1&1\\\\1&0&a\\end{vmatrix}=\\begin{vmatrix}1&1&0\\\\0&1&1\\\\0&-1&a\\end{vmatrix}=a+1.$$\n①当 $a+1\\neq0$ 时，$f(x_1,x_2,x_3)=0\\Leftrightarrow x_1=x_2=x_3=0$，故当 $a\\neq-1$ 时，$f(x_1,x_2,x_3)$ 正定．\n\n②当 $a=-1$ 时，存在 $\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}\\neq0$，使得 $f$ 等于 $0$（与 $f$ 正定的定义相悖）．\n\n【注】对于 $f(x_1,x_2,x_3)=(a_1x_1+a_2x_2+a_3x_3)^2+(b_1x_1+b_2x_2+b_3x_3)^2+(c_1x_1+c_2x_2+c_3x_3)^2$ 的情形，可总结如下做题方法：令 $f=0$，即\n$$\\begin{cases}a_1x_1+a_2x_2+a_3x_3=0,\\\\b_1x_1+b_2x_2+b_3x_3=0,\\\\c_1x_1+c_2x_2+c_3x_3=0,\\end{cases}$$\n计算 $|A|=\\begin{vmatrix}a_1&a_2&a_3\\\\b_1&b_2&b_3\\\\c_1&c_2&c_3\\end{vmatrix}$，若 $|A|\\neq0$，则 $f$ 正定；若 $|A|=0$，则 $f$ 不正定．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex07",
+          "type": "solve",
+          "sectionTitle": "例题·四、正交变换法的传递性",
+          "no": 7,
+          "stem": "二次型 $f(x_1,x_2,x_3)=x_1^2-x_2x_3$ 经正交变换 $x=Qy$ 化为二次型 $g(y_1,y_2,y_3)=y_1y_2+ay_3^2$．\n\n(1) 求 $a$ 的值；\n\n(2) 求正交矩阵 $Q$．",
+          "answer": "(1) $a=1$；(2) $Q=\\begin{bmatrix}0&0&1\\\\-1&0&0\\\\0&1&0\\end{bmatrix}$．",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) 二次型 $f(x_1,x_2,x_3)$ 与 $g(y_1,y_2,y_3)$ 的矩阵分别为\n$$A=\\begin{bmatrix}1&0&0\\\\0&0&-\\frac{1}{2}\\\\0&-\\frac{1}{2}&0\\end{bmatrix},\\quad B=\\begin{bmatrix}0&\\frac{1}{2}&0\\\\\\frac{1}{2}&0&0\\\\0&0&a\\end{bmatrix}.$$\n由 $Q^{\\mathrm{T}}AQ=B$ 知 $A$ 与 $B$ 既合同又相似，故特征值相同．由 $|\\lambda E-A|=(\\lambda-1)\\left(\\lambda^2-\\frac{1}{4}\\right)$，$|\\lambda E-B|=(\\lambda-a)\\left(\\lambda^2-\\frac{1}{4}\\right)$，比较得 $a=1$．\n\n(2) 当 $a=1$ 时，$B=\\begin{bmatrix}0&\\frac{1}{2}&0\\\\\\frac{1}{2}&0&0\\\\0&0&1\\end{bmatrix}$，其特征值为 $1$，$\\frac{1}{2}$，$-\\frac{1}{2}$，与 $A$ 的特征值相同．分别求 $A$，$B$ 的正交相似对角化矩阵 $Q_1$，$Q_2$，使得\n$$Q_1^{\\mathrm{T}}AQ_1=Q_2^{\\mathrm{T}}BQ_2=\\begin{bmatrix}1&0&0\\\\0&\\frac{1}{2}&0\\\\0&0&-\\frac{1}{2}\\end{bmatrix}.$$\n由于 $Q_1^{\\mathrm{T}}AQ_1=Q_2^{\\mathrm{T}}BQ_2$，因此 $Q_2Q_1^{\\mathrm{T}}AQ_1Q_2^{\\mathrm{T}}=B$，从而\n$$Q=Q_2Q_1^{\\mathrm{T}}=\\begin{bmatrix}0&0&1\\\\-1&0&0\\\\0&1&0\\end{bmatrix}$$\n为所求正交矩阵．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex08",
+          "type": "calc",
+          "sectionTitle": "例题·五、合同的判定与手段",
+          "no": 8,
+          "stem": "已知 $A=\\begin{bmatrix}3&2&1\\\\2&2&1\\\\1&1&1\\end{bmatrix}$，$\\Lambda=\\begin{bmatrix}2&0&0\\\\0&3&0\\\\0&0&1\\end{bmatrix}$，求可逆矩阵 $C$，使得 $C^{\\mathrm{T}}AC=\\Lambda$．",
+          "answer": "$C=\\begin{bmatrix}\\sqrt{2}&0&0\\\\-\\sqrt{2}&\\sqrt{3}&0\\\\0&-\\sqrt{3}&1\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】①配方．\n$$f=x^{\\mathrm{T}}Ax=3x_1^2+2x_2^2+x_3^2+4x_1x_2+2x_1x_3+2x_2x_3$$\n$$=\\left(x_1^2+2x_1x_2+x_2^2+2x_1x_3+2x_2x_3+x_3^2\\right)+\\left(x_1^2+2x_1x_2+x_2^2\\right)+x_1^2$$\n$$=x_1^2+\\left(x_1+x_2\\right)^2+\\left(x_1+x_2+x_3\\right)^2=2\\left(\\frac{x_1}{\\sqrt{2}}\\right)^2+3\\left(\\frac{x_1+x_2}{\\sqrt{3}}\\right)^2+1\\cdot\\left(x_1+x_2+x_3\\right)^2.$$\n\n②换元．令\n$$y_1=\\frac{x_1}{\\sqrt{2}},\\quad y_2=\\frac{x_1+x_2}{\\sqrt{3}},\\quad y_3=x_1+x_2+x_3,$$\n于是有\n$$\\begin{bmatrix}y_1\\\\y_2\\\\y_3\\end{bmatrix}=\\begin{bmatrix}\\frac{1}{\\sqrt{2}}&0&0\\\\\\frac{1}{\\sqrt{3}}&\\frac{1}{\\sqrt{3}}&0\\\\1&1&1\\end{bmatrix}\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}.$$\n\n③求逆．记 $x=Cy$，其中\n$$C=\\begin{bmatrix}\\frac{1}{\\sqrt{2}}&0&0\\\\\\frac{1}{\\sqrt{3}}&\\frac{1}{\\sqrt{3}}&0\\\\1&1&1\\end{bmatrix}^{-1}=\\begin{bmatrix}\\sqrt{2}&0&0\\\\-\\sqrt{2}&\\sqrt{3}&0\\\\0&-\\sqrt{3}&1\\end{bmatrix},$$\n则 $f=x^{\\mathrm{T}}Ax=(Cy)^{\\mathrm{T}}A(Cy)=y^{\\mathrm{T}}C^{\\mathrm{T}}ACy=y^{\\mathrm{T}}\\Lambda y$，即矩阵 $C$ 可使 $C^{\\mathrm{T}}AC=\\Lambda$．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex09",
+          "type": "calc",
+          "sectionTitle": "例题·五、合同的判定与手段",
+          "no": 9,
+          "stem": "已知实对称矩阵 $A=\\begin{bmatrix}2&2\\\\2&1\\end{bmatrix}$，$B=\\begin{bmatrix}4&3\\\\3&1\\end{bmatrix}$，且 $A$ 与 $B$ 合同．求可逆矩阵 $D$，使得 $A=D^{\\mathrm{T}}BD$．",
+          "answer": "$D=D_2^{-1}D_1=\\begin{bmatrix}\\frac{1}{\\sqrt{2}}&\\frac{1}{\\sqrt{2}}-\\frac{3}{2\\sqrt{5}}\\\\0&\\frac{2}{\\sqrt{5}}\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】由于\n$$f(x)=x^{\\mathrm{T}}Ax=2x_1^2+4x_1x_2+x_2^2=2\\left(x_1+x_2\\right)^2-x_2^2,$$\n令 $x_1+x_2=z_1$，$x_2=z_2$，即 $x=\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}z=D_1z$，得 $f=2z_1^2-z_2^2$．\n\n又\n$$g(y)=y^{\\mathrm{T}}By=4y_1^2+6y_1y_2+y_2^2=4\\left(y_1+\\frac{3}{4}y_2\\right)^2-\\frac{5}{4}y_2^2,$$\n令 $z_1=\\sqrt{2}y_1+\\frac{3\\sqrt{2}}{4}y_2$，$z_2=\\frac{\\sqrt{5}}{2}y_2$，即 $z=\\begin{bmatrix}\\sqrt{2}&\\frac{3\\sqrt{2}}{4}\\\\0&\\frac{\\sqrt{5}}{2}\\end{bmatrix}y=D_2y$，得 $g=2z_1^2-z_2^2$．\n\n于是 $x=D_1z=D_1D_2y$，而 $f$ 与 $g$ 有相同的规范形，故得\n$$D=D_2^{-1}D_1=\\begin{bmatrix}\\frac{1}{\\sqrt{2}}&\\frac{1}{\\sqrt{2}}-\\frac{3}{2\\sqrt{5}}\\\\0&\\frac{2}{\\sqrt{5}}\\end{bmatrix},$$\n使得 $A=D^{\\mathrm{T}}BD$．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex10",
+          "type": "choice",
+          "sectionTitle": "例题·六、合同与相似的异同",
+          "no": 10,
+          "stem": "设矩阵 $A=\\begin{bmatrix}2&-1&-1\\\\-1&2&-1\\\\-1&-1&2\\end{bmatrix}$，$B=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&0\\end{bmatrix}$，则 $A$ 与 $B$（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(B)．\n\n因为\n$$|\\lambda E-A|=\\begin{vmatrix}\\lambda-2&1&1\\\\1&\\lambda-2&1\\\\1&1&\\lambda-2\\end{vmatrix}=\\lambda(\\lambda-3)^2,$$\n所以矩阵 $A$ 的特征值为 $3$，$3$，$0$，由此可知矩阵 $A$ 与 $B$ 不相似，从而选项(A)和(C)错误．\n\n又因为实对称矩阵 $A$ 相似且合同于对角矩阵\n$$C=\\begin{bmatrix}3&0&0\\\\0&3&0\\\\0&0&0\\end{bmatrix},$$\n而矩阵 $C$ 显然合同于矩阵 $B$，根据合同关系的传递性知矩阵 $A$ 合同于 $B$，即选项(B)正确．",
+          "options": [
+            {
+              "key": "A",
+              "text": "合同且相似"
+            },
+            {
+              "key": "B",
+              "text": "合同，但不相似"
+            },
+            {
+              "key": "C",
+              "text": "不合同，但相似"
+            },
+            {
+              "key": "D",
+              "text": "既不合同，也不相似"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch9-ex11",
+          "type": "solve",
+          "sectionTitle": "例题·六、合同与相似的异同",
+          "no": 11,
+          "stem": "已知二次型\n$$f(x_1,x_2,x_3)=x_1^2+2x_2^2+2x_3^2+2x_1x_2-2x_1x_3,$$\n$$g(y_1,y_2,y_3)=y_1^2+y_2^2+y_3^2+2y_2y_3.$$\n\n(1) 求可逆变换 $x=Py$，将 $f(x_1,x_2,x_3)$ 化成 $g(y_1,y_2,y_3)$．\n\n(2) 是否存在正交变换 $x=Qy$，将 $f(x_1,x_2,x_3)$ 化成 $g(y_1,y_2,y_3)$？",
+          "answer": "(1) $P=\\begin{bmatrix}1&-1&1\\\\0&1&0\\\\0&0&1\\end{bmatrix}$；(2) 不存在正交变换．",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) 由于\n$$f(x_1,x_2,x_3)=x_1^2+2x_2^2+2x_3^2+2x_1x_2-2x_1x_3=\\left(x_1+x_2-x_3\\right)^2+\\left(x_2+x_3\\right)^2,$$\n于是作可逆线性变换\n$$\\begin{bmatrix}z_1\\\\z_2\\\\z_3\\end{bmatrix}=\\begin{bmatrix}1&1&-1\\\\0&1&1\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix},$$\n得 $f=z_1^2+z_2^2$．又 $g(y_1,y_2,y_3)=y_1^2+\\left(y_2+y_3\\right)^2$，令 $y_1=z_1$，$y_2+y_3=z_2$，$y_3=z_3$，即\n$$\\begin{bmatrix}z_1\\\\z_2\\\\z_3\\end{bmatrix}=\\begin{bmatrix}1&0&0\\\\0&1&1\\\\0&0&1\\end{bmatrix}\\begin{bmatrix}y_1\\\\y_2\\\\y_3\\end{bmatrix}.$$\n令\n$$P=\\begin{bmatrix}1&1&-1\\\\0&1&1\\\\0&0&1\\end{bmatrix}^{-1}\\begin{bmatrix}1&0&0\\\\0&1&1\\\\0&0&1\\end{bmatrix}=\\begin{bmatrix}1&-1&1\\\\0&1&0\\\\0&0&1\\end{bmatrix},$$\n则在可逆变换 $x=Py$ 下，$f(x_1,x_2,x_3)=g(y_1,y_2,y_3)$．\n\n(2) 二次型 $f(x_1,x_2,x_3)$ 与 $g(y_1,y_2,y_3)$ 对应的矩阵分别为\n$$A=\\begin{bmatrix}1&1&-1\\\\1&2&0\\\\-1&0&2\\end{bmatrix},\\quad B=\\begin{bmatrix}1&0&0\\\\0&1&1\\\\0&1&1\\end{bmatrix}.$$\n由于 $\\mathrm{tr}(A)\\neq\\mathrm{tr}(B)$，因此矩阵 $A$ 与 $B$ 不相似，故不存在正交变换 $x=Qy$，将 $f(x_1,x_2,x_3)$ 化成 $g(y_1,y_2,y_3)$．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex12",
+          "type": "choice",
+          "sectionTitle": "例题·七、正定的判定与应用",
+          "no": 12,
+          "stem": "设矩阵 $A=\\begin{bmatrix}1&2\\\\-2&-a\\end{bmatrix}$，$B=\\begin{bmatrix}1&0\\\\1&a\\end{bmatrix}$，若 $f(x,y)=|xA+yB|$ 是正定二次型，则 $a$ 的取值范围是（　）．",
+          "answer": "B",
+          "answerSource": "appendix",
+          "explanation": "【解】应选(B)．\n\n$$|xA+yB|=\\begin{vmatrix}x+y&2x\\\\-2x+y&-ax+ay\\end{vmatrix}=a\\left(y^2-x^2\\right)-\\left(2x+y\\right)\\left(-2x\\right)=(4-a)x^2-2xy+ay^2,$$\n则 $f$ 的矩阵为 $\\begin{bmatrix}4-a&-1\\\\-1&a\\end{bmatrix}$，由 $f$ 正定得\n$$4-a>0,\\quad \\begin{vmatrix}4-a&-1\\\\-1&a\\end{vmatrix}=4a-a^2-1>0,$$\n解得 $2-\\sqrt{3}<a<2+\\sqrt{3}$，故选(B)．",
+          "options": [
+            {
+              "key": "A",
+              "text": "$(-2,2)$"
+            },
+            {
+              "key": "B",
+              "text": "$(2-\\sqrt{3},2+\\sqrt{3})$"
+            },
+            {
+              "key": "C",
+              "text": "$(-2,-\\sqrt{3})\\cup(2+\\sqrt{3},+\\infty)$"
+            },
+            {
+              "key": "D",
+              "text": "$(-2,2+\\sqrt{3})$"
+            }
+          ]
+        },
+        {
+          "id": "ky302-linear-ch9-ex13",
+          "type": "fill",
+          "sectionTitle": "例题·七、正定的判定与应用",
+          "no": 13,
+          "stem": "若可逆矩阵 $D$ 满足 $D^{\\mathrm{T}}D=\\begin{bmatrix}1&-1&1\\\\-1&2&-3\\\\1&-3&6\\end{bmatrix}$，则 $D=$ ______．",
+          "answer": "$D=\\begin{bmatrix}1&-1&1\\\\0&1&-2\\\\0&0&1\\end{bmatrix}$",
+          "answerSource": "appendix",
+          "explanation": "【解】应填 $\\begin{bmatrix}1&-1&1\\\\0&1&-2\\\\0&0&1\\end{bmatrix}$．\n\n记 $A=\\begin{bmatrix}1&-1&1\\\\-1&2&-3\\\\1&-3&6\\end{bmatrix}$，则 $A=D^{\\mathrm{T}}D$ 正定．对二次型 $f=x^{\\mathrm{T}}Ax$ 用配方法，得\n$$f=x_1^2-2x_1x_2+2x_1x_3+2x_2^2-6x_2x_3+6x_3^2=\\left(x_1-x_2+x_3\\right)^2+\\left(x_2-2x_3\\right)^2+x_3^2.$$\n令 $y_1=x_1-x_2+x_3$，$y_2=x_2-2x_3$，$y_3=x_3$，即 $y=Dx$，其中\n$$D=\\begin{bmatrix}1&-1&1\\\\0&1&-2\\\\0&0&1\\end{bmatrix},$$\n则 $f=y_1^2+y_2^2+y_3^2=y^{\\mathrm{T}}y=(Dx)^{\\mathrm{T}}(Dx)=x^{\\mathrm{T}}D^{\\mathrm{T}}Dx$，即 $A=D^{\\mathrm{T}}D$，故 $D$ 即为所求（$|D|=1\\neq0$，可逆）．\n\n【注】所求的矩阵 $D$ 不唯一．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex14",
+          "type": "solve",
+          "sectionTitle": "例题·七、正定的判定与应用",
+          "no": 14,
+          "stem": "设矩阵 $A=\\begin{bmatrix}a&1&-1\\\\1&a&-1\\\\-1&-1&a\\end{bmatrix}$．\n\n(1) 求正交矩阵 $P$，使 $P^{\\mathrm{T}}AP$ 为对角矩阵；\n\n(2) 求正定矩阵 $C$，使 $C^2=(a+3)E-A$，其中 $E$ 为 3 阶单位矩阵．",
+          "answer": "(1) $P=\\begin{bmatrix}-\\frac{\\sqrt{2}}{2}&\\frac{\\sqrt{6}}{6}&-\\frac{\\sqrt{3}}{3}\\\\\\frac{\\sqrt{2}}{2}&\\frac{\\sqrt{6}}{6}&-\\frac{\\sqrt{3}}{3}\\\\0&\\frac{\\sqrt{6}}{3}&\\frac{\\sqrt{3}}{3}\\end{bmatrix}$，$P^{\\mathrm{T}}AP=\\begin{bmatrix}a-1&0&0\\\\0&a-1&0\\\\0&0&a+2\\end{bmatrix}$；(2) $C=\\frac{1}{3}\\begin{bmatrix}5&-1&1\\\\-1&5&1\\\\1&1&5\\end{bmatrix}$．",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) 因为\n$$|\\lambda E-A|=\\begin{vmatrix}\\lambda-a&-1&1\\\\-1&\\lambda-a&1\\\\1&1&\\lambda-a\\end{vmatrix}=(\\lambda-a+1)^2(\\lambda-a-2),$$\n所以 $A$ 的特征值为 $\\lambda_1=\\lambda_2=a-1$，$\\lambda_3=a+2$．\n\n当 $\\lambda_1=\\lambda_2=a-1$ 时，解方程组 $[(a-1)E-A]x=0$，得 $A$ 的线性无关的特征向量 $\\xi_1=\\begin{bmatrix}-1\\\\1\\\\0\\end{bmatrix}$，$\\xi_2=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}$，进行施密特正交单位化得\n$$\\eta_1=\\begin{bmatrix}-\\frac{\\sqrt{2}}{2}\\\\\\frac{\\sqrt{2}}{2}\\\\0\\end{bmatrix},\\quad \\eta_2=\\begin{bmatrix}\\frac{\\sqrt{6}}{6}\\\\\\frac{\\sqrt{6}}{6}\\\\\\frac{\\sqrt{6}}{3}\\end{bmatrix}.$$\n当 $\\lambda_3=a+2$ 时，解方程组 $[(a+2)E-A]x=0$，得 $A$ 的特征向量 $\\xi_3=\\begin{bmatrix}-1\\\\-1\\\\1\\end{bmatrix}$，单位化得 $\\eta_3=\\begin{bmatrix}-\\frac{\\sqrt{3}}{3}\\\\-\\frac{\\sqrt{3}}{3}\\\\\\frac{\\sqrt{3}}{3}\\end{bmatrix}$．\n\n令 $P=[\\eta_1,\\eta_2,\\eta_3]=\\begin{bmatrix}-\\frac{\\sqrt{2}}{2}&\\frac{\\sqrt{6}}{6}&-\\frac{\\sqrt{3}}{3}\\\\\\frac{\\sqrt{2}}{2}&\\frac{\\sqrt{6}}{6}&-\\frac{\\sqrt{3}}{3}\\\\0&\\frac{\\sqrt{6}}{3}&\\frac{\\sqrt{3}}{3}\\end{bmatrix}$，则 $P$ 为正交矩阵，且\n$$P^{\\mathrm{T}}AP=\\begin{bmatrix}a-1&0&0\\\\0&a-1&0\\\\0&0&a+2\\end{bmatrix}.$$\n\n(2) 由(1)知 $P^{\\mathrm{T}}[(a+3)E-A]P=(a+3)E-\\begin{bmatrix}a-1&0&0\\\\0&a-1&0\\\\0&0&a+2\\end{bmatrix}=\\begin{bmatrix}4&0&0\\\\0&4&0\\\\0&0&1\\end{bmatrix}$，于是\n$$C=P\\begin{bmatrix}2&0&0\\\\0&2&0\\\\0&0&1\\end{bmatrix}P^{\\mathrm{T}}=\\frac{1}{3}\\begin{bmatrix}5&-1&1\\\\-1&5&1\\\\1&1&5\\end{bmatrix},$$\n即为所求正定矩阵（且 $C^2=P\\begin{bmatrix}4&0&0\\\\0&4&0\\\\0&0&1\\end{bmatrix}P^{\\mathrm{T}}=(a+3)E-A$）．"
+        },
+        {
+          "id": "ky302-linear-ch9-ex15",
+          "type": "solve",
+          "sectionTitle": "例题·八、二次型的最值",
+          "no": 15,
+          "stem": "设二次型 $f(x_1,x_2)=x_1^2-4x_1x_2+4x_2^2$，$g(x_1,x_2)$ 的二次型矩阵为 $B=\\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix}$．\n\n(1) 是否存在可逆矩阵 $D$，使 $B=D^{\\mathrm{T}}D$？若存在，求出矩阵 $D$，若不存在，说明理由．\n\n(2) 求 $\\max\\limits_{x\\neq0}\\dfrac{f(x)}{g(x)}$，其中 $x=\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}$．",
+          "answer": "(1) 存在，$D=\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}$；(2) $\\max\\limits_{x\\neq0}\\dfrac{f(x)}{g(x)}=2$．",
+          "answerSource": "appendix",
+          "explanation": "【解】(1) 由于 $B^{\\mathrm{T}}=B$，$1>0$，$\\begin{vmatrix}1&-1\\\\-1&2\\end{vmatrix}>0$，因此 $B$ 为正定矩阵．又 $g(x_1,x_2)=(x_1-x_2)^2+x_2^2$，令\n$$\\begin{cases}x_1-x_2=y_1,\\\\x_2=y_2,\\end{cases}\\quad\\text{于是有}\\quad\\begin{cases}x_1=y_1+y_2,\\\\x_2=y_2,\\end{cases}$$\n即 $x=\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}\\begin{bmatrix}y_1\\\\y_2\\end{bmatrix}=Cy$，使 $x^{\\mathrm{T}}Bx=y^{\\mathrm{T}}C^{\\mathrm{T}}BCy=y^{\\mathrm{T}}y$，故 $C^{\\mathrm{T}}BC=E$，即\n$$B=\\left(C^{-1}\\right)^{\\mathrm{T}}C^{-1}=\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}^{\\mathrm{T}}\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}=D^{\\mathrm{T}}D.$$\n故存在可逆矩阵 $D=\\begin{bmatrix}1&-1\\\\0&1\\end{bmatrix}$，使 $B=D^{\\mathrm{T}}D$．\n\n(2) 设 $f(x)$ 的二次型矩阵为 $A$，则 $A=\\begin{bmatrix}1&-2\\\\-2&4\\end{bmatrix}$，且\n$$\\frac{f(x)}{g(x)}=\\frac{x^{\\mathrm{T}}Ax}{x^{\\mathrm{T}}Bx}=\\frac{x^{\\mathrm{T}}Ax}{x^{\\mathrm{T}}D^{\\mathrm{T}}Dx},$$\n令 $Dx=z$（即 $x=D^{-1}z$），则\n$$\\frac{f(x)}{g(x)}=\\frac{\\left(D^{-1}z\\right)^{\\mathrm{T}}A\\left(D^{-1}z\\right)}{z^{\\mathrm{T}}z}=\\frac{z^{\\mathrm{T}}\\left(D^{-1}\\right)^{\\mathrm{T}}AD^{-1}z}{z^{\\mathrm{T}}z},$$\n其中 $z=\\begin{bmatrix}z_1\\\\z_2\\end{bmatrix}$．又\n$$\\left(D^{-1}\\right)^{\\mathrm{T}}AD^{-1}=C^{\\mathrm{T}}AC=\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix}\\begin{bmatrix}1&-2\\\\-2&4\\end{bmatrix}\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}=\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}=M,$$\n其对应的二次型为 $h(z_1,z_2)=z_1^2+z_2^2-2z_1z_2$，则由\n$$|\\lambda E-M|=\\begin{vmatrix}\\lambda-1&1\\\\1&\\lambda-1\\end{vmatrix}=(\\lambda-1)^2-1=\\lambda(\\lambda-2)=0$$\n得 $\\lambda_1=2$，$\\xi_1=\\frac{1}{\\sqrt{2}}\\begin{bmatrix}-1\\\\1\\end{bmatrix}$；$\\lambda_2=0$，$\\xi_2=\\frac{1}{\\sqrt{2}}\\begin{bmatrix}1\\\\1\\end{bmatrix}$．令 $Q=\\frac{1}{\\sqrt{2}}\\begin{bmatrix}-1&1\\\\1&1\\end{bmatrix}$，$z=Qr=Q\\begin{bmatrix}r_1\\\\r_2\\end{bmatrix}$，则\n$$z^{\\mathrm{T}}Mz=r^{\\mathrm{T}}Q^{\\mathrm{T}}MQr=r^{\\mathrm{T}}\\begin{bmatrix}2&0\\\\0&0\\end{bmatrix}r=2r_1^2\\leqslant 2\\left(r_1^2+r_2^2\\right)=2r^{\\mathrm{T}}r=2z^{\\mathrm{T}}z,$$\n于是 $z^{\\mathrm{T}}Mz\\leqslant2z^{\\mathrm{T}}z$，即 $\\dfrac{z^{\\mathrm{T}}Mz}{z^{\\mathrm{T}}z}\\leqslant2$．令 $z_0=Q\\begin{bmatrix}1\\\\0\\end{bmatrix}$，得\n$$\\frac{\\begin{bmatrix}1&0\\end{bmatrix}\\begin{bmatrix}2&0\\\\0&0\\end{bmatrix}\\begin{bmatrix}1\\\\0\\end{bmatrix}}{\\begin{bmatrix}1&0\\end{bmatrix}\\begin{bmatrix}1\\\\0\\end{bmatrix}}=2,$$\n此时 $x_0=D^{-1}z_0=D^{-1}Q\\begin{bmatrix}1\\\\0\\end{bmatrix}=\\begin{bmatrix}0\\\\\\frac{1}{\\sqrt{2}}\\end{bmatrix}$，于是 $\\max\\limits_{x\\neq0}\\dfrac{f(x)}{g(x)}=2$．"
+        }
+      ]
+    }
+  ]
+}
