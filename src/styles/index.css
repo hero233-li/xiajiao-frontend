@@ -153,6 +153,34 @@ body,
   animation: nav-drawer-in var(--duration) var(--ease-out);
 }
 
+@keyframes media-sheet-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes media-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.media-sheet-backdrop {
+  animation: media-sheet-fade var(--duration) var(--ease-out);
+}
+
+.media-sheet-panel {
+  animation: media-sheet-up var(--duration) var(--ease-out);
+}
+
 body {
   margin: 0;
   color: var(--slate-12);

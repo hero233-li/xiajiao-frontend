@@ -1,9 +1,16 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { KeyRound, RefreshCw, ShieldAlert, WifiOff } from 'lucide-react';
+import { MediaPickerSheet, type MediaChoice } from '../components/MediaPickerSheet';
 import { DSH_IS_SAME_ORIGIN, DSH_WEB_URL } from '../lib/dsh';
 import { fetchDshLaunchUrl, getCachedDshLaunchUrl } from '../lib/dshAuth';
 
 type DshState = 'checking' | 'ready' | 'auth' | 'offline';
+
+type MediaShellWindow = Window & {
+  __xiajiaoMediaShell?: boolean;
+  __xiajiaoMediaSheetOpen?: () => void;
+  __xiajiaoMediaChoiceHandler?: (choice: MediaChoice) => void;
+};
 
 export function AiPage({ active = true }: { active?: boolean }) {
   const cachedUrl = getCachedDshLaunchUrl();
@@ -14,6 +21,10 @@ export function AiPage({ active = true }: { active?: boolean }) {
   const [authError, setAuthError] = useState('');
   const [launchUrl, setLaunchUrl] = useState<string | null>(cachedUrl);
   const [autoError, setAutoError] = useState('');
+  const [mediaSheetOpen, setMediaSheetOpen] = useState(false);
+  const isApkShell = import.meta.env.MODE === 'apk';
+  const openMediaSheet = useCallback(() => setMediaSheetOpen(true), []);
+  const closeMediaSheet = useCallback(() => setMediaSheetOpen(false), []);
 
   const check = useCallback(async () => {
     if (!DSH_IS_SAME_ORIGIN) {
@@ -73,6 +84,39 @@ export function AiPage({ active = true }: { active?: boolean }) {
     return () => window.clearInterval(timer);
   }, [state, check]);
 
+  useEffect(() => {
+    if (!active) setMediaSheetOpen(false);
+  }, [active]);
+
+  // DSH 插件在 APK iframe 里点击「添加」时，通过同源顶层页面唤起本地弹层。
+  useEffect(() => {
+    if (!active || !isApkShell) return;
+    const holder = window as MediaShellWindow;
+    holder.__xiajiaoMediaShell = true;
+    holder.__xiajiaoMediaSheetOpen = openMediaSheet;
+    return () => {
+      if (holder.__xiajiaoMediaSheetOpen === openMediaSheet) {
+        delete holder.__xiajiaoMediaSheetOpen;
+        delete holder.__xiajiaoMediaChoiceHandler;
+        holder.__xiajiaoMediaShell = false;
+      }
+    };
+  }, [active, isApkShell, openMediaSheet]);
+
+  const chooseMedia = useCallback((choice: MediaChoice) => {
+    setMediaSheetOpen(false);
+    const holder = window as MediaShellWindow;
+    const handler = holder.__xiajiaoMediaChoiceHandler;
+    delete holder.__xiajiaoMediaChoiceHandler;
+    if (typeof handler === 'function') {
+      try {
+        handler(choice);
+      } catch {
+        // DSH iframe 已销毁时忽略。
+      }
+    }
+  }, []);
+
   function loginWithToken(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     let value = token.trim();
@@ -98,81 +142,86 @@ export function AiPage({ active = true }: { active?: boolean }) {
   const isAuth = state === 'auth';
 
   return (
-    <section
-      aria-hidden={!active}
-      className="min-h-0 flex-1 flex-col"
-      style={{ display: active ? 'flex' : 'none' }}
-    >
-      {state === 'ready' ? (
-        <div
-          className="glass flex min-h-0 flex-1 flex-col overflow-hidden rounded-none border-0 shadow-none lg:rounded-[22px] lg:border lg:shadow-[var(--glass-shadow-soft)]"
-          style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
-        >
-          <iframe
-            src={launchUrl ?? DSH_WEB_URL}
-            title="AI 对话 · DeepSeekRuntime"
-            className="min-h-0 w-full flex-1 border-0 bg-white"
-            allow="clipboard-read; clipboard-write; microphone; autoplay"
-          />
-        </div>
-      ) : state === 'checking' ? null : (
-        <div className="flex min-h-0 flex-1 items-center justify-center px-4 py-8">
-          <div className="glass w-full max-w-md p-6 text-center">
-            <span
-              className={`mx-auto grid size-12 place-items-center rounded-full ${
-                isAuth ? 'bg-warn-soft text-warn' : 'bg-danger-soft text-danger-ink'
-              }`}
-            >
-              {isAuth ? <ShieldAlert size={21} strokeWidth={1.8} /> : <WifiOff size={21} strokeWidth={1.8} />}
-            </span>
+    <>
+      <section
+        aria-hidden={!active}
+        className="min-h-0 flex-1 flex-col"
+        style={{ display: active ? 'flex' : 'none' }}
+      >
+        {state === 'ready' ? (
+          <div
+            className="glass flex min-h-0 flex-1 flex-col overflow-hidden rounded-none border-0 shadow-none lg:rounded-[22px] lg:border lg:shadow-[var(--glass-shadow-soft)]"
+            style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+          >
+            <iframe
+              src={launchUrl ?? DSH_WEB_URL}
+              title="AI 对话 · DeepSeekRuntime"
+              className="min-h-0 w-full flex-1 border-0 bg-white"
+              allow="clipboard-read; clipboard-write; microphone; autoplay"
+            />
+          </div>
+        ) : state === 'checking' ? null : (
+          <div className="flex min-h-0 flex-1 items-center justify-center px-4 py-8">
+            <div className="glass w-full max-w-md p-6 text-center">
+              <span
+                className={`mx-auto grid size-12 place-items-center rounded-full ${
+                  isAuth ? 'bg-warn-soft text-warn' : 'bg-danger-soft text-danger-ink'
+                }`}
+              >
+                {isAuth ? <ShieldAlert size={21} strokeWidth={1.8} /> : <WifiOff size={21} strokeWidth={1.8} />}
+              </span>
 
-            <h1 className="text-ink mt-4 text-[17px] font-semibold">
-              {isAuth ? '先登录 DSH Web' : 'AI 服务暂时不可用'}
-            </h1>
-            <p className="text-secondary mt-2 text-[13px] leading-relaxed">
-              {isAuth
-                ? autoError
-                  ? '自动进入 AI 对话没有成功，请确认主站登录态有效后重新检测；也可以手动粘贴服务器提供的 DSH 令牌。'
-                  : 'AI 对话由站内 DSH Web 提供。请先确认主站已登录，再重新检测。'
-                : '暂时无法连接到 DSH Web。请稍后重试，或确认服务器上的 dsh web 服务正在运行。'}
-            </p>
-            {isAuth ? (
-              <form onSubmit={loginWithToken} className="mt-4 flex flex-col gap-2 text-left">
-                <label htmlFor="dsh-token" className="text-muted text-[12px]">
-                  粘贴服务器 dsh web 启动时打印的访问地址或令牌
-                </label>
-                <input
-                  id="dsh-token"
-                  type="password"
-                  value={token}
-                  onChange={(event) => {
-                    setToken(event.target.value);
-                    if (authError) setAuthError('');
-                  }}
-                  autoComplete="off"
-                  spellCheck={false}
-                  placeholder="token 或带 token= 的地址"
-                  className="field-solid w-full text-[13px]"
-                />
-                {authError ? <p className="text-danger-ink text-[12px]">{authError}</p> : null}
-                <button type="submit" className="pill pill--solid min-h-11 w-full px-4 text-[13px]">
-                  <KeyRound size={14} strokeWidth={1.8} /> 登录 DSH
+              <h1 className="text-ink mt-4 text-[17px] font-semibold">
+                {isAuth ? '先登录 DSH Web' : 'AI 服务暂时不可用'}
+              </h1>
+              <p className="text-secondary mt-2 text-[13px] leading-relaxed">
+                {isAuth
+                  ? autoError
+                    ? '自动进入 AI 对话没有成功，请确认主站登录态有效后重新检测；也可以手动粘贴服务器提供的 DSH 令牌。'
+                    : 'AI 对话由站内 DSH Web 提供。请先确认主站已登录，再重新检测。'
+                  : '暂时无法连接到 DSH Web。请稍后重试，或确认服务器上的 dsh web 服务正在运行。'}
+              </p>
+              {isAuth ? (
+                <form onSubmit={loginWithToken} className="mt-4 flex flex-col gap-2 text-left">
+                  <label htmlFor="dsh-token" className="text-muted text-[12px]">
+                    粘贴服务器 dsh web 启动时打印的访问地址或令牌
+                  </label>
+                  <input
+                    id="dsh-token"
+                    type="password"
+                    value={token}
+                    onChange={(event) => {
+                      setToken(event.target.value);
+                      if (authError) setAuthError('');
+                    }}
+                    autoComplete="off"
+                    spellCheck={false}
+                    placeholder="token 或带 token= 的地址"
+                    className="field-solid w-full text-[13px]"
+                  />
+                  {authError ? <p className="text-danger-ink text-[12px]">{authError}</p> : null}
+                  <button type="submit" className="pill pill--solid min-h-11 w-full px-4 text-[13px]">
+                    <KeyRound size={14} strokeWidth={1.8} /> 登录 DSH
+                  </button>
+                  <p className="text-muted text-[12px] leading-relaxed">
+                    只需登录一次，登录态约 30 天有效；完成后回到这里会自动继续。
+                  </p>
+                </form>
+              ) : null}
+
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                <button type="button" onClick={() => void check()} className="pill min-h-11 px-4 text-[13px]">
+                  <RefreshCw size={14} strokeWidth={1.8} />
+                  {isAuth ? '已登录，重新检测' : '重新检测'}
                 </button>
-                <p className="text-muted text-[12px] leading-relaxed">
-                  只需登录一次，登录态约 30 天有效；完成后回到这里会自动继续。
-                </p>
-              </form>
-            ) : null}
-
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-              <button type="button" onClick={() => void check()} className="pill min-h-11 px-4 text-[13px]">
-                <RefreshCw size={14} strokeWidth={1.8} />
-                {isAuth ? '已登录，重新检测' : '重新检测'}
-              </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
-    </section>
+        )}
+      </section>
+      {isApkShell ? (
+        <MediaPickerSheet open={mediaSheetOpen} onClose={closeMediaSheet} onPick={chooseMedia} />
+      ) : null}
+    </>
   );
 }
