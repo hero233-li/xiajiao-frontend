@@ -164,6 +164,34 @@ function installDshMobileUi(doc: Document, win: Window) {
     });
   };
 
+  const decorateTurnElapsed = () => {
+    doc.querySelectorAll<HTMLElement>('[data-turn-tail]').forEach((tail) => {
+      const turn = tail.dataset.turnTail;
+      if (!turn) return;
+      const processText =
+        doc.querySelector<HTMLElement>(
+          `[data-chat-flow-kind="turn-process"][data-chat-turn="${turn}"] button[data-turn-process]`,
+        )?.textContent ?? '';
+      const elapsed = processText.match(/\d+\s*(?:小时|分|秒)/g)?.join('');
+      if (!elapsed) return;
+      const actions = tail.querySelector<HTMLElement>('[data-clock="end"]');
+      const info = actions?.querySelector<HTMLElement>('[class*="endInfo"]') ?? actions;
+      if (!info) return;
+      let label = info.querySelector<HTMLElement>('[data-xiajiao-turn-elapsed]');
+      if (!label) {
+        label = doc.createElement('span');
+        label.dataset.xiaojiaoTurnElapsed = '1';
+        label.style.fontSize = '12px';
+        label.style.lineHeight = '1';
+        label.style.whiteSpace = 'nowrap';
+        label.style.fontVariantNumeric = 'tabular-nums';
+        info.appendChild(label);
+      }
+      const text = `本次会话耗时：${elapsed}`;
+      if (label.textContent !== text) label.textContent = text;
+    });
+  };
+
   let scheduled = 0;
   const hideMenuItems = () => {
     scheduled = 0;
@@ -185,6 +213,7 @@ function installDshMobileUi(doc: Document, win: Window) {
       }
     });
     enhanceMoreMenu();
+    decorateTurnElapsed();
   };
   const scheduleHide = () => {
     if (scheduled) return;
