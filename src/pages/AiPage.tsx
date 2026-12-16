@@ -180,7 +180,7 @@ function installDshMobileUi(doc: Document, win: Window) {
       let label = info.querySelector<HTMLElement>('[data-xiajiao-turn-elapsed]');
       if (!label) {
         label = doc.createElement('span');
-        label.dataset.xiaojiaoTurnElapsed = '1';
+        label.dataset.xiajiaoTurnElapsed = '1';
         label.style.fontSize = '12px';
         label.style.lineHeight = '1';
         label.style.whiteSpace = 'nowrap';
