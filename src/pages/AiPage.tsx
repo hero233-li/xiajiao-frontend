@@ -161,8 +161,8 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '#xiajiao-apk-new-chat{position:fixed !important;top:11px !important;right:12px !important;z-index:40 !important;width:28px !important;height:28px !important;display:flex !important;align-items:center !important;justify-content:center !important;padding:0 !important;border:0 !important;border-radius:8px !important;background:transparent !important;color:var(--dsw-alias-label-secondary,currentColor) !important;cursor:pointer !important;-webkit-tap-highlight-color:transparent !important;}',
           '#xiajiao-apk-new-chat:active{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12)) !important;}',
           '#xiajiao-apk-new-chat svg{width:18px !important;height:18px !important;}',
-          'html:has([data-shortcut-modal="sidebar"]) #xiajiao-apk-new-chat{display:none !important;}',
-          'html:has([data-shortcut-modal="sidebar"]) div:has(> button[aria-label^="选择模型"]){visibility:hidden !important;}',
+          'html:has([data-shortcut-modal="sidebar"][aria-modal="true"]) #xiajiao-apk-new-chat{display:none !important;}',
+          'html:has([data-shortcut-modal="sidebar"][aria-modal="true"]) div:has(> button[aria-label^="选择模型"]){visibility:hidden !important;}',
         ].join('');
         doc.head.appendChild(style);
       }
