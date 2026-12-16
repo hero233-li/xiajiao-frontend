@@ -42,12 +42,16 @@ function ensureNewChatButton(doc: Document) {
   button.title = '新建会话';
   button.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
   button.addEventListener('click', () => {
-    const newSession = doc.querySelector<HTMLButtonElement>('button[aria-label="新建会话"]:not([disabled])');
+    const newSession = doc.querySelector<HTMLButtonElement>(
+      '[data-shortcut-modal="sidebar"] button[aria-label="新建会话"]:not([disabled])',
+    );
     if (newSession) {
       newSession.click();
       return;
     }
-    doc.querySelector<HTMLButtonElement>('button[aria-label="新建会话"]')?.click();
+    doc.querySelector<HTMLButtonElement>(
+      '[data-shortcut-modal="sidebar"] button[aria-label="新建会话"]',
+    )?.click();
   });
   doc.body.appendChild(button);
 }
@@ -70,6 +74,11 @@ function installDshMobileUi(doc: Document, win: Window) {
       const menu = item.closest<HTMLElement>('[role="menu"]');
       if (menu?.textContent?.includes('浏览更多插件') && (text === '上下文' || text === '编队')) {
         item.style.setProperty('display', 'none', 'important');
+      }
+    });
+    doc.querySelectorAll<HTMLButtonElement>('button').forEach((button) => {
+      if ((button.textContent ?? '').trim() === '子智能体后台任务会话面板') {
+        button.style.setProperty('display', 'none', 'important');
       }
     });
   };
@@ -154,6 +163,7 @@ export function AiPage({ active = true }: { active?: boolean }) {
           'button[aria-label="更多会话视图"]{display:none !important;}',
           'button[aria-label="打开右侧边栏"],button[aria-label="收起右侧边栏"]{display:none !important;}',
           '[data-rightbar-col]{display:none !important;}',
+          'button[aria-label="更多操作"]{display:none !important;}',
           'div[class*="composerSeat"]{will-change:auto !important;}',
           'span[class*="crumb"]{display:none !important;}',
           'div:has(> button[aria-label^="选择模型"]){position:fixed !important;top:10px !important;left:48px !important;z-index:40 !important;}',
