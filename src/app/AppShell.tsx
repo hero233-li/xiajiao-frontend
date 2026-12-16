@@ -128,6 +128,8 @@ export function AppShell() {
 
   const initial = (user?.username ?? '?').slice(0, 1).toUpperCase();
   const isAi = pathname.startsWith('/ai');
+  const isApk = import.meta.env.MODE === 'apk';
+  const showMobileHeader = !isApk || pathname === '/me';
 
   useEffect(() => {
     if (isAi) setAiMounted(true);
@@ -136,60 +138,62 @@ export function AppShell() {
   return (
     <NavDrawerContext.Provider value={openDrawer}>
       <div className={isAi ? 'flex h-dvh flex-col overflow-hidden' : 'min-h-dvh'}>
-      <header
-        className="sticky top-0 z-30 px-4 pb-1.5 sm:px-6 lg:hidden"
-        style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))' }}
-      >
-        <div className="glass-panel flex items-center justify-between gap-2 rounded-full py-1.5 pr-1.5 pl-2">
-          <BrandLink />
+      {showMobileHeader ? (
+        <header
+          className="sticky top-0 z-30 px-4 pb-1.5 sm:px-6 lg:hidden"
+          style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))' }}
+        >
+          <div className="glass-panel flex items-center justify-between gap-2 rounded-full py-1.5 pr-1.5 pl-2">
+            <BrandLink />
 
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={dark ? '切换到浅色模式' : '切换到深色模式'}
-              title={dark ? '浅色模式' : '深色模式'}
-              className="pill size-11 justify-center p-0 text-secondary hover:text-ink"
-            >
-              {dark ? <Sun size={16} strokeWidth={1.8} /> : <Moon size={16} strokeWidth={1.8} />}
-            </button>
-
-            <div ref={accountRef} className="relative">
+            <div className="flex items-center gap-1">
               <button
                 type="button"
-                onClick={() => setAccountOpen((v) => !v)}
-                aria-expanded={accountOpen}
-                aria-label="账号菜单"
-                className="pill h-11 gap-2 px-2 text-[13px]"
+                onClick={toggleTheme}
+                aria-label={dark ? '切换到浅色模式' : '切换到深色模式'}
+                title={dark ? '浅色模式' : '深色模式'}
+                className="pill size-11 justify-center p-0 text-secondary hover:text-ink"
               >
-                <span className="bg-brand-soft text-brand-ink grid size-7 place-items-center rounded-full text-[12px] font-semibold">
-                  {initial}
-                </span>
-                <span className="text-ink hidden max-w-[6rem] truncate pr-1 sm:inline">
-                  {user?.username ?? '未登录'}
-                </span>
+                {dark ? <Sun size={16} strokeWidth={1.8} /> : <Moon size={16} strokeWidth={1.8} />}
               </button>
 
-              {accountOpen ? (
-                <div className="glass-panel absolute top-12 right-0 z-30 w-48 p-1.5">
-                  <p className="text-muted truncate px-3 pt-1.5 pb-2 text-[12px]">
-                    {user?.role === 'ADMIN' ? '管理员' : '学员'}
-                  </p>
-                  <div className="hairline-t pt-1">
-                    <button
-                      type="button"
-                      onClick={() => void signOut()}
-                      className="text-secondary hover:bg-surface-2/70 hover:text-ink flex min-h-11 w-full items-center gap-2 rounded-[14px] px-3 text-[13px] transition-colors"
-                    >
-                      <LogOut size={15} strokeWidth={1.8} /> 退出登录
-                    </button>
+              <div ref={accountRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setAccountOpen((v) => !v)}
+                  aria-expanded={accountOpen}
+                  aria-label="账号菜单"
+                  className="pill h-11 gap-2 px-2 text-[13px]"
+                >
+                  <span className="bg-brand-soft text-brand-ink grid size-7 place-items-center rounded-full text-[12px] font-semibold">
+                    {initial}
+                  </span>
+                  <span className="text-ink hidden max-w-[6rem] truncate pr-1 sm:inline">
+                    {user?.username ?? '未登录'}
+                  </span>
+                </button>
+
+                {accountOpen ? (
+                  <div className="glass-panel absolute top-12 right-0 z-30 w-48 p-1.5">
+                    <p className="text-muted truncate px-3 pt-1.5 pb-2 text-[12px]">
+                      {user?.role === 'ADMIN' ? '管理员' : '学员'}
+                    </p>
+                    <div className="hairline-t pt-1">
+                      <button
+                        type="button"
+                        onClick={() => void signOut()}
+                        className="text-secondary hover:bg-surface-2/70 hover:text-ink flex min-h-11 w-full items-center gap-2 rounded-[14px] px-3 text-[13px] transition-colors"
+                      >
+                        <LogOut size={15} strokeWidth={1.8} /> 退出登录
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ) : null}
+                ) : null}
+              </div>
             </div>
           </div>
-        </div>
-      </header>
+        </header>
+      ) : null}
 
       <div
         className={`app-main-wrap mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 gap-6 ${
