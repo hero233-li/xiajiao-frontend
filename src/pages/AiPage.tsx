@@ -44,6 +44,7 @@ export function AiPage({ active = true }: { active?: boolean }) {
       const style = doc.createElement('style');
       style.id = 'xiajiao-apk-hide-stats';
       style.textContent = [
+        '[data-dsh-boot]{display:none !important;}',
         '[data-composer-stat]{display:none !important;}',
         '[data-composer-dock] > span[style*="--dsh-context"]{display:none !important;}',
         '[data-composer-dock] > span:has(> button[aria-haspopup="dialog"][aria-label*="上下文已用"]){display:none !important;}',
@@ -96,6 +97,19 @@ export function AiPage({ active = true }: { active?: boolean }) {
   useEffect(() => {
     void check();
   }, [check]);
+
+  // 在 iframe 文档刚建立时就把 DSH 自带的启动遮罩隐藏掉，避免进入 AI 页
+  // 时看到一段 “Loading plugins…”。onLoad 再补一次，兼容同源页面跳转。
+  useEffect(() => {
+    if (state !== 'ready') return;
+    applyDshFrameStyles();
+    const timer = window.setInterval(applyDshFrameStyles, 50);
+    const stop = window.setTimeout(() => window.clearInterval(timer), 15_000);
+    return () => {
+      window.clearInterval(timer);
+      window.clearTimeout(stop);
+    };
+  }, [state, launchUrl, applyDshFrameStyles]);
 
   // 登录后从新标签页回到这里时，自动重新检测一次。
   useEffect(() => {
@@ -197,7 +211,18 @@ export function AiPage({ active = true }: { active?: boolean }) {
       <section
         aria-hidden={!active}
         className="min-h-0 flex-1 flex-col"
-        style={{ display: active ? 'flex' : 'none' }}
+        style={
+          active
+            ? { display: 'flex' }
+            : {
+                display: 'flex',
+                position: 'fixed',
+                inset: 0,
+                zIndex: -1,
+                opacity: 0,
+                pointerEvents: 'none',
+              }
+        }
       >
         {state === 'ready' ? (
           <div
