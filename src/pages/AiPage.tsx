@@ -33,6 +33,25 @@ function findVisibleOpenSidebarButton(doc: Document, win: Window) {
     }) ?? null;
 }
 
+function ensureNewChatButton(doc: Document) {
+  if (!doc.body || doc.getElementById('xiajiao-apk-new-chat')) return;
+  const button = doc.createElement('button');
+  button.id = 'xiajiao-apk-new-chat';
+  button.type = 'button';
+  button.setAttribute('aria-label', '新建会话');
+  button.title = '新建会话';
+  button.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+  button.addEventListener('click', () => {
+    const newSession = doc.querySelector<HTMLButtonElement>('button[aria-label="新建会话"]:not([disabled])');
+    if (newSession) {
+      newSession.click();
+      return;
+    }
+    doc.querySelector<HTMLButtonElement>('button[aria-label="新建会话"]')?.click();
+  });
+  doc.body.appendChild(button);
+}
+
 function installDshMobileUi(doc: Document, win: Window) {
   if (doc.documentElement.dataset.xiajiaoApkUi === '1') return;
   doc.documentElement.dataset.xiajiaoApkUi = '1';
@@ -135,10 +154,20 @@ export function AiPage({ active = true }: { active?: boolean }) {
           'button[aria-label="更多会话视图"]{display:none !important;}',
           'button[aria-label="打开右侧边栏"],button[aria-label="收起右侧边栏"]{display:none !important;}',
           '[data-rightbar-col]{display:none !important;}',
+          'div[class*="composerSeat"]{will-change:auto !important;}',
+          'span[class*="crumb"]{display:none !important;}',
+          'div:has(> button[aria-label^="选择模型"]){position:fixed !important;top:10px !important;left:48px !important;z-index:40 !important;}',
+          'div:has(> button[aria-label^="选择模型"]) > button[aria-label^="选择模型"]{height:30px !important;border-radius:999px !important;}',
+          '#xiajiao-apk-new-chat{position:fixed !important;top:11px !important;right:12px !important;z-index:40 !important;width:28px !important;height:28px !important;display:flex !important;align-items:center !important;justify-content:center !important;padding:0 !important;border:0 !important;border-radius:8px !important;background:transparent !important;color:var(--dsw-alias-label-secondary,currentColor) !important;cursor:pointer !important;-webkit-tap-highlight-color:transparent !important;}',
+          '#xiajiao-apk-new-chat:active{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12)) !important;}',
+          '#xiajiao-apk-new-chat svg{width:18px !important;height:18px !important;}',
+          'html:has([data-shortcut-modal="sidebar"]) #xiajiao-apk-new-chat{display:none !important;}',
+          'html:has([data-shortcut-modal="sidebar"]) div:has(> button[aria-label^="选择模型"]){visibility:hidden !important;}',
         ].join('');
         doc.head.appendChild(style);
       }
       installDshMobileUi(doc, win);
+      ensureNewChatButton(doc);
     } catch {
       /* 仅在 APK 同源 iframe 中生效。 */
     }
