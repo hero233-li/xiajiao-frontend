@@ -94,6 +94,10 @@ body,
   padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
 }
 
+.app-main-wrap.apk-ai-main {
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+}
+
 @media (min-width: 1024px) {
   .app-main-wrap {
     padding-bottom: 0;

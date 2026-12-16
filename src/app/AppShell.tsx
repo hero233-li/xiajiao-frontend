@@ -197,7 +197,9 @@ export function AppShell() {
 
       <div
         className={`app-main-wrap mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 gap-6 ${
-          isAi ? 'items-stretch px-0 lg:px-8' : 'items-start px-4 sm:px-6 lg:px-8'
+          isAi
+            ? `items-stretch px-0 lg:px-8${isApk ? ' apk-ai-main' : ''}`
+            : 'items-start px-4 sm:px-6 lg:px-8'
         }`}
       >
         <DesktopSidebar user={user} dark={dark} onToggleTheme={toggleTheme} onSignOut={() => void signOut()} />

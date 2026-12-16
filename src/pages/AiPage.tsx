@@ -229,9 +229,13 @@ export function AiPage({ active = true }: { active?: boolean }) {
         style.id = 'xiajiao-apk-hide-stats';
         style.textContent = [
           '[data-dsh-boot]{display:none !important;}',
+          '[data-step-process],[data-turn-process-member],[data-turn-process-inline],[data-chat-flow-kind="turn-process"]{display:none !important;}',
+          'button[aria-label="好的回答"],button[aria-label="有问题的回答"],button[aria-label="取消标记"],button[aria-label="在上下文视图中查看此轮"]{display:none !important;}',
           '[data-composer-stat]{display:none !important;}',
           '[data-composer-dock] > span[style*="--dsh-context"]{display:none !important;}',
           '[data-composer-dock] > span:has(> button[aria-haspopup="dialog"][aria-label*="上下文已用"]){display:none !important;}',
+          '[data-composer-placeholder] > span{display:none !important;}',
+          '[data-composer-placeholder]::after{content:"发消息";display:block;}',
           '[data-conversation-tabs]{display:none !important;}',
           'div:has(> [data-conversation-tabs]){display:none !important;}',
           'button[aria-label="更多会话视图"]{display:none !important;}',
