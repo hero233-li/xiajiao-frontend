@@ -20,6 +20,8 @@ type MediaShellWindow = Window & {
   XiaojiaoAndroid?: NativeMediaBridge;
 };
 
+const SIDEBAR_MORE_LABELS = ['插件', '插件市场', '自动化任务', '灵枢', '上下文洞察', 'Kit'];
+
 function findVisibleOpenSidebarButton(doc: Document, win: Window) {
   return Array.from(doc.querySelectorAll<HTMLButtonElement>('button[aria-label="打开侧边栏"]'))
     .find((button) => {
@@ -61,6 +63,59 @@ function installDshMobileUi(doc: Document, win: Window) {
   doc.documentElement.dataset.xiajiaoApkUi = '1';
 
   const hiddenMenuLabels = ['复制会话为 Markdown', '下载 Session 日志'];
+  const sidebarPanelButton = (label: string) =>
+    Array.from(doc.querySelectorAll<HTMLButtonElement>('[data-shortcut-modal="sidebar"] button[aria-label]'))
+      .find((button) => button.getAttribute('aria-label') === label) ?? null;
+
+  // 侧边栏的六个插件/功能入口收进「更多」菜单。
+  const enhanceMoreMenu = () => {
+    doc.querySelectorAll<HTMLElement>('[role="menu"]').forEach((menu) => {
+      if (menu.dataset.xiajiaoMoreCombined === '1') return;
+      if (!(menu.textContent ?? '').includes('浏览更多插件')) return;
+      const templateButton = menu.querySelector<HTMLButtonElement>('button[role="menuitem"]');
+      const templateWrap = templateButton?.parentElement;
+      const templateLabel = templateButton
+        ? Array.from(templateButton.querySelectorAll<HTMLElement>('span'))
+          .find((span) => (span.textContent ?? '').trim() === '浏览更多插件')
+        : null;
+      const templateIcon = templateButton?.querySelector<SVGElement>('svg')?.parentElement;
+      if (!templateWrap || !templateButton || !templateLabel || !templateIcon) return;
+
+      const group = doc.createElement('div');
+      group.dataset.xiajiaoMoreItems = '1';
+      SIDEBAR_MORE_LABELS.forEach((label) => {
+        const source = sidebarPanelButton(label);
+        if (!source) return;
+        const wrap = templateWrap.cloneNode(true) as HTMLElement;
+        const button = wrap.querySelector<HTMLButtonElement>('button[role="menuitem"]');
+        if (!button) return;
+        const labelNode = Array.from(button.querySelectorAll<HTMLElement>('span'))
+          .find((span) => (span.textContent ?? '').trim() === '浏览更多插件');
+        const iconNode = button.querySelector<SVGElement>('svg')?.parentElement;
+        if (!labelNode || !iconNode) return;
+        const sourceIcon = source.querySelector<SVGElement>('svg');
+        labelNode.textContent = label;
+        button.setAttribute('aria-label', label);
+        if (sourceIcon) iconNode.innerHTML = sourceIcon.outerHTML;
+        button.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          const more = doc.querySelector<HTMLButtonElement>(
+            '[data-shortcut-modal="sidebar"] button[aria-label="更多"]',
+          );
+          more?.click();
+          win.setTimeout(() => {
+            sidebarPanelButton(label)?.click();
+          }, 0);
+        });
+        group.appendChild(wrap);
+      });
+      if (!group.children.length) return;
+      templateWrap.parentElement?.insertBefore(group, templateWrap);
+      menu.dataset.xiajiaoMoreCombined = '1';
+    });
+  };
+
   let scheduled = 0;
   const hideMenuItems = () => {
     scheduled = 0;
@@ -81,6 +136,7 @@ function installDshMobileUi(doc: Document, win: Window) {
         button.style.setProperty('display', 'none', 'important');
       }
     });
+    enhanceMoreMenu();
   };
   const scheduleHide = () => {
     if (scheduled) return;
@@ -182,6 +238,14 @@ export function AiPage({ active = true }: { active?: boolean }) {
           'button[aria-label="打开右侧边栏"],button[aria-label="收起右侧边栏"]{display:none !important;}',
           '[data-rightbar-col]{display:none !important;}',
           'button[aria-label="更多操作"]{display:none !important;}',
+          'header:has([data-conversation-tabs]){min-height:0 !important;padding-bottom:0 !important;}',
+          '[data-shortcut-modal="sidebar"] button[aria-label="插件"],' +
+            '[data-shortcut-modal="sidebar"] button[aria-label="插件市场"],' +
+            '[data-shortcut-modal="sidebar"] button[aria-label="自动化任务"],' +
+            '[data-shortcut-modal="sidebar"] button[aria-label="灵枢"],' +
+            '[data-shortcut-modal="sidebar"] button[aria-label="上下文洞察"],' +
+            '[data-shortcut-modal="sidebar"] button[aria-label="Kit"]{display:none !important;}',
+          '[data-shortcut-modal="sidebar"] button[aria-label^="从侧边栏取消固定"]{display:none !important;}',
           'div[class*="composerSeat"]{will-change:auto !important;}',
           'span[class*="crumb"]{display:none !important;}',
           'div:has(> button[aria-label^="选择模型"]){position:fixed !important;top:10px !important;left:48px !important;z-index:40 !important;}',
