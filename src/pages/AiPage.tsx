@@ -286,7 +286,7 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '[data-dsh-boot]{display:none !important;}',
           '[data-step-process],[data-turn-process-member],[data-turn-process-inline],[data-chat-flow-kind="turn-process"]{display:none !important;}',
           'button[aria-label="好的回答"],button[aria-label="有问题的回答"],button[aria-label="取消标记"],button[aria-label="在上下文视图中查看此轮"]{display:none !important;}',
-          '[data-composer-stat]{display:none !important;}',
+          '[data-composer-stat="usage"]{display:none !important;}',
           '[data-composer-dock] > span[style*="--dsh-context"]{display:none !important;}',
           '[data-composer-dock] > span:has(> button[aria-haspopup="dialog"][aria-label*="上下文已用"]){display:none !important;}',
           '[data-composer-placeholder] > span{display:none !important;}',
@@ -495,6 +495,11 @@ export function AiPage({ active = true }: { active?: boolean }) {
     const holder = window as MediaShellWindow;
     const onNativeEvent = (event: PhoneNativeEvent) => {
       if (!phoneOpenRef.current) return;
+      if (event.type === 'permission') {
+        setPhonePhase('connecting');
+        setPhoneHint('请在系统弹窗中允许麦克风权限');
+        return;
+      }
       if (event.type === 'listening') {
         setPhonePhase('listening');
         setPhoneHint((current) => (current.startsWith('正在准备麦克风') ? '' : current));
