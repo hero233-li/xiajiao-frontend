@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { KeyRound, RefreshCw, ShieldAlert, WifiOff } from 'lucide-react';
 import { MediaPickerSheet, type MediaChoice } from '../components/MediaPickerSheet';
 import { DSH_IS_SAME_ORIGIN, DSH_WEB_URL } from '../lib/dsh';
@@ -31,8 +31,28 @@ export function AiPage({ active = true }: { active?: boolean }) {
   const [autoError, setAutoError] = useState('');
   const [mediaSheetOpen, setMediaSheetOpen] = useState(false);
   const isApkShell = import.meta.env.MODE === 'apk';
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const openMediaSheet = useCallback(() => setMediaSheetOpen(true), []);
   const closeMediaSheet = useCallback(() => setMediaSheetOpen(false), []);
+
+  // 直接从顶层 APK 页面注入样式，不依赖 DSH 插件缓存是否刷新。
+  const applyDshFrameStyles = useCallback(() => {
+    if (!isApkShell) return;
+    try {
+      const doc = iframeRef.current?.contentDocument;
+      if (!doc?.head || doc.getElementById('xiajiao-apk-hide-stats')) return;
+      const style = doc.createElement('style');
+      style.id = 'xiajiao-apk-hide-stats';
+      style.textContent = [
+        '[data-composer-stat]{display:none !important;}',
+        '[data-composer-dock] > span[style*="--dsh-context"]{display:none !important;}',
+        '[data-composer-dock] > span:has(> button[aria-haspopup="dialog"][aria-label*="上下文已用"]){display:none !important;}',
+      ].join('');
+      doc.head.appendChild(style);
+    } catch {
+      /* 仅在 APK 同源 iframe 中生效。 */
+    }
+  }, [isApkShell]);
 
   const check = useCallback(async () => {
     if (!DSH_IS_SAME_ORIGIN) {
@@ -185,10 +205,12 @@ export function AiPage({ active = true }: { active?: boolean }) {
             style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
           >
             <iframe
+              ref={iframeRef}
               src={launchUrl ?? DSH_WEB_URL}
               title="AI 对话 · DeepSeekRuntime"
               className="min-h-0 w-full flex-1 border-0 bg-white"
               allow="clipboard-read; clipboard-write; microphone; autoplay"
+              onLoad={applyDshFrameStyles}
             />
           </div>
         ) : state === 'checking' ? null : (

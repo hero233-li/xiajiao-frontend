@@ -69,7 +69,10 @@ export function AppShell() {
   const { pathname } = useLocation();
   const [accountOpen, setAccountOpen] = useState(false);
   const [dark, setDark] = useState(() => initialTheme());
-  const [aiMounted, setAiMounted] = useState(() => pathname.startsWith('/ai'));
+  // APK 启动后就在后台预加载 DSH iframe，切到 AI 对话时不再重新走一遍加载阶段。
+  const [aiMounted, setAiMounted] = useState(
+    () => import.meta.env.MODE === 'apk' || pathname.startsWith('/ai'),
+  );
   const accountRef = useRef<HTMLDivElement | null>(null);
   const drawerRef = useRef<HTMLDialogElement | null>(null);
 
