@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { KeyRound, RefreshCw, ShieldAlert, WifiOff } from 'lucide-react';
+import { KeyRound, Mic, PhoneOff, RefreshCw, ShieldAlert, Sparkles, Volume2, WifiOff } from 'lucide-react';
 import { MediaPickerSheet, type MediaChoice } from '../components/MediaPickerSheet';
 import { DSH_IS_SAME_ORIGIN, DSH_WEB_URL } from '../lib/dsh';
 import { fetchDshLaunchUrl, getCachedDshLaunchUrl } from '../lib/dshAuth';
@@ -11,16 +11,49 @@ type NativeMediaBridge = {
   openCamera?: () => void;
 };
 
+type NativePhoneBridge = {
+  startVoiceListening?: () => void;
+  stopVoiceMode?: () => void;
+  speakReply?: (text: string) => void;
+};
+
+type PhoneNativeEvent = {
+  type: string;
+  text?: string;
+  code?: number;
+};
+
+type PhonePhase = 'connecting' | 'listening' | 'processing' | 'thinking' | 'speaking' | 'error';
+
 type MediaShellWindow = Window & {
   __xiajiaoMediaShell?: boolean;
   __xiajiaoMediaSheetOpen?: () => void;
   __xiajiaoMediaChoiceHandler?: (choice: MediaChoice) => void;
   __xiajiaoMediaBridgeAvailable?: (choice: MediaChoice) => boolean;
   __xiajiaoCallMediaBridge?: (choice: MediaChoice) => boolean;
-  XiaojiaoAndroid?: NativeMediaBridge;
+  __xiajiaoApkPhoneToggle?: () => void;
+  __xiajiaoPhoneBack?: () => void;
+  __xiajiaoPhoneNativeEvent?: (event: PhoneNativeEvent) => void;
+  XiaojiaoAndroid?: NativeMediaBridge & NativePhoneBridge;
+  XiajiaoAndroid?: NativeMediaBridge & NativePhoneBridge;
 };
 
 const SIDEBAR_MORE_LABELS = ['插件', '插件市场', '自动化任务', '灵枢', '上下文洞察', 'Kit'];
+
+const waitForPhone = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+
+function speechTextFromMarkdown(text: string) {
+  return text
+    .replace(/```[\s\S]*?```/g, ' 代码已省略。 ')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/!\[[^\]]*]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)]\([^)]*\)/g, '$1')
+    .replace(/^\s{0,3}#{1,6}\s+/gm, '')
+    .replace(/^\s*[-*+]\s+/gm, '')
+    .replace(/[*_~>]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 function findVisibleOpenSidebarButton(doc: Document, win: Window) {
   return Array.from(doc.querySelectorAll<HTMLButtonElement>('button[aria-label="打开侧边栏"]'))
@@ -54,6 +87,21 @@ function ensureNewChatButton(doc: Document) {
     doc.querySelector<HTMLButtonElement>(
       '[data-shortcut-modal="sidebar"] button[aria-label="新建会话"]',
     )?.click();
+  });
+  doc.body.appendChild(button);
+}
+
+function ensurePhoneButton(doc: Document, win: Window) {
+  if (!doc.body || doc.getElementById('xiajiao-apk-phone')) return;
+  const button = doc.createElement('button');
+  button.id = 'xiajiao-apk-phone';
+  button.type = 'button';
+  button.setAttribute('aria-label', '电话模式');
+  button.title = '电话模式';
+  button.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>';
+  button.addEventListener('click', () => {
+    const parentWindow = win.parent as Window & { __xiajiaoApkPhoneToggle?: () => void };
+    parentWindow.__xiajiaoApkPhoneToggle?.();
   });
   doc.body.appendChild(button);
 }
@@ -213,6 +261,13 @@ export function AiPage({ active = true }: { active?: boolean }) {
   const [mediaSheetOpen, setMediaSheetOpen] = useState(false);
   const isApkShell = import.meta.env.MODE === 'apk';
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const [phoneOpen, setPhoneOpen] = useState(false);
+  const [phonePhase, setPhonePhase] = useState<PhonePhase>('connecting');
+  const [phoneHint, setPhoneHint] = useState('');
+  const [phoneHeard, setPhoneHeard] = useState('');
+  const [phoneAnswer, setPhoneAnswer] = useState('');
+  const phoneOpenRef = useRef(false);
+  const phoneSessionRef = useRef(0);
   const openMediaSheet = useCallback(() => setMediaSheetOpen(true), []);
   const closeMediaSheet = useCallback(() => setMediaSheetOpen(false), []);
 
@@ -259,16 +314,244 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '#xiajiao-apk-new-chat:active{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12)) !important;}',
           '#xiajiao-apk-new-chat svg{width:18px !important;height:18px !important;}',
           'html:has([data-shortcut-modal="sidebar"][aria-modal="true"]) #xiajiao-apk-new-chat{display:none !important;}',
+          '#xiajiao-apk-phone{position:fixed !important;top:11px !important;right:72px !important;z-index:40 !important;width:28px !important;height:28px !important;display:flex !important;align-items:center !important;justify-content:center !important;padding:0 !important;border:0 !important;border-radius:8px !important;background:transparent !important;color:var(--dsw-alias-label-secondary,currentColor) !important;cursor:pointer !important;-webkit-tap-highlight-color:transparent !important;}',
+          '#xiajiao-apk-phone:active{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.12)) !important;}',
+          '#xiajiao-apk-phone svg{width:18px !important;height:18px !important;}',
+          'html:has([data-shortcut-modal="sidebar"][aria-modal="true"]) #xiajiao-apk-phone{display:none !important;}',
           'html:has([data-shortcut-modal="sidebar"][aria-modal="true"]) div:has(> button[aria-label^="选择模型"]){visibility:hidden !important;}',
         ].join('');
         doc.head.appendChild(style);
       }
       installDshMobileUi(doc, win);
       ensureNewChatButton(doc);
+      ensurePhoneButton(doc, win);
     } catch {
       /* 仅在 APK 同源 iframe 中生效。 */
     }
   }, [isApkShell]);
+
+  const closePhoneMode = useCallback(() => {
+    phoneOpenRef.current = false;
+    phoneSessionRef.current += 1;
+    setPhoneOpen(false);
+    setPhonePhase('connecting');
+    setPhoneHint('');
+    setPhoneHeard('');
+    setPhoneAnswer('');
+    try {
+      (window as MediaShellWindow).XiajiaoAndroid?.stopVoiceMode?.();
+    } catch {
+      // 页面销毁或调试环境没有原生桥时忽略。
+    }
+  }, []);
+
+  const requestPhoneListening = useCallback((hint = '') => {
+    if (!phoneOpenRef.current) return;
+    const bridge = (window as MediaShellWindow).XiajiaoAndroid;
+    if (typeof bridge?.startVoiceListening !== 'function') {
+      setPhonePhase('error');
+      setPhoneHint('当前 APK 不支持语音输入，请更新到新版后重试。');
+      return;
+    }
+    setPhonePhase('connecting');
+    setPhoneHint(hint || '正在准备麦克风…');
+    try {
+      bridge.startVoiceListening();
+    } catch {
+      setPhonePhase('error');
+      setPhoneHint('无法启动麦克风，请重试。');
+    }
+  }, []);
+
+  const startPhoneMode = useCallback(() => {
+    if (phoneOpenRef.current) return;
+    const bridge = (window as MediaShellWindow).XiajiaoAndroid;
+    phoneOpenRef.current = true;
+    phoneSessionRef.current += 1;
+    setPhoneOpen(true);
+    setPhoneHeard('');
+    setPhoneAnswer('');
+    setPhoneHint('');
+    if (
+      typeof bridge?.startVoiceListening !== 'function'
+      || typeof bridge?.speakReply !== 'function'
+    ) {
+      setPhonePhase('error');
+      setPhoneHint('当前 APK 还不支持电话模式，请更新到新版后重试。');
+      return;
+    }
+    const doc = iframeRef.current?.contentDocument;
+    if (doc?.querySelector('[data-chat-running="true"]')) {
+      setPhonePhase('error');
+      setPhoneHint('AI 正在回复上一条消息，请稍后再试。');
+      return;
+    }
+    requestPhoneListening();
+  }, [requestPhoneListening]);
+
+  const sendPhoneTextToDsh = useCallback(async (text: string, session: number) => {
+    const isCurrent = () => phoneOpenRef.current && phoneSessionRef.current === session;
+    const iframe = iframeRef.current;
+    const doc = iframe?.contentDocument;
+    const win = iframe?.contentWindow;
+    if (!doc || !win) throw new Error('AI 页面尚未准备好，请稍后再试。');
+    if (doc.querySelector('[data-chat-running="true"]')) {
+      throw new Error('AI 正在回复上一条消息，请稍后再试。');
+    }
+    const editor = doc.querySelector<HTMLElement>('[contenteditable="true"][role="textbox"]');
+    if (!editor) throw new Error('找不到输入框，请刷新页面后重试。');
+
+    const assistantBefore = Array.from(
+      doc.querySelectorAll<HTMLElement>('[data-chat-flow-kind="assistant-step"]'),
+    );
+    const keysBefore = new Set(
+      assistantBefore
+        .map((node) => node.getAttribute('data-chat-node-key'))
+        .filter((key): key is string => Boolean(key)),
+    );
+    const countBefore = assistantBefore.length;
+
+    try {
+      editor.focus();
+      const range = doc.createRange();
+      range.selectNodeContents(editor);
+      const selection = win.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      doc.execCommand('insertText', false, text);
+    } catch {
+      throw new Error('语音文字没有写入输入框，请重试。');
+    }
+
+    await waitForPhone(320);
+    if (!isCurrent()) return;
+
+    let sendButton: HTMLButtonElement | null = null;
+    for (let attempt = 0; attempt < 15; attempt += 1) {
+      if (!isCurrent()) return;
+      sendButton = doc.querySelector<HTMLButtonElement>('button[aria-label="发送消息"]');
+      if (sendButton && !sendButton.disabled) break;
+      await waitForPhone(120);
+    }
+    if (!sendButton || sendButton.disabled) {
+      editor.blur();
+      throw new Error('消息没有进入输入框，请重试。');
+    }
+    sendButton.click();
+    editor.blur();
+
+    const startedAt = Date.now();
+    let sawRunning = false;
+    while (Date.now() - startedAt < 300_000) {
+      await waitForPhone(350);
+      if (!isCurrent()) return;
+      if (doc.querySelector('[data-chat-running="true"]')) {
+        sawRunning = true;
+        continue;
+      }
+      if (!sawRunning && Date.now() - startedAt < 1800) continue;
+      const assistants = Array.from(
+        doc.querySelectorAll<HTMLElement>('[data-chat-flow-kind="assistant-step"]'),
+      );
+      const fresh = assistants.filter((node) => {
+        const key = node.getAttribute('data-chat-node-key');
+        return key ? !keysBefore.has(key) : assistants.length > countBefore;
+      });
+      const latest = fresh.length ? fresh[fresh.length - 1] : null;
+      const raw = (latest?.innerText ?? latest?.textContent ?? '').trim();
+      if (!raw) continue;
+
+      setPhoneHeard(text);
+      setPhoneAnswer(raw);
+      setPhoneHint('');
+      setPhonePhase('speaking');
+      const bridge = (window as MediaShellWindow).XiajiaoAndroid;
+      if (typeof bridge?.speakReply !== 'function') {
+        throw new Error('当前 APK 不支持语音播报，请更新后重试。');
+      }
+      bridge.speakReply(speechTextFromMarkdown(raw));
+      return;
+    }
+    throw new Error('等待 AI 回复超时，请点击重试。');
+  }, []);
+
+  const handlePhoneTranscript = useCallback(async (text: string) => {
+    if (!phoneOpenRef.current) return;
+    const session = phoneSessionRef.current;
+    setPhonePhase('thinking');
+    setPhoneHeard(text);
+    setPhoneHint('');
+    try {
+      await sendPhoneTextToDsh(text, session);
+    } catch (error) {
+      if (!phoneOpenRef.current || phoneSessionRef.current !== session) return;
+      setPhonePhase('error');
+      setPhoneHint(error instanceof Error ? error.message : '电话模式失败，请重试。');
+    }
+  }, [sendPhoneTextToDsh]);
+
+  useEffect(() => {
+    if (!isApkShell) return;
+    const holder = window as MediaShellWindow;
+    const onNativeEvent = (event: PhoneNativeEvent) => {
+      if (!phoneOpenRef.current) return;
+      if (event.type === 'listening') {
+        setPhonePhase('listening');
+        setPhoneHint((current) => (current.startsWith('正在准备麦克风') ? '' : current));
+        return;
+      }
+      if (event.type === 'partial') {
+        setPhoneHeard(event.text ?? '');
+        setPhoneHint('');
+        setPhonePhase('listening');
+        return;
+      }
+      if (event.type === 'processing') {
+        setPhonePhase('processing');
+        return;
+      }
+      if (event.type === 'silent') {
+        setPhonePhase('listening');
+        setPhoneHint('没听清，请再说一遍…');
+        return;
+      }
+      if (event.type === 'result') {
+        const text = (event.text ?? '').trim();
+        if (!text) {
+          setPhonePhase('error');
+          setPhoneHint('没有听清，请点击重试。');
+          return;
+        }
+        void handlePhoneTranscript(text);
+        return;
+      }
+      if (event.type === 'speaking') {
+        setPhonePhase('speaking');
+        return;
+      }
+      if (event.type === 'speak_done') {
+        requestPhoneListening(event.code ? '语音播报不可用，已继续聆听。' : '');
+        return;
+      }
+      if (event.type === 'stopped') {
+        setPhonePhase('error');
+        setPhoneHint('电话已暂停，点击重试继续。');
+        return;
+      }
+      if (event.type === 'error') {
+        setPhonePhase('error');
+        setPhoneHint(event.text || '电话模式暂时不可用，请点击重试。');
+      }
+    };
+    holder.__xiajiaoPhoneNativeEvent = onNativeEvent;
+    holder.__xiajiaoApkPhoneToggle = startPhoneMode;
+    holder.__xiajiaoPhoneBack = closePhoneMode;
+    return () => {
+      if (holder.__xiajiaoPhoneNativeEvent === onNativeEvent) delete holder.__xiajiaoPhoneNativeEvent;
+      if (holder.__xiajiaoApkPhoneToggle === startPhoneMode) delete holder.__xiajiaoApkPhoneToggle;
+      if (holder.__xiajiaoPhoneBack === closePhoneMode) delete holder.__xiajiaoPhoneBack;
+    };
+  }, [isApkShell, startPhoneMode, closePhoneMode, handlePhoneTranscript, requestPhoneListening]);
 
   const check = useCallback(async () => {
     if (!DSH_IS_SAME_ORIGIN) {
@@ -342,8 +625,11 @@ export function AiPage({ active = true }: { active?: boolean }) {
   }, [state, check]);
 
   useEffect(() => {
-    if (!active) setMediaSheetOpen(false);
-  }, [active]);
+    if (!active) {
+      setMediaSheetOpen(false);
+      closePhoneMode();
+    }
+  }, [active, closePhoneMode]);
 
   // DSH 插件在 APK iframe 里点击「添加」时，通过同源顶层页面唤起本地弹层。
   useEffect(() => {
@@ -420,6 +706,16 @@ export function AiPage({ active = true }: { active?: boolean }) {
   }
 
   const isAuth = state === 'auth';
+  const phoneStatus = phonePhase === 'error'
+    ? '电话模式未连接'
+    : {
+        connecting: '正在准备麦克风…',
+        listening: '正在聆听…',
+        processing: '正在识别…',
+        thinking: 'AI 正在思考…',
+        speaking: 'AI 正在回复…',
+        error: '',
+      }[phonePhase];
 
   return (
     <>
@@ -512,6 +808,96 @@ export function AiPage({ active = true }: { active?: boolean }) {
           </div>
         )}
       </section>
+      {isApkShell && phoneOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="电话模式"
+          className="fixed inset-0 z-[90] flex flex-col overflow-hidden bg-slate-950 text-white"
+          style={{
+            paddingTop: 'calc(env(safe-area-inset-top, 0px) + 20px)',
+            paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 26px)',
+          }}
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 37%, rgba(54,148,255,.32), transparent 43%), radial-gradient(circle at 50% 88%, rgba(32,201,151,.16), transparent 42%)',
+            }}
+          />
+
+          <div className="relative z-10 flex items-center justify-between px-6 text-[12px] font-medium tracking-[0.18em] text-white/55">
+            <span>电话模式</span>
+            <span className="flex items-center gap-1.5">
+              <span
+                className={`size-1.5 rounded-full ${
+                  phonePhase === 'error' ? 'bg-amber-400' : 'bg-emerald-400'
+                }`}
+              />
+              APK 语音
+            </span>
+          </div>
+
+          <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-7 pb-4 text-center">
+            <div className="relative grid size-44 place-items-center">
+              {phonePhase === 'listening' || phonePhase === 'speaking' ? (
+                <span
+                  className={`absolute size-40 animate-ping rounded-full ${
+                    phonePhase === 'speaking' ? 'bg-violet-400/10' : 'bg-sky-400/10'
+                  }`}
+                />
+              ) : null}
+              <span className="absolute size-36 rounded-full border border-white/10 bg-white/[0.045] shadow-[0_0_80px_rgba(76,154,255,0.22)]" />
+              <span className="relative grid size-24 place-items-center rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+                {phonePhase === 'speaking' ? (
+                  <Volume2 size={36} strokeWidth={1.7} />
+                ) : phonePhase === 'thinking' ? (
+                  <Sparkles size={36} strokeWidth={1.7} />
+                ) : (
+                  <Mic size={36} strokeWidth={1.7} />
+                )}
+              </span>
+            </div>
+            <h2 className="mt-7 text-[26px] font-semibold tracking-wide">{phoneStatus}</h2>
+            {phoneHint ? (
+              <p className="mt-2 max-w-xs text-[13px] leading-relaxed text-white/60">{phoneHint}</p>
+            ) : null}
+            {phoneHeard ? (
+              <p className="mt-8 max-w-full text-[14px] leading-relaxed text-white/40">
+                你：{phoneHeard}
+              </p>
+            ) : null}
+            {phoneAnswer ? (
+              <p className="mt-2 max-h-24 max-w-full overflow-hidden whitespace-pre-wrap text-[15px] leading-relaxed text-white/80">
+                {phoneAnswer}
+              </p>
+            ) : null}
+          </div>
+
+          <div className="relative z-10 flex flex-col items-center gap-4 px-6">
+            {phonePhase === 'error' ? (
+              <button
+                type="button"
+                onClick={() => requestPhoneListening()}
+                className="rounded-full border border-white/15 bg-white/10 px-6 py-2.5 text-[14px] font-medium text-white active:bg-white/15"
+              >
+                重试
+              </button>
+            ) : null}
+            <button
+              type="button"
+              aria-label="挂断"
+              onClick={closePhoneMode}
+              className="grid size-16 place-items-center rounded-full bg-red-500 text-white shadow-[0_10px_30px_rgba(239,68,68,0.35)] transition-transform active:scale-95"
+            >
+              <PhoneOff size={26} strokeWidth={1.8} />
+            </button>
+            <p className="text-[12px] text-white/40">点击挂断结束电话</p>
+          </div>
+        </div>
+      ) : null}
       {isApkShell ? (
         <MediaPickerSheet open={mediaSheetOpen} onClose={closeMediaSheet} onPick={chooseMedia} />
       ) : null}
