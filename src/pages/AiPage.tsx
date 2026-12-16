@@ -642,13 +642,13 @@ export function AiPage({ active = true }: { active?: boolean }) {
     // where the interface is injected, and expose two small helpers to the
     // same-origin DSH iframe.
     holder.__xiajiaoMediaBridgeAvailable = (choice) => {
-      const bridge = holder.XiaojiaoAndroid;
+      const bridge = holder.XiajiaoAndroid ?? holder.XiaojiaoAndroid;
       return choice === 'camera'
         ? typeof bridge?.openCamera === 'function'
         : typeof bridge?.openAlbum === 'function';
     };
     holder.__xiajiaoCallMediaBridge = (choice) => {
-      const bridge = holder.XiaojiaoAndroid;
+      const bridge = holder.XiajiaoAndroid ?? holder.XiaojiaoAndroid;
       if (choice === 'camera') {
         if (typeof bridge?.openCamera !== 'function') return false;
         bridge.openCamera();
