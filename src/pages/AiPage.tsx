@@ -77,7 +77,7 @@ function installDshMobileUi(doc: Document, win: Window) {
       }
     });
     doc.querySelectorAll<HTMLButtonElement>('button').forEach((button) => {
-      if ((button.textContent ?? '').trim() === '子智能体后台任务会话面板') {
+      if ((button.textContent ?? '').includes('子智能体后台任务会话面板')) {
         button.style.setProperty('display', 'none', 'important');
       }
     });
