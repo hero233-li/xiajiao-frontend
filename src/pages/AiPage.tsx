@@ -100,11 +100,28 @@ function installDshMobileUi(doc: Document, win: Window) {
       return;
     }
     const touch = event.touches[0];
-    tracking = touch.clientX <= 48;
-    if (!tracking) return;
+    tracking = true;
     startX = touch.clientX;
     startY = touch.clientY;
     startAt = Date.now();
+  };
+  const onTouchMove = (event: TouchEvent) => {
+    if (!tracking) return;
+    if (event.touches.length !== 1) {
+      tracking = false;
+      return;
+    }
+    const touch = event.touches[0];
+    const dx = touch.clientX - startX;
+    const dy = touch.clientY - startY;
+    // 明显以纵向滚动为主时放弃手势；确认是向右横滑后阻止页面横向滚动。
+    if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
+      tracking = false;
+      return;
+    }
+    if (dx > 12 && dx > Math.abs(dy) && event.cancelable) {
+      event.preventDefault();
+    }
   };
   const onTouchEnd = (event: TouchEvent) => {
     if (!tracking) return;
@@ -123,6 +140,7 @@ function installDshMobileUi(doc: Document, win: Window) {
     tracking = false;
   };
   doc.addEventListener('touchstart', onTouchStart, { passive: true });
+  doc.addEventListener('touchmove', onTouchMove, { passive: false });
   doc.addEventListener('touchend', onTouchEnd, { passive: false });
   doc.addEventListener('touchcancel', onTouchCancel, { passive: true });
 }
