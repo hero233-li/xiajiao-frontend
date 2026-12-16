@@ -6,10 +6,18 @@ import { fetchDshLaunchUrl, getCachedDshLaunchUrl } from '../lib/dshAuth';
 
 type DshState = 'checking' | 'ready' | 'auth' | 'offline';
 
+type NativeMediaBridge = {
+  openAlbum?: () => void;
+  openCamera?: () => void;
+};
+
 type MediaShellWindow = Window & {
   __xiajiaoMediaShell?: boolean;
   __xiajiaoMediaSheetOpen?: () => void;
   __xiajiaoMediaChoiceHandler?: (choice: MediaChoice) => void;
+  __xiajiaoMediaBridgeAvailable?: (choice: MediaChoice) => boolean;
+  __xiajiaoCallMediaBridge?: (choice: MediaChoice) => boolean;
+  XiaojiaoAndroid?: NativeMediaBridge;
 };
 
 export function AiPage({ active = true }: { active?: boolean }) {
@@ -94,10 +102,33 @@ export function AiPage({ active = true }: { active?: boolean }) {
     const holder = window as MediaShellWindow;
     holder.__xiajiaoMediaShell = true;
     holder.__xiajiaoMediaSheetOpen = openMediaSheet;
+    // The DSH iframe cannot reliably reach the native JavascriptInterface
+    // directly on Android WebView. Keep the bridge lookup in the top frame,
+    // where the interface is injected, and expose two small helpers to the
+    // same-origin DSH iframe.
+    holder.__xiajiaoMediaBridgeAvailable = (choice) => {
+      const bridge = holder.XiaojiaoAndroid;
+      return choice === 'camera'
+        ? typeof bridge?.openCamera === 'function'
+        : typeof bridge?.openAlbum === 'function';
+    };
+    holder.__xiajiaoCallMediaBridge = (choice) => {
+      const bridge = holder.XiaojiaoAndroid;
+      if (choice === 'camera') {
+        if (typeof bridge?.openCamera !== 'function') return false;
+        bridge.openCamera();
+        return true;
+      }
+      if (typeof bridge?.openAlbum !== 'function') return false;
+      bridge.openAlbum();
+      return true;
+    };
     return () => {
       if (holder.__xiajiaoMediaSheetOpen === openMediaSheet) {
         delete holder.__xiajiaoMediaSheetOpen;
         delete holder.__xiajiaoMediaChoiceHandler;
+        delete holder.__xiajiaoMediaBridgeAvailable;
+        delete holder.__xiajiaoCallMediaBridge;
         holder.__xiajiaoMediaShell = false;
       }
     };
