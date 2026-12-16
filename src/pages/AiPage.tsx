@@ -250,6 +250,7 @@ export function AiPage({ active = true }: { active?: boolean }) {
             '[data-shortcut-modal="sidebar"] button[aria-label="上下文洞察"],' +
             '[data-shortcut-modal="sidebar"] button[aria-label="Kit"]{display:none !important;}',
           '[data-shortcut-modal="sidebar"] button[aria-label^="从侧边栏取消固定"]{display:none !important;}',
+          '[data-shortcut-modal="sidebar"] > [data-window-drag="true"]{display:none !important;}',
           'div[class*="composerSeat"]{will-change:auto !important;}',
           'span[class*="crumb"]{display:none !important;}',
           'div:has(> button[aria-label^="选择模型"]){position:fixed !important;top:10px !important;left:48px !important;z-index:40 !important;}',
