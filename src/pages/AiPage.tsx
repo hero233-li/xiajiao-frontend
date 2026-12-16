@@ -20,6 +20,85 @@ type MediaShellWindow = Window & {
   XiaojiaoAndroid?: NativeMediaBridge;
 };
 
+function findVisibleOpenSidebarButton(doc: Document, win: Window) {
+  return Array.from(doc.querySelectorAll<HTMLButtonElement>('button[aria-label="打开侧边栏"]'))
+    .find((button) => {
+      const rect = button.getBoundingClientRect();
+      const style = win.getComputedStyle(button);
+      return rect.width > 0
+        && rect.height > 0
+        && style.display !== 'none'
+        && style.visibility !== 'hidden'
+        && !button.disabled;
+    }) ?? null;
+}
+
+function installDshMobileUi(doc: Document, win: Window) {
+  if (doc.documentElement.dataset.xiajiaoApkUi === '1') return;
+  doc.documentElement.dataset.xiajiaoApkUi = '1';
+
+  const hiddenMenuLabels = ['复制会话为 Markdown', '下载 Session 日志'];
+  let scheduled = 0;
+  const hideMenuItems = () => {
+    scheduled = 0;
+    doc.querySelectorAll<HTMLElement>('[role="menuitem"]').forEach((item) => {
+      const text = (item.textContent ?? '').replace(/\s+/g, ' ').trim();
+      if (hiddenMenuLabels.some((label) => text.includes(label))) {
+        item.style.setProperty('display', 'none', 'important');
+        return;
+      }
+      // 「更多会话视图」菜单里只保留插件入口，隐藏额外的上下文/编队视图。
+      const menu = item.closest<HTMLElement>('[role="menu"]');
+      if (menu?.textContent?.includes('浏览更多插件') && (text === '上下文' || text === '编队')) {
+        item.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+  const scheduleHide = () => {
+    if (scheduled) return;
+    scheduled = win.requestAnimationFrame(hideMenuItems);
+  };
+  const observer = new MutationObserver(scheduleHide);
+  observer.observe(doc.body ?? doc.documentElement, { childList: true, subtree: true });
+  hideMenuItems();
+
+  let startX = 0;
+  let startY = 0;
+  let startAt = 0;
+  let tracking = false;
+  const onTouchStart = (event: TouchEvent) => {
+    if (event.touches.length !== 1) {
+      tracking = false;
+      return;
+    }
+    const touch = event.touches[0];
+    tracking = touch.clientX <= 48;
+    if (!tracking) return;
+    startX = touch.clientX;
+    startY = touch.clientY;
+    startAt = Date.now();
+  };
+  const onTouchEnd = (event: TouchEvent) => {
+    if (!tracking) return;
+    tracking = false;
+    const touch = event.changedTouches[0];
+    if (!touch) return;
+    const dx = touch.clientX - startX;
+    const dy = touch.clientY - startY;
+    if (dx < 64 || Math.abs(dy) > dx * 0.8 || Date.now() - startAt > 800) return;
+    const button = findVisibleOpenSidebarButton(doc, win);
+    if (!button) return;
+    event.preventDefault();
+    button.click();
+  };
+  const onTouchCancel = () => {
+    tracking = false;
+  };
+  doc.addEventListener('touchstart', onTouchStart, { passive: true });
+  doc.addEventListener('touchend', onTouchEnd, { passive: false });
+  doc.addEventListener('touchcancel', onTouchCancel, { passive: true });
+}
+
 export function AiPage({ active = true }: { active?: boolean }) {
   const cachedUrl = getCachedDshLaunchUrl();
   const [state, setState] = useState<DshState>(() =>
@@ -39,17 +118,27 @@ export function AiPage({ active = true }: { active?: boolean }) {
   const applyDshFrameStyles = useCallback(() => {
     if (!isApkShell) return;
     try {
-      const doc = iframeRef.current?.contentDocument;
-      if (!doc?.head || doc.getElementById('xiajiao-apk-hide-stats')) return;
-      const style = doc.createElement('style');
-      style.id = 'xiajiao-apk-hide-stats';
-      style.textContent = [
-        '[data-dsh-boot]{display:none !important;}',
-        '[data-composer-stat]{display:none !important;}',
-        '[data-composer-dock] > span[style*="--dsh-context"]{display:none !important;}',
-        '[data-composer-dock] > span:has(> button[aria-haspopup="dialog"][aria-label*="上下文已用"]){display:none !important;}',
-      ].join('');
-      doc.head.appendChild(style);
+      const iframe = iframeRef.current;
+      const doc = iframe?.contentDocument;
+      const win = iframe?.contentWindow;
+      if (!doc?.head || !win) return;
+      if (!doc.getElementById('xiajiao-apk-hide-stats')) {
+        const style = doc.createElement('style');
+        style.id = 'xiajiao-apk-hide-stats';
+        style.textContent = [
+          '[data-dsh-boot]{display:none !important;}',
+          '[data-composer-stat]{display:none !important;}',
+          '[data-composer-dock] > span[style*="--dsh-context"]{display:none !important;}',
+          '[data-composer-dock] > span:has(> button[aria-haspopup="dialog"][aria-label*="上下文已用"]){display:none !important;}',
+          '[data-conversation-tabs]{display:none !important;}',
+          'div:has(> [data-conversation-tabs]){display:none !important;}',
+          'button[aria-label="更多会话视图"]{display:none !important;}',
+          'button[aria-label="打开右侧边栏"],button[aria-label="收起右侧边栏"]{display:none !important;}',
+          '[data-rightbar-col]{display:none !important;}',
+        ].join('');
+        doc.head.appendChild(style);
+      }
+      installDshMobileUi(doc, win);
     } catch {
       /* 仅在 APK 同源 iframe 中生效。 */
     }
