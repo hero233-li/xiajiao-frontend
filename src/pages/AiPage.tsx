@@ -839,7 +839,7 @@ export function AiPage({ active = true }: { active?: boolean }) {
           'button[aria-label^="选择模型"],button[aria-label^="选择模型"] *{font-size:14px !important;line-height:21px !important;}',
           'button[aria-label^="访问模式"],button[aria-label^="访问模式"] *{font-size:14px !important;line-height:21px !important;}',
           '[role="menu"] button,[role="menuitem"]{font-size:14px !important;line-height:21px !important;}',
-          '[role="menu"] kbd,[role="menuitem"] kbd{font-size:13px !important;line-height:18px !important;}',
+          '[role="menu"] kbd,[role="menuitem"] kbd{font-size:12px !important;line-height:17px !important;}',
           '[class*="_cellLabel"],[class*="HoK_EW_summaryLabel"],[class*="HoK_EW_state"]{font-size:14px !important;line-height:21px !important;}',
           '[class*="wSkVaW_crumbCurrent"]{font-size:15px !important;line-height:21px !important;}',
           '[class*="ub2S6a_name"]{font-size:13px !important;line-height:18px !important;}',
