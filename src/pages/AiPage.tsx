@@ -206,7 +206,7 @@ function installDshMobileUi(doc: Document, win: Window) {
       if (!label) {
         label = doc.createElement('span');
         label.dataset.xiajiaoTurnElapsed = '1';
-        label.style.fontSize = '12px';
+        label.style.fontSize = '13px';
         label.style.lineHeight = '1';
         label.style.whiteSpace = 'nowrap';
         label.style.fontVariantNumeric = 'tabular-nums';
@@ -826,6 +826,26 @@ export function AiPage({ active = true }: { active?: boolean }) {
       }
       const cssText = [
           '[data-dsh-boot]{display:none !important;}',
+          // 整个 AI 页面文字统一 +1px：DSH 的字号令牌、内容字号和硬编码标签一并覆盖。
+          'body{font-size:15px !important;--dsh-content-font-size:15px !important;--dsh-content-font-size-secondary:14px !important;--dsh-content-font-delta:1px !important;--dsh-content-font-delta-secondary:1px !important;--dsh-code-font-size:12px !important;--dsh-code-font-delta:1px !important;--dsw-font-xl-24:600 25px/33px var(--dsw-font-family) !important;--dsw-font-l-20:500 21px/29px var(--dsw-font-family) !important;--dsw-font-m-18:500 17px/29px var(--dsw-font-family) !important;--dsw-font-base-16:17px/25px var(--dsw-font-family) !important;--dsw-font-base-strong-16:500 17px/25px var(--dsw-font-family) !important;--dsw-font-s-14:15px/23px var(--dsw-font-family) !important;--dsw-font-s-strong-14:500 15px/23px var(--dsw-font-family) !important;--dsw-font-xs-13:14px/21px var(--dsw-font-family) !important;--dsw-font-xs-strong-13:500 14px/21px var(--dsw-font-family) !important;--dsw-font-xxs-12:13px/19px var(--dsw-font-family) !important;--dsw-font-xxs-strong-12:500 13px/19px var(--dsw-font-family) !important;--dsw-font-xxxs-11:12px/15px var(--dsw-font-family) !important;--dsw-font-xxxs-strong-11:500 12px/15px var(--dsw-font-family) !important;--dsw-font-markdown-small:13px/21px var(--dsw-font-family) !important;--dsw-font-markdown-small-strong:600 13px/21px var(--dsw-font-family) !important;--dsw-font-markdown-small-font-size:13px !important;--dsw-font-markdown-small-strong-font-size:13px !important;--dsw-font-markdown-small-line-height:21px !important;--dsw-font-markdown-small-strong-line-height:21px !important;}',
+          // 侧边栏中绕开令牌的 14/12/10px 标签、快捷键和时间。
+          '[data-shortcut-modal="sidebar"] [class*="_newSessionLabel"],[data-shortcut-modal="sidebar"] [class*="_panelTitle"],[data-shortcut-modal="sidebar"] [class*="_sectionLabel"],[data-shortcut-modal="sidebar"] [class*="_title"],[data-shortcut-modal="sidebar"] [class*="_travel"],[data-shortcut-modal="sidebar"] [class*="_label"]{font-size:15px !important;line-height:21px !important;}',
+          '[data-shortcut-modal="sidebar"] [class*="_newSessionLabel"],[data-shortcut-modal="sidebar"] [class*="_panelTitle"]{line-height:23px !important;}',
+          '[data-shortcut-modal="sidebar"] [class*="_timestamp"],[data-shortcut-modal="sidebar"] [class*="_time"]{font-size:11px !important;line-height:17px !important;}',
+          '[data-shortcut-modal="sidebar"] kbd{font-size:13px !important;line-height:18px !important;}',
+          '[data-shortcut-modal="sidebar"] [class*="_sessionOverflowButton"]{font-size:13px !important;line-height:20px !important;}',
+          '[data-shortcut-modal="sidebar"] input{font-size:14px !important;line-height:20px !important;}',
+          // 顶部模型/访问模式、弹出菜单与模型弹层的硬编码字号。
+          'button[aria-label^="选择模型"],button[aria-label^="选择模型"] *{font-size:14px !important;line-height:21px !important;}',
+          'button[aria-label^="访问模式"],button[aria-label^="访问模式"] *{font-size:14px !important;line-height:21px !important;}',
+          '[role="menu"] button,[role="menuitem"]{font-size:14px !important;line-height:21px !important;}',
+          '[role="menu"] kbd,[role="menuitem"] kbd{font-size:13px !important;line-height:18px !important;}',
+          '[class*="_cellLabel"],[class*="HoK_EW_summaryLabel"],[class*="HoK_EW_state"]{font-size:14px !important;line-height:21px !important;}',
+          '[class*="wSkVaW_crumbCurrent"]{font-size:15px !important;line-height:21px !important;}',
+          '[class*="ub2S6a_name"]{font-size:13px !important;line-height:18px !important;}',
+          // 会话 dock 中的自定义网关额度文字。
+          '[data-composer-dock] [data-plugin="dsh-huagu-kit"] > div{font-size:13px !important;line-height:18px !important;}',
+          '[data-xiajiao-turn-elapsed]{font-size:13px !important;line-height:18px !important;}',
           '[data-step-process],[data-turn-process-member],[data-turn-process-inline],[data-chat-flow-kind="turn-process"]{display:none !important;}',
           'button[aria-label="好的回答"],button[aria-label="有问题的回答"],button[aria-label="取消标记"],button[aria-label="在上下文视图中查看此轮"]{display:none !important;}',
           '[data-composer-stat="usage"]{display:none !important;}',
@@ -865,10 +885,10 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '.dsham_sidebarCardRoot{z-index:1300 !important;pointer-events:auto !important;}',
           '.dsham_sidebarCardBackdrop{background:rgba(32,38,45,.42) !important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}',
           '.dsham_sidebarCard{left:var(--xiajiao-delete-center-x,50%) !important;top:var(--xiajiao-delete-center-y,50%) !important;transform:translate(-50%,-50%) !important;width:248px !important;min-width:0 !important;max-width:calc(100vw - 24px) !important;padding:22px 16px 0 !important;gap:10px !important;border-radius:18px !important;background:#fff !important;color:#1f2329 !important;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 18px 48px rgba(0,0,0,.22) !important;text-align:center !important;overflow:hidden !important;}',
-          '.dsham_sidebarCardTitle{font-size:17px !important;line-height:24px !important;font-weight:700 !important;color:#1f2329 !important;text-align:center !important;margin:0 !important;}',
-          '.dsham_sidebarCardDesc{font-size:13px !important;line-height:19px !important;color:#6b7280 !important;text-align:center !important;margin:0 !important;padding:0 2px !important;}',
+          '.dsham_sidebarCardTitle{font-size:18px !important;line-height:25px !important;font-weight:700 !important;color:#1f2329 !important;text-align:center !important;margin:0 !important;}',
+          '.dsham_sidebarCardDesc{font-size:14px !important;line-height:20px !important;color:#6b7280 !important;text-align:center !important;margin:0 !important;padding:0 2px !important;}',
           '.dsham_sidebarCardFooter{display:flex !important;width:auto !important;margin:8px -16px 0 !important;padding:0 !important;gap:0 !important;border-top:1px solid #eceff3 !important;align-items:stretch !important;justify-content:stretch !important;}',
-          '.dsham_sidebarCardBtn{flex:1 1 0 !important;width:auto !important;height:48px !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;font-size:15px !important;font-weight:500 !important;line-height:48px !important;color:#1f2329 !important;box-shadow:none !important;cursor:pointer !important;}',
+          '.dsham_sidebarCardBtn{flex:1 1 0 !important;width:auto !important;height:48px !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;font-size:16px !important;font-weight:500 !important;line-height:48px !important;color:#1f2329 !important;box-shadow:none !important;cursor:pointer !important;}',
           '.dsham_sidebarCardBtn+.dsham_sidebarCardBtn{border-left:1px solid #eceff3 !important;}',
           '.dsham_sidebarCardBtnDanger{color:#ff3b30 !important;}',
           '.dsham_sidebarCardBtn:active{background:rgba(0,0,0,.04) !important;}',
@@ -886,14 +906,14 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '.xiaojiao-upload-pending [data-slot="conversation.input.attachments"]{display:none !important;}',
           // 待发送消息只放在对话流里，不遮挡也不再替换输入栏；用户可继续打字。
           '.xiaojiao-upload-pending-row{display:flex;justify-content:flex-end;width:100%;box-sizing:border-box;padding:8px 16px 0;pointer-events:none;}',
-          '.xiaojiao-upload-pending-bubble{display:flex;flex-direction:column;gap:8px;max-width:82%;padding:10px 14px;border-radius:20px;background:#edf3fe;color:#0f1115;font-size:14px;line-height:22px;word-break:break-word;}',
+          '.xiaojiao-upload-pending-bubble{display:flex;flex-direction:column;gap:8px;max-width:82%;padding:10px 14px;border-radius:20px;background:#edf3fe;color:#0f1115;font-size:15px;line-height:23px;word-break:break-word;}',
           '.xiaojiao-upload-pending-text{white-space:pre-wrap;overflow-wrap:anywhere;}',
           '.xiaojiao-upload-pending-previews{display:flex;flex-wrap:wrap;gap:6px;}',
           '.xiaojiao-upload-pending-preview{position:relative;width:52px;height:52px;border-radius:10px;overflow:hidden;background:#dfe7f5;flex:none;}',
           '.xiaojiao-upload-pending-preview img{display:block;width:100%;height:100%;object-fit:cover;opacity:1;}',
           '.xiaojiao-upload-pending-preview::before{content:"";position:absolute;inset:0;background:rgba(18,22,28,.36);pointer-events:none;z-index:1;}',
           '.xiaojiao-upload-pending-preview::after{content:"";position:absolute;inset:50% auto auto 50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:2.5px solid rgba(255,255,255,.42);border-top-color:#fff;border-radius:50%;corner-shape:round;animation:xiajiao-upload-spin .8s linear infinite;box-shadow:0 1px 5px rgba(0,0,0,.35);pointer-events:none;z-index:2;}',
-          '.xiaojiao-upload-pending-status{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:#6b7280;}',
+          '.xiaojiao-upload-pending-status{display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;color:#6b7280;}',
         ].join('');
       if (style.textContent !== cssText) style.textContent = cssText;
       try {
@@ -1362,10 +1382,10 @@ export function AiPage({ active = true }: { active?: boolean }) {
                 {isAuth ? <ShieldAlert size={21} strokeWidth={1.8} /> : <WifiOff size={21} strokeWidth={1.8} />}
               </span>
 
-              <h1 className="text-ink mt-4 text-[17px] font-semibold">
+              <h1 className="text-ink mt-4 text-[18px] font-semibold">
                 {isAuth ? '先登录 DSH Web' : 'AI 服务暂时不可用'}
               </h1>
-              <p className="text-secondary mt-2 text-[13px] leading-relaxed">
+              <p className="text-secondary mt-2 text-[14px] leading-relaxed">
                 {isAuth
                   ? autoError
                     ? '自动进入 AI 对话没有成功，请确认主站登录态有效后重新检测；也可以手动粘贴服务器提供的 DSH 令牌。'
@@ -1374,7 +1394,7 @@ export function AiPage({ active = true }: { active?: boolean }) {
               </p>
               {isAuth ? (
                 <form onSubmit={loginWithToken} className="mt-4 flex flex-col gap-2 text-left">
-                  <label htmlFor="dsh-token" className="text-muted text-[12px]">
+                  <label htmlFor="dsh-token" className="text-muted text-[13px]">
                     粘贴服务器 dsh web 启动时打印的访问地址或令牌
                   </label>
                   <input
@@ -1388,20 +1408,20 @@ export function AiPage({ active = true }: { active?: boolean }) {
                     autoComplete="off"
                     spellCheck={false}
                     placeholder="token 或带 token= 的地址"
-                    className="field-solid w-full text-[13px]"
+                    className="field-solid w-full text-[14px]"
                   />
-                  {authError ? <p className="text-danger-ink text-[12px]">{authError}</p> : null}
-                  <button type="submit" className="pill pill--solid min-h-11 w-full px-4 text-[13px]">
+                  {authError ? <p className="text-danger-ink text-[13px]">{authError}</p> : null}
+                  <button type="submit" className="pill pill--solid min-h-11 w-full px-4 text-[14px]">
                     <KeyRound size={14} strokeWidth={1.8} /> 登录 DSH
                   </button>
-                  <p className="text-muted text-[12px] leading-relaxed">
+                  <p className="text-muted text-[13px] leading-relaxed">
                     只需登录一次，登录态约 30 天有效；完成后回到这里会自动继续。
                   </p>
                 </form>
               ) : null}
 
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-                <button type="button" onClick={() => void check()} className="pill min-h-11 px-4 text-[13px]">
+                <button type="button" onClick={() => void check()} className="pill min-h-11 px-4 text-[14px]">
                   <RefreshCw size={14} strokeWidth={1.8} />
                   {isAuth ? '已登录，重新检测' : '重新检测'}
                 </button>
@@ -1430,7 +1450,7 @@ export function AiPage({ active = true }: { active?: boolean }) {
             }}
           />
 
-          <div className="relative z-10 flex items-center justify-between px-6 text-[12px] font-medium tracking-[0.18em] text-white/55">
+          <div className="relative z-10 flex items-center justify-between px-6 text-[13px] font-medium tracking-[0.18em] text-white/55">
             <span>电话模式</span>
             <span className="flex items-center gap-1.5">
               <span
@@ -1462,17 +1482,17 @@ export function AiPage({ active = true }: { active?: boolean }) {
                 )}
               </span>
             </div>
-            <h2 className="mt-7 text-[26px] font-semibold tracking-wide">{phoneStatus}</h2>
+            <h2 className="mt-7 text-[27px] font-semibold tracking-wide">{phoneStatus}</h2>
             {phoneHint ? (
-              <p className="mt-2 max-w-xs text-[13px] leading-relaxed text-white/60">{phoneHint}</p>
+              <p className="mt-2 max-w-xs text-[14px] leading-relaxed text-white/60">{phoneHint}</p>
             ) : null}
             {phoneHeard ? (
-              <p className="mt-8 max-w-full text-[14px] leading-relaxed text-white/40">
+              <p className="mt-8 max-w-full text-[15px] leading-relaxed text-white/40">
                 你：{phoneHeard}
               </p>
             ) : null}
             {phoneAnswer ? (
-              <p className="mt-2 max-h-24 max-w-full overflow-hidden whitespace-pre-wrap text-[15px] leading-relaxed text-white/80">
+              <p className="mt-2 max-h-24 max-w-full overflow-hidden whitespace-pre-wrap text-[16px] leading-relaxed text-white/80">
                 {phoneAnswer}
               </p>
             ) : null}
@@ -1483,7 +1503,7 @@ export function AiPage({ active = true }: { active?: boolean }) {
               <button
                 type="button"
                 onClick={() => requestPhoneListening()}
-                className="rounded-full border border-white/15 bg-white/10 px-6 py-2.5 text-[14px] font-medium text-white active:bg-white/15"
+                className="rounded-full border border-white/15 bg-white/10 px-6 py-2.5 text-[15px] font-medium text-white active:bg-white/15"
               >
                 重试
               </button>
@@ -1496,7 +1516,7 @@ export function AiPage({ active = true }: { active?: boolean }) {
             >
               <PhoneOff size={26} strokeWidth={1.8} />
             </button>
-            <p className="text-[12px] text-white/40">点击挂断结束电话</p>
+            <p className="text-[13px] text-white/40">点击挂断结束电话</p>
           </div>
         </div>
       ) : null}

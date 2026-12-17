@@ -63,7 +63,7 @@ export function MediaPickerSheet({ open, onClose, onPick }: MediaPickerSheetProp
             className="bg-surface-2 active:scale-[0.98] flex min-h-[132px] flex-col items-center justify-center gap-3 rounded-[26px] px-4 transition-transform duration-150"
           >
             <ImageIcon size={30} strokeWidth={1.7} aria-hidden />
-            <span className="text-[16px] font-medium">相册</span>
+            <span className="text-[17px] font-medium">相册</span>
           </button>
           <button
             type="button"
@@ -71,7 +71,7 @@ export function MediaPickerSheet({ open, onClose, onPick }: MediaPickerSheetProp
             className="bg-surface-2 active:scale-[0.98] flex min-h-[132px] flex-col items-center justify-center gap-3 rounded-[26px] px-4 transition-transform duration-150"
           >
             <Camera size={30} strokeWidth={1.7} aria-hidden />
-            <span className="text-[16px] font-medium">相机</span>
+            <span className="text-[17px] font-medium">相机</span>
           </button>
         </div>
       </div>

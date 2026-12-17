@@ -30,8 +30,11 @@ const MOBILE_TABS = [
 
 function MobileTabBar() {
   const { pathname } = useLocation();
+  const isAi = pathname.startsWith('/ai');
   const itemClass = (active: boolean) =>
-    `flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-[18px] px-1 py-1 text-[12px] leading-none transition-colors duration-[var(--duration)] ease-[var(--ease-out)] ${
+    `flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-[18px] px-1 py-1 ${
+      isAi ? 'text-[13px]' : 'text-[12px]'
+    } leading-none transition-colors duration-[var(--duration)] ease-[var(--ease-out)] ${
       active
         ? 'bg-brand-soft text-brand-ink font-medium'
         : 'text-secondary hover:bg-glass-fill-quiet hover:text-ink'
