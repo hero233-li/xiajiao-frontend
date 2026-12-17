@@ -1021,7 +1021,19 @@ export function AiPage({ active = true }: { active?: boolean }) {
       const selection = win.getSelection();
       selection?.removeAllRanges();
       selection?.addRange(range);
-      doc.execCommand('insertText', false, text);
+      const InputEventCtor = (win as unknown as { InputEvent?: typeof InputEvent }).InputEvent;
+      if (InputEventCtor) {
+        const beforeInput = new InputEventCtor('beforeinput', {
+          bubbles: true,
+          cancelable: true,
+          inputType: 'insertText',
+          data: text,
+        });
+        editor.dispatchEvent(beforeInput);
+        if (!beforeInput.defaultPrevented) doc.execCommand('insertText', false, text);
+      } else {
+        doc.execCommand('insertText', false, text);
+      }
     } catch {
       throw new Error('语音文字没有写入输入框，请重试。');
     }
