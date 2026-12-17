@@ -319,6 +319,8 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     triggered: boolean;
     startedAt: number;
     triggeredAt: number;
+    savedDraft: string;
+    swapping: boolean;
     text: string;
     previews: string[];
     beforeKeys: string[];
@@ -357,6 +359,24 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     return (editor?.innerText ?? editor?.textContent ?? '')
       .replace(/\u00a0/g, ' ')
       .trim();
+  };
+  const setComposerText = (text: string) => {
+    const editor = conversationRoot()?.querySelector<HTMLElement>('[data-composer-input]');
+    if (!editor) return false;
+    if (composerText() === text) return true;
+    try {
+      editor.focus();
+      const range = doc.createRange();
+      range.selectNodeContents(editor);
+      const selection = win.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      if (text) doc.execCommand('insertText', false, text);
+      else doc.execCommand('delete', false);
+    } catch {
+      return false;
+    }
+    return true;
   };
   const composerPreviews = () => {
     const slot = attachmentSlot();
@@ -434,6 +454,8 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     state.triggered = false;
     state.startedAt = 0;
     state.triggeredAt = 0;
+    state.savedDraft = '';
+    state.swapping = false;
     state.text = '';
     state.previews = [];
     state.beforeKeys = [];
@@ -502,6 +524,8 @@ function installDshUploadSendUi(doc: Document, win: Window) {
       triggered: false,
       startedAt: Date.now(),
       triggeredAt: 0,
+      savedDraft: '',
+      swapping: false,
       text: composerText(),
       previews: composerPreviews(),
       beforeKeys: userFlowKeys(),
@@ -511,6 +535,7 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     pendingBySession.set(sessionId, state);
     conversationRoot()?.classList.add(PENDING_CLASS);
     chatFlow()?.appendChild(state.row);
+    if (state.text) setComposerText('');
     win.requestAnimationFrame(() => {
       state.row?.scrollIntoView({ block: 'end', behavior: 'auto' });
     });
@@ -537,23 +562,45 @@ function installDshUploadSendUi(doc: Document, win: Window) {
         || (Date.now() - state.triggeredAt > 900 && composerCleared())
         || Date.now() - state.triggeredAt > 15000
       ) {
+        const draft = state.savedDraft;
+        const sendSessionId = state.sessionId;
+        const shouldRestore = state.swapping;
         clearPendingUi(state);
+        if (shouldRestore && draft && currentSessionId() === sendSessionId) {
+          win.setTimeout(() => {
+            if (currentSessionId() !== sendSessionId) return;
+            if (!composerText()) setComposerText(draft);
+          }, 80);
+        }
       }
       return;
     }
 
     if (uploadFailed()) {
+      const restore = state.text;
       clearPendingUi(state);
+      if (restore && !composerText()) setComposerText(restore);
       return;
     }
-    if (!pending && button && !button.disabled) {
+    if (pending) return;
+
+    if (!state.swapping) {
+      if (composerCleared()) {
+        const restore = state.text;
+        clearPendingUi(state);
+        if (restore && !composerText()) setComposerText(restore);
+        return;
+      }
+      // 待发送气泡显示期间把输入框交还给用户；真正的发送前再临时换回原消息。
+      state.savedDraft = composerText();
+      if (composerText() !== state.text) setComposerText(state.text);
+      state.swapping = true;
+    }
+    const currentButton = sendButton();
+    if (currentButton && !currentButton.disabled) {
       state.triggered = true;
       state.triggeredAt = Date.now();
-      button.click();
-      return;
-    }
-    if (!pending && composerCleared()) {
-      clearPendingUi(state);
+      currentButton.click();
     }
   };
 
@@ -692,10 +739,7 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '[data-slot="conversation.input.attachments"] [class*="_imageItem"]:has(button[aria-busy="true"]) [class*="remove"]{z-index:7 !important;}',
           // 上传中仍保持发送按钮为可点击的视觉状态；实际点击由下方脚本接管。
           'button[aria-label="发送消息"].xiaojiao-upload-send-ready{opacity:1 !important;pointer-events:auto !important;cursor:pointer !important;}',
-          // 用户点击发送后，composer 暂时让位给对话里的 pending 消息。
-          '[data-conversation-content].xiaojiao-upload-pending [data-composer-card]{position:relative !important;}',
-          '[data-conversation-content].xiaojiao-upload-pending [data-composer-card] *{opacity:0 !important;pointer-events:none !important;}',
-          '[data-conversation-content].xiaojiao-upload-pending [data-composer-card]::after{content:"图片上传中，完成后自动发送…";position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:12px;border-radius:inherit;background:color-mix(in srgb,var(--dsw-alias-bg-base,#fff) 82%,transparent);color:var(--dsw-alias-label-secondary,#6b7280);font-size:13px;font-weight:500;line-height:20px;text-align:center;pointer-events:none;}',
+          // 待发送消息只放在对话流里，不遮挡也不再替换输入栏；用户可继续打字。
           '.xiaojiao-upload-pending-row{display:flex;justify-content:flex-end;width:100%;box-sizing:border-box;padding:8px 16px 0;pointer-events:none;}',
           '.xiaojiao-upload-pending-bubble{display:flex;flex-direction:column;gap:8px;max-width:82%;padding:10px 14px;border-radius:20px;background:#edf3fe;color:#0f1115;font-size:14px;line-height:22px;word-break:break-word;}',
           '.xiaojiao-upload-pending-text{white-space:pre-wrap;overflow-wrap:anywhere;}',
