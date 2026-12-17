@@ -310,10 +310,11 @@ function installDshUploadSendUi(doc: Document, win: Window) {
   const ATTACHMENT_SLOT = '[data-slot="conversation.input.attachments"]';
   const SEND_BUTTON = 'button[aria-label="发送消息"]';
   const SEND_READY_CLASS = 'xiaojiao-upload-send-ready';
-  const PENDING_BODY_CLASS = 'xiaojiao-upload-pending';
+  const PENDING_CLASS = 'xiaojiao-upload-pending';
   const PENDING_ROW_ID = 'xiaojiao-upload-pending-row';
 
   type PendingSend = {
+    sessionId: string;
     active: boolean;
     triggered: boolean;
     startedAt: number;
@@ -324,21 +325,17 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     row: HTMLElement | null;
   };
 
-  const state: PendingSend = {
-    active: false,
-    triggered: false,
-    startedAt: 0,
-    triggeredAt: 0,
-    text: '',
-    previews: [],
-    beforeKeys: [],
-    row: null,
-  };
+  const pendingBySession = new Map<string, PendingSend>();
+
+  const conversationRoot = () =>
+    doc.querySelector<HTMLElement>('[data-conversation-content][data-conversation-session]');
+  const currentSessionId = () =>
+    conversationRoot()?.getAttribute('data-conversation-session') ?? '';
 
   const attachmentSlot = () =>
-    doc.querySelector<HTMLElement>(ATTACHMENT_SLOT);
+    conversationRoot()?.querySelector<HTMLElement>(ATTACHMENT_SLOT) ?? null;
   const sendButton = () =>
-    doc.querySelector<HTMLButtonElement>(SEND_BUTTON);
+    conversationRoot()?.querySelector<HTMLButtonElement>(SEND_BUTTON) ?? null;
   const uploadPending = () => {
     const slot = attachmentSlot();
     if (!slot) return false;
@@ -356,7 +353,7 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     return Boolean(failed);
   };
   const composerText = () => {
-    const editor = doc.querySelector<HTMLElement>('[data-composer-input]');
+    const editor = conversationRoot()?.querySelector<HTMLElement>('[data-composer-input]');
     return (editor?.innerText ?? editor?.textContent ?? '')
       .replace(/\u00a0/g, ' ')
       .trim();
@@ -369,21 +366,23 @@ function installDshUploadSendUi(doc: Document, win: Window) {
       .filter(Boolean);
   };
   const userFlowKeys = () => Array.from(
-    doc.querySelectorAll<HTMLElement>('[data-chat-flow-kind="user"]'),
+    conversationRoot()?.querySelectorAll<HTMLElement>('[data-chat-flow-kind="user"]') ?? [],
   ).map((item) =>
     item.getAttribute('data-chat-flow-key')
     ?? item.getAttribute('data-chat-node-key')
     ?? '',
   ).filter(Boolean);
   const chatFlow = () =>
-    doc.querySelector<HTMLElement>('[data-chat-flow][class*="_column"]')
-    ?? doc.querySelector<HTMLElement>('[data-chat-flow]:not([data-step-process-content])');
+    conversationRoot()?.querySelector<HTMLElement>('[data-chat-flow][class*="_column"]')
+    ?? conversationRoot()?.querySelector<HTMLElement>('[data-chat-flow]:not([data-step-process-content])')
+    ?? null;
 
-  const buildPendingRow = () => {
+  const buildPendingRow = (state: PendingSend) => {
     const row = doc.createElement('div');
     row.id = PENDING_ROW_ID;
     row.className = 'xiaojiao-upload-pending-row';
     row.setAttribute('data-xiaojiao-upload-pending', '1');
+    row.setAttribute('data-xiaojiao-upload-session', state.sessionId);
 
     const bubble = doc.createElement('div');
     bubble.className = 'xiaojiao-upload-pending-bubble';
@@ -418,9 +417,9 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     return row;
   };
 
-  const ensurePendingRow = () => {
-    if (!state.active) return;
-    if (!state.row) state.row = buildPendingRow();
+  const ensurePendingRow = (state: PendingSend) => {
+    if (!state.active || state.sessionId !== currentSessionId()) return;
+    if (!state.row) state.row = buildPendingRow(state);
     if (state.row.isConnected) return;
     const flow = chatFlow();
     if (!flow) return;
@@ -430,7 +429,7 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     });
   };
 
-  const clearPendingUi = () => {
+  const clearPendingUi = (state: PendingSend) => {
     state.active = false;
     state.triggered = false;
     state.startedAt = 0;
@@ -440,12 +439,22 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     state.beforeKeys = [];
     state.row?.remove();
     state.row = null;
-    doc.body?.classList.remove(PENDING_BODY_CLASS);
-    sendButton()?.classList.remove(SEND_READY_CLASS);
+    for (const root of Array.from(
+      doc.querySelectorAll<HTMLElement>('[data-conversation-content][data-conversation-session]'),
+    )) {
+      if (root.getAttribute('data-conversation-session') === state.sessionId) {
+        root.classList.remove(PENDING_CLASS);
+      }
+    }
+    doc.body?.classList.remove(PENDING_CLASS);
+    if (currentSessionId() === state.sessionId) {
+      sendButton()?.classList.remove(SEND_READY_CLASS);
+    }
+    pendingBySession.delete(state.sessionId);
   };
 
-  const hasNewUserMessage = () => Array.from(
-    doc.querySelectorAll<HTMLElement>('[data-chat-flow-kind="user"]'),
+  const hasNewUserMessage = (state: PendingSend) => Array.from(
+    conversationRoot()?.querySelectorAll<HTMLElement>('[data-chat-flow-kind="user"]') ?? [],
   ).some((item) => {
     const key = item.getAttribute('data-chat-flow-key')
       ?? item.getAttribute('data-chat-node-key')
@@ -475,7 +484,10 @@ function installDshUploadSendUi(doc: Document, win: Window) {
   };
 
   const startPendingSend = (event?: Event) => {
-    if (state.active) {
+    const sessionId = currentSessionId();
+    if (!sessionId) return;
+    const existing = pendingBySession.get(sessionId);
+    if (existing?.active) {
       event?.preventDefault();
       event?.stopPropagation();
       return;
@@ -484,15 +496,20 @@ function installDshUploadSendUi(doc: Document, win: Window) {
 
     event?.preventDefault();
     event?.stopImmediatePropagation();
-    state.active = true;
-    state.triggered = false;
-    state.startedAt = Date.now();
-    state.triggeredAt = 0;
-    state.text = composerText();
-    state.previews = composerPreviews();
-    state.beforeKeys = userFlowKeys();
-    state.row = buildPendingRow();
-    doc.body?.classList.add(PENDING_BODY_CLASS);
+    const state: PendingSend = {
+      sessionId,
+      active: true,
+      triggered: false,
+      startedAt: Date.now(),
+      triggeredAt: 0,
+      text: composerText(),
+      previews: composerPreviews(),
+      beforeKeys: userFlowKeys(),
+      row: null,
+    };
+    state.row = buildPendingRow(state);
+    pendingBySession.set(sessionId, state);
+    conversationRoot()?.classList.add(PENDING_CLASS);
     chatFlow()?.appendChild(state.row);
     win.requestAnimationFrame(() => {
       state.row?.scrollIntoView({ block: 'end', behavior: 'auto' });
@@ -501,26 +518,32 @@ function installDshUploadSendUi(doc: Document, win: Window) {
   };
 
   const sync = () => {
+    // 旧版本曾把 pending 状态挂在 body 上；这里持续清理，避免跨会话残留。
+    doc.body?.classList.remove(PENDING_CLASS);
+    const sessionId = currentSessionId();
+    const state = sessionId ? pendingBySession.get(sessionId) : undefined;
     const pending = uploadPending();
     const button = sendButton();
     button?.classList.toggle(SEND_READY_CLASS, pending);
 
-    if (!state.active) return;
-    ensurePendingRow();
+    // 只有发起上传的会话根节点显示上传中提示，切换会话立即恢复普通输入框。
+    conversationRoot()?.classList.toggle(PENDING_CLASS, Boolean(state?.active));
+    if (!state?.active) return;
+    ensurePendingRow(state);
 
     if (state.triggered) {
       if (
-        hasNewUserMessage()
+        hasNewUserMessage(state)
         || (Date.now() - state.triggeredAt > 900 && composerCleared())
         || Date.now() - state.triggeredAt > 15000
       ) {
-        clearPendingUi();
+        clearPendingUi(state);
       }
       return;
     }
 
     if (uploadFailed()) {
-      clearPendingUi();
+      clearPendingUi(state);
       return;
     }
     if (!pending && button && !button.disabled) {
@@ -529,12 +552,16 @@ function installDshUploadSendUi(doc: Document, win: Window) {
       button.click();
       return;
     }
+    if (!pending && composerCleared()) {
+      clearPendingUi(state);
+    }
   };
 
   const onPointerDown = (event: PointerEvent) => {
     if (!uploadPending()) return;
+    const root = conversationRoot();
     const target = event.target as Element | null;
-    if (!target || typeof target.closest !== 'function') return;
+    if (!root || !target || typeof target.closest !== 'function' || !root.contains(target)) return;
     if (!target.closest(SEND_BUTTON)) return;
     startPendingSend(event);
   };
@@ -549,8 +576,9 @@ function installDshUploadSendUi(doc: Document, win: Window) {
       || event.altKey
       || event.isComposing
     ) return;
+    const root = conversationRoot();
     const target = event.target as Element | null;
-    if (!target || typeof target.closest !== 'function') return;
+    if (!root || !target || typeof target.closest !== 'function' || !root.contains(target)) return;
     if (!target.closest('[data-composer-input]') || hasVisibleMenu()) return;
     startPendingSend(event);
   };
@@ -562,7 +590,7 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: ['aria-busy', 'disabled'],
+    attributeFilter: ['aria-busy', 'disabled', 'data-conversation-session'],
   });
   win.setInterval(sync, 250);
   doc.documentElement.dataset.xiajiaoUploadUi = '1';
@@ -599,10 +627,14 @@ export function AiPage({ active = true }: { active?: boolean }) {
       const doc = iframe?.contentDocument;
       const win = iframe?.contentWindow;
       if (!doc?.head || !win) return;
-      if (!doc.getElementById('xiajiao-apk-hide-stats')) {
-        const style = doc.createElement('style');
+      // 每次应用都刷新样式内容：DSH iframe 可能保留，旧样式节点不能挡住新规则。
+      let style = doc.getElementById('xiajiao-apk-hide-stats') as HTMLStyleElement | null;
+      if (!style) {
+        style = doc.createElement('style');
         style.id = 'xiajiao-apk-hide-stats';
-        style.textContent = [
+        doc.head.appendChild(style);
+      }
+      const cssText = [
           '[data-dsh-boot]{display:none !important;}',
           '[data-step-process],[data-turn-process-member],[data-turn-process-inline],[data-chat-flow-kind="turn-process"]{display:none !important;}',
           'button[aria-label="好的回答"],button[aria-label="有问题的回答"],button[aria-label="取消标记"],button[aria-label="在上下文视图中查看此轮"]{display:none !important;}',
@@ -661,9 +693,9 @@ export function AiPage({ active = true }: { active?: boolean }) {
           // 上传中仍保持发送按钮为可点击的视觉状态；实际点击由下方脚本接管。
           'button[aria-label="发送消息"].xiaojiao-upload-send-ready{opacity:1 !important;pointer-events:auto !important;cursor:pointer !important;}',
           // 用户点击发送后，composer 暂时让位给对话里的 pending 消息。
-          'body.xiaojiao-upload-pending [data-composer-card]{position:relative !important;}',
-          'body.xiaojiao-upload-pending [data-composer-card] > *{opacity:.15 !important;pointer-events:none !important;}',
-          'body.xiaojiao-upload-pending [data-composer-card]::after{content:"图片上传中，完成后自动发送…";position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:12px;border-radius:inherit;background:color-mix(in srgb,var(--dsw-alias-bg-base,#fff) 82%,transparent);color:var(--dsw-alias-label-secondary,#6b7280);font-size:13px;font-weight:500;line-height:20px;text-align:center;pointer-events:none;}',
+          '[data-conversation-content].xiaojiao-upload-pending [data-composer-card]{position:relative !important;}',
+          '[data-conversation-content].xiaojiao-upload-pending [data-composer-card] > *{opacity:0 !important;pointer-events:none !important;}',
+          '[data-conversation-content].xiaojiao-upload-pending [data-composer-card]::after{content:"图片上传中，完成后自动发送…";position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:12px;border-radius:inherit;background:color-mix(in srgb,var(--dsw-alias-bg-base,#fff) 82%,transparent);color:var(--dsw-alias-label-secondary,#6b7280);font-size:13px;font-weight:500;line-height:20px;text-align:center;pointer-events:none;}',
           '.xiaojiao-upload-pending-row{display:flex;justify-content:flex-end;width:100%;box-sizing:border-box;padding:8px 16px 0;pointer-events:none;}',
           '.xiaojiao-upload-pending-bubble{display:flex;flex-direction:column;gap:8px;max-width:82%;padding:10px 14px;border-radius:20px;background:#edf3fe;color:#0f1115;font-size:14px;line-height:22px;word-break:break-word;}',
           '.xiaojiao-upload-pending-text{white-space:pre-wrap;overflow-wrap:anywhere;}',
@@ -674,8 +706,7 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '.xiaojiao-upload-pending-preview::after{content:"";position:absolute;inset:50% auto auto 50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:2.5px solid rgba(255,255,255,.42);border-top-color:#fff;border-radius:50%;animation:xiajiao-upload-spin .8s linear infinite;box-shadow:0 1px 5px rgba(0,0,0,.35);pointer-events:none;z-index:2;}',
           '.xiaojiao-upload-pending-status{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:#6b7280;}',
         ].join('');
-        doc.head.appendChild(style);
-      }
+      if (style.textContent !== cssText) style.textContent = cssText;
       try {
         installDshMobileUi(doc, win);
       } catch {
