@@ -348,6 +348,18 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '#xiajiao-apk-phone svg{width:18px !important;height:18px !important;}',
           'html:has([data-shortcut-modal="sidebar"][aria-modal="true"]) #xiajiao-apk-phone{display:none !important;}',
           'html:has([data-shortcut-modal="sidebar"][aria-modal="true"]) div:has(> button[aria-label^="选择模型"]){visibility:hidden !important;}',
+          // 删除会话确认框：留在侧边栏内部，并使用豆包风格的确认卡片。
+          '.dsham_sidebarCardRoot{z-index:1300 !important;pointer-events:auto !important;}',
+          '.dsham_sidebarCardBackdrop{background:rgba(32,38,45,.42) !important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}',
+          '.dsham_sidebarCard{left:140px !important;top:50% !important;transform:translate(-50%,-50%) !important;width:248px !important;min-width:0 !important;max-width:calc(100vw - 24px) !important;padding:22px 16px 0 !important;gap:10px !important;border-radius:18px !important;background:#fff !important;color:#1f2329 !important;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 18px 48px rgba(0,0,0,.22) !important;text-align:center !important;overflow:hidden !important;}',
+          '.dsham_sidebarCardTitle{font-size:17px !important;line-height:24px !important;font-weight:700 !important;color:#1f2329 !important;text-align:center !important;margin:0 !important;}',
+          '.dsham_sidebarCardDesc{font-size:13px !important;line-height:19px !important;color:#6b7280 !important;text-align:center !important;margin:0 !important;padding:0 2px !important;}',
+          '.dsham_sidebarCardFooter{display:flex !important;width:auto !important;margin:8px -16px 0 !important;padding:0 !important;gap:0 !important;border-top:1px solid #eceff3 !important;align-items:stretch !important;justify-content:stretch !important;}',
+          '.dsham_sidebarCardBtn{flex:1 1 0 !important;width:auto !important;height:48px !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;font-size:15px !important;font-weight:500 !important;line-height:48px !important;color:#1f2329 !important;box-shadow:none !important;cursor:pointer !important;}',
+          '.dsham_sidebarCardBtn+.dsham_sidebarCardBtn{border-left:1px solid #eceff3 !important;}',
+          '.dsham_sidebarCardBtnDanger{color:#ff3b30 !important;}',
+          '.dsham_sidebarCardBtn:active{background:rgba(0,0,0,.04) !important;}',
+          '.pI_x6G_overlayLayer:has(.dsham_sidebarCardRoot){z-index:80 !important;}',
         ].join('');
         doc.head.appendChild(style);
       }
