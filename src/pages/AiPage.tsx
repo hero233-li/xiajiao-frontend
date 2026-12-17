@@ -366,6 +366,39 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     if (composerText() === text) return true;
     try {
       editor.focus();
+      const lexicalEditor = (editor as HTMLElement & {
+        __lexicalEditor?: {
+          getEditorState: () => {
+            toJSON: () => {
+              root: Record<string, unknown> & { children?: Array<Record<string, unknown>> };
+            };
+          };
+          parseEditorState: (value: string) => unknown;
+          setEditorState: (state: unknown) => void;
+        };
+      }).__lexicalEditor;
+      if (lexicalEditor) {
+        const json = lexicalEditor.getEditorState().toJSON();
+        const root = json.root;
+        const template = (root.children ?? []).find((node) => node.type === 'paragraph') as Record<string, unknown> | undefined;
+        const lines = text ? text.split('\n') : [''];
+        root.children = lines.map((line) => ({
+          ...template,
+          children: line
+            ? [{ detail: 0, format: 0, mode: 'normal', style: '', text: line, type: 'text', version: 1 }]
+            : [],
+          type: 'paragraph',
+          direction: template?.direction ?? null,
+          format: template?.format ?? '',
+          indent: template?.indent ?? 0,
+          version: template?.version ?? 1,
+          textFormat: template?.textFormat ?? 0,
+          textStyle: template?.textStyle ?? '',
+        }));
+        lexicalEditor.setEditorState(lexicalEditor.parseEditorState(JSON.stringify(json)));
+        editor.focus();
+        return true;
+      }
       const range = doc.createRange();
       range.selectNodeContents(editor);
       const selection = win.getSelection();
