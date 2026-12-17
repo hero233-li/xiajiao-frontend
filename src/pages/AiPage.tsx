@@ -688,7 +688,7 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '[data-slot="conversation.input.attachments"] [class*="_imageItem"] [class*="progressTrack"]{display:none !important;}',
           '[data-slot="conversation.input.attachments"] [class*="_imageItem"]:has(button[aria-busy="true"]){position:relative !important;}',
           '[data-slot="conversation.input.attachments"] [class*="_imageItem"]:has(button[aria-busy="true"])::before{content:"";position:absolute;inset:0;border-radius:10px;background:rgba(18,22,28,.38);pointer-events:none;z-index:5;}',
-          '[data-slot="conversation.input.attachments"] [class*="_imageItem"]:has(button[aria-busy="true"])::after{content:"";position:absolute;inset:50% auto auto 50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:2.5px solid rgba(255,255,255,.42);border-top-color:#fff;border-radius:50%;animation:xiajiao-upload-spin .8s linear infinite;box-shadow:0 1px 5px rgba(0,0,0,.35);pointer-events:none;z-index:6;}',
+          '[data-slot="conversation.input.attachments"] [class*="_imageItem"]:has(button[aria-busy="true"])::after{content:"";position:absolute;inset:50% auto auto 50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:2.5px solid rgba(255,255,255,.42);border-top-color:#fff;border-radius:50%;corner-shape:round;animation:xiajiao-upload-spin .8s linear infinite;box-shadow:0 1px 5px rgba(0,0,0,.35);pointer-events:none;z-index:6;}',
           '[data-slot="conversation.input.attachments"] [class*="_imageItem"]:has(button[aria-busy="true"]) [class*="remove"]{z-index:7 !important;}',
           // 上传中仍保持发送按钮为可点击的视觉状态；实际点击由下方脚本接管。
           'button[aria-label="发送消息"].xiaojiao-upload-send-ready{opacity:1 !important;pointer-events:auto !important;cursor:pointer !important;}',
@@ -703,7 +703,7 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '.xiaojiao-upload-pending-preview{position:relative;width:52px;height:52px;border-radius:10px;overflow:hidden;background:#dfe7f5;flex:none;}',
           '.xiaojiao-upload-pending-preview img{display:block;width:100%;height:100%;object-fit:cover;opacity:1;}',
           '.xiaojiao-upload-pending-preview::before{content:"";position:absolute;inset:0;background:rgba(18,22,28,.36);pointer-events:none;z-index:1;}',
-          '.xiaojiao-upload-pending-preview::after{content:"";position:absolute;inset:50% auto auto 50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:2.5px solid rgba(255,255,255,.42);border-top-color:#fff;border-radius:50%;animation:xiajiao-upload-spin .8s linear infinite;box-shadow:0 1px 5px rgba(0,0,0,.35);pointer-events:none;z-index:2;}',
+          '.xiaojiao-upload-pending-preview::after{content:"";position:absolute;inset:50% auto auto 50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:2.5px solid rgba(255,255,255,.42);border-top-color:#fff;border-radius:50%;corner-shape:round;animation:xiajiao-upload-spin .8s linear infinite;box-shadow:0 1px 5px rgba(0,0,0,.35);pointer-events:none;z-index:2;}',
           '.xiaojiao-upload-pending-status{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:#6b7280;}',
         ].join('');
       if (style.textContent !== cssText) style.textContent = cssText;
