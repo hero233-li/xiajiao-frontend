@@ -15,81 +15,151 @@ import {
 export interface NavLeaf {
   to: string;
   label: string;
+  permission: string;
 }
 
 export interface NavItem {
   to: string;
   label: string;
   icon: LucideIcon;
+  permission?: string;
   children?: NavLeaf[];
 }
 
-/** 左侧菜单：一级入口 + 二级下拉菜单。 */
-export const navGroups: { title: string; items: NavItem[] }[] = [
+export interface NavGroup {
+  title: string;
+  items: NavItem[];
+}
+
+/** 左侧菜单：一级入口 + 二级下拉菜单，每一项均绑定后端数据库权限码。 */
+export const navGroups: NavGroup[] = [
   {
     title: '学习',
     items: [
-      { to: '/today', label: '备考计划', icon: CalendarCheck },
+      { to: '/today', label: '备考计划', icon: CalendarCheck, permission: 'today' },
       {
         to: '/tasks/daily',
         label: '每日任务',
         icon: ListChecks,
+        permission: 'tasks',
         children: [
-          { to: '/tasks/daily', label: '每日任务' },
-          { to: '/tasks/weekly', label: '周任务' },
-          { to: '/tasks/monthly', label: '月任务' },
+          { to: '/tasks/daily', label: '每日任务', permission: 'tasks' },
+          { to: '/tasks/weekly', label: '周任务', permission: 'tasks' },
+          { to: '/tasks/monthly', label: '月任务', permission: 'tasks' },
         ],
       },
-      { to: '/books', label: '书单与资料', icon: Library },
+      { to: '/books', label: '书单与资料', icon: Library, permission: 'books' },
       {
         to: '/zikao/courses',
         label: '自考',
         icon: BookOpen,
+        permission: 'zikao',
         children: [
-          { to: '/zikao/courses', label: '自考我的科目' },
-          { to: '/zikao/exercises', label: '教材习题' },
-          { to: '/zikao/schedule', label: '考试日程' },
-          { to: '/zikao/exams', label: '历年试卷' },
-          { to: '/zikao/plan', label: '本期计划' },
+          { to: '/zikao/courses', label: '自考我的科目', permission: 'zikao' },
+          { to: '/zikao/exercises', label: '教材习题', permission: 'zikao' },
+          { to: '/zikao/schedule', label: '考试日程', permission: 'zikao' },
+          { to: '/zikao/exams', label: '历年试卷', permission: 'zikao' },
+          { to: '/zikao/plan', label: '本期计划', permission: 'zikao' },
         ],
       },
       {
         to: '/kaoyan/subjects',
         label: '考研',
         icon: GraduationCap,
+        permission: 'kaoyan',
         children: [
-          { to: '/kaoyan/subjects', label: '我的科目' },
-          { to: '/kaoyan/exercises', label: '考研习题' },
+          { to: '/kaoyan/subjects', label: '我的科目', permission: 'kaoyan' },
+          { to: '/kaoyan/exercises', label: '考研习题', permission: 'kaoyan' },
         ],
       },
       {
         to: '/english/schedule',
         label: '英语',
         icon: Languages,
-        children: [{ to: '/english/schedule', label: '英语考试日程' }],
+        permission: 'english',
+        children: [{ to: '/english/schedule', label: '英语考试日程', permission: 'english' }],
       },
       {
         to: '/code/roadmap',
         label: '编程提升',
         icon: Code2,
+        permission: 'code',
         children: [
-          { to: '/code/roadmap', label: '学习路线' },
-          { to: '/code/frontend', label: '前端' },
-          { to: '/code/backend', label: '后端' },
-          { to: '/code/ai', label: 'AI' },
+          { to: '/code/roadmap', label: '学习路线', permission: 'code' },
+          { to: '/code/frontend', label: '前端', permission: 'code' },
+          { to: '/code/backend', label: '后端', permission: 'code' },
+          { to: '/code/ai', label: 'AI', permission: 'code' },
         ],
       },
       {
         to: '/other/ai-trainer',
         label: '其他考试',
         icon: Award,
-        children: [{ to: '/other/ai-trainer', label: '人工智能训练师' }],
+        children: [{ to: '/other/ai-trainer', label: '人工智能三级考试', permission: 'other:ai-trainer' }],
       },
-      { to: '/ai', label: 'AI对话', icon: MessageSquare },
-      { to: '/me', label: '我的', icon: UserRound },
+      { to: '/ai', label: 'AI对话', icon: MessageSquare, permission: 'ai' },
+      { to: '/me', label: '我的', icon: UserRound, permission: 'me' },
     ],
   },
 ];
+
+/** 按后端落库权限集合过滤导航菜单，无权限项完全不展示。 */
+export function filterNavGroups(permissions: ReadonlySet<string>): NavGroup[] {
+  return navGroups
+    .map((group) => {
+      const items: NavItem[] = [];
+      for (const item of group.items) {
+        if (item.children && item.children.length > 0) {
+          const allowedChildren = item.children.filter((child) => permissions.has(child.permission));
+          if (allowedChildren.length === 0) continue;
+          items.push({
+            ...item,
+            to: allowedChildren[0].to,
+            children: allowedChildren,
+          });
+          continue;
+        }
+        if (item.permission && permissions.has(item.permission)) {
+          items.push(item);
+        }
+      }
+      return { ...group, items };
+    })
+    .filter((group) => group.items.length > 0);
+}
+
+/** 路径与权限码映射（用于路由守卫及登录后目标地址校验）。 */
+const ROUTE_PERMISSION_RULES: { prefix: string; permission: string }[] = [
+  { prefix: '/today', permission: 'today' },
+  { prefix: '/tasks', permission: 'tasks' },
+  { prefix: '/books', permission: 'books' },
+  { prefix: '/zikao', permission: 'zikao' },
+  { prefix: '/courses', permission: 'zikao' },
+  { prefix: '/exams', permission: 'zikao' },
+  { prefix: '/kaoyan', permission: 'kaoyan' },
+  { prefix: '/english', permission: 'english' },
+  { prefix: '/code', permission: 'code' },
+  { prefix: '/other/ai-trainer', permission: 'other:ai-trainer' },
+  { prefix: '/ai', permission: 'ai' },
+  { prefix: '/me', permission: 'me' },
+  { prefix: '/settings', permission: 'me' },
+];
+
+export function requiredPermissionForPath(pathname: string): string | null {
+  const clean = pathname.split(/[?#]/, 1)[0] || '/';
+  for (const rule of ROUTE_PERMISSION_RULES) {
+    if (clean === rule.prefix || clean.startsWith(`${rule.prefix}/`)) {
+      return rule.permission;
+    }
+  }
+  return null;
+}
+
+export function canAccessPath(pathname: string, permissions: ReadonlySet<string>): boolean {
+  const required = requiredPermissionForPath(pathname);
+  if (!required) return false;
+  return permissions.has(required);
+}
 
 /** 所有可达路由（用于判断一级项是否高亮）。 */
 export const leafRoutes = navGroups.flatMap((group) =>

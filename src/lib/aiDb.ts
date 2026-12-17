@@ -3,6 +3,7 @@
  * 浏览器不再读写 localStorage 里的学习记录——开页时把云端文档一次性拉进内存，
  * 页面只读内存；任何改动按文档节流 700ms 写回云端，服务端入库。
  */
+import { auth } from './api';
 import { cloudPullStrict, cloudPut } from './aiSync';
 
 interface CloudRoute {
@@ -37,7 +38,27 @@ const timers = new Map<string, number>();
 /** 读不到的云端文档：本次会话内只读不写，避免空数据把库覆盖掉。 */
 const blocked = new Set<string>();
 let hydrated = false;
+let hydratedUserId: string | null = null;
 let booting: Promise<{ ok: boolean; failed: string[] }> | null = null;
+
+export function resetAiDb() {
+  for (const timer of timers.values()) {
+    window.clearTimeout(timer);
+  }
+  timers.clear();
+  mem.clear();
+  blocked.clear();
+  hydrated = false;
+  hydratedUserId = null;
+  booting = null;
+}
+
+auth.subscribe(() => {
+  const nextUserId = auth.get()?.user.id ?? null;
+  if (nextUserId !== hydratedUserId) {
+    resetAiDb();
+  }
+});
 
 export function dbGet(key: string): string | null {
   return mem.get(key) ?? null;
@@ -116,6 +137,11 @@ async function flush(cloud: string): Promise<boolean> {
  * 某个文档读不到时记进 failed，并把它标记为本次会话只读，绝不写回。
  */
 export function hydrate(): Promise<{ ok: boolean; failed: string[] }> {
+  const currentUserId = auth.get()?.user.id ?? null;
+  if (currentUserId !== hydratedUserId) {
+    resetAiDb();
+    hydratedUserId = currentUserId;
+  }
   if (booting) return booting;
   booting = (async () => {
     const failed: string[] = [];

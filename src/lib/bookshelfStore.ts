@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { auth } from './api';
 import { cloudPullStrict, cloudPut } from './aiSync';
 import {
   DEFAULT_BOOKS,
@@ -39,9 +40,28 @@ const CLOUD_KEY = 'study-bookshelf';
 let doc: BookshelfDoc = { overrides: {}, customBooks: [], hiddenIds: [] };
 let syncState: BooksSyncState = 'loading';
 let blocked = false;
+let loadedUserId: string | null = null;
 let booting: Promise<void> | null = null;
 let flushTimer: number | null = null;
 const listeners = new Set<() => void>();
+
+function resetBookshelfStore() {
+  if (flushTimer !== null) {
+    window.clearTimeout(flushTimer);
+    flushTimer = null;
+  }
+  doc = { overrides: {}, customBooks: [], hiddenIds: [] };
+  syncState = 'loading';
+  blocked = false;
+  loadedUserId = null;
+  booting = null;
+  emit();
+}
+
+auth.subscribe(() => {
+  const nextUserId = auth.get()?.user.id ?? null;
+  if (nextUserId !== loadedUserId) resetBookshelfStore();
+});
 
 function emit() {
   listeners.forEach((fn) => fn());
@@ -58,6 +78,11 @@ function normalize(raw: unknown): BookshelfDoc {
 }
 
 function ensureLoaded() {
+  const currentUserId = auth.get()?.user.id ?? null;
+  if (currentUserId !== loadedUserId) {
+    resetBookshelfStore();
+    loadedUserId = currentUserId;
+  }
   if (booting) return booting;
   booting = (async () => {
     try {
@@ -185,7 +210,11 @@ export function mergeBooks(d: BookshelfDoc): BookItem[] {
 
 export async function fetchServerPdfs(): Promise<ServerPdfFile[]> {
   try {
-    const res = await fetch('/lab-grade/library/files', { cache: 'no-store' });
+    const token = auth.get()?.accessToken;
+    const res = await fetch('/lab-grade/library/files', {
+      cache: 'no-store',
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+    });
     if (!res.ok) return [];
     const json = (await res.json()) as { ok?: boolean; files?: ServerPdfFile[] };
     return Array.isArray(json.files) ? json.files : [];
@@ -196,6 +225,19 @@ export async function fetchServerPdfs(): Promise<ServerPdfFile[]> {
 
 export function serverPdfUrl(filename: string): string {
   return `/lab-grade/library/file/${encodeURIComponent(filename)}`;
+}
+
+export async function openServerPdf(filename: string): Promise<void> {
+  const token = auth.get()?.accessToken;
+  const res = await fetch(serverPdfUrl(filename), {
+    cache: 'no-store',
+    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+  });
+  if (!res.ok) return;
+  const blob = await res.blob();
+  const objectUrl = URL.createObjectURL(blob);
+  window.open(objectUrl, '_blank', 'noopener,noreferrer');
+  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
 }
 
 export function useBookshelf() {

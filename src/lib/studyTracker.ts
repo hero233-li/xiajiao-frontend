@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { auth } from './api';
 import { cloudPullStrict, cloudPut } from './aiSync';
 
 export type WeeklyCategory = 'zikao' | 'english' | 'tech' | 'admin';
@@ -43,9 +44,28 @@ const EMPTY_DOC: StudyTrackerDoc = {
 let doc: StudyTrackerDoc = { ...EMPTY_DOC, checked: {}, customTasks: [], englishMocks: [] };
 let syncState: SyncState = 'loading';
 let blocked = false;
+let loadedUserId: string | null = null;
 let booting: Promise<void> | null = null;
 let flushTimer: number | null = null;
 const listeners = new Set<() => void>();
+
+function resetStudyTracker() {
+  if (flushTimer !== null) {
+    window.clearTimeout(flushTimer);
+    flushTimer = null;
+  }
+  doc = { ...EMPTY_DOC, checked: {}, customTasks: [], englishMocks: [] };
+  syncState = 'loading';
+  blocked = false;
+  loadedUserId = null;
+  booting = null;
+  emit();
+}
+
+auth.subscribe(() => {
+  const nextUserId = auth.get()?.user.id ?? null;
+  if (nextUserId !== loadedUserId) resetStudyTracker();
+});
 
 function emit() {
   listeners.forEach((fn) => fn());
@@ -62,6 +82,11 @@ function normalize(raw: unknown): StudyTrackerDoc {
 }
 
 function ensureLoaded() {
+  const currentUserId = auth.get()?.user.id ?? null;
+  if (currentUserId !== loadedUserId) {
+    resetStudyTracker();
+    loadedUserId = currentUserId;
+  }
   if (booting) return booting;
   booting = (async () => {
     try {

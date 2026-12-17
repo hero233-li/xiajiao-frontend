@@ -16,9 +16,11 @@ import {
 } from 'lucide-react';
 import { authApi, getPersist, type ApiEnvelope, type User } from '../lib/api';
 import { DSH_IS_SAME_ORIGIN, DSH_WEB_URL } from '../lib/dsh';
+import { useAccess } from '../lib/permissions';
 import { useSession } from '../lib/useSession';
 import { useStudyTracker, type SyncState } from '../lib/studyTracker';
 import { useOpenNavDrawer } from '../app/NavDrawerContext';
+import { AdminPermissionsPanel } from '../components/AdminPermissionsPanel';
 
 type ProbeState = 'checking' | 'up' | 'warn' | 'down';
 
@@ -321,6 +323,7 @@ function UsageRow({
 
 export function MyPage() {
   const session = useSession();
+  const access = useAccess();
   const cachedUser = session?.user ?? null;
   const navigate = useNavigate();
   const openDrawer = useOpenNavDrawer();
@@ -507,6 +510,8 @@ export function MyPage() {
           </div>
         </section>
       </div>
+
+      {user?.role === 'ADMIN' && access.permissionSet.has('admin') ? <AdminPermissionsPanel /> : null}
 
       <section className="glass flex flex-wrap items-center gap-3 p-4 sm:p-5" aria-labelledby="android-heading">
         <span className="bg-brand-soft text-brand-ink grid size-9 shrink-0 place-items-center rounded-full">

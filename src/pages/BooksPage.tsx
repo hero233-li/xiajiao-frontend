@@ -18,7 +18,7 @@ import {
 } from '../data/bookshelf';
 import {
   fetchServerPdfs,
-  serverPdfUrl,
+  openServerPdf,
   useBookshelf,
   type ServerPdfFile,
 } from '../lib/bookshelfStore';
@@ -259,12 +259,11 @@ export function BooksPage() {
           ) : (
             <div className="grid gap-2 sm:grid-cols-2">
               {serverFiles.map((f) => (
-                <a
+                <button
                   key={f.name}
-                  href={serverPdfUrl(f.name)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="glass-tile flex items-center justify-between gap-2 px-3 py-2 text-[12.5px] hover:border-[var(--iris-7)]"
+                  type="button"
+                  onClick={() => void openServerPdf(f.name)}
+                  className="glass-tile flex items-center justify-between gap-2 px-3 py-2 text-left text-[12.5px] hover:border-[var(--iris-7)]"
                 >
                   <span className="flex min-w-0 items-center gap-2 text-[var(--slate-12)]">
                     <FileText className="h-4 w-4 shrink-0 text-[var(--iris-10)]" />
@@ -274,7 +273,7 @@ export function BooksPage() {
                     {formatBytes(f.size)}
                     <ExternalLink className="h-3 w-3" />
                   </span>
-                </a>
+                </button>
               ))}
             </div>
           )}
@@ -538,17 +537,16 @@ export function BooksPage() {
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 hairline-t text-[12px]">
                         <div className="flex flex-wrap items-center gap-2 min-w-0">
                           {book.serverPdf ? (
-                            <a
-                              href={serverPdfUrl(book.serverPdf)}
-                              target="_blank"
-                              rel="noreferrer"
+                            <button
+                              type="button"
+                              onClick={() => void openServerPdf(book.serverPdf!)}
                               className="inline-flex items-center gap-1 rounded-full bg-[var(--iris-3)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--iris-11)] hover:underline"
                             >
                               <FileText className="h-3 w-3" />
                               在线打开：{book.serverPdf}
                               {serverHit ? ` (${formatBytes(serverHit.size)})` : ''}
                               <ExternalLink className="h-3 w-3" />
-                            </a>
+                            </button>
                           ) : book.localHint ? (
                             <span className="truncate text-[11.5px] text-[var(--slate-10)]">
                               本地：{book.localHint}

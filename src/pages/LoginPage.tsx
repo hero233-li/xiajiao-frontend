@@ -3,19 +3,19 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import qGirl from '../assets/q-girl.svg';
 import { ApiError, authApi, setPersist } from '../lib/api';
+import { refreshAccess } from '../lib/permissions';
 import { useSession } from '../lib/useSession';
+import { canAccessPath } from '../app/nav';
 import { SiteFooter } from '../app/SiteFooter';
 
-/** 测试环境自带账号：默认填好，自动记住密码 + 自动登录。 */
-const DEFAULT_IDENTIFIER = 'integration';
-const DEFAULT_PASSWORD = '1d548e9c1b08f87ffd18d57f';
+const IDENTIFIER_KEY = 'xj.last_user';
 const PASSWORD_KEY = 'xj.pwd';
 
-function readRememberedPassword(): string {
+function readSaved(key: string): string {
   try {
-    return localStorage.getItem(PASSWORD_KEY) ?? DEFAULT_PASSWORD;
+    return localStorage.getItem(key) ?? '';
   } catch {
-    return DEFAULT_PASSWORD;
+    return '';
   }
 }
 
@@ -48,24 +48,37 @@ export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [identifier, setIdentifier] = useState(DEFAULT_IDENTIFIER);
-  const [password, setPassword] = useState(readRememberedPassword);
+  const [identifier, setIdentifier] = useState(() => readSaved(IDENTIFIER_KEY));
+  const [password, setPassword] = useState(() => readSaved(PASSWORD_KEY));
   const [autoLogin, setAutoLogin] = useState(true);
-  const [remember, setRemember] = useState(true);
+  const [remember, setRemember] = useState(() => Boolean(readSaved(PASSWORD_KEY)));
   const [agreed, setAgreed] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
-  const from = (location.state as { from?: string } | null)?.from ?? '/today';
+  const requestedFrom = (location.state as { from?: string } | null)?.from;
 
   useEffect(() => {
-    document.title = '登录 · 菲比啾比卷卷卷';
+    document.title = '登录 菲比啾比卷卷卷';
   }, []);
 
   useEffect(() => {
-    if (session) navigate(from, { replace: true });
-  }, [session, from, navigate]);
+    if (!session) return;
+    let cancelled = false;
+    void refreshAccess().then((summary) => {
+      if (cancelled) return;
+      const permSet = new Set(summary?.permissions ?? []);
+      const target =
+        requestedFrom && canAccessPath(requestedFrom, permSet)
+          ? requestedFrom
+          : summary?.defaultRoute || '/';
+      navigate(target, { replace: true });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [session, requestedFrom, navigate]);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -73,17 +86,28 @@ export function LoginPage() {
     setBusy(true);
     setError(null);
     setNotice(null);
-    // 自动登录 = 令牌常驻本机；记住密码 = 密码留在本机
     setPersist(autoLogin);
+    const trimmed = identifier.trim();
     try {
-      if (remember) localStorage.setItem(PASSWORD_KEY, password);
-      else localStorage.removeItem(PASSWORD_KEY);
+      if (remember) {
+        localStorage.setItem(IDENTIFIER_KEY, trimmed);
+        localStorage.setItem(PASSWORD_KEY, password);
+      } else {
+        localStorage.removeItem(IDENTIFIER_KEY);
+        localStorage.removeItem(PASSWORD_KEY);
+      }
     } catch {
       /* 隐私模式忽略 */
     }
     try {
-      await authApi.signIn(identifier.trim(), password);
-      navigate(from, { replace: true });
+      await authApi.signIn(trimmed, password);
+      const summary = await refreshAccess(true);
+      const permSet = new Set(summary?.permissions ?? []);
+      const target =
+        requestedFrom && canAccessPath(requestedFrom, permSet)
+          ? requestedFrom
+          : summary?.defaultRoute || '/';
+      navigate(target, { replace: true });
     } catch (cause) {
       setError(cause instanceof ApiError ? cause.message : '登录失败，请稍后再试');
     } finally {
@@ -98,7 +122,6 @@ export function LoginPage() {
 
   return (
     <main className="relative flex min-h-full flex-col items-center justify-center gap-2 px-4 py-8">
-      {/* 登录页自己的背景：淡蓝 → 淡紫 → 淡粉 */}
       <div
         aria-hidden
         className="fixed inset-0 -z-10"

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { auth } from './api';
 import { cloudPullStrict, cloudPut } from './aiSync';
 
 export type ExerciseGrade = 'correct' | 'wrong';
@@ -30,9 +31,28 @@ const CLOUD_KEY = 'study-exercises';
 let doc: ExerciseTrackerDoc = { attempts: {} };
 let syncState: ExerciseSyncState = 'loading';
 let blocked = false;
+let loadedUserId: string | null = null;
 let booting: Promise<void> | null = null;
 let flushTimer: number | null = null;
 const listeners = new Set<() => void>();
+
+function resetExerciseTracker() {
+  if (flushTimer !== null) {
+    window.clearTimeout(flushTimer);
+    flushTimer = null;
+  }
+  doc = { attempts: {} };
+  syncState = 'loading';
+  blocked = false;
+  loadedUserId = null;
+  booting = null;
+  emit();
+}
+
+auth.subscribe(() => {
+  const nextUserId = auth.get()?.user.id ?? null;
+  if (nextUserId !== loadedUserId) resetExerciseTracker();
+});
 
 function emit() {
   listeners.forEach((fn) => fn());
@@ -73,6 +93,11 @@ function normalizeDoc(raw: unknown): ExerciseTrackerDoc {
 
 /** 严格读先于写：未读到云端前绝不覆盖 MySQL。 */
 function ensureLoaded() {
+  const currentUserId = auth.get()?.user.id ?? null;
+  if (currentUserId !== loadedUserId) {
+    resetExerciseTracker();
+    loadedUserId = currentUserId;
+  }
   if (booting) return booting;
   booting = (async () => {
     try {

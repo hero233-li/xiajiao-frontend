@@ -3,12 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, LogOut, Moon, Sun } from 'lucide-react';
 import type { User } from '../lib/api';
 import qGirl from '../assets/q-girl.svg';
-import { navGroups } from './nav';
+import { filterNavGroups } from './nav';
 
-export function BrandLink() {
+export function BrandLink({ to = '/' }: { to?: string }) {
   return (
     <Link
-      to="/today"
+      to={to}
       className="text-ink inline-flex min-h-11 items-center gap-2 rounded-full pr-2 text-[15px] font-semibold tracking-tight"
     >
       <span
@@ -22,14 +22,23 @@ export function BrandLink() {
   );
 }
 
-function NavTree({ variant, onNavigate }: { variant: 'sidebar' | 'drawer'; onNavigate?: () => void }) {
+function NavTree({
+  variant,
+  permissions,
+  onNavigate,
+}: {
+  variant: 'sidebar' | 'drawer';
+  permissions: ReadonlySet<string>;
+  onNavigate?: () => void;
+}) {
   const { pathname } = useLocation();
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const alwaysOpen = variant === 'drawer';
+  const visibleGroups = filterNavGroups(permissions);
 
   return (
     <nav aria-label={alwaysOpen ? '全部入口' : '侧边导航'} className="flex flex-col gap-0.5">
-      {navGroups.map((group) => (
+      {visibleGroups.map((group) => (
         <div key={group.title} className="contents">
           {group.items.map((item) => {
             const children = (item.children ?? []).filter((child) => child.to !== item.to);
@@ -39,6 +48,8 @@ function NavTree({ variant, onNavigate }: { variant: 'sidebar' | 'drawer'; onNav
             const hasChildren = children.length > 0;
             const open = alwaysOpen || (openGroups[item.to] ?? (active && hasChildren));
             const Icon = item.icon;
+            const singleChild =
+              item.children && item.children.length === 1 ? item.children[0] : null;
 
             return (
               <div key={item.to}>
@@ -77,7 +88,7 @@ function NavTree({ variant, onNavigate }: { variant: 'sidebar' | 'drawer'; onNav
                   ) : null}
                 </div>
 
-                {children && open ? (
+                {hasChildren && open ? (
                   <div className="hairline-l mt-1 ml-[23px] flex flex-col gap-0.5 pl-2.5">
                     {children.map((child) => {
                       const isActive = pathname === child.to;
@@ -98,6 +109,21 @@ function NavTree({ variant, onNavigate }: { variant: 'sidebar' | 'drawer'; onNav
                       );
                     })}
                   </div>
+                ) : singleChild ? (
+                  <div className="hairline-l mt-1 ml-[23px] flex flex-col gap-0.5 pl-2.5">
+                    <Link
+                      to={singleChild.to}
+                      onClick={onNavigate}
+                      aria-current={pathname === singleChild.to ? 'page' : undefined}
+                      className={`flex min-h-11 items-center rounded-[10px] px-2.5 py-1.5 text-[13px] transition-colors duration-[var(--duration)] ease-[var(--ease-out)] lg:min-h-0 ${
+                        pathname === singleChild.to
+                          ? 'bg-brand-soft/80 text-brand-ink font-medium'
+                          : 'text-secondary hover:bg-surface-2/60 hover:text-ink'
+                      }`}
+                    >
+                      {singleChild.label}
+                    </Link>
+                  </div>
                 ) : null}
               </div>
             );
@@ -110,24 +136,33 @@ function NavTree({ variant, onNavigate }: { variant: 'sidebar' | 'drawer'; onNav
 
 interface DesktopSidebarProps {
   user: User | null;
+  permissions: ReadonlySet<string>;
+  defaultRoute: string;
   dark: boolean;
   onToggleTheme: () => void;
   onSignOut: () => void;
 }
 
-export function DesktopSidebar({ user, dark, onToggleTheme, onSignOut }: DesktopSidebarProps) {
+export function DesktopSidebar({
+  user,
+  permissions,
+  defaultRoute,
+  dark,
+  onToggleTheme,
+  onSignOut,
+}: DesktopSidebarProps) {
   const initial = (user?.username ?? '?').slice(0, 1).toUpperCase();
 
   return (
     <aside className="glass sticky top-5 hidden max-h-[calc(100dvh-2.5rem)] w-[236px] shrink-0 flex-col p-2 lg:flex">
       <div className="px-2 pt-1.5 pb-2">
-        <BrandLink />
+        <BrandLink to={defaultRoute} />
       </div>
 
       <div className="hairline-t flex min-h-0 flex-1 flex-col pt-2">
         <p className="text-muted px-3 pb-1.5 text-[12px]">学习</p>
         <div className="min-h-0 overflow-y-auto">
-          <NavTree variant="sidebar" />
+          <NavTree variant="sidebar" permissions={permissions} />
         </div>
       </div>
 
