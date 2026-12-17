@@ -418,6 +418,19 @@ function installDshUploadSendUi(doc: Document, win: Window) {
       .map((image) => image.currentSrc || image.src)
       .filter(Boolean);
   };
+  const hasComposerAttachments = () => {
+    const slot = attachmentSlot();
+    return Boolean(slot?.querySelector(
+      'button[aria-busy], [class*="_imageItem"], [class*="_fileItem"]',
+    ));
+  };
+  const restoreOriginalComposer = (text: string) => {
+    const restore = text;
+    if (!restore) return;
+    const draft = composerText();
+    if (!draft) setComposerText(restore);
+    else if (draft !== restore) setComposerText(`${restore}\n${draft}`);
+  };
   const userFlowKeys = () => Array.from(
     conversationRoot()?.querySelectorAll<HTMLElement>('[data-chat-flow-kind="user"]') ?? [],
   ).map((item) =>
@@ -610,18 +623,18 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     }
 
     if (uploadFailed()) {
-      const restore = state.text;
+      const originalText = state.text;
       clearPendingUi(state);
-      if (restore && !composerText()) setComposerText(restore);
+      restoreOriginalComposer(originalText);
       return;
     }
     if (pending) return;
 
     if (!state.swapping) {
-      if (composerCleared()) {
-        const restore = state.text;
+      if (!hasComposerAttachments()) {
+        const originalText = state.text;
         clearPendingUi(state);
-        if (restore && !composerText()) setComposerText(restore);
+        restoreOriginalComposer(originalText);
         return;
       }
       // 待发送气泡显示期间把输入框交还给用户；真正的发送前再临时换回原消息。
