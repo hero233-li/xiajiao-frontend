@@ -217,10 +217,70 @@ function installDshMobileUi(doc: Document, win: Window) {
     });
   };
 
+  // DSH 思考行默认是「鲸鱼图标 + 文字末尾三个点」。在 APK 里保留它的用时文案，
+  // 改成不旋转的圆环进度，三个点不再闪烁。
+  const decorateThinkingIndicator = () => {
+    doc.querySelectorAll<HTMLElement>('[data-chat-running="true"]').forEach((running) => {
+      const content = running.querySelector<HTMLElement>('[class*="_runningContent"]');
+      if (!content) return;
+
+      let indicator = running.querySelector<HTMLElement>('.xiaojiao-thinking-indicator');
+      if (!indicator) {
+        indicator = doc.createElement('span');
+        indicator.className = 'xiaojiao-thinking-indicator';
+        indicator.setAttribute('aria-hidden', 'true');
+        indicator.innerHTML =
+          '<svg class="xiaojiao-thinking-ring" viewBox="0 0 24 24" aria-hidden="true">' +
+            '<circle class="xiaojiao-thinking-ring-track" cx="12" cy="12" r="9"></circle>' +
+            '<circle class="xiaojiao-thinking-ring-arc" cx="12" cy="12" r="9" pathLength="100"></circle>' +
+          '</svg>' +
+          '<span class="xiaojiao-thinking-label"></span>';
+        content.appendChild(indicator);
+      }
+
+      const source = running.querySelector<HTMLElement>('[class*="_runningText"]');
+      const primaryText = source?.querySelector<HTMLElement>(
+        '[class*="_content"] [class*="_text"]:not([data-shimmer-text])',
+      );
+      const rawText = (primaryText?.textContent ?? source?.textContent ?? '')
+        .replace(/[\s.·…]+$/g, '');
+      const label = indicator.querySelector<HTMLElement>('.xiaojiao-thinking-label');
+      const text = rawText || '深度求索中';
+      if (label && label.textContent !== text) label.textContent = text;
+    });
+  };
+
+  // 图片上传时 DSH 只在底部画一条细进度条；改用缩略图正中的圆环进度。
+  // 细进度条保留布局但不可见，以便继续读取它的实际宽度来刷新圆环。
+  let uploadFrame = 0;
+  const syncUploadProgress = () => {
+    uploadFrame = 0;
+    let active = false;
+    doc
+      .querySelectorAll<HTMLElement>('[class*="_imageItem"] button[class*="_thumbnail"][aria-busy="true"]')
+      .forEach((thumbnail) => {
+        active = true;
+        const item = thumbnail.closest<HTMLElement>('[class*="_imageItem"]');
+        const track = item?.querySelector<HTMLElement>('[class*="_progressTrack"]');
+        const bar = item?.querySelector<HTMLElement>('[class*="_progressBar"]');
+        const trackWidth = track?.getBoundingClientRect().width ?? 0;
+        const barWidth = bar?.getBoundingClientRect().width ?? 0;
+        const ratio = trackWidth > 0 ? barWidth / trackWidth : 0;
+        const percent = Math.max(6, Math.min(100, Math.round(ratio * 100)));
+        thumbnail.style.setProperty('--xiaojiao-upload-progress', `${percent}%`);
+      });
+    if (active) uploadFrame = win.requestAnimationFrame(syncUploadProgress);
+  };
+  const startUploadProgress = () => {
+    if (!uploadFrame) uploadFrame = win.requestAnimationFrame(syncUploadProgress);
+  };
+
   let scheduled = 0;
   const hideMenuItems = () => {
     scheduled = 0;
     syncDeleteDialogOverlay(doc, win);
+    decorateThinkingIndicator();
+    startUploadProgress();
     doc.querySelectorAll<HTMLElement>('[role="menuitem"]').forEach((item) => {
       const text = (item.textContent ?? '').replace(/\s+/g, ' ').trim();
       if (hiddenMenuLabels.some((label) => text.includes(label))) {
@@ -246,7 +306,12 @@ function installDshMobileUi(doc: Document, win: Window) {
     scheduled = win.requestAnimationFrame(hideMenuItems);
   };
   const observer = new MutationObserver(scheduleHide);
-  observer.observe(doc.body ?? doc.documentElement, { childList: true, subtree: true });
+  observer.observe(doc.body ?? doc.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['aria-busy'],
+  });
   hideMenuItems();
 
   let startX = 0;
@@ -386,6 +451,19 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '.dsham_sidebarCardBtnDanger{color:#ff3b30 !important;}',
           '.dsham_sidebarCardBtn:active{background:rgba(0,0,0,.04) !important;}',
           '.pI_x6G_overlayLayer:has(.dsham_sidebarCardRoot){z-index:80 !important;}',
+          // 消息图片上传：正中的圆环进度替换底部细进度条。
+          '[class*="_imageItem"] [class*="_progressTrack"]{visibility:hidden !important;opacity:0 !important;pointer-events:none !important;}',
+          '[class*="_imageItem"] button[class*="_thumbnail"][aria-busy="true"]{position:relative !important;isolation:isolate !important;}',
+          '[class*="_imageItem"] button[class*="_thumbnail"][aria-busy="true"]::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:rgba(15,20,28,.34);pointer-events:none;}',
+          '[class*="_imageItem"] button[class*="_thumbnail"][aria-busy="true"]::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:2;border-radius:50%;pointer-events:none;background:conic-gradient(from -90deg,#fff 0 var(--xiaojiao-upload-progress,6%),rgba(255,255,255,.36) var(--xiaojiao-upload-progress,6%) 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.2px),#000 calc(100% - 2.6px));mask:radial-gradient(farthest-side,transparent calc(100% - 3.2px),#000 calc(100% - 2.6px));}',
+          // 思考状态：圆环进度（只填充，不旋转）替换鲸鱼图标和文字末尾三个点。
+          '[data-chat-running="true"] [class*="_runningIcon"],[data-chat-running="true"] [class*="_runningText"]{display:none !important;}',
+          '.xiaojiao-thinking-indicator{display:inline-flex !important;align-items:center !important;gap:7px !important;min-height:18px !important;color:#4e6ef2 !important;}',
+          '.xiaojiao-thinking-ring{display:block !important;width:16px !important;height:16px !important;flex:none !important;overflow:visible !important;transform:rotate(-90deg) !important;}',
+          '.xiaojiao-thinking-ring-track{fill:none;stroke:rgba(78,110,242,.22);stroke-width:2.4;}',
+          '.xiaojiao-thinking-ring-arc{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:xiaojiao-thinking-progress 2.4s cubic-bezier(.4,0,.2,1) infinite;}',
+          '@keyframes xiaojiao-thinking-progress{0%{stroke-dashoffset:100;opacity:.45}12%{opacity:1}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}',
+          '.xiaojiao-thinking-label{display:inline-block !important;font:inherit !important;color:currentColor !important;white-space:nowrap !important;}',
         ].join('');
         doc.head.appendChild(style);
       }
