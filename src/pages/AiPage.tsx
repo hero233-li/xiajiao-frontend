@@ -440,6 +440,10 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     conversationRoot()?.querySelector<HTMLElement>('[data-chat-flow][class*="_column"]')
     ?? conversationRoot()?.querySelector<HTMLElement>('[data-chat-flow]:not([data-step-process-content])')
     ?? null;
+  const pendingContainer = () =>
+    chatFlow()
+    ?? conversationRoot()?.querySelector<HTMLElement>('[data-slot="conversation.session"]')
+    ?? null;
 
   const buildPendingRow = (state: PendingSend) => {
     const row = doc.createElement('div');
@@ -485,9 +489,9 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     if (!state.active || state.sessionId !== currentSessionId()) return;
     if (!state.row) state.row = buildPendingRow(state);
     if (state.row.isConnected) return;
-    const flow = chatFlow();
-    if (!flow) return;
-    flow.appendChild(state.row);
+    const container = pendingContainer();
+    if (!container) return;
+    container.appendChild(state.row);
     win.requestAnimationFrame(() => {
       state.row?.scrollIntoView({ block: 'end', behavior: 'auto' });
     });
@@ -578,7 +582,7 @@ function installDshUploadSendUi(doc: Document, win: Window) {
     state.row = buildPendingRow(state);
     pendingBySession.set(sessionId, state);
     conversationRoot()?.classList.add(PENDING_CLASS);
-    chatFlow()?.appendChild(state.row);
+    pendingContainer()?.appendChild(state.row);
     if (state.text) setComposerText('');
     win.requestAnimationFrame(() => {
       state.row?.scrollIntoView({ block: 'end', behavior: 'auto' });
