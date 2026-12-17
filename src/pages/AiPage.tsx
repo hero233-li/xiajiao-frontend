@@ -427,9 +427,7 @@ function installDshUploadSendUi(doc: Document, win: Window) {
   const restoreOriginalComposer = (text: string) => {
     const restore = text;
     if (!restore) return;
-    const draft = composerText();
-    if (!draft) setComposerText(restore);
-    else if (draft !== restore) setComposerText(`${restore}\n${draft}`);
+    if (!composerText()) setComposerText(restore);
   };
   const userFlowKeys = () => Array.from(
     conversationRoot()?.querySelectorAll<HTMLElement>('[data-chat-flow-kind="user"]') ?? [],
@@ -785,6 +783,8 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '[data-slot="conversation.input.attachments"] [class*="_imageItem"]:has(button[aria-busy="true"]) [class*="remove"]{z-index:7 !important;}',
           // 上传中仍保持发送按钮为可点击的视觉状态；实际点击由下方脚本接管。
           'button[aria-label="发送消息"].xiaojiao-upload-send-ready{opacity:1 !important;pointer-events:auto !important;cursor:pointer !important;}',
+          // 点击发送后，输入栏不再显示正在上传的原附件；附件仍保留在 DSH 中继续上传并在完成后自动发送。
+          '.xiaojiao-upload-pending [data-slot="conversation.input.attachments"]{display:none !important;}',
           // 待发送消息只放在对话流里，不遮挡也不再替换输入栏；用户可继续打字。
           '.xiaojiao-upload-pending-row{display:flex;justify-content:flex-end;width:100%;box-sizing:border-box;padding:8px 16px 0;pointer-events:none;}',
           '.xiaojiao-upload-pending-bubble{display:flex;flex-direction:column;gap:8px;max-width:82%;padding:10px 14px;border-radius:20px;background:#edf3fe;color:#0f1115;font-size:14px;line-height:22px;word-break:break-word;}',
