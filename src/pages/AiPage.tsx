@@ -304,6 +304,269 @@ function installDshMobileUi(doc: Document, win: Window) {
   doc.addEventListener('touchcancel', onTouchCancel, { passive: true });
 }
 
+function installDshUploadSendUi(doc: Document, win: Window) {
+  if (!doc.body || doc.documentElement.dataset.xiajiaoUploadUi === '1') return;
+
+  const ATTACHMENT_SLOT = '[data-slot="conversation.input.attachments"]';
+  const SEND_BUTTON = 'button[aria-label="发送消息"]';
+  const SEND_READY_CLASS = 'xiaojiao-upload-send-ready';
+  const PENDING_BODY_CLASS = 'xiaojiao-upload-pending';
+  const PENDING_ROW_ID = 'xiaojiao-upload-pending-row';
+
+  type PendingSend = {
+    active: boolean;
+    triggered: boolean;
+    startedAt: number;
+    triggeredAt: number;
+    text: string;
+    previews: string[];
+    beforeKeys: string[];
+    row: HTMLElement | null;
+  };
+
+  const state: PendingSend = {
+    active: false,
+    triggered: false,
+    startedAt: 0,
+    triggeredAt: 0,
+    text: '',
+    previews: [],
+    beforeKeys: [],
+    row: null,
+  };
+
+  const attachmentSlot = () =>
+    doc.querySelector<HTMLElement>(ATTACHMENT_SLOT);
+  const sendButton = () =>
+    doc.querySelector<HTMLButtonElement>(SEND_BUTTON);
+  const uploadPending = () => {
+    const slot = attachmentSlot();
+    if (!slot) return false;
+    return Boolean(
+      slot.querySelector('button[aria-busy="true"]')
+      || slot.querySelector('[class*="progressTrack"]'),
+    );
+  };
+  const uploadFailed = () => {
+    const slot = attachmentSlot();
+    if (!slot) return false;
+    const failed = slot.querySelector(
+      '[class*="thumbnailFailed"], [class*="failureGlyph"], [class*="fileFailed"], [class*="failed"]',
+    );
+    return Boolean(failed);
+  };
+  const composerText = () => {
+    const editor = doc.querySelector<HTMLElement>('[data-composer-input]');
+    return (editor?.innerText ?? editor?.textContent ?? '')
+      .replace(/\u00a0/g, ' ')
+      .trim();
+  };
+  const composerPreviews = () => {
+    const slot = attachmentSlot();
+    if (!slot) return [];
+    return Array.from(slot.querySelectorAll<HTMLImageElement>('button[aria-busy] img'))
+      .map((image) => image.currentSrc || image.src)
+      .filter(Boolean);
+  };
+  const userFlowKeys = () => Array.from(
+    doc.querySelectorAll<HTMLElement>('[data-chat-flow-kind="user"]'),
+  ).map((item) =>
+    item.getAttribute('data-chat-flow-key')
+    ?? item.getAttribute('data-chat-node-key')
+    ?? '',
+  ).filter(Boolean);
+  const chatFlow = () =>
+    doc.querySelector<HTMLElement>('[data-chat-flow][class*="_column"]')
+    ?? doc.querySelector<HTMLElement>('[data-chat-flow]:not([data-step-process-content])');
+
+  const buildPendingRow = () => {
+    const row = doc.createElement('div');
+    row.id = PENDING_ROW_ID;
+    row.className = 'xiaojiao-upload-pending-row';
+    row.setAttribute('data-xiaojiao-upload-pending', '1');
+
+    const bubble = doc.createElement('div');
+    bubble.className = 'xiaojiao-upload-pending-bubble';
+    if (state.text) {
+      const text = doc.createElement('div');
+      text.className = 'xiaojiao-upload-pending-text';
+      text.textContent = state.text;
+      bubble.appendChild(text);
+    }
+    if (state.previews.length) {
+      const previews = doc.createElement('div');
+      previews.className = 'xiaojiao-upload-pending-previews';
+      state.previews.forEach((src) => {
+        const preview = doc.createElement('div');
+        preview.className = 'xiaojiao-upload-pending-preview';
+        const image = doc.createElement('img');
+        image.src = src;
+        image.alt = '';
+        image.decoding = 'async';
+        preview.appendChild(image);
+        previews.appendChild(preview);
+      });
+      bubble.appendChild(previews);
+    }
+    const status = doc.createElement('div');
+    status.className = 'xiaojiao-upload-pending-status';
+    status.textContent = state.previews.length ? '图片上传中…' : '正在发送…';
+    bubble.appendChild(status);
+    row.appendChild(bubble);
+    return row;
+  };
+
+  const ensurePendingRow = () => {
+    if (!state.active) return;
+    if (!state.row) state.row = buildPendingRow();
+    if (state.row.isConnected) return;
+    const flow = chatFlow();
+    if (!flow) return;
+    flow.appendChild(state.row);
+    win.requestAnimationFrame(() => {
+      state.row?.scrollIntoView({ block: 'end', behavior: 'auto' });
+    });
+  };
+
+  const clearPendingUi = () => {
+    state.active = false;
+    state.triggered = false;
+    state.startedAt = 0;
+    state.triggeredAt = 0;
+    state.text = '';
+    state.previews = [];
+    state.beforeKeys = [];
+    state.row?.remove();
+    state.row = null;
+    doc.body?.classList.remove(PENDING_BODY_CLASS);
+    sendButton()?.classList.remove(SEND_READY_CLASS);
+  };
+
+  const hasNewUserMessage = () => Array.from(
+    doc.querySelectorAll<HTMLElement>('[data-chat-flow-kind="user"]'),
+  ).some((item) => {
+    const key = item.getAttribute('data-chat-flow-key')
+      ?? item.getAttribute('data-chat-node-key')
+      ?? '';
+    return Boolean(key) && !state.beforeKeys.includes(key);
+  });
+  const composerCleared = () => {
+    const slot = attachmentSlot();
+    return !composerText() && !slot?.querySelector(
+      'button[aria-busy], [class*="_imageItem"], [class*="_fileItem"]',
+    );
+  };
+  const hasVisibleMenu = () => Array.from(
+    doc.querySelectorAll<HTMLElement>('[role="listbox"], [role="menu"]'),
+  ).some((element) => {
+    const rect = element.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  });
+
+  let syncScheduled = 0;
+  const scheduleSync = () => {
+    if (syncScheduled) return;
+    syncScheduled = win.requestAnimationFrame(() => {
+      syncScheduled = 0;
+      sync();
+    });
+  };
+
+  const startPendingSend = (event?: Event) => {
+    if (state.active) {
+      event?.preventDefault();
+      event?.stopPropagation();
+      return;
+    }
+    if (!uploadPending() || !sendButton()) return;
+
+    event?.preventDefault();
+    event?.stopImmediatePropagation();
+    state.active = true;
+    state.triggered = false;
+    state.startedAt = Date.now();
+    state.triggeredAt = 0;
+    state.text = composerText();
+    state.previews = composerPreviews();
+    state.beforeKeys = userFlowKeys();
+    state.row = buildPendingRow();
+    doc.body?.classList.add(PENDING_BODY_CLASS);
+    chatFlow()?.appendChild(state.row);
+    win.requestAnimationFrame(() => {
+      state.row?.scrollIntoView({ block: 'end', behavior: 'auto' });
+    });
+    sync();
+  };
+
+  const sync = () => {
+    const pending = uploadPending();
+    const button = sendButton();
+    button?.classList.toggle(SEND_READY_CLASS, pending);
+
+    if (!state.active) return;
+    ensurePendingRow();
+
+    if (state.triggered) {
+      if (
+        hasNewUserMessage()
+        || (Date.now() - state.triggeredAt > 900 && composerCleared())
+        || Date.now() - state.triggeredAt > 15000
+      ) {
+        clearPendingUi();
+      }
+      return;
+    }
+
+    if (uploadFailed()) {
+      clearPendingUi();
+      return;
+    }
+    if (!pending && button && !button.disabled) {
+      state.triggered = true;
+      state.triggeredAt = Date.now();
+      button.click();
+      return;
+    }
+  };
+
+  const onPointerDown = (event: PointerEvent) => {
+    if (!uploadPending()) return;
+    const target = event.target as Element | null;
+    if (!target || typeof target.closest !== 'function') return;
+    if (!target.closest(SEND_BUTTON)) return;
+    startPendingSend(event);
+  };
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (
+      !uploadPending()
+      || event.key !== 'Enter'
+      || event.shiftKey
+      || event.ctrlKey
+      || event.metaKey
+      || event.altKey
+      || event.isComposing
+    ) return;
+    const target = event.target as Element | null;
+    if (!target || typeof target.closest !== 'function') return;
+    if (!target.closest('[data-composer-input]') || hasVisibleMenu()) return;
+    startPendingSend(event);
+  };
+
+  doc.addEventListener('pointerdown', onPointerDown, true);
+  doc.addEventListener('keydown', onKeyDown, true);
+  const observer = new MutationObserver(scheduleSync);
+  observer.observe(doc.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['aria-busy', 'disabled'],
+  });
+  win.setInterval(sync, 250);
+  doc.documentElement.dataset.xiajiaoUploadUi = '1';
+  sync();
+}
+
 export function AiPage({ active = true }: { active?: boolean }) {
   const cachedUrl = getCachedDshLaunchUrl();
   const [state, setState] = useState<DshState>(() =>
@@ -386,12 +649,40 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '.dsham_sidebarCardBtnDanger{color:#ff3b30 !important;}',
           '.dsham_sidebarCardBtn:active{background:rgba(0,0,0,.04) !important;}',
           '.pI_x6G_overlayLayer:has(.dsham_sidebarCardRoot){z-index:80 !important;}',
+          // 上传中：缩略图上显示环形 loading，隐藏底部的细进度条。
+          '@keyframes xiajiao-upload-spin{to{transform:rotate(360deg);}}',
+          '[data-slot="conversation.input.attachments"] [class*="_imageItem"] [class*="progressTrack"]{display:none !important;}',
+          '[data-slot="conversation.input.attachments"] [class*="_imageItem"]:has(button[aria-busy="true"])::after{content:"";position:absolute;inset:50% auto auto 50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:xiajiao-upload-spin .8s linear infinite;box-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none;z-index:6;}',
+          // 上传中仍保持发送按钮为可点击的视觉状态；实际点击由下方脚本接管。
+          'button[aria-label="发送消息"].xiaojiao-upload-send-ready{opacity:1 !important;pointer-events:auto !important;cursor:pointer !important;}',
+          // 用户点击发送后，composer 暂时让位给对话里的 pending 消息。
+          'body.xiaojiao-upload-pending [data-composer-card]{position:relative !important;}',
+          'body.xiaojiao-upload-pending [data-composer-card] > *{opacity:.15 !important;pointer-events:none !important;}',
+          'body.xiaojiao-upload-pending [data-composer-card]::after{content:"图片上传中，完成后自动发送…";position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:12px;border-radius:inherit;background:color-mix(in srgb,var(--dsw-alias-bg-base,#fff) 82%,transparent);color:var(--dsw-alias-label-secondary,#6b7280);font-size:13px;font-weight:500;line-height:20px;text-align:center;pointer-events:none;}',
+          '.xiaojiao-upload-pending-row{display:flex;justify-content:flex-end;width:100%;box-sizing:border-box;padding:8px 16px 0;pointer-events:none;}',
+          '.xiaojiao-upload-pending-bubble{display:flex;flex-direction:column;gap:8px;max-width:82%;padding:10px 14px;border-radius:20px;background:#edf3fe;color:#0f1115;font-size:14px;line-height:22px;word-break:break-word;}',
+          '.xiaojiao-upload-pending-text{white-space:pre-wrap;overflow-wrap:anywhere;}',
+          '.xiaojiao-upload-pending-previews{display:flex;flex-wrap:wrap;gap:6px;}',
+          '.xiaojiao-upload-pending-preview{position:relative;width:52px;height:52px;border-radius:10px;overflow:hidden;background:#dfe7f5;flex:none;}',
+          '.xiaojiao-upload-pending-preview img{display:block;width:100%;height:100%;object-fit:cover;opacity:.72;}',
+          '.xiaojiao-upload-pending-preview::after{content:"";position:absolute;inset:50% auto auto 50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:xiajiao-upload-spin .8s linear infinite;box-shadow:0 1px 4px rgba(0,0,0,.35);}',
+          '.xiaojiao-upload-pending-status{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:#6b7280;}',
+          '.xiaojiao-upload-pending-status::before{content:"";width:12px;height:12px;flex:none;box-sizing:border-box;border:2px solid rgba(15,17,21,.16);border-top-color:#3b82f6;border-radius:50%;animation:xiajiao-upload-spin .8s linear infinite;}',
         ].join('');
         doc.head.appendChild(style);
       }
-      installDshMobileUi(doc, win);
+      try {
+        installDshMobileUi(doc, win);
+      } catch {
+        /* 保持原有图标按钮的创建，不被某个增强器异常阻断。 */
+      }
       ensureNewChatButton(doc);
       ensurePhoneButton(doc, win);
+      try {
+        installDshUploadSendUi(doc, win);
+      } catch {
+        /* 上传增强失败不影响 composer 和顶部图标。 */
+      }
     } catch {
       /* 仅在 APK 同源 iframe 中生效。 */
     }
