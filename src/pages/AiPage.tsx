@@ -106,6 +106,31 @@ function ensurePhoneButton(doc: Document, win: Window) {
   doc.body.appendChild(button);
 }
 
+function syncDeleteDialogOverlay(doc: Document, win: Window) {
+  const frame = win.frameElement as HTMLElement | null;
+  const outerDoc = frame?.ownerDocument;
+  const outerWin = outerDoc?.defaultView;
+  if (!frame || !outerDoc || !outerWin) return;
+
+  const open =
+    !frame.closest('section[aria-hidden="true"]') &&
+    Boolean(doc.querySelector('.dsham_sidebarCardRoot'));
+  outerDoc.body?.classList.toggle('xiaojiao-apk-delete-open', open);
+  if (!open) return;
+
+  const rect = frame.getBoundingClientRect();
+  // 确认弹窗虽然位于 DSH iframe 内，但要按 APK 的外层视口居中，
+  // 并把 DSH 内的蒙层延展到外层底部导航区域。
+  doc.documentElement.style.setProperty(
+    '--xiajiao-delete-center-x',
+    `${outerWin.innerWidth / 2 - rect.left}px`,
+  );
+  doc.documentElement.style.setProperty(
+    '--xiajiao-delete-center-y',
+    `${outerWin.innerHeight / 2 - rect.top}px`,
+  );
+}
+
 function installDshMobileUi(doc: Document, win: Window) {
   if (doc.documentElement.dataset.xiajiaoApkUi === '1') return;
   doc.documentElement.dataset.xiajiaoApkUi = '1';
@@ -195,6 +220,7 @@ function installDshMobileUi(doc: Document, win: Window) {
   let scheduled = 0;
   const hideMenuItems = () => {
     scheduled = 0;
+    syncDeleteDialogOverlay(doc, win);
     doc.querySelectorAll<HTMLElement>('[role="menuitem"]').forEach((item) => {
       const text = (item.textContent ?? '').replace(/\s+/g, ' ').trim();
       if (hiddenMenuLabels.some((label) => text.includes(label))) {
@@ -348,10 +374,10 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '#xiajiao-apk-phone svg{width:18px !important;height:18px !important;}',
           'html:has([data-shortcut-modal="sidebar"][aria-modal="true"]) #xiajiao-apk-phone{display:none !important;}',
           'html:has([data-shortcut-modal="sidebar"][aria-modal="true"]) div:has(> button[aria-label^="选择模型"]){visibility:hidden !important;}',
-          // 删除会话确认框：留在侧边栏内部，并使用豆包风格的确认卡片。
+          // 删除会话确认框：按 APK 外层视口居中，并使用豆包风格的确认卡片。
           '.dsham_sidebarCardRoot{z-index:1300 !important;pointer-events:auto !important;}',
           '.dsham_sidebarCardBackdrop{background:rgba(32,38,45,.42) !important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}',
-          '.dsham_sidebarCard{left:140px !important;top:50% !important;transform:translate(-50%,-50%) !important;width:248px !important;min-width:0 !important;max-width:calc(100vw - 24px) !important;padding:22px 16px 0 !important;gap:10px !important;border-radius:18px !important;background:#fff !important;color:#1f2329 !important;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 18px 48px rgba(0,0,0,.22) !important;text-align:center !important;overflow:hidden !important;}',
+          '.dsham_sidebarCard{left:var(--xiajiao-delete-center-x,50%) !important;top:var(--xiajiao-delete-center-y,50%) !important;transform:translate(-50%,-50%) !important;width:248px !important;min-width:0 !important;max-width:calc(100vw - 24px) !important;padding:22px 16px 0 !important;gap:10px !important;border-radius:18px !important;background:#fff !important;color:#1f2329 !important;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 18px 48px rgba(0,0,0,.22) !important;text-align:center !important;overflow:hidden !important;}',
           '.dsham_sidebarCardTitle{font-size:17px !important;line-height:24px !important;font-weight:700 !important;color:#1f2329 !important;text-align:center !important;margin:0 !important;}',
           '.dsham_sidebarCardDesc{font-size:13px !important;line-height:19px !important;color:#6b7280 !important;text-align:center !important;margin:0 !important;padding:0 2px !important;}',
           '.dsham_sidebarCardFooter{display:flex !important;width:auto !important;margin:8px -16px 0 !important;padding:0 !important;gap:0 !important;border-top:1px solid #eceff3 !important;align-items:stretch !important;justify-content:stretch !important;}',
@@ -649,9 +675,18 @@ export function AiPage({ active = true }: { active?: boolean }) {
     applyDshFrameStyles();
     const timer = window.setInterval(applyDshFrameStyles, 50);
     const stop = window.setTimeout(() => window.clearInterval(timer), 15_000);
+    const syncOverlay = () => {
+      const frame = iframeRef.current;
+      const doc = frame?.contentDocument;
+      const win = frame?.contentWindow;
+      if (doc && win) syncDeleteDialogOverlay(doc, win);
+    };
+    window.addEventListener('resize', syncOverlay);
     return () => {
       window.clearInterval(timer);
       window.clearTimeout(stop);
+      window.removeEventListener('resize', syncOverlay);
+      document.body.classList.remove('xiaojiao-apk-delete-open');
     };
   }, [state, launchUrl, applyDshFrameStyles]);
 
@@ -674,8 +709,13 @@ export function AiPage({ active = true }: { active?: boolean }) {
     if (!active) {
       setMediaSheetOpen(false);
       closePhoneMode();
+      if (isApkShell) document.body.classList.remove('xiaojiao-apk-delete-open');
     }
-  }, [active, closePhoneMode]);
+  }, [active, closePhoneMode, isApkShell]);
+
+  useEffect(() => () => {
+    if (isApkShell) document.body.classList.remove('xiaojiao-apk-delete-open');
+  }, [isApkShell]);
 
   // DSH 插件在 APK iframe 里点击「添加」时，通过同源顶层页面唤起本地弹层。
   useEffect(() => {

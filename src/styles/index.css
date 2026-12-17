@@ -98,6 +98,28 @@ body,
   padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
 }
 
+/* APK 中 DSH iframe 的删除会话确认框打开时，把蒙层延伸到外层底部导航。
+   iframe 内的蒙层负责主内容区，这一层只负责盖住外层导航区域。 */
+body.xiaojiao-apk-delete-open::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: auto;
+  background: rgba(32, 38, 45, 0.42);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+body.xiaojiao-apk-delete-open .app-main-wrap {
+  position: relative;
+  z-index: 50;
+}
+
+body.xiaojiao-apk-delete-open nav[aria-label='快捷导航'] {
+  pointer-events: none;
+}
+
 @media (min-width: 1024px) {
   .app-main-wrap {
     padding-bottom: 0;
