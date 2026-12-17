@@ -408,10 +408,12 @@ function installDshUploadSendUi(doc: Document, win: Window) {
       });
       bubble.appendChild(previews);
     }
-    const status = doc.createElement('div');
-    status.className = 'xiaojiao-upload-pending-status';
-    status.textContent = state.previews.length ? '图片上传中…' : '正在发送…';
-    bubble.appendChild(status);
+    if (!state.previews.length) {
+      const status = doc.createElement('div');
+      status.className = 'xiaojiao-upload-pending-status';
+      status.textContent = '正在发送…';
+      bubble.appendChild(status);
+    }
     row.appendChild(bubble);
     return row;
   };
@@ -652,7 +654,10 @@ export function AiPage({ active = true }: { active?: boolean }) {
           // 上传中：缩略图上显示环形 loading，隐藏底部的细进度条。
           '@keyframes xiajiao-upload-spin{to{transform:rotate(360deg);}}',
           '[data-slot="conversation.input.attachments"] [class*="_imageItem"] [class*="progressTrack"]{display:none !important;}',
-          '[data-slot="conversation.input.attachments"] [class*="_imageItem"]:has(button[aria-busy="true"])::after{content:"";position:absolute;inset:50% auto auto 50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:xiajiao-upload-spin .8s linear infinite;box-shadow:0 1px 4px rgba(0,0,0,.35);pointer-events:none;z-index:6;}',
+          '[data-slot="conversation.input.attachments"] [class*="_imageItem"]:has(button[aria-busy="true"]){position:relative !important;}',
+          '[data-slot="conversation.input.attachments"] [class*="_imageItem"]:has(button[aria-busy="true"])::before{content:"";position:absolute;inset:0;border-radius:10px;background:rgba(18,22,28,.38);pointer-events:none;z-index:5;}',
+          '[data-slot="conversation.input.attachments"] [class*="_imageItem"]:has(button[aria-busy="true"])::after{content:"";position:absolute;inset:50% auto auto 50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:2.5px solid rgba(255,255,255,.42);border-top-color:#fff;border-radius:50%;animation:xiajiao-upload-spin .8s linear infinite;box-shadow:0 1px 5px rgba(0,0,0,.35);pointer-events:none;z-index:6;}',
+          '[data-slot="conversation.input.attachments"] [class*="_imageItem"]:has(button[aria-busy="true"]) [class*="remove"]{z-index:7 !important;}',
           // 上传中仍保持发送按钮为可点击的视觉状态；实际点击由下方脚本接管。
           'button[aria-label="发送消息"].xiaojiao-upload-send-ready{opacity:1 !important;pointer-events:auto !important;cursor:pointer !important;}',
           // 用户点击发送后，composer 暂时让位给对话里的 pending 消息。
@@ -664,10 +669,10 @@ export function AiPage({ active = true }: { active?: boolean }) {
           '.xiaojiao-upload-pending-text{white-space:pre-wrap;overflow-wrap:anywhere;}',
           '.xiaojiao-upload-pending-previews{display:flex;flex-wrap:wrap;gap:6px;}',
           '.xiaojiao-upload-pending-preview{position:relative;width:52px;height:52px;border-radius:10px;overflow:hidden;background:#dfe7f5;flex:none;}',
-          '.xiaojiao-upload-pending-preview img{display:block;width:100%;height:100%;object-fit:cover;opacity:.72;}',
-          '.xiaojiao-upload-pending-preview::after{content:"";position:absolute;inset:50% auto auto 50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:xiajiao-upload-spin .8s linear infinite;box-shadow:0 1px 4px rgba(0,0,0,.35);}',
+          '.xiaojiao-upload-pending-preview img{display:block;width:100%;height:100%;object-fit:cover;opacity:1;}',
+          '.xiaojiao-upload-pending-preview::before{content:"";position:absolute;inset:0;background:rgba(18,22,28,.36);pointer-events:none;z-index:1;}',
+          '.xiaojiao-upload-pending-preview::after{content:"";position:absolute;inset:50% auto auto 50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:2.5px solid rgba(255,255,255,.42);border-top-color:#fff;border-radius:50%;animation:xiajiao-upload-spin .8s linear infinite;box-shadow:0 1px 5px rgba(0,0,0,.35);pointer-events:none;z-index:2;}',
           '.xiaojiao-upload-pending-status{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:#6b7280;}',
-          '.xiaojiao-upload-pending-status::before{content:"";width:12px;height:12px;flex:none;box-sizing:border-box;border:2px solid rgba(15,17,21,.16);border-top-color:#3b82f6;border-radius:50%;animation:xiajiao-upload-spin .8s linear infinite;}',
         ].join('');
         doc.head.appendChild(style);
       }
