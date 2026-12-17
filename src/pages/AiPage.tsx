@@ -694,7 +694,7 @@ export function AiPage({ active = true }: { active?: boolean }) {
           'button[aria-label="发送消息"].xiaojiao-upload-send-ready{opacity:1 !important;pointer-events:auto !important;cursor:pointer !important;}',
           // 用户点击发送后，composer 暂时让位给对话里的 pending 消息。
           '[data-conversation-content].xiaojiao-upload-pending [data-composer-card]{position:relative !important;}',
-          '[data-conversation-content].xiaojiao-upload-pending [data-composer-card] > *{opacity:0 !important;pointer-events:none !important;}',
+          '[data-conversation-content].xiaojiao-upload-pending [data-composer-card] *{opacity:0 !important;pointer-events:none !important;}',
           '[data-conversation-content].xiaojiao-upload-pending [data-composer-card]::after{content:"图片上传中，完成后自动发送…";position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:12px;border-radius:inherit;background:color-mix(in srgb,var(--dsw-alias-bg-base,#fff) 82%,transparent);color:var(--dsw-alias-label-secondary,#6b7280);font-size:13px;font-weight:500;line-height:20px;text-align:center;pointer-events:none;}',
           '.xiaojiao-upload-pending-row{display:flex;justify-content:flex-end;width:100%;box-sizing:border-box;padding:8px 16px 0;pointer-events:none;}',
           '.xiaojiao-upload-pending-bubble{display:flex;flex-direction:column;gap:8px;max-width:82%;padding:10px 14px;border-radius:20px;background:#edf3fe;color:#0f1115;font-size:14px;line-height:22px;word-break:break-word;}',
