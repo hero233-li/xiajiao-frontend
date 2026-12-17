@@ -217,9 +217,91 @@ function installDshMobileUi(doc: Document, win: Window) {
     });
   };
 
+  let internalOverflowClick = false;
+  let overflowRetry = 0;
+  const lastOverflowClick = new WeakMap<Element, number>();
+  const clickOverflow = (button: HTMLButtonElement) => {
+    const now = Date.now();
+    if (now - (lastOverflowClick.get(button) ?? 0) < 500) return false;
+    lastOverflowClick.set(button, now);
+    internalOverflowClick = true;
+    try {
+      button.click();
+    } finally {
+      internalOverflowClick = false;
+    }
+    return true;
+  };
+  const retrySidebarOverflow = () => {
+    if (overflowRetry) return;
+    overflowRetry = win.setTimeout(() => {
+      overflowRetry = 0;
+      scheduleHide();
+    }, 520);
+  };
+  const syncSidebarSessionList = () => {
+    const sidebar = doc.querySelector<HTMLElement>('[data-shortcut-modal="sidebar"]');
+    if (!sidebar) return;
+    const buttons = Array.from(
+      sidebar.querySelectorAll<HTMLButtonElement>('button[class*="_sessionOverflowButton"]'),
+    );
+    if (!buttons.length) return;
+
+    // DSH 的 overflow 按钮是 groupSection 的直接子元素；会话行可能被脚本按窗口高度
+    // 折叠，因此实际数量要加回 aria-expanded=false 按钮文案里的隐藏数量。
+    let total = sidebar.querySelectorAll('[role="treeitem"][class*="_sessionRow"]').length;
+    buttons.forEach((button) => {
+      if (button.getAttribute('aria-expanded') === 'true') return;
+      const match = (button.textContent ?? '').match(/\d+/);
+      if (match) total += Number(match[0]);
+    });
+    const showAll = total <= 10;
+
+    buttons.forEach((button) => {
+      const group = button.parentElement as HTMLElement | null;
+      if (!group) return;
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+
+      if (showAll) {
+        // 10 条以内不是“折叠列表”，全部展开并彻底隐藏入口（包括收起入口）。
+        group.dataset.xiajiaoSmallList = '1';
+        delete group.dataset.xiajiaoExpandAll;
+        if (expanded) {
+          button.style.setProperty('display', 'none', 'important');
+        } else {
+          button.style.removeProperty('display');
+          if (!clickOverflow(button)) retrySidebarOverflow();
+        }
+        return;
+      }
+
+      // 超过 10 条后恢复 DSH 默认折叠态和“展开更多/收起”入口。
+      button.style.removeProperty('display');
+      if (group.dataset.xiajiaoSmallList === '1') {
+        delete group.dataset.xiajiaoSmallList;
+        delete group.dataset.xiajiaoExpandAll;
+        if (expanded && !clickOverflow(button)) retrySidebarOverflow();
+        return;
+      }
+      // 用户点“展开更多”后，连续展开到全部可见（DSH 原生每次只增加 5 条）。
+      if (group.dataset.xiajiaoExpandAll === '1') {
+        if (expanded) {
+          delete group.dataset.xiajiaoExpandAll;
+        } else if (!clickOverflow(button)) {
+          retrySidebarOverflow();
+        }
+      }
+    });
+  };
+
   let scheduled = 0;
   const hideMenuItems = () => {
     scheduled = 0;
+    try {
+      syncSidebarSessionList();
+    } catch {
+      /* 侧边栏列表同步失败不影响其他移动端增强。 */
+    }
     syncDeleteDialogOverlay(doc, win);
     doc.querySelectorAll<HTMLElement>('[role="menuitem"]').forEach((item) => {
       const text = (item.textContent ?? '').replace(/\s+/g, ' ').trim();
@@ -245,6 +327,19 @@ function installDshMobileUi(doc: Document, win: Window) {
     if (scheduled) return;
     scheduled = win.requestAnimationFrame(hideMenuItems);
   };
+  doc.addEventListener(
+    'click',
+    (event) => {
+      if (internalOverflowClick) return;
+      const target = event.target instanceof Element ? event.target : null;
+      const button = target?.closest<HTMLButtonElement>('button[class*="_sessionOverflowButton"]');
+      if (!button || button.getAttribute('aria-expanded') !== 'false') return;
+      const group = button.parentElement as HTMLElement | null;
+      if (group) group.dataset.xiajiaoExpandAll = '1';
+      scheduleHide();
+    },
+    true,
+  );
   const observer = new MutationObserver(scheduleHide);
   observer.observe(doc.body ?? doc.documentElement, { childList: true, subtree: true });
   hideMenuItems();
