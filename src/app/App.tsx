@@ -263,14 +263,7 @@ export function App() {
             </RequirePermission>
           }
         />
-        <Route
-          path="/me"
-          element={
-            <RequirePermission permission="me">
-              <MyPage />
-            </RequirePermission>
-          }
-        />
+        <Route path="/me" element={<MyPage />} />
         <Route
           path="/exams"
           element={

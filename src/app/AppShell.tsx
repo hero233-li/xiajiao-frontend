@@ -41,21 +41,34 @@ const MOBILE_TABS = [
     icon: Languages,
     active: (p: string) => p.startsWith('/english'),
   },
-  { to: '/me', label: '我的', permission: 'me', icon: UserRound, active: (p: string) => p === '/me' },
   {
     to: '/other/ai-trainer',
-    label: '人工智能',
+    label: '人工智能三级',
     permission: 'other:ai-trainer',
     icon: Award,
     active: (p: string) => p.startsWith('/other/ai-trainer'),
+  },
+  {
+    to: '/me',
+    label: '我的',
+    permission: null as string | null,
+    icon: UserRound,
+    active: (p: string) => p === '/me',
   },
 ];
 
 function MobileTabBar({ permissions }: { permissions: ReadonlySet<string> }) {
   const { pathname } = useLocation();
-  const baseTabs = MOBILE_TABS.slice(0, 5).filter((tab) => permissions.has(tab.permission));
-  const visibleTabs =
-    baseTabs.length > 0 ? baseTabs : MOBILE_TABS.slice(5).filter((tab) => permissions.has(tab.permission));
+  const hasFullClassicTabs =
+    permissions.has('today') &&
+    permissions.has('tasks') &&
+    permissions.has('ai') &&
+    permissions.has('english');
+  const visibleTabs = MOBILE_TABS.filter((tab) => {
+    if (tab.permission === null) return true;
+    if (tab.permission === 'other:ai-trainer' && hasFullClassicTabs) return false;
+    return permissions.has(tab.permission);
+  });
 
   if (visibleTabs.length <= 1) return null;
 

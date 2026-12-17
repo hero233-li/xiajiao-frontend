@@ -20,7 +20,9 @@ import { useAccess } from '../lib/permissions';
 import { useSession } from '../lib/useSession';
 import { useStudyTracker, type SyncState } from '../lib/studyTracker';
 import { useOpenNavDrawer } from '../app/NavDrawerContext';
+import { filterNavGroups } from '../app/nav';
 import { AdminPermissionsPanel } from '../components/AdminPermissionsPanel';
+import { AdminApkRolloutPanel } from '../components/AdminApkRolloutPanel';
 
 type ProbeState = 'checking' | 'up' | 'warn' | 'down';
 
@@ -129,9 +131,9 @@ async function probeDsh(): Promise<Probe> {
     });
     const latencyMs = Math.round(performance.now() - started);
     if (!DSH_IS_SAME_ORIGIN || res.type === 'opaque') return { state: 'up', latencyMs, detail: '在线' };
-    if (res.ok) return { state: 'up', latencyMs, detail: '在线 · 已登录' };
+    if (res.ok) return { state: 'up', latencyMs, detail: '在线（已登录）' };
     if (res.status === 401 || res.status === 403) {
-      return { state: 'up', latencyMs, detail: '在线 · 需登录' };
+      return { state: 'up', latencyMs, detail: '在线（需登录）' };
     }
     return { state: 'down', latencyMs, detail: `HTTP ${res.status}` };
   } catch (error) {
@@ -220,6 +222,17 @@ function AccountRow({
       <dd className={`min-w-0 break-words text-right ${tone ?? 'text-ink'}`}>{value}</dd>
     </div>
   );
+}
+
+function StudySyncRow() {
+  const { syncState } = useStudyTracker();
+  const syncTone =
+    syncState === 'offline'
+      ? 'text-warn'
+      : syncState === 'ready' || syncState === 'saved'
+        ? 'text-success-ink'
+        : 'text-secondary';
+  return <AccountRow label="学习数据" value={SYNC_LABEL[syncState]} tone={syncTone} />;
 }
 
 const PROBE_META: Record<ProbeState, { label: string; dot: string; text: string }> = {
@@ -322,12 +335,12 @@ function UsageRow({
 }
 
 export function MyPage() {
+  const isApk = import.meta.env.MODE === 'apk';
   const session = useSession();
   const access = useAccess();
   const cachedUser = session?.user ?? null;
   const navigate = useNavigate();
   const openDrawer = useOpenNavDrawer();
-  const { syncState } = useStudyTracker();
 
   const [profile, setProfile] = useState<User | null>(cachedUser);
   const [api, setApi] = useState<Probe>(CHECKING);
@@ -340,9 +353,16 @@ export function MyPage() {
   const runningRef = useRef(false);
 
   const user = profile ?? cachedUser;
+  const isAdmin = user?.role === 'ADMIN' && access.permissionSet.has('admin');
+  const showServerPanel = !isApk && isAdmin;
+  const canUseStudyTracker =
+    access.permissionSet.has('today') ||
+    access.permissionSet.has('tasks') ||
+    access.permissionSet.has('english') ||
+    access.permissionSet.has('code');
 
   const check = useCallback(async () => {
-    if (runningRef.current) return;
+    if (!showServerPanel || runningRef.current) return;
     runningRef.current = true;
     setChecking(true);
     try {
@@ -363,13 +383,14 @@ export function MyPage() {
       setChecking(false);
       runningRef.current = false;
     }
-  }, []);
+  }, [showServerPanel]);
 
   useEffect(() => {
+    if (!showServerPanel) return;
     void check();
     const timer = window.setInterval(() => void check(), 30_000);
     return () => window.clearInterval(timer);
-  }, [check]);
+  }, [showServerPanel, check]);
 
   useEffect(() => {
     let cancelled = false;
@@ -401,29 +422,41 @@ export function MyPage() {
         : overall.tone === 'warn'
           ? 'bg-warn-soft text-warn'
           : 'bg-surface-2 text-secondary';
-  const syncTone =
-    syncState === 'offline' ? 'text-warn' : syncState === 'ready' || syncState === 'saved' ? 'text-success-ink' : 'text-secondary';
+
+  const grantedLabels = (access.summary?.items ?? [])
+    .filter((item) => item.routePrefix != null && item.code !== 'me')
+    .map((item) => item.name);
+  const permissionLabel = isAdmin
+    ? '全部模块（管理员）'
+    : grantedLabels.length > 0
+      ? grantedLabels.join('、')
+      : '暂无授权模块';
+
+  const visibleNavItems = filterNavGroups(access.permissionSet).flatMap((g) => g.items);
+  const showDrawerButton = visibleNavItems.filter((item) => item.to !== '/me').length > 1;
 
   return (
     <div className="flex flex-col gap-4 pb-2">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h1 className="page-title">我的</h1>
-          <p className="page-note">账号信息与服务器运行状态</p>
+          <p className="page-note">{showServerPanel ? '账号信息与系统管理' : '账号信息'}</p>
         </div>
-        <button
-          type="button"
-          onClick={() => void check()}
-          disabled={checking}
-          aria-label="刷新服务器状态"
-          className="pill min-h-11 shrink-0 px-3 text-[13px]"
-        >
-          <RefreshCw size={15} strokeWidth={1.8} className={checking ? 'animate-spin' : ''} />
-          {checking ? '检测中' : '刷新'}
-        </button>
+        {showServerPanel ? (
+          <button
+            type="button"
+            onClick={() => void check()}
+            disabled={checking}
+            aria-label="刷新服务器状态"
+            className="pill min-h-11 shrink-0 px-3 text-[13px]"
+          >
+            <RefreshCw size={15} strokeWidth={1.8} className={checking ? 'animate-spin' : ''} />
+            {checking ? '检测中' : '刷新'}
+          </button>
+        ) : null}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className={showServerPanel ? 'grid gap-4 lg:grid-cols-2' : 'max-w-[560px]'}>
         <section className="glass p-4 sm:p-5" aria-labelledby="account-heading">
           <div className="flex items-center gap-3">
             <span className="bg-brand-soft text-brand-ink grid size-12 shrink-0 place-items-center rounded-full text-[17px] font-semibold">
@@ -434,7 +467,7 @@ export function MyPage() {
                 {user?.username ?? '未登录'}
               </h2>
               <p className="text-muted mt-0.5 text-[12px]">
-                {user?.role === 'ADMIN' ? '管理员' : '学员'} · 已登录
+                {user?.role === 'ADMIN' ? '管理员' : '学员'}（已登录）
               </p>
             </div>
             <span className="bg-success-soft text-success-ink inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-medium">
@@ -446,11 +479,12 @@ export function MyPage() {
             <AccountRow label="用户名" value={user?.username ?? '—'} />
             <AccountRow label="邮箱" value={user?.email || '未绑定'} />
             <AccountRow label="账号角色" value={user?.role === 'ADMIN' ? '管理员' : '学员'} />
+            <AccountRow label="可用模块" value={permissionLabel} />
             <AccountRow
               label="登录状态"
-              value={`已登录 · ${getPersist() ? '自动登录' : '仅当前标签页'}`}
+              value={getPersist() ? '已登录（自动登录）' : '已登录（仅当前标签页）'}
             />
-            <AccountRow label="学习数据" value={SYNC_LABEL[syncState]} tone={syncTone} />
+            {canUseStudyTracker ? <StudySyncRow /> : null}
           </dl>
 
           <button
@@ -462,85 +496,91 @@ export function MyPage() {
           </button>
         </section>
 
-        <section className="glass p-4 sm:p-5" aria-labelledby="server-heading">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="bg-brand-soft text-brand-ink grid size-9 shrink-0 place-items-center rounded-full">
-                <Server size={16} strokeWidth={1.8} />
-              </span>
-              <div>
-                <h2 id="server-heading" className="text-ink text-[16px] font-semibold">
-                  服务器监测
-                </h2>
-                <p className="text-muted text-[12px]">主站、数据库、AI 对话、Mac DSH 与资源占用</p>
+        {showServerPanel ? (
+          <section className="glass p-4 sm:p-5" aria-labelledby="server-heading">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="bg-brand-soft text-brand-ink grid size-9 shrink-0 place-items-center rounded-full">
+                  <Server size={16} strokeWidth={1.8} />
+                </span>
+                <div>
+                  <h2 id="server-heading" className="text-ink text-[16px] font-semibold">
+                    服务器监测
+                  </h2>
+                  <p className="text-muted text-[12px]">主站、数据库、AI 对话、Mac DSH 与资源占用</p>
+                </div>
               </div>
+              <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium ${overallTone}`}>
+                <span className="size-1.5 rounded-full bg-current" />
+                {overall.label}
+              </span>
             </div>
-            <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium ${overallTone}`}>
-              <span className="size-1.5 rounded-full bg-current" />
-              {overall.label}
-            </span>
-          </div>
 
-          <div className="hairline-t divide-line/70 mt-4 divide-y">
-            <StatusRow icon={Server} label="主站接口" probe={api} />
-            <StatusRow icon={Database} label="数据库" probe={db} />
-            <StatusRow icon={Bot} label="AI 对话（DSH）" probe={dsh} />
-            <StatusRow icon={Laptop} label="Mac DSH" probe={mac} />
-            <UsageRow
-              icon={MemoryStick}
-              label="内存"
-              usage={system.memory}
-              checking={system.state === 'checking'}
-              detail={system.detail}
-            />
-            <UsageRow
-              icon={HardDrive}
-              label="磁盘"
-              usage={system.disk}
-              checking={system.state === 'checking'}
-              detail={system.detail}
-            />
-          </div>
+            <div className="hairline-t divide-line/70 mt-4 divide-y">
+              <StatusRow icon={Server} label="主站接口" probe={api} />
+              <StatusRow icon={Database} label="数据库" probe={db} />
+              <StatusRow icon={Bot} label="AI 对话（DSH）" probe={dsh} />
+              <StatusRow icon={Laptop} label="Mac DSH" probe={mac} />
+              <UsageRow
+                icon={MemoryStick}
+                label="内存"
+                usage={system.memory}
+                checking={system.state === 'checking'}
+                detail={system.detail}
+              />
+              <UsageRow
+                icon={HardDrive}
+                label="磁盘"
+                usage={system.disk}
+                checking={system.state === 'checking'}
+                detail={system.detail}
+              />
+            </div>
 
-          <div className="text-muted mt-3 flex flex-wrap items-center justify-between gap-1 text-[12px]">
-            <span>每 30 秒自动检测</span>
-            <span className="tabular-nums">
-              最近检测：{checkedAt ? checkedAt.toLocaleTimeString('zh-CN', { hour12: false }) : '—'}
-            </span>
-          </div>
-        </section>
+            <div className="text-muted mt-3 flex flex-wrap items-center justify-between gap-1 text-[12px]">
+              <span>每 30 秒自动检测</span>
+              <span className="tabular-nums">
+                最近检测：{checkedAt ? checkedAt.toLocaleTimeString('zh-CN', { hour12: false }) : '—'}
+              </span>
+            </div>
+          </section>
+        ) : null}
       </div>
 
-      {user?.role === 'ADMIN' && access.permissionSet.has('admin') ? <AdminPermissionsPanel /> : null}
+      {!isApk && isAdmin ? <AdminPermissionsPanel /> : null}
+      {!isApk && isAdmin ? <AdminApkRolloutPanel /> : null}
 
-      <section className="glass flex flex-wrap items-center gap-3 p-4 sm:p-5" aria-labelledby="android-heading">
-        <span className="bg-brand-soft text-brand-ink grid size-9 shrink-0 place-items-center rounded-full">
-          <Smartphone size={16} strokeWidth={1.8} />
-        </span>
-        <div className="min-w-0 flex-1">
-          <h2 id="android-heading" className="text-ink text-[15px] font-semibold">
-            安卓客户端
-          </h2>
-          <p className="text-muted mt-0.5 text-[12px]">安装包与网页版分开部署，网页改动不会影响 APK</p>
-        </div>
-        <a
-          href="/apk/downloads/xiajiao.apk"
-          download
-          className="pill min-h-11 shrink-0 px-4 text-[13px]"
-          aria-label="下载安卓 APK 安装包"
+      {!isApk && isAdmin ? (
+        <section className="glass flex flex-wrap items-center gap-3 p-4 sm:p-5" aria-labelledby="android-heading">
+          <span className="bg-brand-soft text-brand-ink grid size-9 shrink-0 place-items-center rounded-full">
+            <Smartphone size={16} strokeWidth={1.8} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 id="android-heading" className="text-ink text-[15px] font-semibold">
+              安卓客户端
+            </h2>
+            <p className="text-muted mt-0.5 text-[12px]">安装包与网页版分开部署，客户端按账号灰度检查更新</p>
+          </div>
+          <a
+            href="/apk/downloads/xiajiao.apk"
+            download
+            className="pill min-h-11 shrink-0 px-4 text-[13px]"
+            aria-label="下载安卓 APK 安装包"
+          >
+            下载 APK
+          </a>
+        </section>
+      ) : null}
+
+      {showDrawerButton ? (
+        <button
+          type="button"
+          onClick={openDrawer}
+          className="pill min-h-11 w-full px-4 text-[13px] lg:hidden"
         >
-          下载 APK
-        </a>
-      </section>
-
-      <button
-        type="button"
-        onClick={openDrawer}
-        className="pill min-h-11 w-full px-4 text-[13px] lg:hidden"
-      >
-        <Menu size={16} strokeWidth={1.8} /> 全部学习入口
-      </button>
-
+          <Menu size={16} strokeWidth={1.8} /> 全部学习入口
+        </button>
+      ) : null}
     </div>
   );
 }

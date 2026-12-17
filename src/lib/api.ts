@@ -93,7 +93,18 @@ const storage = {
 type Listener = () => void;
 const listeners = new Set<Listener>();
 
+function syncNativeAuthToken(token: string | null) {
+  if (typeof window === 'undefined') return;
+  try {
+    const bridge = (window as unknown as { XiajiaoAndroid?: { setAuthToken?: (t: string) => void } }).XiajiaoAndroid;
+    bridge?.setAuthToken?.(token ?? '');
+  } catch {
+    /* 非原生 APK 容器忽略 */
+  }
+}
+
 let session: TokenResponse | null = restore();
+syncNativeAuthToken(session?.accessToken ?? null);
 
 function restore(): TokenResponse | null {
   const accessToken = storage.get(ACCESS_KEY);
@@ -118,6 +129,7 @@ function publish() {
     storage.set(REFRESH_KEY, null);
     storage.set(USER_KEY, null);
   }
+  syncNativeAuthToken(session?.accessToken ?? null);
   listeners.forEach((listener) => listener());
 }
 

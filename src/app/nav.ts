@@ -23,6 +23,7 @@ export interface NavItem {
   label: string;
   icon: LucideIcon;
   permission?: string;
+  alwaysAllowed?: boolean;
   children?: NavLeaf[];
 }
 
@@ -98,7 +99,7 @@ export const navGroups: NavGroup[] = [
         children: [{ to: '/other/ai-trainer', label: '人工智能三级考试', permission: 'other:ai-trainer' }],
       },
       { to: '/ai', label: 'AI对话', icon: MessageSquare, permission: 'ai' },
-      { to: '/me', label: '我的', icon: UserRound, permission: 'me' },
+      { to: '/me', label: '我的', icon: UserRound, alwaysAllowed: true },
     ],
   },
 ];
@@ -119,7 +120,7 @@ export function filterNavGroups(permissions: ReadonlySet<string>): NavGroup[] {
           });
           continue;
         }
-        if (item.permission && permissions.has(item.permission)) {
+        if (item.alwaysAllowed || (item.permission && permissions.has(item.permission))) {
           items.push(item);
         }
       }
@@ -156,7 +157,9 @@ export function requiredPermissionForPath(pathname: string): string | null {
 }
 
 export function canAccessPath(pathname: string, permissions: ReadonlySet<string>): boolean {
-  const required = requiredPermissionForPath(pathname);
+  const clean = pathname.split(/[?#]/, 1)[0] || '/';
+  if (clean === '/me') return true;
+  const required = requiredPermissionForPath(clean);
   if (!required) return false;
   return permissions.has(required);
 }
