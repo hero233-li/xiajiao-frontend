@@ -4,6 +4,7 @@ import {
   Bot,
   Database,
   HardDrive,
+  Laptop,
   LogOut,
   MemoryStick,
   Menu,
@@ -37,6 +38,13 @@ interface SystemMetrics {
   status: string;
   memory: ResourceUsage | null;
   disk: ResourceUsage | null;
+}
+
+interface MacDshStatus {
+  online?: boolean;
+  state?: string;
+  detail?: string;
+  checkedAt?: string;
 }
 
 interface SystemProbe extends Probe {
@@ -128,6 +136,30 @@ async function probeDsh(): Promise<Probe> {
     return { state: 'down', detail: errorText(error) };
   } finally {
     window.clearTimeout(timer);
+  }
+}
+
+async function probeMacDsh(): Promise<Probe> {
+  const started = performance.now();
+  try {
+    const res = await fetch(`${import.meta.env.BASE_URL}mac-dsh.json`, {
+      cache: 'no-store',
+    });
+    if (!res.ok) throw new Error(res.status === 404 ? '尚未生成状态' : `HTTP ${res.status}`);
+    const data = (await res.json()) as MacDshStatus;
+    const checkedAt = data.checkedAt ? Date.parse(data.checkedAt) : Number.NaN;
+    if (Number.isFinite(checkedAt) && Date.now() - checkedAt > 90_000) {
+      return { state: 'warn', detail: '状态数据已过期' };
+    }
+    const latencyMs = Math.round(performance.now() - started);
+    if (data.online) return { state: 'up', latencyMs, detail: data.detail || '在线' };
+    const state = data.state === 'no_port' || data.state === 'no_dsh' ? 'warn' : 'down';
+    return {
+      state,
+      detail: data.detail || (state === 'warn' ? 'DSH 未运行' : 'Mac 离线或反向 SSH 不通'),
+    };
+  } catch (error) {
+    return { state: 'down', detail: errorText(error) };
   }
 }
 
@@ -298,6 +330,7 @@ export function MyPage() {
   const [api, setApi] = useState<Probe>(CHECKING);
   const [db, setDb] = useState<Probe>(CHECKING);
   const [dsh, setDsh] = useState<Probe>(CHECKING);
+  const [mac, setMac] = useState<Probe>(CHECKING);
   const [system, setSystem] = useState<SystemProbe>(CHECKING_SYSTEM);
   const [checkedAt, setCheckedAt] = useState<Date | null>(null);
   const [checking, setChecking] = useState(false);
@@ -310,15 +343,17 @@ export function MyPage() {
     runningRef.current = true;
     setChecking(true);
     try {
-      const [nextApi, nextDb, nextDsh, nextSystem] = await Promise.all([
+      const [nextApi, nextDb, nextDsh, nextMac, nextSystem] = await Promise.all([
         probeApi(),
         probeDatabase(),
         probeDsh(),
+        probeMacDsh(),
         probeSystem(),
       ]);
       setApi(nextApi);
       setDb(nextDb);
       setDsh(nextDsh);
+      setMac(nextMac);
       setSystem(nextSystem);
       setCheckedAt(new Date());
     } finally {
@@ -434,7 +469,7 @@ export function MyPage() {
                 <h2 id="server-heading" className="text-ink text-[16px] font-semibold">
                   服务器监测
                 </h2>
-                <p className="text-muted text-[12px]">主站、数据库、AI 对话与资源占用</p>
+                <p className="text-muted text-[12px]">主站、数据库、AI 对话、Mac DSH 与资源占用</p>
               </div>
             </div>
             <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium ${overallTone}`}>
@@ -447,6 +482,7 @@ export function MyPage() {
             <StatusRow icon={Server} label="主站接口" probe={api} />
             <StatusRow icon={Database} label="数据库" probe={db} />
             <StatusRow icon={Bot} label="AI 对话（DSH）" probe={dsh} />
+            <StatusRow icon={Laptop} label="Mac DSH" probe={mac} />
             <UsageRow
               icon={MemoryStick}
               label="内存"
