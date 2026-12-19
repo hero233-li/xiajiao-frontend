@@ -76,6 +76,8 @@ function formatCommentTime(ms: number): string {
 
 function messageOf(error: unknown, fallback: string): string {
   if (error instanceof ApiError) {
+    // 后端业务错误已给出明确中文文案（安全验证、低频休息等），优先展示，避免把“抓取桥休息”误报成验证码。
+    if (error.code !== -1 && error.message) return error.message;
     if (error.status === 429 || error.status === 502) return '小红书安全验证中，请稍后重试';
     if (error.status === 504 && error.code === -1) return '小红书做法查询超时，请稍后重试';
     if (error.status === 503 && error.code === -1) return '小红书安全验证中，请稍后重试';
