@@ -96,7 +96,7 @@ function mergeState(base: BoardState, page: XhsBoardPage, append: boolean): Boar
 
 interface Props {
   onOpenNote: (card: XhsBoardCard) => void;
-  onImported?: (noteId: string, duplicate: boolean) => void;
+  onImported?: (noteId: string, duplicate: boolean, dishName?: string) => void;
 }
 
 export function XhsBoardSection({ onOpenNote, onImported }: Props) {

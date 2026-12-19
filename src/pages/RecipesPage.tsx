@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import {
   BookOpen,
   Check,
@@ -21,6 +22,7 @@ import {
 } from 'lucide-react';
 import {
   recipesApi,
+  type CatalogItem,
   type DailyMealSlot,
   type DailyPlan,
   type MealType,
@@ -28,6 +30,7 @@ import {
 } from '../lib/recipesApi';
 import { XhsRecipeSheet } from '../components/XhsRecipeSheet';
 import { XhsBoardSection } from '../components/XhsBoardSection';
+import { RecipeCatalogSection } from '../components/RecipeCatalogSection';
 import { xhsRecipesApi, type XhsBoardCard } from '../lib/xhsRecipesApi';
 import { recipesSnapshot } from '../lib/recipesSnapshot';
 
@@ -85,7 +88,9 @@ function displayDateLabel(dateStr: string): string {
 
 export function RecipesPage() {
   const [date, setDate] = useState(todayDateStr);
-  const [activeTab, setActiveTab] = useState<'today' | 'pool' | 'board'>('today');
+  const [activeTab, setActiveTab] = useState<'today' | 'pool' | 'mine' | 'catalog' | 'board'>('today');
+  const [visitedTabs, setVisitedTabs] = useState<Record<string, boolean>>({ today: true });
+  const [favoriteVersion, setFavoriteVersion] = useState(0);
   const [plan, setPlan] = useState<DailyPlan | null>(() => recipesSnapshot.getPlan(todayDateStr()));
   const [items, setItems] = useState<RecipeItem[]>(() => recipesSnapshot.getItems() ?? []);
   const [loading, setLoading] = useState(() => recipesSnapshot.getPlan(todayDateStr()) === null);
@@ -108,6 +113,13 @@ export function RecipesPage() {
     steps?: string;
   } | null>(null);
   const [xhsBoardNote, setXhsBoardNote] = useState<XhsBoardCard | null>(null);
+
+  // 今日打卡确认面板：来源只能是全菜谱/我的收藏（个人菜谱沿用原「设为今天」）
+  const [checkinTarget, setCheckinTarget] = useState<{ catalogId: string; name: string } | null>(null);
+  const [checkinMeal, setCheckinMeal] = useState<MealType>('LUNCH');
+  const [checkinBusy, setCheckinBusy] = useState(false);
+  const [checkinConflict, setCheckinConflict] = useState<string | null>(null);
+  const [checkinError, setCheckinError] = useState<string | null>(null);
 
   // 菜谱池筛选与新增表单
   const [poolFilter, setPoolFilter] = useState<MealType | 'ALL'>('ALL');
@@ -162,13 +174,17 @@ export function RecipesPage() {
   }, [date, loadDaily]);
 
   useEffect(() => {
-    if (activeTab === 'pool' && !poolLoadedRef.current) {
+    if ((activeTab === 'pool' || activeTab === 'mine') && !poolLoadedRef.current) {
       poolLoadedRef.current = true;
       if ((recipesSnapshot.getItems()?.length ?? 0) === 0) {
         void loadPool();
       }
     }
   }, [activeTab, loadPool]);
+
+  useEffect(() => {
+    setVisitedTabs((prev) => (prev[activeTab] ? prev : { ...prev, [activeTab]: true }));
+  }, [activeTab]);
 
   useEffect(() => {
     setPoolVisible(20);
@@ -298,11 +314,63 @@ export function RecipesPage() {
   const openXhsDish = useCallback((name: string, ingredients?: string, steps?: string) => {
     setXhsBoardNote(null);
     setXhsDish({ name, ingredients, steps });
+    void recipesApi.recordCatalogViewByName(name).catch(() => {});
   }, []);
   const openXhsBoardNote = useCallback((card: XhsBoardCard) => {
     setXhsDish(null);
     setXhsBoardNote(card);
+    // 榜单笔记标题多半带修饰语，后端会从标题里匹配最长的目录菜名再记浏览。
+    void recipesApi.recordCatalogViewByName(card.title).catch(() => {});
   }, []);
+
+  /** 全菜谱/我的收藏点击菜名：先按目录 id 记浏览，再打开现有小红书做法详情。 */
+  const openCatalogItem = useCallback(async (item: CatalogItem) => {
+    try {
+      await recipesApi.recordCatalogView(item.id);
+    } catch {
+      /* 浏览记录失败不挡查看做法 */
+    }
+    setXhsBoardNote(null);
+    setXhsDish({ name: item.name });
+  }, []);
+
+  const requestCheckin = useCallback((item: CatalogItem) => {
+    setCheckinTarget({ catalogId: item.id, name: item.name });
+    setCheckinMeal('LUNCH');
+    setCheckinConflict(null);
+    setCheckinError(null);
+  }, []);
+
+  const submitCheckin = useCallback(
+    async (replace: boolean) => {
+      if (!checkinTarget || checkinBusy) return;
+      setCheckinBusy(true);
+      setCheckinError(null);
+      try {
+        const result = await recipesApi.checkinDish({
+          date: todayDateStr(),
+          mealType: checkinMeal,
+          catalogId: checkinTarget.catalogId,
+          replace,
+        });
+        if (result.conflict) {
+          setCheckinConflict(result.existingName || '其他菜');
+          return;
+        }
+        setPlan(result.plan);
+        recipesSnapshot.setPlan(result.plan);
+        if (result.date !== date) setDate(result.date);
+        showToast(`已加入${MEAL_META[result.mealType].label}：${result.dishName}`);
+        setCheckinTarget(null);
+        setCheckinConflict(null);
+      } catch (err) {
+        setCheckinError(err instanceof Error ? err.message : '加入今日打卡失败，请稍后重试');
+      } finally {
+        setCheckinBusy(false);
+      }
+    },
+    [checkinBusy, checkinMeal, checkinTarget, date, showToast],
+  );
 
   // 打开今日食谱页时静默预热抓取桥 Chrome，用户点开「小红书做法」时首次搜索更快
   useEffect(() => {
@@ -320,8 +388,9 @@ export function RecipesPage() {
     setXhsBoardNote(null);
   }, []);
   const handleBoardImported = useCallback(
-    (noteId: string, duplicate: boolean) => {
+    (noteId: string, duplicate: boolean, dishName?: string) => {
       void loadPool();
+      if (dishName) void recipesApi.recordCatalogViewByName(dishName).catch(() => {});
       void noteId;
       if (!duplicate) showToast('已加入你的菜谱池');
     },
@@ -351,47 +420,33 @@ export function RecipesPage() {
 
         <div
           className={`glass-panel grid w-full items-center gap-1 rounded-full p-1 sm:inline-flex sm:w-auto ${
-            isApk ? 'grid-cols-3' : 'grid-cols-2'
+            isApk ? 'grid-cols-4' : 'grid-cols-2'
           }`}
         >
-          <button
-            type="button"
-            data-testid="recipes-tab-today"
-            onClick={() => setActiveTab('today')}
-            className={`min-h-9 min-w-0 flex-1 whitespace-nowrap rounded-full px-2 text-[13px] font-medium transition-colors sm:flex-none sm:px-3.5 ${
-              activeTab === 'today'
-                ? 'bg-brand-soft text-brand-ink'
-                : 'text-secondary hover:text-ink'
-            }`}
-          >
-            今天
-          </button>
-          <button
-            type="button"
-            data-testid="recipes-tab-pool"
-            onClick={() => setActiveTab('pool')}
-            className={`min-h-9 min-w-0 flex-1 whitespace-nowrap rounded-full px-2 text-[13px] font-medium transition-colors sm:flex-none sm:px-3.5 ${
-              activeTab === 'pool'
-                ? 'bg-brand-soft text-brand-ink'
-                : 'text-secondary hover:text-ink'
-            }`}
-          >
-            菜谱池
-          </button>
-          {isApk ? (
+          {(isApk
+            ? ([
+                ['today', '今天'],
+                ['mine', '我的菜谱池'],
+                ['catalog', '全菜谱'],
+                ['board', '榜单'],
+              ] as const)
+            : ([
+                ['today', '今天'],
+                ['pool', '菜谱池'],
+              ] as const)
+          ).map(([id, label]) => (
             <button
+              key={id}
               type="button"
-              onClick={() => setActiveTab('board')}
-              data-testid="recipes-tab-board"
-              className={`min-h-9 min-w-0 flex-1 whitespace-nowrap rounded-full px-2 text-[13px] font-medium transition-colors sm:flex-none sm:px-3.5 ${
-                activeTab === 'board'
-                  ? 'bg-brand-soft text-brand-ink'
-                  : 'text-secondary hover:text-ink'
+              data-testid={`recipes-tab-${id}`}
+              onClick={() => setActiveTab(id)}
+              className={`min-h-9 min-w-0 flex-1 whitespace-nowrap rounded-full px-1.5 text-[13px] font-medium transition-colors sm:flex-none sm:px-3.5 ${
+                activeTab === id ? 'bg-brand-soft text-brand-ink' : 'text-secondary hover:text-ink'
               }`}
             >
-              榜单
+              {label}
             </button>
-          ) : null}
+          ))}
         </div>
       </div>
 
@@ -708,12 +763,48 @@ export function RecipesPage() {
             </div>
           )}
         </>
-      ) : activeTab === 'board' && isApk ? (
-        /* 榜单 Tab：单独挂载，首次切到才加载；会话内缓存复用 */
-        <XhsBoardSection onOpenNote={openXhsBoardNote} onImported={handleBoardImported} />
-      ) : (
-        /* 菜谱池 Tab：只保留个人菜谱池 */
+      ) : null}
+
+      {/* 我的收藏：首次进入「我的菜谱池」后保持挂载，切 Tab 不重复请求 */}
+      {isApk && visitedTabs.mine ? (
+        <div className={activeTab === 'mine' ? 'flex flex-col gap-3' : 'hidden'}>
+          <RecipeCatalogSection
+            variant="favorites"
+            refreshToken={favoriteVersion}
+            onOpenItem={openCatalogItem}
+            onCheckin={requestCheckin}
+            onFavoriteChanged={() => setFavoriteVersion((v) => v + 1)}
+            onGoCatalog={() => setActiveTab('catalog')}
+          />
+        </div>
+      ) : null}
+
+      {/* 全菜谱：首次切到才加载，之后保持挂载 */}
+      {isApk && visitedTabs.catalog ? (
+        <div className={activeTab === 'catalog' ? '' : 'hidden'}>
+          <RecipeCatalogSection
+            variant="catalog"
+            refreshToken={favoriteVersion}
+            onOpenItem={openCatalogItem}
+            onCheckin={requestCheckin}
+            onFavoriteChanged={() => setFavoriteVersion((v) => v + 1)}
+          />
+        </div>
+      ) : null}
+
+      {/* 榜单 Tab：首次切到才加载；保持挂载复用已有数据 */}
+      {isApk && visitedTabs.board ? (
+        <div className={activeTab === 'board' ? '' : 'hidden'}>
+          <XhsBoardSection onOpenNote={openXhsBoardNote} onImported={handleBoardImported} />
+        </div>
+      ) : null}
+
+      {(!isApk && activeTab === 'pool') || (isApk && activeTab === 'mine') ? (
+        /* 个人菜谱池：Web 用「菜谱池」；APK 并入「我的菜谱池」 */
         <section className="flex flex-col gap-3">
+          {isApk ? (
+            <div className="text-ink px-1 text-[15px] font-semibold">我的菜谱</div>
+          ) : null}
           <div className="glass flex flex-wrap items-center justify-between gap-2 p-3.5">
             <div className="flex flex-wrap items-center gap-1.5">
               <button
@@ -947,7 +1038,7 @@ export function RecipesPage() {
             ) : null}
           </div>
         </section>
-      )}
+      ) : null}
 
       {isApk ? (
         <XhsRecipeSheet
@@ -960,6 +1051,126 @@ export function RecipesPage() {
           onClose={closeXhsDish}
         />
       ) : null}
+
+      {checkinTarget
+        ? createPortal(
+            <div
+              className="fixed inset-0 z-[140] flex items-end justify-center bg-black/40 p-4 sm:items-center"
+              role="dialog"
+              aria-modal="true"
+              aria-label="加入今日打卡"
+              data-testid="checkin-modal"
+              onClick={() => {
+                if (!checkinBusy) {
+                  setCheckinTarget(null);
+                  setCheckinConflict(null);
+                  setCheckinError(null);
+                }
+              }}
+            >
+              <div
+                className="glass w-full max-w-sm p-4"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-ink text-[15px] font-semibold">加入今日打卡</h3>
+                  <button
+                    type="button"
+                    aria-label="关闭"
+                    disabled={checkinBusy}
+                    onClick={() => {
+                      setCheckinTarget(null);
+                      setCheckinConflict(null);
+                      setCheckinError(null);
+                    }}
+                    className="text-secondary hover:text-ink grid size-8 place-items-center rounded-full"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+                <p className="text-ink mt-1 text-[15px] font-medium">{checkinTarget.name}</p>
+
+                {checkinConflict ? (
+                  <>
+                    <p className="text-secondary mt-3 text-[13px]" data-testid="checkin-conflict">
+                      {MEAL_META[checkinMeal].label}已经有「{checkinConflict}」了，要替换成这道菜吗？
+                    </p>
+                    <div className="mt-4 flex gap-2">
+                      <button
+                        type="button"
+                        data-testid="checkin-cancel-replace"
+                        disabled={checkinBusy}
+                        onClick={() => setCheckinConflict(null)}
+                        className="pill min-h-10 flex-1 justify-center text-[13px]"
+                      >
+                        不替换
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="checkin-replace"
+                        disabled={checkinBusy}
+                        onClick={() => void submitCheckin(true)}
+                        className="pill pill--solid min-h-10 flex-1 justify-center text-[13px]"
+                      >
+                        {checkinBusy ? '正在替换…' : '替换并加入'}
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="mt-3 grid grid-cols-4 gap-1.5">
+                      {MEAL_TYPES.map((mt) => (
+                        <button
+                          key={mt}
+                          type="button"
+                          data-testid={`checkin-meal-${mt}`}
+                          onClick={() => {
+                            setCheckinMeal(mt);
+                            setCheckinConflict(null);
+                            setCheckinError(null);
+                          }}
+                          className={`min-h-9 rounded-full px-1 text-[12px] font-medium transition-colors ${
+                            checkinMeal === mt
+                              ? 'bg-brand-soft text-brand-ink'
+                              : 'bg-surface-2/70 text-secondary hover:text-ink'
+                          }`}
+                        >
+                          {MEAL_META[mt].label}
+                        </button>
+                      ))}
+                    </div>
+                    {checkinError ? (
+                      <p className="text-danger-ink mt-2 text-[12px]" data-testid="checkin-error">
+                        {checkinError}
+                      </p>
+                    ) : null}
+                    <div className="mt-4 flex gap-2">
+                      <button
+                        type="button"
+                        data-testid="checkin-cancel"
+                        disabled={checkinBusy}
+                        onClick={() => setCheckinTarget(null)}
+                        className="pill min-h-10 flex-1 justify-center text-[13px]"
+                      >
+                        取消
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="checkin-confirm"
+                        disabled={checkinBusy}
+                        onClick={() => void submitCheckin(false)}
+                        className="pill pill--solid min-h-10 flex-1 justify-center text-[13px]"
+                      >
+                        {checkinBusy ? '正在加入…' : `加入${MEAL_META[checkinMeal].label}`}
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }

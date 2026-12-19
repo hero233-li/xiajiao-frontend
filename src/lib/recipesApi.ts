@@ -54,6 +54,59 @@ export interface CreateRecipeInput {
   favorite?: boolean;
 }
 
+export type CatalogSource = 'xhs' | 'classic' | 'viewed' | string;
+
+export interface CatalogItem {
+  id: string;
+  name: string;
+  category: string;
+  heat: number;
+  noteCount: number;
+  source: CatalogSource;
+  tags: string[];
+  favorite: boolean;
+  viewed: boolean;
+  lastViewedAt: string | null;
+}
+
+export interface CatalogPage {
+  items: CatalogItem[];
+  total: number;
+  offset: number;
+  limit: number;
+  hasMore: boolean;
+  totalAll: number;
+  viewedTotal: number;
+  favoriteTotal: number;
+}
+
+export interface CatalogQuery {
+  q?: string;
+  sort?: 'hot' | 'recent';
+  onlyViewed?: boolean;
+  onlyFavorite?: boolean;
+  offset?: number;
+  limit?: number;
+}
+
+export interface CheckinInput {
+  date?: string;
+  mealType?: MealType;
+  catalogId?: string;
+  dishName?: string;
+  replace?: boolean;
+}
+
+export interface CheckinResult {
+  conflict: boolean;
+  replaced: boolean;
+  date: string;
+  mealType: MealType;
+  existingName: string | null;
+  dishName: string;
+  plan: DailyPlan;
+}
+
 export const recipesApi = {
   getDaily: (date?: string) =>
     request.get<DailyPlan>('/recipes/daily', date ? { date } : undefined),
@@ -78,4 +131,34 @@ export const recipesApi = {
 
   deleteItem: (id: string) =>
     request.delete<void>(`/recipes/items/${encodeURIComponent(id)}`),
+
+  listCatalog: (query: CatalogQuery = {}) =>
+    request.get<CatalogPage>('/recipes/catalog', query as Record<string, unknown>, { timeout: 30_000 }),
+
+  listCatalogFavorites: (offset = 0, limit = 20) =>
+    request.get<CatalogPage>(
+      '/recipes/catalog/favorites',
+      { offset, limit },
+      { timeout: 30_000 },
+    ),
+
+  setCatalogFavorite: (id: string, favorite: boolean) =>
+    request.post<CatalogItem>(
+      `/recipes/catalog/${encodeURIComponent(id)}/favorite`,
+      { favorite },
+      { timeout: 30_000 },
+    ),
+
+  recordCatalogView: (id: string) =>
+    request.post<CatalogItem>(
+      `/recipes/catalog/${encodeURIComponent(id)}/view`,
+      {},
+      { timeout: 30_000 },
+    ),
+
+  recordCatalogViewByName: (name: string) =>
+    request.post<CatalogItem>('/recipes/catalog/view', { name }, { timeout: 30_000 }),
+
+  checkinDish: (input: CheckinInput) =>
+    request.post<CheckinResult>('/recipes/today/checkin', input, { timeout: 30_000 }),
 };

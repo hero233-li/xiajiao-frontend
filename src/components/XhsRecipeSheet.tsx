@@ -28,7 +28,7 @@ type XhsRecipeSheetProps = {
   fallbackSteps?: string;
   /** 从榜单卡片进入时直接打开该笔记详情，不触发关键词搜索。 */
   initialNote?: XhsRecipeCard | null;
-  onImported?: (noteId: string, duplicate: boolean) => void;
+  onImported?: (noteId: string, duplicate: boolean, dishName?: string) => void;
   onClose: () => void;
 };
 
@@ -467,7 +467,7 @@ export function XhsRecipeSheet({
     try {
       const res = await xhsRecipesApi.importBoardNote(detail.noteId);
       setImportNotice(res.notice || (res.duplicate ? '已在你的菜谱池中' : '已加入你的菜谱池'));
-      onImported?.(detail.noteId, res.duplicate);
+      onImported?.(detail.noteId, res.duplicate, res.item?.name);
     } catch (err) {
       setImportNotice(messageOf(err, '加入菜谱池失败，请稍后再试'));
     } finally {
