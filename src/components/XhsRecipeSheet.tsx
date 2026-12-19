@@ -808,6 +808,7 @@ export function XhsRecipeSheet({
                           controls
                           playsInline
                           preload="metadata"
+                          {...({ referrerpolicy: 'no-referrer' } as any)}
                           onError={() => setVideoFailed(true)}
                           className="h-[min(52dvh,400px)] w-full bg-black object-contain"
                         />
