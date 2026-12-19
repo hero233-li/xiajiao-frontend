@@ -264,10 +264,6 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
     let zones: Array<{ left: number; top: number; right: number; bottom: number }> = [];
 
     const measureZones = () => {
-      if (searchActive) {
-        zones = [];
-        return;
-      }
       const stageRect = stage.getBoundingClientRect();
       const raw = Array.from(stage.parentElement?.querySelectorAll<HTMLElement>('[data-cloud-ui]') ?? [])
         .map((el) => {
