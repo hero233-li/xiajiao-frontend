@@ -111,6 +111,7 @@ export function XhsBoardSection({ onOpenNote, onImported }: Props) {
   const [notice, setNotice] = useState<string | null>(null);
   const [importingId, setImportingId] = useState<string | null>(null);
   const [importedIds, setImportedIds] = useState<string[]>([]);
+  const [typeFilter, setTypeFilter] = useState<'all' | 'normal' | 'video'>('all');
 
   const aliveRef = useRef(true);
   const seqRef = useRef<Record<string, number>>({});
@@ -192,6 +193,7 @@ export function XhsBoardSection({ onOpenNote, onImported }: Props) {
     if (key === active) return;
     lastCategory = key;
     setActive(key);
+    setTypeFilter('all');
     setNotice(null);
   };
 
@@ -286,6 +288,13 @@ export function XhsBoardSection({ onOpenNote, onImported }: Props) {
     void loadFirst(active);
   };
 
+  const visibleItems =
+    typeFilter === 'all'
+      ? state.items
+      : state.items.filter((card) =>
+          typeFilter === 'video' ? card.noteType === 'video' : card.noteType !== 'video',
+        );
+
   return (
     <section
       className="glass glass--sheen overflow-hidden p-4 sm:p-5"
@@ -344,6 +353,38 @@ export function XhsBoardSection({ onOpenNote, onImported }: Props) {
         })}
       </div>
 
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2" role="group" aria-label="笔记类型筛选">
+        <div className="flex flex-wrap gap-1.5">
+          {(
+            [
+              { key: 'all', label: '全部' },
+              { key: 'normal', label: '图文' },
+              { key: 'video', label: '视频' },
+            ] as const
+          ).map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              data-testid={`xhs-board-type-${item.key}`}
+              aria-pressed={typeFilter === item.key}
+              onClick={() => setTypeFilter(item.key)}
+              className={`rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors ${
+                typeFilter === item.key
+                  ? 'bg-brand-soft text-brand-ink'
+                  : 'bg-surface-2/70 text-secondary hover:text-ink'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+        {typeFilter !== 'all' && state.items.length > 0 ? (
+          <span className="text-[12px] text-muted" data-testid="xhs-board-type-count">
+            已加载 {visibleItems.length} / {state.items.length} 条
+          </span>
+        ) : null}
+      </div>
+
       {notice ? (
         <p
           className="mt-3 rounded-[12px] bg-surface/80 px-3 py-2 text-[12px] text-secondary"
@@ -393,8 +434,9 @@ export function XhsBoardSection({ onOpenNote, onImported }: Props) {
               {state.periodKey ? `（${state.periodKey}）` : ''}
             </p>
           ) : null}
-          <div className="mt-3 grid grid-cols-2 gap-2.5" data-testid="xhs-board-grid">
-            {state.items.map((card) => {
+          {visibleItems.length > 0 ? (
+            <div className="mt-3 grid grid-cols-2 gap-2.5" data-testid="xhs-board-grid">
+              {visibleItems.map((card) => {
               const imported = importedIds.includes(card.noteId);
               const isVideo = card.noteType === 'video';
               return (
@@ -469,8 +511,16 @@ export function XhsBoardSection({ onOpenNote, onImported }: Props) {
                   </div>
                 </article>
               );
-            })}
-          </div>
+              })}
+            </div>
+          ) : (
+            <div
+              className="mt-3 rounded-[14px] bg-surface/80 p-4 text-center text-[12px] text-muted"
+              data-testid="xhs-board-type-empty"
+            >
+              当前筛选暂无{typeFilter === 'video' ? '视频' : '图文'}笔记，可以加载更多或切回「全部」。
+            </div>
+          )}
 
           {state.error ? <p className="mt-3 text-[12px] text-danger">{state.error}</p> : null}
 
