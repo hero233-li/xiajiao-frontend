@@ -802,13 +802,13 @@ export function XhsRecipeSheet({
                     videoPlayable ? (
                       <div className="relative overflow-hidden rounded-[18px]">
                         <video
+                          {...({ referrerpolicy: 'no-referrer' } as any)}
                           data-testid="xhs-video"
                           src={video?.url}
                           poster={poster ?? undefined}
                           controls
                           playsInline
                           preload="metadata"
-                          {...({ referrerpolicy: 'no-referrer' } as any)}
                           onError={() => setVideoFailed(true)}
                           className="h-[min(52dvh,400px)] w-full bg-black object-contain"
                         />
