@@ -235,7 +235,7 @@ export function RecipeCatalogSection({
   const title = isFavorites ? '我的收藏' : '全菜谱';
   const countText = isFavorites
     ? `已收藏 ${state.favoriteTotal} 道`
-    : `共 ${state.totalAll} 道，已浏览 ${state.viewedTotal}，已收藏 ${state.favoriteTotal}`;
+    : `共 ${state.total} 道，已浏览 ${state.viewedTotal}，已收藏 ${state.favoriteTotal}`;
 
   return (
     <section className="flex flex-col gap-3" data-testid={isFavorites ? 'recipe-favorites' : 'recipe-catalog'}>
