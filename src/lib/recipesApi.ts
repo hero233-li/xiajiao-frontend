@@ -135,6 +135,9 @@ export const recipesApi = {
   listCatalog: (query: CatalogQuery = {}) =>
     request.get<CatalogPage>('/recipes/catalog', query as Record<string, unknown>, { timeout: 30_000 }),
 
+  listCatalogNames: () =>
+    request.get<string[]>('/recipes/catalog/names', undefined, { timeout: 30_000 }),
+
   listCatalogFavorites: (offset = 0, limit = 20) =>
     request.get<CatalogPage>(
       '/recipes/catalog/favorites',

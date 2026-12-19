@@ -31,6 +31,7 @@ import {
 import { XhsRecipeSheet } from '../components/XhsRecipeSheet';
 import { XhsBoardSection } from '../components/XhsBoardSection';
 import { RecipeCatalogSection } from '../components/RecipeCatalogSection';
+import { RecipesHome } from '../components/RecipesHome';
 import { xhsRecipesApi, type XhsBoardCard } from '../lib/xhsRecipesApi';
 import { recipesSnapshot } from '../lib/recipesSnapshot';
 
@@ -87,9 +88,15 @@ function displayDateLabel(dateStr: string): string {
 }
 
 export function RecipesPage() {
+  const isApk = import.meta.env.MODE === 'apk';
   const [date, setDate] = useState(todayDateStr);
-  const [activeTab, setActiveTab] = useState<'today' | 'pool' | 'mine' | 'catalog' | 'board'>('today');
-  const [visitedTabs, setVisitedTabs] = useState<Record<string, boolean>>({ today: true });
+  const [activeTab, setActiveTab] = useState<
+    'home' | 'today' | 'pool' | 'mine' | 'catalog' | 'board'
+  >(isApk ? 'home' : 'today');
+  const [visitedTabs, setVisitedTabs] = useState<Record<string, boolean>>({
+    today: true,
+    home: true,
+  });
   const [favoriteVersion, setFavoriteVersion] = useState(0);
   const [plan, setPlan] = useState<DailyPlan | null>(() => recipesSnapshot.getPlan(todayDateStr()));
   const [items, setItems] = useState<RecipeItem[]>(() => recipesSnapshot.getItems() ?? []);
@@ -397,58 +404,81 @@ export function RecipesPage() {
     [loadPool, showToast],
   );
 
-  const isApk = import.meta.env.MODE === 'apk';
-
   return (
     <div
       className="flex flex-col gap-4 pb-24 lg:pb-8"
       style={isApk ? { paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))' } : undefined}
     >
-      {/* 顶部标题 + 视图切换 */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-ink flex items-center gap-2 text-[22px] font-semibold tracking-tight">
-            <span className="bg-brand-soft text-brand-ink grid size-9 place-items-center rounded-full">
-              <UtensilsCrossed size={18} strokeWidth={2} />
-            </span>
-            今日食谱
-          </h1>
-          <p className="text-secondary mt-1 text-[13px]">
-            不知道吃什么？一键随机抽签，多端云端同步。
-          </p>
+      {/* APK 子页面：只保留返回首页与当前页标题；首页由 RecipesHome 展示自己的标题 */}
+      {isApk && activeTab !== 'home' ? (
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            data-testid="recipes-home-back"
+            onClick={() => setActiveTab('home')}
+            className="pill h-9 gap-1 px-3 text-[13px] font-medium"
+          >
+            <ChevronLeft size={16} />
+            返回
+          </button>
+          <span className="text-ink text-[15px] font-semibold">
+            {activeTab === 'today'
+              ? '今日打卡'
+              : activeTab === 'mine'
+                ? '我的收藏'
+                : activeTab === 'catalog'
+                  ? '菜谱大全'
+                  : '热度排行'}
+          </span>
         </div>
+      ) : null}
 
-        <div
-          className={`glass-panel grid w-full items-center gap-1 rounded-full p-1 sm:inline-flex sm:w-auto ${
-            isApk ? 'grid-cols-4' : 'grid-cols-2'
-          }`}
-        >
-          {(isApk
-            ? ([
-                ['today', '今天'],
-                ['mine', '我的菜谱池'],
-                ['catalog', '全菜谱'],
-                ['board', '榜单'],
-              ] as const)
-            : ([
+      {/* Web 端保持原有标题与视图切换 */}
+      {!isApk ? (
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-ink flex items-center gap-2 text-[22px] font-semibold tracking-tight">
+              <span className="bg-brand-soft text-brand-ink grid size-9 place-items-center rounded-full">
+                <UtensilsCrossed size={18} strokeWidth={2} />
+              </span>
+              今日食谱
+            </h1>
+            <p className="text-secondary mt-1 text-[13px]">
+              不知道吃什么？一键随机抽签，多端云端同步。
+            </p>
+          </div>
+
+          <div className="glass-panel grid w-full grid-cols-2 items-center gap-1 rounded-full p-1 sm:inline-flex sm:w-auto">
+            {(
+              [
                 ['today', '今天'],
                 ['pool', '菜谱池'],
-              ] as const)
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              data-testid={`recipes-tab-${id}`}
-              onClick={() => setActiveTab(id)}
-              className={`min-h-9 min-w-0 flex-1 whitespace-nowrap rounded-full px-1.5 text-[13px] font-medium transition-colors sm:flex-none sm:px-3.5 ${
-                activeTab === id ? 'bg-brand-soft text-brand-ink' : 'text-secondary hover:text-ink'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                data-testid={`recipes-tab-${id}`}
+                onClick={() => setActiveTab(id)}
+                className={`min-h-9 min-w-0 flex-1 whitespace-nowrap rounded-full px-1.5 text-[13px] font-medium transition-colors sm:flex-none sm:px-3.5 ${
+                  activeTab === id ? 'bg-brand-soft text-brand-ink' : 'text-secondary hover:text-ink'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : null}
+
+      {isApk && activeTab === 'home' ? (
+        <RecipesHome
+          onOpenTab={(tab) => setActiveTab(tab)}
+          onOpenItem={openCatalogItem}
+          onCheckin={requestCheckin}
+          onFavoriteChanged={() => setFavoriteVersion((v) => v + 1)}
+        />
+      ) : null}
 
       {/* 提示消息 */}
       {toast ? (
