@@ -30,10 +30,13 @@ interface Props {
 }
 
 const CLOUD_SIZE = 56;
+const CLOUD_FONT_SIZE = 15;
+const CLOUD_FADE_RANGE = 24;
+const CLOUD_SCALE_MIN = 0.8;
+const CLOUD_SCALE_SPAN = 0.48;
 const RESULT_PAGE_SIZE = 40;
 const CLOUD_RADIUS_X = 0.4;
 const CLOUD_RADIUS_Y = 0.44;
-const CLOUD_ZONE_PAD = 6;
 const ROTATE_K = 0.006;
 const AUTO_ROTATE = 0.0014;
 
@@ -83,7 +86,6 @@ interface CloudWord {
   x: number;
   y: number;
   z: number;
-  size: number;
   color: string;
 }
 
@@ -95,18 +97,11 @@ function buildCloudWords(names: string[]): CloudWord[] {
     const ring = Math.sqrt(Math.max(0, 1 - y * y));
     const theta = index * 2.399963229728653 + (Math.random() - 0.5) * 0.55;
     const shell = 0.7 + Math.random() * 0.32;
-    // 少量大词，其余以 12–15px 为主，整体比上一版更克制
-    let baseSize = 12 + Math.floor(Math.random() * 3);
-    if (index % 14 === 0) baseSize = 19 + Math.floor(Math.random() * 2);
-    else if (index % 5 === 0) baseSize = 16 + Math.floor(Math.random() * 3);
-    else if (index % 3 === 0) baseSize = 14 + Math.floor(Math.random() * 2);
-    const size = Math.max(12, Math.min(baseSize, Math.floor(200 / Math.max(word.length, 3))));
     return {
       word,
       x: Math.cos(theta) * ring * shell,
       y: y * shell,
       z: Math.sin(theta) * ring * shell,
-      size,
       color: WORD_COLORS[Math.floor(Math.random() * WORD_COLORS.length)],
     };
   });
@@ -230,8 +225,9 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
   }, [debounced, runSearch]);
 
   /**
-   * 3D 球面投影：每个词只改自己的 transform / opacity / z-index，不触发 React 重渲染。
-   * 投影后做两层避让：搜索框/四入口槽位（zones）与词条互相挤压，保证输入区周围留白。
+   * 3D 球面投影：每帧只做连续投影并直接写 transform / opacity，不触发 React 重渲染。
+   * 搜索框、四入口和搜索结果区只作为固定的透明度淡出区（0–24px 线性渐变），
+   * 不做逐帧避让推移或词条间重排，避免词转到避让区边缘时抖动。
    */
   useEffect(() => {
     const stage = stageRef.current;
@@ -252,57 +248,46 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
       h: node.offsetHeight || 16,
     }));
 
-    interface Box {
-      node: HTMLElement;
-      depth: number;
-      scale: number;
-      halfW: number;
-      halfH: number;
-      cx: number;
-      cy: number;
+    interface Zone {
+      left: number;
+      top: number;
+      right: number;
+      bottom: number;
     }
-    let zones: Array<{ left: number; top: number; right: number; bottom: number }> = [];
+    let zones: Zone[] = [];
 
     const measureZones = () => {
       const stageRect = stage.getBoundingClientRect();
-      const raw = Array.from(stage.parentElement?.querySelectorAll<HTMLElement>('[data-cloud-ui]') ?? [])
+      zones = Array.from(stage.parentElement?.querySelectorAll<HTMLElement>('[data-cloud-ui]') ?? [])
         .map((el) => {
           const r = el.getBoundingClientRect();
           return {
-            left: r.left - stageRect.left - CLOUD_ZONE_PAD,
-            top: r.top - stageRect.top - CLOUD_ZONE_PAD,
-            right: r.right - stageRect.left + CLOUD_ZONE_PAD,
-            bottom: r.bottom - stageRect.top + CLOUD_ZONE_PAD,
+            left: r.left - stageRect.left,
+            top: r.top - stageRect.top,
+            right: r.right - stageRect.left,
+            bottom: r.bottom - stageRect.top,
           };
         })
         .filter((zone) => zone.right > zone.left && zone.bottom > zone.top);
-      // 搜索框与入口只隔 12px：把它们及贴得很近的避让区合并成一个整体，
-      // 否则词条会在两个 zone 之间来回弹，最后压到搜索框上。
-      const merged = [...raw];
-      for (let i = 0; i < merged.length; i += 1) {
-        for (let j = i + 1; j < merged.length; j += 1) {
-          const a = merged[i];
-          const b = merged[j];
-          if (a.left <= b.right + 2 && a.right >= b.left - 2 && a.top <= b.bottom + 2 && a.bottom >= b.top - 2) {
-            merged[i] = {
-              left: Math.min(a.left, b.left),
-              top: Math.min(a.top, b.top),
-              right: Math.max(a.right, b.right),
-              bottom: Math.max(a.bottom, b.bottom),
-            };
-            merged.splice(j, 1);
-            j -= 1;
-          }
-        }
-      }
-      zones = merged;
     };
     measureZones();
 
-    const separateFromZones = (item: Box) => {
+    // 只在初始化 / 尺寸变化时做一次性的静态排版：把交叠的词推开、避开输入区，
+    // 之后旋转时每个词只带着固定的偏移量做连续投影，不再逐帧碰撞重排。
+    interface CloudBox {
+      cx: number;
+      cy: number;
+      halfW: number;
+      halfH: number;
+      rawCx: number;
+      rawCy: number;
+    }
+    let offsets: Array<{ dx: number; dy: number }> = [];
+
+    const separateFromZones = (item: CloudBox, staticZones: Zone[]) => {
       for (let pass = 0; pass < 4; pass += 1) {
         let moved = false;
-        for (const zone of zones) {
+        for (const zone of staticZones) {
           const overlapX =
             Math.min(item.cx + item.halfW, zone.right) - Math.max(item.cx - item.halfW, zone.left);
           const overlapY =
@@ -325,10 +310,80 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
       }
     };
 
+    const computeOffsets = () => {
+      const rotation = rotationRef.current;
+      const cosYaw = Math.cos(rotation.yaw);
+      const sinYaw = Math.sin(rotation.yaw);
+      const cosPitch = Math.cos(rotation.pitch);
+      const sinPitch = Math.sin(rotation.pitch);
+      const radiusX = width * CLOUD_RADIUS_X;
+      const radiusY = height * CLOUD_RADIUS_Y;
+      const count = Math.min(nodes.length, words.length);
+      const boxes: CloudBox[] = [];
+      for (let index = 0; index < count; index += 1) {
+        const word = words[index];
+        const x1 = word.x * cosYaw + word.z * sinYaw;
+        const z1 = -word.x * sinYaw + word.z * cosYaw;
+        const y2 = word.y * cosPitch - z1 * sinPitch;
+        const z2 = word.y * sinPitch + z1 * cosPitch;
+        const depth = Math.max(0, Math.min(1, (z2 + 1) / 2));
+        const scale = CLOUD_SCALE_MIN + CLOUD_SCALE_SPAN * depth;
+        const rawCx = width / 2 + x1 * radiusX;
+        const rawCy = height / 2 + y2 * radiusY;
+        boxes.push({
+          cx: Math.max((sizes[index].w * scale) / 2 + 4, Math.min(width - (sizes[index].w * scale) / 2 - 4, rawCx)),
+          cy: Math.max((sizes[index].h * scale) / 2 + 4, Math.min(height - (sizes[index].h * scale) / 2 - 4, rawCy)),
+          halfW: (sizes[index].w * scale) / 2,
+          halfH: (sizes[index].h * scale) / 2,
+          rawCx,
+          rawCy,
+        });
+      }
+      const staticZones = zones.map((zone) => ({
+        left: zone.left - 4,
+        top: zone.top - 4,
+        right: zone.right + 4,
+        bottom: zone.bottom + 4,
+      }));
+      for (const box of boxes) separateFromZones(box, staticZones);
+      for (let pass = 0; pass < 120; pass += 1) {
+        let collided = false;
+        for (let i = 0; i < count; i += 1) {
+          for (let j = i + 1; j < count; j += 1) {
+            const a = boxes[i];
+            const b = boxes[j];
+            const overlapX =
+              Math.min(a.cx + a.halfW, b.cx + b.halfW) - Math.max(a.cx - a.halfW, b.cx - b.halfW);
+            const overlapY =
+              Math.min(a.cy + a.halfH, b.cy + b.halfH) - Math.max(a.cy - a.halfH, b.cy - b.halfH);
+            if (overlapX <= 0 || overlapY <= 0) continue;
+            collided = true;
+            if (overlapX < overlapY) {
+              const dir = a.cx < b.cx ? -1 : a.cx > b.cx ? 1 : (i + j) % 2 === 0 ? -1 : 1;
+              const shift = overlapX / 2 + 0.25;
+              a.cx += dir * shift;
+              b.cx -= dir * shift;
+            } else {
+              const dir = a.cy < b.cy ? -1 : a.cy > b.cy ? 1 : (i + j) % 2 === 0 ? -1 : 1;
+              const shift = overlapY / 2 + 0.25;
+              a.cy += dir * shift;
+              b.cy -= dir * shift;
+            }
+          }
+        }
+        for (const box of boxes) separateFromZones(box, staticZones);
+        if (!collided) break;
+      }
+      for (const box of boxes) separateFromZones(box, staticZones);
+      offsets = boxes.map((box) => ({ dx: box.cx - box.rawCx, dy: box.cy - box.rawCy }));
+    };
+    computeOffsets();
+
     const resizeObserver = new ResizeObserver(() => {
       width = stage.clientWidth || 1;
       height = stage.clientHeight || 1;
       measureZones();
+      computeOffsets();
     });
     resizeObserver.observe(stage);
 
@@ -369,7 +424,6 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
       const radiusX = width * CLOUD_RADIUS_X;
       const radiusY = height * CLOUD_RADIUS_Y;
       const count = Math.min(nodes.length, words.length);
-      const items: Box[] = new Array(count);
 
       for (let index = 0; index < count; index += 1) {
         const word = words[index];
@@ -378,55 +432,27 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
         const y2 = word.y * cosPitch - z1 * sinPitch;
         const z2 = word.y * sinPitch + z1 * cosPitch;
         const depth = Math.max(0, Math.min(1, (z2 + 1) / 2));
-        const scale = 0.72 + 0.38 * depth;
-        items[index] = {
-          node: nodes[index],
-          depth,
-          scale,
-          halfW: (sizes[index].w * scale) / 2,
-          halfH: (sizes[index].h * scale) / 2,
-          cx: width / 2 + x1 * radiusX,
-          cy: height / 2 + y2 * radiusY,
-        };
-      }
+        const scale = CLOUD_SCALE_MIN + CLOUD_SCALE_SPAN * depth;
+        const halfW = (sizes[index].w * scale) / 2;
+        const halfH = (sizes[index].h * scale) / 2;
+        const offset = offsets[index] ?? { dx: 0, dy: 0 };
+        const rawCx = width / 2 + x1 * radiusX + offset.dx;
+        const rawCy = height / 2 + y2 * radiusY + offset.dy;
+        const cx = Math.max(halfW + 4, Math.min(width - halfW - 4, rawCx));
+        const cy = Math.max(halfH + 4, Math.min(height - halfH - 4, rawCy));
 
-      for (const item of items) separateFromZones(item);
-
-      // 2D 松弛：词条间保留 1px 以上的呼吸空间，避免高中低前后景叠成一坨
-      for (let pass = 0; pass < 120; pass += 1) {
-        let collided = false;
-        for (let i = 0; i < count; i += 1) {
-          for (let j = i + 1; j < count; j += 1) {
-            const a = items[i];
-            const b = items[j];
-            const overlapX = Math.min(a.cx + a.halfW, b.cx + b.halfW) - Math.max(a.cx - a.halfW, b.cx - b.halfW);
-            const overlapY = Math.min(a.cy + a.halfH, b.cy + b.halfH) - Math.max(a.cy - a.halfH, b.cy - b.halfH);
-            if (overlapX <= 0 || overlapY <= 0) continue;
-            collided = true;
-            if (overlapX < overlapY) {
-              const dir = a.cx < b.cx ? -1 : a.cx > b.cx ? 1 : (i + j) % 2 === 0 ? -1 : 1;
-              const shift = overlapX / 2 + 0.25;
-              a.cx += dir * shift;
-              b.cx -= dir * shift;
-            } else {
-              const dir = a.cy < b.cy ? -1 : a.cy > b.cy ? 1 : (i + j) % 2 === 0 ? -1 : 1;
-              const shift = overlapY / 2 + 0.25;
-              a.cy += dir * shift;
-              b.cy -= dir * shift;
-            }
-          }
+        let clearance = Infinity;
+        for (const zone of zones) {
+          const gapX = Math.max(zone.left - (cx + halfW), cx - halfW - zone.right, 0);
+          const gapY = Math.max(zone.top - (cy + halfH), cy - halfH - zone.bottom, 0);
+          clearance = Math.min(clearance, Math.hypot(gapX, gapY));
         }
-        if (!collided) break;
-        for (const item of items) separateFromZones(item);
-      }
+        const fade = zones.length === 0 ? 1 : Math.max(0, Math.min(1, clearance / CLOUD_FADE_RANGE));
+        const opacity = (0.22 + depth * 0.78) * fade;
 
-      for (let index = 0; index < count; index += 1) {
-        const item = items[index];
-        const dx = item.cx - width / 2;
-        const dy = item.cy - height / 2;
-        item.node.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) translate(-50%, -50%) scale(${item.scale.toFixed(3)})`;
-        item.node.style.opacity = (0.2 + item.depth * 0.78).toFixed(3);
-        item.node.style.zIndex = String(Math.round(item.depth * 1000));
+        const node = nodes[index];
+        node.style.transform = `translate3d(${(cx - width / 2).toFixed(2)}px, ${(cy - height / 2).toFixed(2)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+        node.style.opacity = opacity.toFixed(3);
       }
     };
     raf = window.requestAnimationFrame(tick);
@@ -619,7 +645,7 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
                 aria-label={`搜索 ${word.word}`}
                 onClick={() => handleWord(word.word)}
                 className={`absolute left-1/2 top-1/2 rounded-full px-1.5 font-semibold leading-none tracking-tight will-change-transform ${word.color}`}
-                style={{ fontSize: `${word.size}px`, opacity: 0 }}
+                style={{ fontSize: `${CLOUD_FONT_SIZE}px`, opacity: 0 }}
               >
                 {word.word}
               </button>
@@ -632,35 +658,55 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
 
           <div
             data-cloud-ui="search"
-            className="pointer-events-auto mx-auto w-full max-w-[264px]"
+            className="pointer-events-auto mx-auto w-full max-w-[320px]"
           >
             {!searchOpen ? (
               <button
                 type="button"
                 data-testid="home-search-toggle"
                 onClick={() => setSearchOpen(true)}
-                className="text-ink flex h-[46px] w-full items-center gap-2 rounded-full bg-transparent px-4 text-left"
-                style={{ border: '0.5px solid var(--glass-hairline)' }}
+                className="text-ink flex h-14 w-full items-center gap-2.5 rounded-full px-4 text-left"
+                style={{
+                  backgroundColor: 'var(--slate-1)',
+                  border: '2px solid var(--iris-8)',
+                  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9)',
+                  outline: 'none',
+                }}
               >
-                <Search size={17} className="text-brand-ink shrink-0" />
-                <span className="text-secondary text-[15px]">搜索菜名或食材</span>
+                <Search size={22} strokeWidth={2.4} className="text-brand shrink-0" />
+                <span className="text-secondary text-[16px] font-medium">搜索菜名或食材</span>
+                <span
+                  className="ml-auto shrink-0 rounded-full px-4 py-1.5 text-[13px] font-semibold"
+                  style={{ backgroundColor: 'var(--iris-9)', color: 'var(--slate-1)' }}
+                >
+                  搜索
+                </span>
               </button>
             ) : (
               <form
                 onSubmit={submitSearch}
-                className="flex h-[46px] items-center gap-2 rounded-full bg-transparent px-4"
-                style={{ border: '0.5px solid var(--glass-hairline)' }}
+                className="flex h-14 items-center gap-2.5 rounded-full px-4"
+                style={{
+                  backgroundColor: 'var(--slate-1)',
+                  border: '2px solid var(--iris-8)',
+                  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9)',
+                  outline: 'none',
+                }}
               >
-                <Search size={17} className="text-brand-ink shrink-0" />
+                <Search size={22} strokeWidth={2.4} className="text-brand shrink-0" />
                 <input
                   ref={inputRef}
-                  type="search"
+                  type="text"
+                  inputMode="search"
+                  enterKeyHint="search"
+                  autoComplete="off"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="搜索菜名或食材"
                   aria-label="搜索菜名或食材"
                   data-testid="home-search-input"
-                  className="text-ink placeholder:text-muted min-w-0 flex-1 bg-transparent py-1.5 text-[15px] outline-none"
+                  className="text-ink placeholder:text-muted min-w-0 flex-1 bg-transparent py-1.5 text-[16px] outline-none"
+                  style={{ outline: 'none', textIndent: '2em' }}
                 />
                 {query ? (
                   <button
@@ -689,8 +735,9 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
           {searchActive ? (
             <section
               data-testid="home-search-results"
+              data-cloud-ui="results"
               className="bg-surface pointer-events-auto mt-2 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-[20px] p-2.5"
-              style={{ border: '0.5px solid var(--glass-hairline)' }}
+              style={{ border: '1px solid var(--line)' }}
             >
               <div className="flex items-center justify-between px-1 text-[13px]">
                 <span className="text-secondary" data-testid="home-search-total">
