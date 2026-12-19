@@ -20,7 +20,7 @@ interface Props {
   onFavoriteChanged?: () => void;
 }
 
-const CLOUD_SIZE = 56;
+const CLOUD_SIZE = 48;
 const RESULT_PAGE_SIZE = 40;
 
 let namesCache: string[] | null = null;
@@ -63,7 +63,7 @@ const WORD_COLORS = [
   'text-danger-ink',
   'text-warn',
 ];
-const WORD_SIZES = [14, 15, 17, 19, 21, 23, 25];
+const WORD_SIZES = [12, 13, 15, 17, 19, 21, 23];
 
 function formatHeat(value: number): string {
   if (value >= 10000) {
@@ -381,7 +381,7 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
         </section>
       ) : (
         <section
-          className="glass relative overflow-hidden px-4 py-6 sm:px-6"
+          className="glass relative overflow-hidden px-4 py-4 sm:px-6"
           data-testid="recipes-home-cloud"
         >
           {namesError ? (
@@ -411,7 +411,7 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
           ) : words.length === 0 ? (
             <div className="text-secondary py-10 text-center text-[13px]">暂无菜名</div>
           ) : (
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
+            <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5">
               {words.map((word, index) => {
                 const color = WORD_COLORS[(index * 5 + word.length) % WORD_COLORS.length];
                 const size = WORD_SIZES[(index * 3 + word.length) % WORD_SIZES.length];
@@ -422,7 +422,7 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
                     data-testid="home-word"
                     data-word={word}
                     onClick={() => handleWord(word)}
-                    className={`rounded-full px-1.5 py-1 font-medium leading-tight tracking-tight transition-opacity active:opacity-60 ${color}`}
+                    className={`rounded-full px-1.5 py-0.5 font-medium leading-none tracking-tight transition-opacity active:opacity-60 ${color}`}
                     style={{ fontSize: `${size}px` }}
                   >
                     {word}
