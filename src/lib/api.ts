@@ -236,11 +236,15 @@ api.interceptors.response.use(
 
 /** 业务层统一入口。 */
 export const request = {
-  get: <T>(url: string, params?: Record<string, unknown>) => raw<T>({ method: 'GET', url, params }),
-  post: <T>(url: string, data?: unknown) => raw<T>({ method: 'POST', url, data }),
-  put: <T>(url: string, data?: unknown) => raw<T>({ method: 'PUT', url, data }),
-  patch: <T>(url: string, data?: unknown) => raw<T>({ method: 'PATCH', url, data }),
-  delete: <T>(url: string) => raw<T>({ method: 'DELETE', url }),
+  get: <T>(url: string, params?: Record<string, unknown>, config?: AxiosRequestConfig) =>
+    raw<T>({ method: 'GET', url, params, ...config }),
+  post: <T>(url: string, data?: unknown, config?: AxiosRequestConfig) =>
+    raw<T>({ method: 'POST', url, data, ...config }),
+  put: <T>(url: string, data?: unknown, config?: AxiosRequestConfig) =>
+    raw<T>({ method: 'PUT', url, data, ...config }),
+  patch: <T>(url: string, data?: unknown, config?: AxiosRequestConfig) =>
+    raw<T>({ method: 'PATCH', url, data, ...config }),
+  delete: <T>(url: string, config?: AxiosRequestConfig) => raw<T>({ method: 'DELETE', url, ...config }),
 };
 
 export const authApi = {

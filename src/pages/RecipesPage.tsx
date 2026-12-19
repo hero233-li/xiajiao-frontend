@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
+  BookOpen,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -25,6 +26,7 @@ import {
   type MealType,
   type RecipeItem,
 } from '../lib/recipesApi';
+import { XhsRecipeSheet } from '../components/XhsRecipeSheet';
 
 const MEAL_META: Record<
   MealType,
@@ -95,6 +97,13 @@ export function RecipesPage() {
 
   // 展开查看做法的餐次
   const [expandedSlots, setExpandedSlots] = useState<Record<string, boolean>>({});
+
+  // APK：小红书做法抽屉（菜名、内置食材做法用于失败降级）
+  const [xhsDish, setXhsDish] = useState<{
+    name: string;
+    ingredients?: string;
+    steps?: string;
+  } | null>(null);
 
   // 菜谱池筛选与新增表单
   const [poolFilter, setPoolFilter] = useState<MealType | 'ALL'>('ALL');
@@ -263,6 +272,11 @@ export function RecipesPage() {
     if (poolFilter === 'ALL') return items;
     return items.filter((item) => item.mealType === poolFilter);
   }, [items, poolFilter]);
+
+  const openXhsDish = useCallback((name: string, ingredients?: string, steps?: string) => {
+    setXhsDish({ name, ingredients, steps });
+  }, []);
+  const closeXhsDish = useCallback(() => setXhsDish(null), []);
 
   const isApk = import.meta.env.MODE === 'apk';
 
@@ -503,7 +517,19 @@ export function RecipesPage() {
                             slot.eaten ? 'line-through opacity-75' : ''
                           }`}
                         >
-                          {slot.recipeName}
+                          {isApk ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openXhsDish(slot.recipeName, slot.ingredients, slot.steps)
+                              }
+                              className="text-left underline decoration-dotted underline-offset-4"
+                            >
+                              {slot.recipeName}
+                            </button>
+                          ) : (
+                            slot.recipeName
+                          )}
                         </h2>
 
                         {slot.tags.length > 0 ? (
@@ -521,6 +547,18 @@ export function RecipesPage() {
                       </div>
 
                       <div className="flex shrink-0 flex-col gap-1.5 sm:flex-row">
+                        {isApk ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openXhsDish(slot.recipeName, slot.ingredients, slot.steps)
+                            }
+                            className="pill h-9 gap-1 px-3 text-[12px]"
+                          >
+                            <BookOpen size={13} />
+                            小红书做法
+                          </button>
+                        ) : null}
                         <button
                           type="button"
                           onClick={() => void handleDrawSlot(slot.mealType)}
@@ -752,7 +790,19 @@ export function RecipesPage() {
                       >
                         {meta.label}
                       </span>
-                      <p className="text-ink truncate text-[14px] font-medium">{item.name}</p>
+                      {isApk ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openXhsDish(item.name, item.ingredients, item.steps)
+                          }
+                          className="text-ink max-w-full truncate text-left text-[14px] font-medium underline decoration-dotted underline-offset-4"
+                        >
+                          {item.name}
+                        </button>
+                      ) : (
+                        <p className="text-ink truncate text-[14px] font-medium">{item.name}</p>
+                      )}
                     </div>
                     <p className="text-muted mt-1 text-[12px]">
                       {item.calories} kcal · {item.prepMinutes} 分钟
@@ -761,6 +811,19 @@ export function RecipesPage() {
                   </div>
 
                   <div className="flex shrink-0 items-center gap-1">
+                    {isApk ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openXhsDish(item.name, item.ingredients, item.steps)
+                        }
+                        aria-label={`查看 ${item.name} 的小红书做法`}
+                        title="小红书做法"
+                        className="pill text-secondary hover:text-ink size-9 justify-center p-0"
+                      >
+                        <BookOpen size={15} strokeWidth={1.8} />
+                      </button>
+                    ) : null}
                     <button
                       type="button"
                       onClick={() => void handleToggleFavorite(item)}
@@ -802,6 +865,16 @@ export function RecipesPage() {
           </div>
         </section>
       )}
+
+      {isApk ? (
+        <XhsRecipeSheet
+          open={xhsDish !== null}
+          dishName={xhsDish?.name ?? ''}
+          fallbackIngredients={xhsDish?.ingredients}
+          fallbackSteps={xhsDish?.steps}
+          onClose={closeXhsDish}
+        />
+      ) : null}
     </div>
   );
 }
