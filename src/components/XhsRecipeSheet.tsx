@@ -1156,7 +1156,11 @@ export function XhsRecipeSheet({
                               aria-label={`查看第 ${index + 1} 张大图`}
                               onClick={() => setViewer(index)}
                               className="bg-surface-2 block w-full shrink-0 snap-center overflow-y-auto overscroll-contain"
-                              style={{ maxHeight: 'min(62dvh, 560px)', scrollbarWidth: 'thin' }}
+                              style={{
+                                maxHeight: 'min(62dvh, 560px)',
+                                scrollbarWidth: 'thin',
+                                overscrollBehaviorX: 'auto',
+                              }}
                             >
                               <img
                                 src={image.url}
