@@ -27,6 +27,7 @@ import {
   type RecipeItem,
 } from '../lib/recipesApi';
 import { XhsRecipeSheet } from '../components/XhsRecipeSheet';
+import { xhsRecipesApi } from '../lib/xhsRecipesApi';
 
 const MEAL_META: Record<
   MealType,
@@ -275,6 +276,18 @@ export function RecipesPage() {
 
   const openXhsDish = useCallback((name: string, ingredients?: string, steps?: string) => {
     setXhsDish({ name, ingredients, steps });
+  }, []);
+
+  // 打开今日食谱页时静默预热抓取桥 Chrome，用户点开「小红书做法」时首次搜索更快
+  useEffect(() => {
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      if (!cancelled) void xhsRecipesApi.warm().catch(() => {});
+    }, 600);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, []);
   const closeXhsDish = useCallback(() => setXhsDish(null), []);
 

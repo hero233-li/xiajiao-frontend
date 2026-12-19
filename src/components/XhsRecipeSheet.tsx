@@ -72,6 +72,18 @@ function messageOf(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;
 }
 
+/** 慢请求提示：超过阈值切到「首次抓取中，请继续等待」，但绝不主动取消请求。 */
+function useSlowHint(active: boolean, delayMs = 3500): boolean {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    setSlow(false);
+    if (!active) return;
+    const timer = window.setTimeout(() => setSlow(true), delayMs);
+    return () => window.clearTimeout(timer);
+  }, [active, delayMs]);
+  return slow;
+}
+
 /** APK WebView 外跳（新窗口由容器打开系统浏览器）。 */
 function openExternal(url: string) {
   window.open(url, '_blank', 'noopener,noreferrer');
@@ -230,11 +242,20 @@ export function XhsRecipeSheet({
   const [slide, setSlide] = useState(0);
   const [viewer, setViewer] = useState<number | null>(null);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [comments, setComments] = useState<XhsNoteComment[]>([]);
+  const [commentsTotal, setCommentsTotal] = useState(0);
+  const [commentsHasMore, setCommentsHasMore] = useState(false);
+  const [commentsFromCache, setCommentsFromCache] = useState(false);
+  const [commentsLoading, setCommentsLoading] = useState(false);
+  const [commentsMoreLoading, setCommentsMoreLoading] = useState(false);
+  const [commentsError, setCommentsError] = useState<string | null>(null);
 
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const searchRunRef = useRef(0);
   const detailRunRef = useRef(0);
+  const commentsRunRef = useRef(0);
+  const commentsBusyRef = useRef(false);
   const resultRef = useRef<XhsSearchResult | null>(null);
   const listBusyRef = useRef(false);
 
@@ -335,9 +356,49 @@ export function XhsRecipeSheet({
     }
   }, [applyResult, dishName]);
 
+  /** 评论独立加载：不阻塞详情正文/图片/视频渲染，成功或失败只影响评论区。 */
+  const fetchComments = useCallback(
+    async (noteId: string, more: boolean) => {
+      const run = ++commentsRunRef.current;
+      commentsBusyRef.current = true;
+      setCommentsError(null);
+      if (more) setCommentsMoreLoading(true);
+      else setCommentsLoading(true);
+      try {
+        const data = await xhsRecipesApi.getNoteComments(noteId, dishName, more);
+        if (run !== commentsRunRef.current) return;
+        const items = data.items ?? [];
+        setComments(items);
+        setCommentsTotal(Math.max(data.total ?? 0, items.length));
+        setCommentsHasMore(Boolean(data.hasMore));
+        setCommentsFromCache(Boolean(data.fromCache));
+      } catch (err) {
+        if (run !== commentsRunRef.current) return;
+        setCommentsError(
+          messageOf(err, more ? '更多评论暂时没加载出来，请稍后再试' : '评论暂时没加载出来，请稍后再试'),
+        );
+      } finally {
+        if (run === commentsRunRef.current) {
+          commentsBusyRef.current = false;
+          if (more) setCommentsMoreLoading(false);
+          else setCommentsLoading(false);
+        }
+      }
+    },
+    [dishName],
+  );
+
+  const loadMoreComments = useCallback(() => {
+    const noteId = activeCard?.noteId;
+    if (!noteId || commentsBusyRef.current || !commentsHasMore) return;
+    void fetchComments(noteId, true);
+  }, [activeCard?.noteId, commentsHasMore, fetchComments]);
+
   const openCard = useCallback(
     async (card: XhsRecipeCard) => {
       const run = ++detailRunRef.current;
+      commentsRunRef.current += 1;
+      commentsBusyRef.current = false;
       setActiveCard(card);
       setView('detail');
       setDetail(null);
@@ -346,12 +407,29 @@ export function XhsRecipeSheet({
       setViewer(null);
       setSlide(0);
       setVideoFailed(false);
+      setComments([]);
+      setCommentsTotal(0);
+      setCommentsHasMore(false);
+      setCommentsFromCache(false);
+      setCommentsLoading(false);
+      setCommentsMoreLoading(false);
+      setCommentsError(null);
       scrollRef.current?.scrollTo({ top: 0 });
       try {
         const data = await xhsRecipesApi.getNoteDetail(card.noteId, dishName);
         if (run !== detailRunRef.current) return;
         if (data.noteType === 'video' && data.video?.url) enableXhsNoReferrer();
         setDetail(data);
+        // 旧缓存（拆分前）可能自带评论，先用上；新抓的核心详情不带评论，异步单独拉取
+        const preloaded = data.comments ?? [];
+        if (preloaded.length > 0) {
+          setComments(preloaded);
+          setCommentsTotal(preloaded.length);
+          setCommentsHasMore(preloaded.length < 60);
+          setCommentsFromCache(true);
+        } else {
+          void fetchComments(card.noteId, false);
+        }
       } catch (err) {
         if (run !== detailRunRef.current) return;
         setDetailError(messageOf(err, '加载小红书做法失败，请稍后再试'));
@@ -359,11 +437,15 @@ export function XhsRecipeSheet({
         if (run === detailRunRef.current) setDetailLoading(false);
       }
     },
-    [dishName],
+    [dishName, fetchComments],
   );
 
   const backToList = useCallback(() => {
     detailRunRef.current += 1;
+    commentsRunRef.current += 1;
+    commentsBusyRef.current = false;
+    setCommentsLoading(false);
+    setCommentsMoreLoading(false);
     setView('list');
     setViewer(null);
     scrollRef.current?.scrollTo({ top: 0 });
@@ -374,6 +456,8 @@ export function XhsRecipeSheet({
     if (!open) return;
     searchRunRef.current += 1;
     detailRunRef.current += 1;
+    commentsRunRef.current += 1;
+    commentsBusyRef.current = false;
     listBusyRef.current = false;
     applyResult(null);
     setView('list');
@@ -390,6 +474,13 @@ export function XhsRecipeSheet({
     setViewer(null);
     setSlide(0);
     setVideoFailed(false);
+    setComments([]);
+    setCommentsTotal(0);
+    setCommentsHasMore(false);
+    setCommentsFromCache(false);
+    setCommentsLoading(false);
+    setCommentsMoreLoading(false);
+    setCommentsError(null);
     scrollRef.current?.scrollTo({ top: 0 });
     void runSearch(false);
   }, [open, dishName, runSearch, applyResult]);
@@ -408,6 +499,8 @@ export function XhsRecipeSheet({
     if (open) return;
     searchRunRef.current += 1;
     detailRunRef.current += 1;
+    commentsRunRef.current += 1;
+    commentsBusyRef.current = false;
     listBusyRef.current = false;
   }, [open]);
 
@@ -448,6 +541,9 @@ export function XhsRecipeSheet({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, view, viewer, onClose, backToList]);
 
+  const searchSlow = useSlowHint(loading && !result, 3500);
+  const detailSlow = useSlowHint(detailLoading && !detail, 3500);
+
   if (!open) return null;
 
   const dish = dishName.trim();
@@ -481,6 +577,13 @@ export function XhsRecipeSheet({
     if (view !== 'list') return;
     const el = event.currentTarget;
     if (el.scrollHeight - el.scrollTop - el.clientHeight <= 200) void loadMore();
+  };
+
+  const handleCommentsScroll = (event: UIEvent<HTMLDivElement>) => {
+    const el = event.currentTarget;
+    if (commentsHasMore && !commentsBusyRef.current && el.scrollHeight - el.scrollTop - el.clientHeight <= 80) {
+      loadMoreComments();
+    }
   };
 
   const handleImgError = (event: SyntheticEvent<HTMLImageElement>) => {
@@ -593,9 +696,14 @@ export function XhsRecipeSheet({
             <>
               {loading && !result ? (
                 <div className="flex flex-col gap-2.5">
-                  <p className="text-secondary flex items-center gap-1.5 text-[13px]">
+                  <p
+                    data-testid="xhs-search-loading"
+                    className="text-secondary flex items-center gap-1.5 text-[13px]"
+                  >
                     <Loader2 size={14} className="animate-spin" />
-                    正在搜索小红书做法，首次约需 3～5 秒，之后自动缓存秒开
+                    {searchSlow
+                      ? '首次抓取中，小红书响应稍慢，请继续等待（最多 60 秒，不会中断）'
+                      : '正在搜索小红书做法（首次抓取中，约需 3～5 秒，之后自动缓存秒开）'}
                   </p>
                   <CardSkeleton />
                   <CardSkeleton />
@@ -796,7 +904,11 @@ export function XhsRecipeSheet({
               {detailLoading && !detail ? (
                 <div className="flex flex-col items-center gap-2 py-10 text-center">
                   <Loader2 size={18} className="animate-spin text-secondary" />
-                  <p className="text-secondary text-[13px]">正在加载笔记详情…</p>
+                  <p data-testid="xhs-detail-loading" className="text-secondary text-[13px]">
+                    {detailSlow
+                      ? '首次抓取中，正在等待小红书返回正文与媒体，请继续等待（最多 60 秒，不会中断）'
+                      : '正在加载笔记图片/视频与正文（首次抓取中，评论稍后单独加载）'}
+                  </p>
                 </div>
               ) : null}
 
@@ -959,23 +1071,72 @@ export function XhsRecipeSheet({
                         <MessageCircle size={15} />
                         评论
                       </h4>
-                      {detail.comments.length > 0 ? (
-                        <span className="text-muted text-[12px]">{detail.comments.length} 条</span>
+                      {commentsTotal > 0 ? (
+                        <span className="text-muted text-[12px]" data-testid="xhs-comments-count">
+                          {commentsTotal > comments.length
+                            ? `已显示 ${comments.length} / 共 ${commentsTotal} 条`
+                            : `共 ${commentsTotal} 条`}
+                          {commentsFromCache ? '（已缓存）' : ''}
+                        </span>
                       ) : null}
                     </div>
-                    {detail.comments.length === 0 ? (
+                    {commentsLoading ? (
+                      <p
+                        data-testid="xhs-comments-loading"
+                        className="text-secondary flex items-center gap-1.5 text-[13px]"
+                      >
+                        <Loader2 size={13} className="animate-spin" />
+                        正在单独加载评论，不影响上方正文查看…
+                      </p>
+                    ) : null}
+                    {!commentsLoading && comments.length === 0 && !commentsError ? (
                       <p className="text-secondary text-[13px]">这篇笔记没有可显示的评论</p>
-                    ) : (
+                    ) : null}
+                    {!commentsLoading && comments.length === 0 && commentsError ? (
+                      <div className="flex flex-col items-start gap-2">
+                        <p className="text-secondary text-[13px]">{commentsError}</p>
+                        <button
+                          type="button"
+                          data-testid="xhs-comments-retry"
+                          onClick={() => activeCard && void fetchComments(activeCard.noteId, false)}
+                          className="pill h-9 gap-1 px-3 text-[12px]"
+                        >
+                          <RefreshCw size={13} />
+                          重新加载评论
+                        </button>
+                      </div>
+                    ) : null}
+                    {comments.length > 0 ? (
                       <div
                         data-testid="xhs-comments"
+                        onScroll={handleCommentsScroll}
                         className="flex max-h-[46dvh] flex-col gap-4 overflow-y-auto overscroll-contain pr-1"
                         style={{ scrollbarWidth: 'thin' }}
                       >
-                        {detail.comments.map((comment) => (
+                        {comments.map((comment) => (
                           <CommentItem key={comment.id} comment={comment} />
                         ))}
+                        {commentsError ? (
+                          <p className="text-secondary text-[12px]" role="status">
+                            {commentsError}
+                          </p>
+                        ) : null}
+                        {commentsHasMore ? (
+                          <button
+                            type="button"
+                            data-testid="xhs-comments-more"
+                            disabled={commentsMoreLoading}
+                            onClick={loadMoreComments}
+                            className="pill mx-auto h-9 shrink-0 gap-1 px-4 text-[12px]"
+                          >
+                            {commentsMoreLoading ? <Loader2 size={13} className="animate-spin" /> : null}
+                            {commentsMoreLoading ? '正在加载更多评论' : '查看更多评论'}
+                          </button>
+                        ) : comments.length >= 5 ? (
+                          <p className="text-muted text-center text-[12px]">已显示全部评论</p>
+                        ) : null}
                       </div>
-                    )}
+                    ) : null}
                   </section>
                 </div>
               ) : null}

@@ -1,6 +1,6 @@
 import { request } from './api';
 
-/** 单次搜索/详情可能触发服务端抓取，首次约 3~5 秒，前端超时放宽到 60 秒。 */
+/** 搜索/详情核心通常 3~5 秒（首次抓取或平台变慢时会久一些）；保持 60 秒超时，绝不在 4~5 秒主动取消。 */
 const XHS_TIMEOUT_MS = 60_000;
 
 export interface XhsRecipeCard {
@@ -83,6 +83,13 @@ export interface XhsNoteDetail {
   comments: XhsNoteComment[];
 }
 
+export interface XhsCommentsResult {
+  items: XhsNoteComment[];
+  total: number;
+  hasMore: boolean;
+  fromCache: boolean;
+}
+
 export const xhsRecipesApi = {
   searchByDish: (dishName: string, forceRefresh = false, offset = 0, limit = 10) =>
     request.get<XhsSearchResult>(
@@ -97,4 +104,15 @@ export const xhsRecipesApi = {
       { dishName: dishName || undefined, forceRefresh: forceRefresh || undefined },
       { timeout: XHS_TIMEOUT_MS },
     ),
+
+  /** 评论独立加载：more=false 读首批（有缓存直接返回）；more=true 才向抓取桥要后续评论。 */
+  getNoteComments: (noteId: string, dishName?: string, more = false) =>
+    request.get<XhsCommentsResult>(
+      `/recipes/xhs/notes/${encodeURIComponent(noteId)}/comments`,
+      { dishName: dishName || undefined, more: more || undefined },
+      { timeout: XHS_TIMEOUT_MS },
+    ),
+
+  /** 轻量预热抓取桥的 Chrome（不占抓取额度，失败静默）。 */
+  warm: () => request.post<{ warmed: boolean }>('/recipes/xhs/warm', {}, { timeout: 25_000 }),
 };
