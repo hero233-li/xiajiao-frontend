@@ -333,13 +333,18 @@ export function XhsRecipeSheet({
     const dish = dishName.trim();
     if (!cur || !dish || listBusyRef.current) return;
     const cursor = poolCursor(cur);
-    if (cursor >= poolTotal(cur)) return;
     const run = ++searchRunRef.current;
     listBusyRef.current = true;
     setLoadingMore(true);
     try {
       const data = await xhsRecipesApi.searchByDish(dish, false, cursor, PAGE_SIZE);
       if (run !== searchRunRef.current) return;
+      // 旧缓存池刷完后，后端会回源搜索并返回新一组候选的开头；此时换成新的一组。
+      if ((data.offset ?? 0) === 0 && cursor > 0) {
+        applyResult(data);
+        scrollRef.current?.scrollTo({ top: 0 });
+        return;
+      }
       const latest = resultRef.current ?? cur;
       applyResult({
         ...latest,
@@ -638,7 +643,7 @@ export function XhsRecipeSheet({
       : rawCards.filter((card) => (typeFilter === 'video' ? card.noteType === 'video' : card.noteType !== 'video'));
   const cursor = result ? poolCursor(result) : 0;
   const total = result ? poolTotal(result) : 0;
-  const canLoadMore = Boolean(result) && cursor < total;
+  const canLoadMore = Boolean(result) && cursor <= total;
   const listBusy = loading || loadingMore || rotating;
 
   const video = detail?.video ?? null;
@@ -837,7 +842,7 @@ export function XhsRecipeSheet({
                     <>
                       <div className="mb-2 flex items-center justify-between gap-2">
                         <span className="text-muted text-[12px]" data-testid="xhs-list-count">
-                          已显示 {rawCards.length} / {total} 个备选
+                          已显示 {rawCards.length} 条
                         </span>
                         <button
                           type="button"
@@ -955,7 +960,7 @@ export function XhsRecipeSheet({
                           className="text-secondary flex items-center justify-center gap-1.5 py-3 text-[12px]"
                         >
                           <Loader2 size={13} className="animate-spin" />
-                          正在加载更多备选
+                          正在加载更多结果
                         </div>
                       ) : null}
                       {!loadingMore && canLoadMore ? (
