@@ -31,6 +31,11 @@ import './styles/index.css';
 // 深色模式在首帧前就挂上，避免闪一下
 applyTheme(initialTheme());
 
+// APK 内不展示站点品牌名（页面直接进入时不再沿用 index.html 的站点标题）
+if (import.meta.env.MODE === 'apk') {
+  document.title = '食谱';
+}
+
 // APK 内嵌版本部署在 /apk/，网页版本部署在 /；同一份路由代码要跟着构建基路径走。
 const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 
