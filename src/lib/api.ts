@@ -234,8 +234,10 @@ api.interceptors.response.use(
     const config = error.config as (AxiosRequestConfig & { _retried?: boolean }) | undefined;
     const status = error.response?.status as number | undefined;
     const code = (error.response?.data as ApiEnvelope<unknown> | undefined)?.code;
-    const expired = status === 401 || code === 40101 || code === 40102;
-    if (!expired || !config || config._retried || config.url === '/auth/refresh') {
+    const isAuthEntry = config?.url === '/auth/login' || config?.url === '/auth/refresh'
+      || config?.url === '/auth/register';
+    const expired = code === 40101 || (status === 401 && code === undefined);
+    if (!expired || !config || config._retried || isAuthEntry) {
       return Promise.reject(error);
     }
     config._retried = true;
