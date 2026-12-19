@@ -77,6 +77,22 @@ function openExternal(url: string) {
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 
+const XHS_REFERRER_META = 'xj-xhs-referrer';
+// 小红书视频 CDN 会拒绝带本站 Referer 的请求（403），播放视频期间临时将文档 referrer 策略设为 no-referrer
+function enableXhsNoReferrer() {
+  let meta = document.head.querySelector<HTMLMetaElement>(`meta[data-xj-referrer="${XHS_REFERRER_META}"]`);
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.dataset.xjReferrer = XHS_REFERRER_META;
+    meta.name = 'referrer';
+    meta.content = 'no-referrer';
+    document.head.appendChild(meta);
+  }
+}
+function disableXhsNoReferrer() {
+  document.head.querySelector(`meta[data-xj-referrer="${XHS_REFERRER_META}"]`)?.remove();
+}
+
 function xhsSearchUrl(dishName: string): string {
   return `https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(`${dishName} 做法`)}`;
 }
@@ -334,6 +350,7 @@ export function XhsRecipeSheet({
       try {
         const data = await xhsRecipesApi.getNoteDetail(card.noteId, dishName);
         if (run !== detailRunRef.current) return;
+        if (data.noteType === 'video' && data.video?.url) enableXhsNoReferrer();
         setDetail(data);
       } catch (err) {
         if (run !== detailRunRef.current) return;
@@ -376,6 +393,15 @@ export function XhsRecipeSheet({
     scrollRef.current?.scrollTo({ top: 0 });
     void runSearch(false);
   }, [open, dishName, runSearch, applyResult]);
+
+  // 视频详情展示期间临时去掉文档 Referer，CDN 才放行视频流
+  useEffect(() => {
+    if (!open || view !== 'detail' || detail?.noteType !== 'video' || !detail.video?.url) return;
+    enableXhsNoReferrer();
+    return () => {
+      disableXhsNoReferrer();
+    };
+  }, [open, view, detail?.noteId, detail?.noteType, detail?.video?.url]);
 
   // 关闭时让进行中的请求结果失效
   useEffect(() => {
@@ -802,7 +828,6 @@ export function XhsRecipeSheet({
                     videoPlayable ? (
                       <div className="relative overflow-hidden rounded-[18px]">
                         <video
-                          {...({ referrerpolicy: 'no-referrer' } as any)}
                           data-testid="xhs-video"
                           src={video?.url}
                           poster={poster ?? undefined}
