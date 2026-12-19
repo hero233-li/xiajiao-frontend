@@ -1,4 +1,13 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import {
   BookOpen,
   Check,
@@ -20,8 +29,12 @@ interface Props {
   onFavoriteChanged?: () => void;
 }
 
-const CLOUD_SIZE = 48;
+const CLOUD_SIZE = 110;
 const RESULT_PAGE_SIZE = 40;
+const CLOUD_RADIUS_X = 0.36;
+const CLOUD_RADIUS_Y = 0.31;
+const ROTATE_K = 0.006;
+const AUTO_ROTATE = 0.0014;
 
 let namesCache: string[] | null = null;
 let namesInflight: Promise<string[]> | null = null;
@@ -63,7 +76,36 @@ const WORD_COLORS = [
   'text-danger-ink',
   'text-warn',
 ];
-const WORD_SIZES = [12, 13, 15, 17, 19, 21, 23];
+
+interface CloudWord {
+  word: string;
+  x: number;
+  y: number;
+  z: number;
+  size: number;
+  color: string;
+}
+
+function buildCloudWords(names: string[]): CloudWord[] {
+  const picked = pickRandom(names, CLOUD_SIZE);
+  const total = picked.length;
+  return picked.map((word, index) => {
+    const y = 1 - ((index + 0.5) / total) * 2;
+    const ring = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = index * 2.399963229728653 + (Math.random() - 0.5) * 0.55;
+    const shell = 0.55 + Math.random() * 0.45;
+    const baseSize = 14 + Math.floor(Math.random() * 9);
+    const size = Math.max(11, Math.min(baseSize, 168 / Math.max(word.length, 3)));
+    return {
+      word,
+      x: Math.cos(theta) * ring * shell,
+      y: y * shell,
+      z: Math.sin(theta) * ring * shell,
+      size,
+      color: WORD_COLORS[Math.floor(Math.random() * WORD_COLORS.length)],
+    };
+  });
+}
 
 function formatHeat(value: number): string {
   if (value >= 10000) {
@@ -79,7 +121,8 @@ function messageOf(err: unknown, fallback: string): string {
 
 /**
  * 食谱首页：今天想吃什么。
- * 词条云一次读取全目录菜名（模块内缓存），每次进入随机抽取 56 个；不请求小红书抓取桥。
+ * 全目录菜名一次读取后在模块内缓存；每次进入随机取 110 个，用 3D 球面投影绘制，
+ * 支持鼠标 / 触摸拖动旋转与惯性自转，离屏时暂停 requestAnimationFrame。
  */
 export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChanged }: Props) {
   const [names, setNames] = useState<string[] | null>(namesCache);
@@ -100,6 +143,19 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
   const inputRef = useRef<HTMLInputElement | null>(null);
   const requestSeq = useRef(0);
 
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const rotationRef = useRef({ yaw: Math.random() * Math.PI * 2, pitch: -0.22 });
+  const velocityRef = useRef({ yaw: 0, pitch: 0 });
+  const dragRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    lastX: number;
+    lastY: number;
+    moved: boolean;
+  } | null>(null);
+  const suppressClickUntilRef = useRef(0);
+
   useEffect(() => {
     if (namesCache) return;
     let cancelled = false;
@@ -116,9 +172,9 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
     };
   }, [namesReloadKey]);
 
-  const words = useMemo(() => {
+  const words = useMemo<CloudWord[]>(() => {
     if (!names || names.length === 0) return [];
-    return pickRandom(names, CLOUD_SIZE);
+    return buildCloudWords(names);
   }, [names]);
 
   useEffect(() => {
@@ -166,6 +222,90 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
     void runSearch(debounced, 0, false);
   }, [debounced, runSearch]);
 
+  /** 3D 球面投影：每个词只改自己的 transform / opacity / z-index，不触发 React 重渲染。 */
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || words.length === 0) return;
+    const nodes = Array.from(stage.querySelectorAll<HTMLElement>('[data-testid="home-word"]'));
+    if (nodes.length === 0) return;
+
+    let width = stage.clientWidth || 1;
+    let height = stage.clientHeight || 1;
+    let visible = true;
+    let lastTime = performance.now();
+    let raf = 0;
+    const reduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const resizeObserver = new ResizeObserver(() => {
+      width = stage.clientWidth || 1;
+      height = stage.clientHeight || 1;
+    });
+    resizeObserver.observe(stage);
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        visible = entries.some((entry) => entry.isIntersecting);
+        lastTime = performance.now();
+      },
+      { threshold: 0 },
+    );
+    intersectionObserver.observe(stage);
+
+    const tick = (now: number) => {
+      raf = window.requestAnimationFrame(tick);
+      if (!visible) {
+        lastTime = now;
+        return;
+      }
+      const dt = Math.min(2, Math.max(0, (now - lastTime) / 16.6667));
+      lastTime = now;
+      const rotation = rotationRef.current;
+      const velocity = velocityRef.current;
+      const drag = dragRef.current;
+      if (!drag) {
+        rotation.yaw += velocity.yaw * dt;
+        rotation.pitch += velocity.pitch * dt;
+        if (!reduced) rotation.yaw += AUTO_ROTATE * dt;
+        const damp = Math.pow(0.95, dt);
+        velocity.yaw *= damp;
+        velocity.pitch *= damp;
+        rotation.pitch = Math.max(-1.08, Math.min(1.08, rotation.pitch));
+      }
+
+      const cosYaw = Math.cos(rotation.yaw);
+      const sinYaw = Math.sin(rotation.yaw);
+      const cosPitch = Math.cos(rotation.pitch);
+      const sinPitch = Math.sin(rotation.pitch);
+      const radiusX = width * CLOUD_RADIUS_X;
+      const radiusY = height * CLOUD_RADIUS_Y;
+
+      for (let index = 0; index < nodes.length && index < words.length; index += 1) {
+        const word = words[index];
+        const node = nodes[index];
+        const x1 = word.x * cosYaw + word.z * sinYaw;
+        const z1 = -word.x * sinYaw + word.z * cosYaw;
+        const y2 = word.y * cosPitch - z1 * sinPitch;
+        const z2 = word.y * sinPitch + z1 * cosPitch;
+        const depth = Math.max(0, Math.min(1, (z2 + 1) / 2));
+        const scale = 0.5 + 0.68 * depth;
+        const dx = x1 * radiusX;
+        const dy = y2 * radiusY;
+        node.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+        node.style.opacity = (0.16 + depth * 0.82).toFixed(3);
+        node.style.zIndex = String(Math.round(depth * 1000));
+      }
+    };
+    raf = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(raf);
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+    };
+  }, [words]);
+
   const clearSearch = () => {
     setQuery('');
     setDebounced('');
@@ -180,6 +320,7 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
   };
 
   const handleWord = (word: string) => {
+    if (performance.now() < suppressClickUntilRef.current) return;
     setSearchOpen(true);
     setQuery(word);
     setDebounced(word);
@@ -214,10 +355,77 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
     }
   };
 
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    if (dragRef.current) return;
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      lastX: event.clientX,
+      lastY: event.clientY,
+      moved: false,
+    };
+    velocityRef.current = { yaw: 0, pitch: 0 };
+  };
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (!drag.moved) {
+      const movedX = event.clientX - drag.startX;
+      const movedY = event.clientY - drag.startY;
+      if (Math.hypot(movedX, movedY) < 6) return;
+      drag.moved = true;
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        /* 不支持指针捕获时仍靠事件冒泡旋转 */
+      }
+    }
+    const deltaX = event.clientX - drag.lastX;
+    const deltaY = event.clientY - drag.lastY;
+    drag.lastX = event.clientX;
+    drag.lastY = event.clientY;
+    rotationRef.current.yaw += deltaX * ROTATE_K;
+    rotationRef.current.pitch += deltaY * ROTATE_K;
+    velocityRef.current.yaw = deltaX * ROTATE_K;
+    velocityRef.current.pitch = deltaY * ROTATE_K;
+  };
+
+  const finishPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (drag.moved) {
+      suppressClickUntilRef.current = performance.now() + 350;
+      try {
+        if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+          event.currentTarget.releasePointerCapture(event.pointerId);
+        }
+      } catch {
+        /* ignore */
+      }
+    }
+    dragRef.current = null;
+  };
+
+  const handleStageClickCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
+    const target = event.target;
+    if (
+      target instanceof Element &&
+      target.closest('[data-testid="home-word"]') &&
+      performance.now() < suppressClickUntilRef.current
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClickUntilRef.current = 0;
+    }
+  };
+
   const searchActive = debounced.length > 0;
 
   return (
-    <div className="flex flex-col gap-4" data-testid="recipes-home">
+    <div className="flex flex-col gap-3" data-testid="recipes-home">
       <h1
         className="text-ink px-1 text-[22px] font-semibold tracking-tight"
         data-testid="recipes-home-title"
@@ -225,167 +433,23 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
         今天想吃什么
       </h1>
 
-      {!searchOpen ? (
-        <button
-          type="button"
-          data-testid="home-search-toggle"
-          onClick={() => setSearchOpen(true)}
-          className="glass flex w-full items-center gap-2 rounded-full px-4 py-3 text-left transition-colors"
-        >
-          <Search size={17} className="text-brand-ink shrink-0" />
-          <span className="text-secondary text-[15px]">搜索菜名或食材</span>
-        </button>
-      ) : (
-        <form onSubmit={submitSearch} className="glass flex items-center gap-2 rounded-full px-4 py-2">
-          <Search size={17} className="text-brand-ink shrink-0" />
-          <input
-            ref={inputRef}
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="搜索菜名或食材"
-            aria-label="搜索菜名或食材"
-            data-testid="home-search-input"
-            className="min-w-0 flex-1 bg-transparent py-1.5 text-[15px] outline-none"
-          />
-          {query ? (
-            <button
-              type="button"
-              data-testid="home-search-clear"
-              aria-label="清空搜索"
-              onClick={clearSearch}
-              className="text-secondary hover:text-ink grid size-7 shrink-0 place-items-center rounded-full"
-            >
-              <X size={16} />
-            </button>
-          ) : (
-            <button
-              type="button"
-              data-testid="home-search-cancel"
-              onClick={() => setSearchOpen(false)}
-              className="text-secondary hover:text-ink shrink-0 px-1 text-[13px]"
-            >
-              取消
-            </button>
-          )}
-        </form>
-      )}
-
-      {searchActive ? (
-        <section className="flex flex-col gap-2.5" data-testid="home-search-results">
-          <div className="flex items-center justify-between px-1 text-[13px]">
-            <span className="text-secondary" data-testid="home-search-total">
-              {searching && results.length === 0 ? '正在搜索…' : `找到 ${total} 道菜`}
-            </span>
-            <button
-              type="button"
-              onClick={clearSearch}
-              className="text-brand-ink text-[13px] font-medium"
-            >
-              返回词条云
-            </button>
-          </div>
-
-          {searchError ? (
-            <div className="bg-danger-soft text-danger-ink flex items-center justify-between gap-2 rounded-[16px] px-4 py-2.5 text-[13px]">
-              <span>{searchError}</span>
-              <button
-                type="button"
-                onClick={() => void runSearch(debounced, 0, false)}
-                className="pill h-8 shrink-0 gap-1 px-2.5 text-[12px]"
-              >
-                <RefreshCw size={12} />
-                重试
-              </button>
-            </div>
-          ) : null}
-
-          {searching && results.length === 0 ? (
-            <div className="glass flex items-center justify-center gap-2 py-10 text-[13px] text-secondary">
-              <Loader2 size={16} className="animate-spin" />
-              正在搜索…
-            </div>
-          ) : null}
-
-          {!searching && !searchError && results.length === 0 ? (
-            <div className="glass text-secondary py-10 text-center text-[13px]">
-              没有找到「{debounced}」相关菜谱，换个关键词试试
-            </div>
-          ) : null}
-
-          {results.length > 0 ? (
-            <div className="glass divide-line/70 divide-y">
-              {results.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex items-center gap-2 px-3.5 py-2.5"
-                  data-testid={`home-result-${item.id}`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => void handleOpen(item)}
-                    disabled={openingId === item.id}
-                    data-testid={`home-result-open-${item.id}`}
-                    className="min-w-0 flex-1 text-left"
-                  >
-                    <div className="text-ink truncate text-[15px] font-medium">{item.name}</div>
-                    <div className="text-muted mt-0.5 flex items-center gap-1.5 text-[12px]">
-                      <span>{item.category}</span>
-                      <span className="inline-flex items-center gap-0.5">
-                        <Flame size={11} className="text-amber-500" />
-                        {formatHeat(item.heat)}
-                      </span>
-                      {item.source === 'xhs' ? (
-                        <span className="text-brand-ink">热门</span>
-                      ) : null}
-                      {item.viewed ? <span>看过</span> : null}
-                    </div>
-                  </button>
-                  <button
-                    type="button"
-                    data-testid={`home-result-favorite-${item.id}`}
-                    disabled={favBusyId === item.id}
-                    onClick={() => void handleFavorite(item)}
-                    className={`pill h-8 shrink-0 gap-1 px-2.5 text-[12px] ${
-                      item.favorite ? 'pill--solid' : ''
-                    }`}
-                  >
-                    <Heart size={12} />
-                    {item.favorite ? '已收藏' : '收藏'}
-                  </button>
-                  <button
-                    type="button"
-                    data-testid={`home-result-checkin-${item.id}`}
-                    onClick={() => onCheckin(item)}
-                    className="pill h-8 shrink-0 gap-1 px-2.5 text-[12px]"
-                  >
-                    <Check size={12} />
-                    打卡
-                  </button>
-                </div>
-              ))}
-            </div>
-          ) : null}
-
-          {hasMore ? (
-            <button
-              type="button"
-              data-testid="home-search-more"
-              disabled={searching}
-              onClick={loadMore}
-              className="pill min-h-10 w-full justify-center text-[13px]"
-            >
-              {searching ? '正在加载…' : '加载更多'}
-            </button>
-          ) : null}
-        </section>
-      ) : (
-        <section
-          className="glass relative overflow-hidden px-4 py-4 sm:px-6"
-          data-testid="recipes-home-cloud"
+      <section
+        data-testid="recipes-home-cloud"
+        className="glass-panel relative h-[calc(100vh-9.7rem)] max-h-[780px] min-h-[460px] select-none overflow-hidden rounded-[28px]"
+      >
+        <div
+          ref={stageRef}
+          data-testid="home-cloud-stage"
+          className="absolute inset-0 z-0"
+          style={{ touchAction: 'none' }}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishPointer}
+          onPointerCancel={finishPointer}
+          onClickCapture={handleStageClickCapture}
         >
           {namesError ? (
-            <div className="flex flex-col items-center gap-2 py-6 text-center">
+            <div className="absolute inset-x-4 top-[58%] flex flex-col items-center gap-2 text-center">
               <p className="text-danger-ink text-[13px]" data-testid="home-names-error">
                 {namesError}
               </p>
@@ -402,59 +466,234 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
               </button>
             </div>
           ) : !names ? (
-            <div className="grid min-h-[220px] place-items-center" data-testid="home-names-loading">
+            <div
+              className="absolute inset-x-0 top-[16%] flex justify-center"
+              data-testid="home-names-loading"
+            >
               <span className="text-secondary inline-flex items-center gap-2 text-[13px]">
                 <Loader2 size={15} className="animate-spin" />
                 菜名加载中…
               </span>
             </div>
           ) : words.length === 0 ? (
-            <div className="text-secondary py-10 text-center text-[13px]">暂无菜名</div>
-          ) : (
-            <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5">
-              {words.map((word, index) => {
-                const color = WORD_COLORS[(index * 5 + word.length) % WORD_COLORS.length];
-                const size = WORD_SIZES[(index * 3 + word.length) % WORD_SIZES.length];
-                return (
-                  <button
-                    key={word}
-                    type="button"
-                    data-testid="home-word"
-                    data-word={word}
-                    onClick={() => handleWord(word)}
-                    className={`rounded-full px-1.5 py-0.5 font-medium leading-none tracking-tight transition-opacity active:opacity-60 ${color}`}
-                    style={{ fontSize: `${size}px` }}
-                  >
-                    {word}
-                  </button>
-                );
-              })}
+            <div className="text-secondary absolute inset-x-0 top-[16%] text-center text-[13px]">
+              暂无菜名
             </div>
+          ) : (
+            words.map((word) => (
+              <button
+                key={word.word}
+                type="button"
+                data-testid="home-word"
+                data-word={word.word}
+                aria-label={`搜索 ${word.word}`}
+                onClick={() => handleWord(word.word)}
+                className={`absolute left-1/2 top-[44%] rounded-full px-1.5 font-semibold leading-none tracking-tight will-change-transform ${word.color}`}
+                style={{ fontSize: `${word.size}px`, opacity: 0 }}
+              >
+                {word.word}
+              </button>
+            ))
           )}
-        </section>
-      )}
+        </div>
 
-      <div className="grid grid-cols-4 gap-2" data-testid="home-entries">
-        {(
-          [
-            { id: 'today', label: '今日打卡', Icon: Check },
-            { id: 'mine', label: '我的收藏', Icon: Heart },
-            { id: 'catalog', label: '菜谱大全', Icon: BookOpen },
-            { id: 'board', label: '热度排行', Icon: Flame },
-          ] as const
-        ).map(({ id, label, Icon }) => (
-          <button
-            key={id}
-            type="button"
-            data-testid={`home-entry-${id}`}
-            onClick={() => onOpenTab(id)}
-            className="glass flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-[18px] px-1 py-2.5 text-[13px] font-medium text-ink transition-transform active:scale-95"
+        <div className="pointer-events-none absolute inset-0 z-20">
+          {searchActive ? (
+            <section
+              data-testid="home-search-results"
+              className="glass-panel pointer-events-auto absolute inset-x-3 top-[68px] bottom-[94px] flex flex-col gap-2 overflow-y-auto rounded-[20px] p-2.5"
+            >
+              <div className="flex items-center justify-between px-1 text-[13px]">
+                <span className="text-secondary" data-testid="home-search-total">
+                  {searching && results.length === 0 ? '正在搜索…' : `找到 ${total} 道菜`}
+                </span>
+                <button
+                  type="button"
+                  onClick={clearSearch}
+                  className="text-brand-ink text-[13px] font-medium"
+                >
+                  返回词条云
+                </button>
+              </div>
+
+              {searchError ? (
+                <div className="bg-danger-soft text-danger-ink flex items-center justify-between gap-2 rounded-[16px] px-4 py-2.5 text-[13px]">
+                  <span>{searchError}</span>
+                  <button
+                    type="button"
+                    onClick={() => void runSearch(debounced, 0, false)}
+                    className="pill h-8 shrink-0 gap-1 px-2.5 text-[12px]"
+                  >
+                    <RefreshCw size={12} />
+                    重试
+                  </button>
+                </div>
+              ) : null}
+
+              {searching && results.length === 0 ? (
+                <div className="text-secondary flex items-center justify-center gap-2 py-10 text-[13px]">
+                  <Loader2 size={16} className="animate-spin" />
+                  正在搜索…
+                </div>
+              ) : null}
+
+              {!searching && !searchError && results.length === 0 ? (
+                <div className="text-secondary py-10 text-center text-[13px]">
+                  没有找到「{debounced}」相关菜谱，换个关键词试试
+                </div>
+              ) : null}
+
+              {results.length > 0 ? (
+                <div className="divide-line/70 divide-y">
+                  {results.map((item) => (
+                    <div
+                      key={item.id}
+                      className="flex items-center gap-2 px-1 py-2.5"
+                      data-testid={`home-result-${item.id}`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => void handleOpen(item)}
+                        disabled={openingId === item.id}
+                        data-testid={`home-result-open-${item.id}`}
+                        className="min-w-0 flex-1 text-left"
+                      >
+                        <div className="text-ink truncate text-[15px] font-medium">{item.name}</div>
+                        <div className="text-muted mt-0.5 flex items-center gap-1.5 text-[12px]">
+                          <span>{item.category}</span>
+                          <span className="inline-flex items-center gap-0.5">
+                            <Flame size={11} className="text-amber-500" />
+                            {formatHeat(item.heat)}
+                          </span>
+                          {item.source === 'xhs' ? (
+                            <span className="text-brand-ink">热门</span>
+                          ) : null}
+                          {item.viewed ? <span>看过</span> : null}
+                        </div>
+                      </button>
+                      <button
+                        type="button"
+                        data-testid={`home-result-favorite-${item.id}`}
+                        disabled={favBusyId === item.id}
+                        onClick={() => void handleFavorite(item)}
+                        className={`pill h-8 shrink-0 gap-1 px-2.5 text-[12px] ${
+                          item.favorite ? 'pill--solid' : ''
+                        }`}
+                      >
+                        <Heart size={12} />
+                        {item.favorite ? '已收藏' : '收藏'}
+                      </button>
+                      <button
+                        type="button"
+                        data-testid={`home-result-checkin-${item.id}`}
+                        onClick={() => onCheckin(item)}
+                        className="pill h-8 shrink-0 gap-1 px-2.5 text-[12px]"
+                      >
+                        <Check size={12} />
+                        打卡
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+
+              {hasMore ? (
+                <button
+                  type="button"
+                  data-testid="home-search-more"
+                  disabled={searching}
+                  onClick={loadMore}
+                  className="pill min-h-10 w-full justify-center text-[13px]"
+                >
+                  {searching ? '正在加载…' : '加载更多'}
+                </button>
+              ) : null}
+            </section>
+          ) : null}
+
+          <div
+            data-cloud-ui="search"
+            className={`pointer-events-auto absolute left-4 right-4 transition-[top,transform] duration-200 ${
+              searchActive ? 'top-3' : 'top-[42%] -translate-y-1/2'
+            }`}
           >
-            <Icon size={18} strokeWidth={2} className="text-brand-ink" />
-            <span className="whitespace-nowrap">{label}</span>
-          </button>
-        ))}
-      </div>
+            {!searchOpen ? (
+              <button
+                type="button"
+                data-testid="home-search-toggle"
+                onClick={() => setSearchOpen(true)}
+                className="glass-panel flex w-full items-center gap-2 rounded-full px-4 py-3 text-left"
+              >
+                <Search size={17} className="text-brand-ink shrink-0" />
+                <span className="text-secondary text-[15px]">搜索菜名或食材</span>
+              </button>
+            ) : (
+              <form
+                onSubmit={submitSearch}
+                className="glass-panel flex items-center gap-2 rounded-full px-4 py-2"
+              >
+                <Search size={17} className="text-brand-ink shrink-0" />
+                <input
+                  ref={inputRef}
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="搜索菜名或食材"
+                  aria-label="搜索菜名或食材"
+                  data-testid="home-search-input"
+                  className="min-w-0 flex-1 bg-transparent py-1.5 text-[15px] outline-none"
+                />
+                {query ? (
+                  <button
+                    type="button"
+                    data-testid="home-search-clear"
+                    aria-label="清空搜索"
+                    onClick={clearSearch}
+                    className="text-secondary hover:text-ink grid size-7 shrink-0 place-items-center rounded-full"
+                  >
+                    <X size={16} />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    data-testid="home-search-cancel"
+                    onClick={() => setSearchOpen(false)}
+                    className="text-secondary hover:text-ink shrink-0 px-1 text-[13px]"
+                  >
+                    取消
+                  </button>
+                )}
+              </form>
+            )}
+          </div>
+
+          <div
+            data-cloud-ui="entries"
+            className="pointer-events-auto absolute inset-x-3 bottom-3 grid grid-cols-4 gap-2"
+            data-testid="home-entries"
+          >
+            {(
+              [
+                { id: 'today', label: '今日打卡', Icon: Check },
+                { id: 'mine', label: '我的收藏', Icon: Heart },
+                { id: 'catalog', label: '菜谱大全', Icon: BookOpen },
+                { id: 'board', label: '热度排行', Icon: Flame },
+              ] as const
+            ).map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                type="button"
+                data-testid={`home-entry-${id}`}
+                onClick={() => onOpenTab(id)}
+                className="glass-panel text-ink flex h-[64px] flex-col items-center justify-center gap-1 rounded-[18px] px-1 text-[13px] font-medium transition-transform active:scale-95"
+              >
+                <Icon size={18} strokeWidth={2} className="text-brand-ink" />
+                <span className="whitespace-nowrap">{label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
