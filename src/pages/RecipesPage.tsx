@@ -34,7 +34,7 @@ import { RecipeCatalogSection } from '../components/RecipeCatalogSection';
 import { RecipesHome } from '../components/RecipesHome';
 import { RecipesSearchPage } from '../components/RecipesSearchPage';
 import { useHistoryOverlay } from '../lib/historyOverlay';
-import { xhsRecipesApi, type XhsBoardCard } from '../lib/xhsRecipesApi';
+import type { XhsBoardCard } from '../lib/xhsRecipesApi';
 import { recipesSnapshot } from '../lib/recipesSnapshot';
 
 type RecipesTab = 'home' | 'today' | 'pool' | 'mine' | 'catalog' | 'board' | 'search';
@@ -474,17 +474,6 @@ export function RecipesPage() {
     [checkinBusy, checkinMeal, checkinTarget, date, showToast],
   );
 
-  // 打开今日食谱页时静默预热抓取桥 Chrome，用户点开「小红书做法」时首次搜索更快
-  useEffect(() => {
-    let cancelled = false;
-    const timer = window.setTimeout(() => {
-      if (!cancelled) void xhsRecipesApi.warm().catch(() => {});
-    }, 600);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
-  }, []);
   const closeXhsDish = useCallback(() => {
     setXhsDish(null);
     setXhsBoardNote(null);

@@ -12,6 +12,8 @@ export interface XhsRecipeCard {
   coverUrl: string | null;
   sourceUrl: string | null;
   detailCached: boolean;
+  /** 当前用户打开过这条笔记（旧版后端与榜单卡不提供）。 */
+  viewed?: boolean;
 }
 
 export interface XhsSearchResult {
@@ -81,6 +83,8 @@ export interface XhsNoteDetail {
   fallbackSearchUrl: string | null;
   video: XhsNoteVideo | null;
   comments: XhsNoteComment[];
+  /** 后端已确认评论加载过（含已确认 0 条评论），无需再单独请求 /comments。 */
+  commentsLoaded?: boolean;
 }
 
 export interface XhsCommentsResult {
@@ -143,7 +147,7 @@ export interface XhsBoardImportResult {
 }
 
 export const xhsRecipesApi = {
-  searchByDish: (dishName: string, forceRefresh = false, offset = 0, limit = 10) =>
+  searchByDish: (dishName: string, forceRefresh = false, offset = 0, limit = 20) =>
     request.get<XhsSearchResult>(
       '/recipes/xhs/search',
       { dishName, forceRefresh: forceRefresh || undefined, offset: offset || undefined, limit },
@@ -164,9 +168,6 @@ export const xhsRecipesApi = {
       { dishName: dishName || undefined, more: more || undefined },
       { timeout: XHS_TIMEOUT_MS },
     ),
-
-  /** 轻量预热抓取桥的 Chrome（不占抓取额度，失败静默）。 */
-  warm: () => request.post<{ warmed: boolean }>('/recipes/xhs/warm', {}, { timeout: 25_000 }),
 
   /** 小红书公共榜单（后端全局缓存；首次可能需要异步整理，返回 refreshing=true）。 */
   getPool: (category: string, offset = 0, limit = 10) =>

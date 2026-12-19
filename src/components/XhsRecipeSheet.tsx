@@ -14,6 +14,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Eye,
   ExternalLink,
   Heart,
   Loader2,
@@ -49,7 +50,7 @@ type XhsRecipeSheetProps = {
 type SheetView = 'list' | 'detail';
 type TypeFilter = 'all' | 'normal' | 'video';
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 20;
 const FILTERS: { key: TypeFilter; label: string }[] = [
   { key: 'all', label: '全部' },
   { key: 'normal', label: '图文' },
@@ -253,7 +254,7 @@ function CommentItem({ comment }: { comment: XhsNoteComment }) {
   );
 }
 
-/** 仅 APK 可用的「小红书做法」底部抽屉：10 个备选（滚动加载到 20）-> 换一批 / 图文视频筛选 -> 笔记详情（多图或视频 + 评论）。 */
+/** 仅 APK 可用的「小红书做法」底部抽屉：20 个备选（滚动加载同一批最多 60 个）-> 换一批 / 图文视频筛选 -> 笔记详情（多图或视频 + 评论）。 */
 export function XhsRecipeSheet({
   open,
   dishName,
@@ -270,6 +271,7 @@ export function XhsRecipeSheet({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [loadMoreBlocked, setLoadMoreBlocked] = useState(false);
   const [rotating, setRotating] = useState(false);
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
   const [detail, setDetail] = useState<XhsNoteDetail | null>(null);
@@ -284,7 +286,6 @@ export function XhsRecipeSheet({
   const [comments, setComments] = useState<XhsNoteComment[]>([]);
   const [commentsTotal, setCommentsTotal] = useState(0);
   const [commentsHasMore, setCommentsHasMore] = useState(false);
-  const [commentsFromCache, setCommentsFromCache] = useState(false);
   const [commentsLoading, setCommentsLoading] = useState(false);
   const [commentsMoreLoading, setCommentsMoreLoading] = useState(false);
   const [commentsError, setCommentsError] = useState<string | null>(null);
@@ -300,12 +301,28 @@ export function XhsRecipeSheet({
   const commentsBusyRef = useRef(false);
   const resultRef = useRef<XhsSearchResult | null>(null);
   const listBusyRef = useRef(false);
+  const loadMoreBlockedRef = useRef(false);
   const listTouchStartY = useRef<number | null>(null);
 
   const applyResult = useCallback((next: XhsSearchResult | null) => {
     resultRef.current = next;
     setResult(next);
   }, []);
+
+  const markCardViewed = useCallback(
+    (noteId: string) => {
+      const cur = resultRef.current;
+      if (!cur) return;
+      let changed = false;
+      const cards = cur.cards.map((item) => {
+        if (item.noteId !== noteId || (item.viewed && item.detailCached)) return item;
+        changed = true;
+        return { ...item, viewed: true, detailCached: true };
+      });
+      if (changed) applyResult({ ...cur, cards });
+    },
+    [applyResult],
+  );
 
   const runSearch = useCallback(
     async (force: boolean) => {
@@ -315,6 +332,8 @@ export function XhsRecipeSheet({
       listBusyRef.current = true;
       setLoading(true);
       setLoadingMore(false);
+      loadMoreBlockedRef.current = false;
+      setLoadMoreBlocked(false);
       setRotating(false);
       setError(null);
       setNotice(null);
@@ -342,24 +361,23 @@ export function XhsRecipeSheet({
     [applyResult, dishName],
   );
 
-  const loadMore = useCallback(async () => {
+  const loadMore = useCallback(async (manual = false) => {
     const cur = resultRef.current;
     const dish = dishName.trim();
     if (!cur || !dish || listBusyRef.current) return;
     const cursor = poolCursor(cur);
+    const total = poolTotal(cur);
+    if (cursor >= total || cur.hasMore === false) return;
+    if (!manual && loadMoreBlockedRef.current) return;
     const run = ++searchRunRef.current;
     listBusyRef.current = true;
+    loadMoreBlockedRef.current = false;
+    setLoadMoreBlocked(false);
     setNotice(null);
     setLoadingMore(true);
     try {
       const data = await xhsRecipesApi.searchByDish(dish, false, cursor, PAGE_SIZE);
       if (run !== searchRunRef.current) return;
-      // 旧缓存池刷完后，后端会回源搜索并返回新一组候选的开头；此时换成新的一组。
-      if ((data.offset ?? 0) === 0 && cursor > 0) {
-        applyResult(data);
-        scrollRef.current?.scrollTo({ top: 0 });
-        return;
-      }
       const latest = resultRef.current ?? cur;
       applyResult({
         ...latest,
@@ -371,8 +389,9 @@ export function XhsRecipeSheet({
       });
     } catch (err) {
       if (run !== searchRunRef.current) return;
-      setNotice(messageOf(err, '加载更多失败，请稍后再试'));
-      scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+      loadMoreBlockedRef.current = true;
+      setLoadMoreBlocked(true);
+      setNotice(messageOf(err, '加载更多失败，请点击底部按钮重试'));
     } finally {
       if (run === searchRunRef.current) {
         setLoadingMore(false);
@@ -387,11 +406,15 @@ export function XhsRecipeSheet({
     if (!cur || !dish || listBusyRef.current) return;
     const run = ++searchRunRef.current;
     listBusyRef.current = true;
+    loadMoreBlockedRef.current = false;
+    setLoadMoreBlocked(false);
     setRotating(true);
     setNotice(null);
     try {
-      // 先翻到缓存池里还没展示过的候选；缓存池耗尽时由后端判断冷却（友好提示）或回源换新一组
-      const data = await xhsRecipesApi.searchByDish(dish, false, poolCursor(cur), PAGE_SIZE);
+      // 只在已经取回的候选池里轮换，不因「换一批」重新消耗搜索额度；翻到底后从头轮换。
+      const cursor = poolCursor(cur);
+      const offset = cursor >= poolTotal(cur) ? 0 : cursor;
+      const data = await xhsRecipesApi.searchByDish(dish, false, offset, PAGE_SIZE);
       if (run !== searchRunRef.current) return;
       applyResult(data);
       scrollRef.current?.scrollTo({ top: 0 });
@@ -421,7 +444,6 @@ export function XhsRecipeSheet({
         setComments(items);
         setCommentsTotal(Math.max(data.total ?? 0, items.length));
         setCommentsHasMore(Boolean(data.hasMore));
-        setCommentsFromCache(Boolean(data.fromCache));
       } catch (err) {
         if (run !== commentsRunRef.current) return;
         setCommentsError(
@@ -461,7 +483,6 @@ export function XhsRecipeSheet({
       setComments([]);
       setCommentsTotal(0);
       setCommentsHasMore(false);
-      setCommentsFromCache(false);
       setCommentsLoading(false);
       setCommentsMoreLoading(false);
       setCommentsError(null);
@@ -472,13 +493,16 @@ export function XhsRecipeSheet({
         if (data.noteType === 'video' && data.video?.url) enableXhsNoReferrer();
         setDetail(data);
         onNoteViewed?.(data.title || card.title);
+        markCardViewed(card.noteId);
         // 旧缓存（拆分前）可能自带评论，先用上；新抓的核心详情不带评论，异步单独拉取
         const preloaded = data.comments ?? [];
         if (preloaded.length > 0) {
           setComments(preloaded);
           setCommentsTotal(preloaded.length);
           setCommentsHasMore(preloaded.length < 60);
-          setCommentsFromCache(true);
+        } else if (data.commentsLoaded) {
+          // 后端已有评论加载记录（包括确认 0 条），不再重复请求评论接口。
+          setCommentsHasMore(false);
         } else {
           void fetchComments(card.noteId, false);
         }
@@ -489,7 +513,7 @@ export function XhsRecipeSheet({
         if (run === detailRunRef.current) setDetailLoading(false);
       }
     },
-    [dishName, fetchComments, onNoteViewed],
+    [dishName, fetchComments, markCardViewed, onNoteViewed],
   );
 
   const backToList = useCallback(() => {
@@ -531,6 +555,8 @@ export function XhsRecipeSheet({
     setError(null);
     setNotice(null);
     setLoadingMore(false);
+    loadMoreBlockedRef.current = false;
+    setLoadMoreBlocked(false);
     setRotating(false);
     setTypeFilter('all');
     setDetail(null);
@@ -545,7 +571,6 @@ export function XhsRecipeSheet({
     setComments([]);
     setCommentsTotal(0);
     setCommentsHasMore(false);
-    setCommentsFromCache(false);
     setCommentsLoading(false);
     setCommentsMoreLoading(false);
     setCommentsError(null);
@@ -684,7 +709,8 @@ export function XhsRecipeSheet({
       : rawCards.filter((card) => (typeFilter === 'video' ? card.noteType === 'video' : card.noteType !== 'video'));
   const cursor = result ? poolCursor(result) : 0;
   const total = result ? poolTotal(result) : 0;
-  const canLoadMore = Boolean(result) && rawCards.length > 0 && cursor <= total;
+  const canLoadMore =
+    result !== null && rawCards.length > 0 && cursor < total && result.hasMore !== false;
   const listBusy = loading || loadingMore || rotating;
 
   const video = detail?.video ?? null;
@@ -702,16 +728,16 @@ export function XhsRecipeSheet({
   };
 
   const handleListScroll = (event: UIEvent<HTMLDivElement>) => {
-    if (view !== 'list') return;
+    if (view !== 'list' || !canLoadMore || loadMoreBlockedRef.current) return;
     const el = event.currentTarget;
-    if (el.scrollHeight - el.scrollTop - el.clientHeight <= 200) void loadMore();
+    if (el.scrollHeight - el.scrollTop - el.clientHeight <= 200) void loadMore(false);
   };
 
   // 候选不足一屏时容器没有可滚动距离，scroll 事件不会触发；用滚轮/上滑手势兜底。
   const handleListWheel = (event: WheelEvent<HTMLDivElement>) => {
-    if (view !== 'list' || !canLoadMore || event.deltaY <= 0) return;
+    if (view !== 'list' || !canLoadMore || loadMoreBlockedRef.current || event.deltaY <= 0) return;
     const el = event.currentTarget;
-    if (el.scrollHeight - el.scrollTop - el.clientHeight <= 200) void loadMore();
+    if (el.scrollHeight - el.scrollTop - el.clientHeight <= 200) void loadMore(false);
   };
 
   const handleListTouchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
@@ -721,11 +747,11 @@ export function XhsRecipeSheet({
   const handleListTouchEnd = (event: ReactTouchEvent<HTMLDivElement>) => {
     const startY = listTouchStartY.current;
     listTouchStartY.current = null;
-    if (view !== 'list' || !canLoadMore || startY == null) return;
+    if (view !== 'list' || !canLoadMore || loadMoreBlockedRef.current || startY == null) return;
     const endY = event.changedTouches[0]?.clientY;
     if (endY == null || startY - endY < 48) return;
     const el = event.currentTarget;
-    if (el.scrollHeight - el.scrollTop - el.clientHeight <= 200) void loadMore();
+    if (el.scrollHeight - el.scrollTop - el.clientHeight <= 200) void loadMore(false);
   };
 
   const handleCommentsScroll = (event: UIEvent<HTMLDivElement>) => {
@@ -792,21 +818,11 @@ export function XhsRecipeSheet({
                 <BookOpen size={12} />
                 {boardEntry ? '小红书榜单' : '小红书做法'}
               </span>
-              {view === 'list' && result ? (
-                <span className="bg-surface-2 text-secondary rounded-full px-2 py-0.5">
-                  {result.fromCache ? '已缓存' : '刚刚搜索'}
-                </span>
-              ) : null}
               {view === 'list' && result?.stale ? (
-                <span className="bg-warn-soft text-warn rounded-full px-2 py-0.5">缓存稍旧</span>
-              ) : null}
-              {view === 'detail' && detail ? (
-                <span className="bg-surface-2 text-secondary rounded-full px-2 py-0.5">
-                  {detail.fromCache ? '已缓存' : '刚刚获取'}
-                </span>
+                <span className="bg-warn-soft text-warn rounded-full px-2 py-0.5">结果稍旧</span>
               ) : null}
               {view === 'detail' && detail?.stale ? (
-                <span className="bg-warn-soft text-warn rounded-full px-2 py-0.5">缓存稍旧</span>
+                <span className="bg-warn-soft text-warn rounded-full px-2 py-0.5">内容稍旧</span>
               ) : null}
             </div>
           </div>
@@ -855,7 +871,7 @@ export function XhsRecipeSheet({
                     <Loader2 size={14} className="animate-spin" />
                     {searchSlow
                       ? '首次抓取中，小红书响应稍慢，请继续等待（最多 60 秒，不会中断）'
-                      : '正在搜索小红书做法（首次抓取中，约需 3～5 秒，之后自动缓存秒开）'}
+                      : '正在搜索小红书做法（首次抓取中，约需 3～5 秒，之后再次查看即可秒开）'}
                   </p>
                   <CardSkeleton />
                   <CardSkeleton />
@@ -1009,11 +1025,28 @@ export function XhsRecipeSheet({
                                       <Heart size={12} />
                                       {formatLikes(card.likesCount)}
                                     </span>
-                                    {card.detailCached ? (
-                                      <span className="bg-success-soft text-success-ink rounded-full px-1.5 py-0.5">
-                                        详情已缓存
-                                      </span>
-                                    ) : null}
+                                    <span className="ml-auto inline-flex shrink-0 items-center gap-1">
+                                      {card.viewed ? (
+                                        <span
+                                          className="text-brand inline-flex items-center"
+                                          title="看过"
+                                          aria-label="看过"
+                                          data-testid={`xhs-card-viewed-${card.noteId}`}
+                                        >
+                                          <Eye size={13} strokeWidth={2} />
+                                        </span>
+                                      ) : null}
+                                      {card.detailCached ? (
+                                        <span
+                                          className="bg-surface-2/80 text-muted inline-flex size-4 shrink-0 items-center justify-center rounded-full text-[10px] leading-none font-semibold"
+                                          title="已缓存"
+                                          aria-label="已缓存"
+                                          data-testid={`xhs-card-cached-${card.noteId}`}
+                                        >
+                                          L
+                                        </span>
+                                      ) : null}
+                                    </span>
                                   </span>
                                 </span>
                               </button>
@@ -1035,10 +1068,10 @@ export function XhsRecipeSheet({
                         <button
                           type="button"
                           data-testid="xhs-load-more"
-                          onClick={() => void loadMore()}
+                          onClick={() => void loadMore(true)}
                           className="text-muted flex min-h-11 w-full items-center justify-center py-2 text-center text-[12px] active:opacity-60"
                         >
-                          {cursor < total ? '继续上滑或点击加载更多' : '继续上滑或点击加载下一批'}
+                          {loadMoreBlocked ? '加载失败，点击重试' : '继续上滑或点击加载更多'}
                         </button>
                       ) : null}
                     </>
@@ -1305,7 +1338,6 @@ export function XhsRecipeSheet({
                           {commentsTotal > comments.length
                             ? `已显示 ${comments.length} / 共 ${commentsTotal} 条`
                             : `共 ${commentsTotal} 条`}
-                          {commentsFromCache ? '（已缓存）' : ''}
                         </span>
                       ) : null}
                     </div>
