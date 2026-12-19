@@ -534,6 +534,7 @@ export function RecipesHome({ onOpenTab, onOpenSearch }: Props) {
           <h1
             className="text-ink pointer-events-none mx-auto mb-3 w-full max-w-[320px] px-1 text-[22px] font-semibold tracking-tight"
             data-testid="recipes-home-title"
+            data-cloud-ui="title"
           >
             今天想吃什么
           </h1>
