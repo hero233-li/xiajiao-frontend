@@ -152,6 +152,13 @@ export const recipesApi = {
       { timeout: 30_000 },
     ),
 
+  setCatalogFavoriteByName: (name: string, favorite: boolean) =>
+    request.post<CatalogItem>(
+      '/recipes/catalog/favorite-by-name',
+      { name, favorite },
+      { timeout: 30_000 },
+    ),
+
   recordCatalogView: (id: string) =>
     request.post<CatalogItem>(
       `/recipes/catalog/${encodeURIComponent(id)}/view`,

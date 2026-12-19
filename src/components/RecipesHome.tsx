@@ -1,10 +1,8 @@
 import {
-  useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
-  type FormEvent,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
@@ -16,17 +14,14 @@ import {
   Loader2,
   RefreshCw,
   Search,
-  X,
 } from 'lucide-react';
-import { recipesApi, type CatalogItem } from '../lib/recipesApi';
+import { recipesApi } from '../lib/recipesApi';
 
 export type RecipesHomeTab = 'today' | 'mine' | 'catalog' | 'board';
 
 interface Props {
   onOpenTab: (tab: RecipesHomeTab) => void;
-  onOpenItem: (item: CatalogItem) => void | Promise<void>;
-  onCheckin: (item: CatalogItem) => void;
-  onFavoriteChanged?: () => void;
+  onOpenSearch: (query: string) => void;
 }
 
 const CLOUD_SIZE = 56;
@@ -34,7 +29,6 @@ const CLOUD_FONT_SIZE = 15;
 const CLOUD_FADE_RANGE = 24;
 const CLOUD_SCALE_MIN = 0.8;
 const CLOUD_SCALE_SPAN = 0.48;
-const RESULT_PAGE_SIZE = 40;
 const CLOUD_RADIUS_X = 0.4;
 const CLOUD_RADIUS_Y = 0.44;
 const ROTATE_K = 0.006;
@@ -107,14 +101,6 @@ function buildCloudWords(names: string[]): CloudWord[] {
   });
 }
 
-function formatHeat(value: number): string {
-  if (value >= 10000) {
-    const w = value / 10000;
-    return `${w >= 10 ? Math.round(w) : w.toFixed(1).replace(/\.0$/, '')}万`;
-  }
-  return String(value ?? 0);
-}
-
 function messageOf(err: unknown, fallback: string): string {
   return err instanceof Error && err.message ? err.message : fallback;
 }
@@ -125,25 +111,10 @@ function messageOf(err: unknown, fallback: string): string {
  * 支持鼠标 / 触摸拖动旋转与惯性自转，离屏时暂停 requestAnimationFrame。
  * 搜索框和四个入口是词云容器内的布局槽位，投影时会为它们留出避让区。
  */
-export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChanged }: Props) {
+export function RecipesHome({ onOpenTab, onOpenSearch }: Props) {
   const [names, setNames] = useState<string[] | null>(namesCache);
   const [namesError, setNamesError] = useState<string | null>(null);
   const [namesReloadKey, setNamesReloadKey] = useState(0);
-
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [query, setQuery] = useState('');
-  const [debounced, setDebounced] = useState('');
-
-  const [results, setResults] = useState<CatalogItem[]>([]);
-  const [total, setTotal] = useState(0);
-  const [hasMore, setHasMore] = useState(false);
-  const [searching, setSearching] = useState(false);
-  const [searchError, setSearchError] = useState<string | null>(null);
-  const [favBusyId, setFavBusyId] = useState<string | null>(null);
-  const [openingId, setOpeningId] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement | null>(null);
-  const requestSeq = useRef(0);
-  const searchActive = debounced.length > 0;
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const rotationRef = useRef({ yaw: Math.random() * Math.PI * 2, pitch: -0.22 });
@@ -178,51 +149,6 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
     if (!names || names.length === 0) return [];
     return buildCloudWords(names);
   }, [names]);
-
-  useEffect(() => {
-    if (searchOpen) inputRef.current?.focus();
-  }, [searchOpen]);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setDebounced(query.trim()), 240);
-    return () => window.clearTimeout(timer);
-  }, [query]);
-
-  const runSearch = useCallback(async (term: string, offset: number, append: boolean) => {
-    const seq = ++requestSeq.current;
-    setSearching(true);
-    setSearchError(null);
-    try {
-      const page = await recipesApi.listCatalog({ q: term, offset, limit: RESULT_PAGE_SIZE });
-      if (seq !== requestSeq.current) return;
-      setResults((prev) => {
-        if (!append) return page.items;
-        const known = new Set(prev.map((item) => item.id));
-        return [...prev, ...page.items.filter((item) => !known.has(item.id))];
-      });
-      setTotal(page.total);
-      setHasMore(page.hasMore);
-    } catch (err) {
-      if (seq === requestSeq.current) {
-        setSearchError(messageOf(err, '搜索失败，请稍后重试'));
-      }
-    } finally {
-      if (seq === requestSeq.current) setSearching(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    requestSeq.current += 1;
-    if (!debounced) {
-      setResults([]);
-      setTotal(0);
-      setHasMore(false);
-      setSearchError(null);
-      setSearching(false);
-      return;
-    }
-    void runSearch(debounced, 0, false);
-  }, [debounced, runSearch]);
 
   /**
    * 3D 球面投影：每帧只做连续投影并直接写 transform / opacity，不触发 React 重渲染。
@@ -462,55 +388,11 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
     };
-  }, [words, searchActive]);
-
-  const clearSearch = () => {
-    setQuery('');
-    setDebounced('');
-    setSearchOpen(false);
-    setSearchError(null);
-  };
-
-  const submitSearch = (event: FormEvent) => {
-    event.preventDefault();
-    setDebounced(query.trim());
-    inputRef.current?.blur();
-  };
+  }, [words]);
 
   const handleWord = (word: string) => {
     if (performance.now() < suppressClickUntilRef.current) return;
-    setSearchOpen(true);
-    setQuery(word);
-    setDebounced(word);
-  };
-
-  const loadMore = () => {
-    if (searching || !hasMore || !debounced) return;
-    void runSearch(debounced, results.length, true);
-  };
-
-  const handleFavorite = async (item: CatalogItem) => {
-    if (favBusyId) return;
-    setFavBusyId(item.id);
-    try {
-      const updated = await recipesApi.setCatalogFavorite(item.id, !item.favorite);
-      setResults((prev) => prev.map((row) => (row.id === updated.id ? updated : row)));
-      onFavoriteChanged?.();
-    } catch (err) {
-      setSearchError(messageOf(err, '更新收藏失败，请稍后重试'));
-    } finally {
-      setFavBusyId(null);
-    }
-  };
-
-  const handleOpen = async (item: CatalogItem) => {
-    if (openingId) return;
-    setOpeningId(item.id);
-    try {
-      await onOpenItem(item);
-    } finally {
-      setOpeningId(null);
-    }
+    onOpenSearch(word);
   };
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -656,200 +538,32 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
         <div className="pointer-events-none relative z-10 flex h-full flex-col px-3 pb-3">
           <div className="h-[48%] shrink-0" aria-hidden="true" />
 
-          <div
+          <button
+            type="button"
+            data-testid="home-search-toggle"
             data-cloud-ui="search"
-            className="pointer-events-auto mx-auto w-full max-w-[320px]"
+            onClick={() => onOpenSearch('')}
+            className="text-ink pointer-events-auto mx-auto flex h-14 w-full max-w-[320px] items-center gap-2.5 rounded-full px-4 text-left"
+            style={{
+              backgroundColor: 'var(--slate-1)',
+              border: '2px solid var(--iris-8)',
+              boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9)',
+              outline: 'none',
+            }}
           >
-            {!searchOpen ? (
-              <button
-                type="button"
-                data-testid="home-search-toggle"
-                onClick={() => setSearchOpen(true)}
-                className="text-ink flex h-14 w-full items-center gap-2.5 rounded-full px-4 text-left"
-                style={{
-                  backgroundColor: 'var(--slate-1)',
-                  border: '2px solid var(--iris-8)',
-                  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9)',
-                  outline: 'none',
-                }}
-              >
-                <Search size={22} strokeWidth={2.4} className="text-brand shrink-0" />
-                <span className="text-secondary text-[16px] font-medium">搜索菜名或食材</span>
-                <span
-                  className="ml-auto shrink-0 rounded-full px-4 py-1.5 text-[13px] font-semibold"
-                  style={{ backgroundColor: 'var(--iris-9)', color: 'var(--slate-1)' }}
-                >
-                  搜索
-                </span>
-              </button>
-            ) : (
-              <form
-                onSubmit={submitSearch}
-                className="flex h-14 items-center gap-2.5 rounded-full px-4"
-                style={{
-                  backgroundColor: 'var(--slate-1)',
-                  border: '2px solid var(--iris-8)',
-                  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.9)',
-                  outline: 'none',
-                }}
-              >
-                <Search size={22} strokeWidth={2.4} className="text-brand shrink-0" />
-                <input
-                  ref={inputRef}
-                  type="text"
-                  inputMode="search"
-                  enterKeyHint="search"
-                  autoComplete="off"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="搜索菜名或食材"
-                  aria-label="搜索菜名或食材"
-                  data-testid="home-search-input"
-                  className="text-ink placeholder:text-muted min-w-0 flex-1 bg-transparent py-1.5 text-[16px] outline-none"
-                  style={{ outline: 'none', textIndent: '2em' }}
-                />
-                {query ? (
-                  <button
-                    type="button"
-                    data-testid="home-search-clear"
-                    aria-label="清空搜索"
-                    onClick={clearSearch}
-                    className="text-secondary hover:text-ink grid size-7 shrink-0 place-items-center rounded-full"
-                  >
-                    <X size={16} />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    data-testid="home-search-cancel"
-                    onClick={() => setSearchOpen(false)}
-                    className="text-secondary hover:text-ink shrink-0 px-1 text-[13px]"
-                  >
-                    取消
-                  </button>
-                )}
-              </form>
-            )}
-          </div>
-
-          {searchActive ? (
-            <section
-              data-testid="home-search-results"
-              data-cloud-ui="results"
-              className="bg-surface pointer-events-auto mt-2 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-[20px] p-2.5"
-              style={{ border: '1px solid var(--line)' }}
+            <Search size={22} strokeWidth={2.4} className="text-brand shrink-0" />
+            <span className="text-secondary text-[16px] font-medium">搜索菜名或食材</span>
+            <span
+              className="ml-auto shrink-0 rounded-full px-4 py-1.5 text-[13px] font-semibold"
+              style={{ backgroundColor: 'var(--iris-9)', color: 'var(--slate-1)' }}
             >
-              <div className="flex items-center justify-between px-1 text-[13px]">
-                <span className="text-secondary" data-testid="home-search-total">
-                  {searching && results.length === 0 ? '正在搜索…' : `找到 ${total} 道菜`}
-                </span>
-                <button
-                  type="button"
-                  onClick={clearSearch}
-                  className="text-brand-ink text-[13px] font-medium"
-                >
-                  返回词条云
-                </button>
-              </div>
-
-              {searchError ? (
-                <div className="bg-danger-soft text-danger-ink flex items-center justify-between gap-2 rounded-[16px] px-4 py-2.5 text-[13px]">
-                  <span>{searchError}</span>
-                  <button
-                    type="button"
-                    onClick={() => void runSearch(debounced, 0, false)}
-                    className="pill h-8 shrink-0 gap-1 px-2.5 text-[12px]"
-                  >
-                    <RefreshCw size={12} />
-                    重试
-                  </button>
-                </div>
-              ) : null}
-
-              {searching && results.length === 0 ? (
-                <div className="text-secondary flex items-center justify-center gap-2 py-10 text-[13px]">
-                  <Loader2 size={16} className="animate-spin" />
-                  正在搜索…
-                </div>
-              ) : null}
-
-              {!searching && !searchError && results.length === 0 ? (
-                <div className="text-secondary py-10 text-center text-[13px]">
-                  没有找到「{debounced}」相关菜谱，换个关键词试试
-                </div>
-              ) : null}
-
-              {results.length > 0 ? (
-                <div className="divide-line/70 divide-y">
-                  {results.map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex items-center gap-2 px-1 py-2.5"
-                      data-testid={`home-result-${item.id}`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => void handleOpen(item)}
-                        disabled={openingId === item.id}
-                        data-testid={`home-result-open-${item.id}`}
-                        className="min-w-0 flex-1 text-left"
-                      >
-                        <div className="text-ink truncate text-[15px] font-medium">{item.name}</div>
-                        <div className="text-muted mt-0.5 flex items-center gap-1.5 text-[12px]">
-                          <span>{item.category}</span>
-                          <span className="inline-flex items-center gap-0.5">
-                            <Flame size={11} className="text-amber-500" />
-                            {formatHeat(item.heat)}
-                          </span>
-                          {item.source === 'xhs' ? (
-                            <span className="text-brand-ink">热门</span>
-                          ) : null}
-                          {item.viewed ? <span>看过</span> : null}
-                        </div>
-                      </button>
-                      <button
-                        type="button"
-                        data-testid={`home-result-favorite-${item.id}`}
-                        disabled={favBusyId === item.id}
-                        onClick={() => void handleFavorite(item)}
-                        className={`pill h-8 shrink-0 gap-1 px-2.5 text-[12px] ${
-                          item.favorite ? 'pill--solid' : ''
-                        }`}
-                      >
-                        <Heart size={12} />
-                        {item.favorite ? '已收藏' : '收藏'}
-                      </button>
-                      <button
-                        type="button"
-                        data-testid={`home-result-checkin-${item.id}`}
-                        onClick={() => onCheckin(item)}
-                        className="pill h-8 shrink-0 gap-1 px-2.5 text-[12px]"
-                      >
-                        <Check size={12} />
-                        打卡
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-
-              {hasMore ? (
-                <button
-                  type="button"
-                  data-testid="home-search-more"
-                  disabled={searching}
-                  onClick={loadMore}
-                  className="pill min-h-10 w-full justify-center text-[13px]"
-                >
-                  {searching ? '正在加载…' : '加载更多'}
-                </button>
-              ) : null}
-            </section>
-          ) : null}
+              搜索
+            </span>
+          </button>
 
           <div
             data-cloud-ui="entries"
-            className={`pointer-events-auto grid grid-cols-4 gap-2 ${searchActive ? 'mt-2' : 'mt-3'}`}
+            className="pointer-events-auto mt-3 grid grid-cols-4 gap-2"
             data-testid="home-entries"
           >
             {(
@@ -874,7 +588,7 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
             ))}
           </div>
 
-          {!searchActive ? <div className="min-h-0 flex-1" aria-hidden="true" /> : null}
+          <div className="min-h-0 flex-1" aria-hidden="true" />
         </div>
       </section>
     </div>

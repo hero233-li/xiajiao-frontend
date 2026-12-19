@@ -32,8 +32,28 @@ import { XhsRecipeSheet } from '../components/XhsRecipeSheet';
 import { XhsBoardSection } from '../components/XhsBoardSection';
 import { RecipeCatalogSection } from '../components/RecipeCatalogSection';
 import { RecipesHome } from '../components/RecipesHome';
+import { RecipesSearchPage } from '../components/RecipesSearchPage';
 import { xhsRecipesApi, type XhsBoardCard } from '../lib/xhsRecipesApi';
 import { recipesSnapshot } from '../lib/recipesSnapshot';
+
+type RecipesTab = 'home' | 'today' | 'pool' | 'mine' | 'catalog' | 'board' | 'search';
+const RECIPES_TABS: RecipesTab[] = ['home', 'today', 'pool', 'mine', 'catalog', 'board', 'search'];
+const RECIPES_HISTORY_KEY = '__xiajiaoRecipesTab';
+const RECIPES_QUERY_KEY = '__xiajiaoRecipesQuery';
+
+function recipeTabFromHistory(isApk: boolean): RecipesTab {
+  if (!isApk || typeof window === 'undefined') return 'today';
+  const saved = (window.history.state as Record<string, unknown> | null)?.[RECIPES_HISTORY_KEY];
+  return typeof saved === 'string' && (RECIPES_TABS as string[]).includes(saved)
+    ? (saved as RecipesTab)
+    : 'home';
+}
+
+function recipeQueryFromHistory(isApk: boolean): string {
+  if (!isApk || typeof window === 'undefined') return '';
+  const saved = (window.history.state as Record<string, unknown> | null)?.[RECIPES_QUERY_KEY];
+  return typeof saved === 'string' ? saved : '';
+}
 
 const MEAL_META: Record<
   MealType,
@@ -90,9 +110,8 @@ function displayDateLabel(dateStr: string): string {
 export function RecipesPage() {
   const isApk = import.meta.env.MODE === 'apk';
   const [date, setDate] = useState(todayDateStr);
-  const [activeTab, setActiveTab] = useState<
-    'home' | 'today' | 'pool' | 'mine' | 'catalog' | 'board'
-  >(isApk ? 'home' : 'today');
+  const [activeTab, setActiveTab] = useState<RecipesTab>(() => recipeTabFromHistory(isApk));
+  const [searchQuery, setSearchQuery] = useState(() => recipeQueryFromHistory(isApk));
   const [visitedTabs, setVisitedTabs] = useState<Record<string, boolean>>({
     today: true,
     home: true,
@@ -148,6 +167,66 @@ export function RecipesPage() {
       setToast((prev) => (prev === msg ? null : prev));
     }, 2200);
   }, []);
+
+  /** 页面内入口统一 push 一条 history，Android 返回键/左滑回到上一级而不是退出功能区。 */
+  const openRecipesTab = useCallback(
+    (tab: RecipesTab, query?: string) => {
+      if (tab === 'search' && query !== undefined) setSearchQuery(query);
+      setActiveTab(tab);
+      if (!isApk) return;
+      try {
+        const previous = (window.history.state ?? {}) as Record<string, unknown>;
+        window.history.pushState(
+          {
+            ...previous,
+            idx: typeof previous.idx === 'number' ? previous.idx + 1 : 0,
+            [RECIPES_HISTORY_KEY]: tab,
+            ...(tab === 'search' ? { [RECIPES_QUERY_KEY]: query ?? '' } : {}),
+          },
+          '',
+        );
+      } catch {
+        /* history 不可用时退化为组件内切换 */
+      }
+    },
+    [isApk],
+  );
+
+  const goBackRecipes = useCallback(() => {
+    if (!isApk) {
+      setActiveTab('today');
+      return;
+    }
+    const state = window.history.state as Record<string, unknown> | null;
+    const saved = state?.[RECIPES_HISTORY_KEY];
+    if (typeof saved === 'string' && saved !== 'home') {
+      try {
+        window.history.back();
+        return;
+      } catch {
+        /* fallthrough */
+      }
+    }
+    setActiveTab('home');
+  }, [isApk]);
+
+  useEffect(() => {
+    if (!isApk) return;
+    const current = (window.history.state ?? {}) as Record<string, unknown>;
+    if (current[RECIPES_HISTORY_KEY] !== activeTab) {
+      try {
+        window.history.replaceState({ ...current, [RECIPES_HISTORY_KEY]: activeTab }, '');
+      } catch {
+        /* ignore */
+      }
+    }
+    const onPopState = () => {
+      setActiveTab(recipeTabFromHistory(true));
+      setSearchQuery(recipeQueryFromHistory(true));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [activeTab, isApk]);
 
   const loadDaily = useCallback(async (targetDate: string) => {
     const cached = recipesSnapshot.getPlan(targetDate);
@@ -410,12 +489,12 @@ export function RecipesPage() {
       style={isApk ? { paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))' } : undefined}
     >
       {/* APK 子页面：只保留返回首页与当前页标题；首页由 RecipesHome 展示自己的标题 */}
-      {isApk && activeTab !== 'home' ? (
+      {isApk && activeTab !== 'home' && activeTab !== 'search' ? (
         <div className="flex items-center gap-2">
           <button
             type="button"
             data-testid="recipes-home-back"
-            onClick={() => setActiveTab('home')}
+            onClick={goBackRecipes}
             className="pill h-9 gap-1 px-3 text-[13px] font-medium"
           >
             <ChevronLeft size={16} />
@@ -473,7 +552,15 @@ export function RecipesPage() {
 
       {isApk && activeTab === 'home' ? (
         <RecipesHome
-          onOpenTab={(tab) => setActiveTab(tab)}
+          onOpenTab={(tab) => openRecipesTab(tab)}
+          onOpenSearch={(query) => openRecipesTab('search', query)}
+        />
+      ) : null}
+
+      {isApk && activeTab === 'search' ? (
+        <RecipesSearchPage
+          initialQuery={searchQuery}
+          onBack={goBackRecipes}
           onOpenItem={openCatalogItem}
           onCheckin={requestCheckin}
           onFavoriteChanged={() => setFavoriteVersion((v) => v + 1)}
@@ -804,7 +891,7 @@ export function RecipesPage() {
             onOpenItem={openCatalogItem}
             onCheckin={requestCheckin}
             onFavoriteChanged={() => setFavoriteVersion((v) => v + 1)}
-            onGoCatalog={() => setActiveTab('catalog')}
+            onGoCatalog={() => openRecipesTab('catalog')}
           />
         </div>
       ) : null}
@@ -825,7 +912,10 @@ export function RecipesPage() {
       {/* 榜单 Tab：首次切到才加载；保持挂载复用已有数据 */}
       {isApk && visitedTabs.board ? (
         <div className={activeTab === 'board' ? '' : 'hidden'}>
-          <XhsBoardSection onOpenNote={openXhsBoardNote} onImported={handleBoardImported} />
+          <XhsBoardSection
+            onOpenNote={openXhsBoardNote}
+            onFavoriteChanged={() => setFavoriteVersion((v) => v + 1)}
+          />
         </div>
       ) : null}
 

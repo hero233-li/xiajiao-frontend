@@ -104,6 +104,8 @@ export interface XhsBoardCard {
   shareCount: number;
   heatScore: number;
   publishedAt: number;
+  catalogId?: string | null;
+  favorite?: boolean;
 }
 
 export interface XhsBoardPage {

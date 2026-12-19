@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, Loader2, Plus, RefreshCw } from 'lucide-react';
+import { Check, Heart, Loader2, RefreshCw } from 'lucide-react';
 import {
   xhsRecipesApi,
   type XhsBoardCard,
   type XhsBoardPage,
 } from '../lib/xhsRecipesApi';
+import { recipesApi } from '../lib/recipesApi';
 
 export const XHS_BOARD_CATEGORIES = [
   { key: 'latest', label: '最新' },
@@ -96,10 +97,10 @@ function mergeState(base: BoardState, page: XhsBoardPage, append: boolean): Boar
 
 interface Props {
   onOpenNote: (card: XhsBoardCard) => void;
-  onImported?: (noteId: string, duplicate: boolean, dishName?: string) => void;
+  onFavoriteChanged?: () => void;
 }
 
-export function XhsBoardSection({ onOpenNote, onImported }: Props) {
+export function XhsBoardSection({ onOpenNote, onFavoriteChanged }: Props) {
   const [active, setActive] = useState<BoardCategory>(lastCategory);
   const [states, setStates] = useState<Record<string, BoardState>>(() => {
     const initial: Record<string, BoardState> = {};
@@ -109,8 +110,8 @@ export function XhsBoardSection({ onOpenNote, onImported }: Props) {
     return initial;
   });
   const [notice, setNotice] = useState<string | null>(null);
-  const [importingId, setImportingId] = useState<string | null>(null);
-  const [importedIds, setImportedIds] = useState<string[]>([]);
+  const [favBusyId, setFavBusyId] = useState<string | null>(null);
+  const [favoriteOverrides, setFavoriteOverrides] = useState<Record<string, boolean>>({});
   const [typeFilter, setTypeFilter] = useState<'all' | 'normal' | 'video'>('all');
 
   const aliveRef = useRef(true);
@@ -263,23 +264,21 @@ export function XhsBoardSection({ onOpenNote, onImported }: Props) {
     }
   };
 
-  const importCard = async (card: XhsBoardCard) => {
-    if (importingId) return;
-    setImportingId(card.noteId);
+  const favoriteCard = async (card: XhsBoardCard) => {
+    if (favBusyId) return;
+    const favorited = favoriteOverrides[card.noteId] ?? Boolean(card.favorite);
+    const next = !favorited;
+    setFavBusyId(card.noteId);
     setNotice(null);
     try {
-      const result = await xhsRecipesApi.importBoardNote(card.noteId);
-      if (result.duplicate) {
-        setImportedIds((prev) => (prev.includes(card.noteId) ? prev : [...prev, card.noteId]));
-      } else {
-        setImportedIds((prev) => [...prev, card.noteId]);
-      }
-      setNotice(result.notice || (result.duplicate ? '已在你的菜谱池中' : '已加入你的菜谱池'));
-      onImported?.(card.noteId, result.duplicate);
+      const updated = await recipesApi.setCatalogFavoriteByName(card.title, next);
+      setFavoriteOverrides((prev) => ({ ...prev, [card.noteId]: updated.favorite }));
+      setNotice(updated.favorite ? `已收藏：${updated.name}` : `已取消收藏：${updated.name}`);
+      onFavoriteChanged?.();
     } catch (err) {
-      setNotice(err instanceof Error ? err.message : '加入菜谱池失败，请稍后重试');
+      setNotice(err instanceof Error ? err.message : '收藏失败，请稍后重试');
     } finally {
-      setImportingId(null);
+      setFavBusyId(null);
     }
   };
 
@@ -437,7 +436,7 @@ export function XhsBoardSection({ onOpenNote, onImported }: Props) {
           {visibleItems.length > 0 ? (
             <div className="mt-3 grid grid-cols-2 gap-2.5" data-testid="xhs-board-grid">
               {visibleItems.map((card) => {
-              const imported = importedIds.includes(card.noteId);
+              const favorited = favoriteOverrides[card.noteId] ?? Boolean(card.favorite);
               const isVideo = card.noteType === 'video';
               return (
                 <article
@@ -492,21 +491,21 @@ export function XhsBoardSection({ onOpenNote, onImported }: Props) {
                     </span>
                     <button
                       type="button"
-                      data-testid={`xhs-board-import-${card.noteId}`}
-                      onClick={() => void importCard(card)}
-                      disabled={importingId === card.noteId}
+                      data-testid={`xhs-board-favorite-${card.noteId}`}
+                      onClick={() => void favoriteCard(card)}
+                      disabled={favBusyId === card.noteId}
                       className={`pill inline-flex items-center gap-1 px-2.5 py-1 text-[12px] disabled:opacity-50 ${
-                        imported ? '' : 'pill--solid'
+                        favorited ? 'pill--solid' : ''
                       }`}
                     >
-                      {importingId === card.noteId ? (
+                      {favBusyId === card.noteId ? (
                         <Loader2 className="h-3 w-3 animate-spin" />
-                      ) : imported ? (
+                      ) : favorited ? (
                         <Check className="h-3 w-3" />
                       ) : (
-                        <Plus className="h-3 w-3" />
+                        <Heart className="h-3 w-3" />
                       )}
-                      {imported ? '已加入' : '加入我的菜谱池'}
+                      {favorited ? '已收藏' : '收藏'}
                     </button>
                   </div>
                 </article>
