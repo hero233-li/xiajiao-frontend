@@ -280,6 +280,7 @@ export function XhsRecipeSheet({
   const [viewer, setViewer] = useState<number | null>(null);
   const [viewerZoom, setViewerZoom] = useState(1);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [tallImageNote, setTallImageNote] = useState(false);
   const [comments, setComments] = useState<XhsNoteComment[]>([]);
   const [commentsTotal, setCommentsTotal] = useState(0);
   const [commentsHasMore, setCommentsHasMore] = useState(false);
@@ -456,6 +457,7 @@ export function XhsRecipeSheet({
       setViewer(null);
       setSlide(0);
       setVideoFailed(false);
+      setTallImageNote(false);
       setComments([]);
       setCommentsTotal(0);
       setCommentsHasMore(false);
@@ -539,6 +541,7 @@ export function XhsRecipeSheet({
     setViewer(null);
     setSlide(0);
     setVideoFailed(false);
+    setTallImageNote(false);
     setComments([]);
     setCommentsTotal(0);
     setCommentsHasMore(false);
@@ -574,6 +577,28 @@ export function XhsRecipeSheet({
     commentsBusyRef.current = false;
     listBusyRef.current = false;
   }, [open]);
+
+  // 超长截图若有完整正文，正文优先展示，避免裁切长图挡住做法。
+  useEffect(() => {
+    const firstImage = detail?.noteType !== 'video' ? detail?.images?.[0]?.url : null;
+    if (!firstImage) {
+      setTallImageNote(false);
+      return;
+    }
+    let cancelled = false;
+    const probe = new Image();
+    probe.onload = () => {
+      if (cancelled) return;
+      setTallImageNote(probe.naturalWidth > 0 && probe.naturalHeight / probe.naturalWidth >= 8);
+    };
+    probe.onerror = () => {
+      if (!cancelled) setTallImageNote(false);
+    };
+    probe.src = firstImage;
+    return () => {
+      cancelled = true;
+    };
+  }, [detail?.noteType, detail?.images]);
 
   // 打开期间锁定页面滚动，关闭后恢复
   useEffect(() => {
@@ -665,6 +690,9 @@ export function XhsRecipeSheet({
   const video = detail?.video ?? null;
   const poster = detailImages[0]?.url ?? null;
   const videoPlayable = detail?.noteType === 'video' && Boolean(video?.url) && !videoFailed;
+  const tallTextFirst = Boolean(
+    detail && detail.noteType !== 'video' && tallImageNote && detail.content.trim(),
+  );
 
   const handleGalleryScroll = (event: UIEvent<HTMLDivElement>) => {
     const el = event.currentTarget;
@@ -1141,7 +1169,7 @@ export function XhsRecipeSheet({
                       </div>
                     )
                   ) : detailImages.length > 0 ? (
-                    <div className="flex flex-col gap-1.5">
+                    <div className={`flex flex-col gap-1.5${tallTextFirst ? ' order-5' : ''}`}>
                       <div className="relative overflow-hidden rounded-[18px]">
                         <div
                           data-testid="xhs-gallery"
@@ -1177,6 +1205,14 @@ export function XhsRecipeSheet({
                         </span>
                       </div>
                       <p className="text-muted text-center text-[12px]">长图可上下滑动，点击放大查看</p>
+                      {tallTextFirst ? (
+                        <p
+                          data-testid="xhs-detail-long-image-note"
+                          className="text-muted text-center text-[12px]"
+                        >
+                          原帖长图边缘可能被裁切，完整做法见上方正文
+                        </p>
+                      ) : null}
                     </div>
                   ) : (
                     <div className="bg-surface-2 text-muted flex h-28 flex-col items-center justify-center gap-1 rounded-[18px] text-[13px]">
@@ -1185,7 +1221,7 @@ export function XhsRecipeSheet({
                     </div>
                   )}
 
-                  <div>
+                  <div className={tallTextFirst ? 'order-1' : undefined}>
                     <h3 className="text-ink text-[15px] leading-snug font-semibold">{detail.title}</h3>
                     <p className="text-muted mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px]">
                       <span>{detail.authorName || '小红书用户'}</span>
@@ -1200,7 +1236,7 @@ export function XhsRecipeSheet({
                   </div>
 
                   {detail.tags.length > 0 ? (
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className={`flex flex-wrap gap-1.5${tallTextFirst ? ' order-2' : ''}`}>
                       {detail.tags.map((tag) => (
                         <span
                           key={tag}
@@ -1212,7 +1248,7 @@ export function XhsRecipeSheet({
                     </div>
                   ) : null}
 
-                  <div className="flex flex-col gap-1.5">
+                  <div className={`flex flex-col gap-1.5${tallTextFirst ? ' order-3' : ''}`}>
                     <button
                       type="button"
                       data-testid="xhs-detail-import"
@@ -1241,9 +1277,14 @@ export function XhsRecipeSheet({
                   </div>
 
                   {detail.content.trim() ? (
-                    <p className="text-ink text-[15px] leading-relaxed break-words whitespace-pre-line">
-                      {detail.content}
-                    </p>
+                    <div
+                      data-testid="xhs-detail-content"
+                      className={tallTextFirst ? 'bg-surface order-4 rounded-[16px] p-3' : undefined}
+                    >
+                      <p className="text-ink text-[15px] leading-relaxed break-words whitespace-pre-line">
+                        {detail.content}
+                      </p>
+                    </div>
                   ) : (
                     <p className="text-secondary text-[13px]">
                       原作者没有写正文，可以查看图片或打开原笔记。
@@ -1252,7 +1293,7 @@ export function XhsRecipeSheet({
 
                   <section
                     data-testid="xhs-comments-section"
-                    className="mt-1 flex flex-col gap-3 border-t border-[color:var(--glass-hairline)] pt-3"
+                    className={`mt-1 flex flex-col gap-3 border-t border-[color:var(--glass-hairline)] pt-3${tallTextFirst ? ' order-6' : ''}`}
                   >
                     <div className="flex items-center justify-between">
                       <h4 className="text-ink flex items-center gap-1.5 text-[15px] font-semibold">
