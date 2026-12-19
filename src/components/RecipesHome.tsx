@@ -466,7 +466,7 @@ export function RecipesHome({ onOpenTab, onOpenSearch }: Props) {
     <div className="flex flex-col gap-3" data-testid="recipes-home">
       <section
         data-testid="recipes-home-cloud"
-        className="glass-panel relative h-[calc(100dvh-5.3rem)] min-h-[460px] select-none overflow-hidden rounded-[28px]"
+        className="glass-panel relative h-[calc(100dvh-5.25rem)] min-h-[460px] select-none overflow-hidden rounded-[28px]"
       >
         <div
           ref={stageRef}
