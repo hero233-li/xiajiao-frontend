@@ -307,7 +307,7 @@ export function RecipeCatalogSection({
       ) : (
         <div className="glass divide-line/70 divide-y" data-testid={isFavorites ? 'recipe-favorites-list' : 'recipe-catalog-list'}>
           {state.items.map((item) => (
-            <div key={item.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3" data-testid={`recipe-catalog-item-${item.id}`}>
+            <div key={item.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3" data-testid={`${isFavorites ? 'recipe-favorite-item' : 'recipe-catalog-item'}-${item.id}`}>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <button
@@ -353,7 +353,7 @@ export function RecipeCatalogSection({
                   onClick={() => void handleToggleFavorite(item)}
                   disabled={busyFavoriteId === item.id}
                   aria-label={item.favorite ? `取消收藏 ${item.name}` : `收藏 ${item.name}`}
-                  data-testid={`recipe-catalog-favorite-${item.id}`}
+                  data-testid={`${isFavorites ? 'recipe-favorite-btn' : 'recipe-catalog-favorite'}-${item.id}`}
                   className={`pill size-9 justify-center p-0 ${item.favorite ? 'text-rose-500' : 'text-secondary'}`}
                 >
                   <Heart size={15} fill={item.favorite ? 'currentColor' : 'none'} strokeWidth={1.8} />
@@ -362,7 +362,7 @@ export function RecipeCatalogSection({
                   type="button"
                   onClick={() => onCheckin(item)}
                   aria-label={`把 ${item.name} 加入今日打卡`}
-                  data-testid={`recipe-catalog-checkin-${item.id}`}
+                  data-testid={`${isFavorites ? 'recipe-favorite-checkin' : 'recipe-catalog-checkin'}-${item.id}`}
                   className="pill pill--solid h-9 gap-1 px-2.5 text-[12px]"
                 >
                   {item.viewed ? <Check size={13} /> : <Plus size={13} />}
@@ -374,11 +374,11 @@ export function RecipeCatalogSection({
         </div>
       )}
 
-      <div ref={sentinelRef} data-testid="recipe-catalog-sentinel" className="h-1" />
+      <div ref={sentinelRef} data-testid={isFavorites ? 'recipe-favorites-sentinel' : 'recipe-catalog-sentinel'} className="h-1" />
       {state.items.length > 0 && state.hasMore ? (
         <button
           type="button"
-          data-testid="recipe-catalog-more"
+          data-testid={isFavorites ? 'recipe-favorites-more' : 'recipe-catalog-more'}
           onClick={() => void loadPage(false)}
           disabled={state.loadingMore}
           className="pill min-h-11 w-full justify-center gap-1.5 text-[13px]"
