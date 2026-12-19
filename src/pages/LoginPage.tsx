@@ -59,9 +59,11 @@ export function LoginPage() {
 
   const requestedFrom = (location.state as { from?: string } | null)?.from;
 
+  const isApk = import.meta.env.MODE === 'apk';
+
   useEffect(() => {
-    document.title = '登录 菲比啾比卷卷卷';
-  }, []);
+    document.title = isApk ? '登录' : '登录 菲比啾比卷卷卷';
+  }, [isApk]);
 
   useEffect(() => {
     if (!session) return;
@@ -226,7 +228,7 @@ export function LoginPage() {
         </form>
       </div>
 
-      <SiteFooter />
+      {isApk ? null : <SiteFooter />}
     </main>
   );
 }

@@ -336,7 +336,7 @@ export function AppShell() {
                 {canAccessAi && (aiMounted || isAi) ? <AiPage active={isAi} /> : null}
               </Suspense>
             </main>
-            {!isAi && <SiteFooter />}
+            {!isAi && !isApk && <SiteFooter />}
           </div>
         </div>
 

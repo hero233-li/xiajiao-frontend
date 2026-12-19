@@ -464,13 +464,6 @@ export function RecipesHome({ onOpenTab, onOpenSearch }: Props) {
 
   return (
     <div className="flex flex-col gap-3" data-testid="recipes-home">
-      <h1
-        className="text-ink px-1 text-[22px] font-semibold tracking-tight"
-        data-testid="recipes-home-title"
-      >
-        今天想吃什么
-      </h1>
-
       <section
         data-testid="recipes-home-cloud"
         className="glass-panel relative h-[calc(100vh-9.7rem)] max-h-[780px] min-h-[460px] select-none overflow-hidden rounded-[28px]"
@@ -537,6 +530,13 @@ export function RecipesHome({ onOpenTab, onOpenSearch }: Props) {
 
         <div className="pointer-events-none relative z-10 flex h-full flex-col px-3 pb-3">
           <div className="h-[48%] shrink-0" aria-hidden="true" />
+
+          <h1
+            className="text-ink pointer-events-none mx-auto mb-3 w-full max-w-[320px] px-1 text-[22px] font-semibold tracking-tight"
+            data-testid="recipes-home-title"
+          >
+            今天想吃什么
+          </h1>
 
           <button
             type="button"

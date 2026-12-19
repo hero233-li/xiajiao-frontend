@@ -33,6 +33,7 @@ import { XhsBoardSection } from '../components/XhsBoardSection';
 import { RecipeCatalogSection } from '../components/RecipeCatalogSection';
 import { RecipesHome } from '../components/RecipesHome';
 import { RecipesSearchPage } from '../components/RecipesSearchPage';
+import { useHistoryOverlay } from '../lib/historyOverlay';
 import { xhsRecipesApi, type XhsBoardCard } from '../lib/xhsRecipesApi';
 import { recipesSnapshot } from '../lib/recipesSnapshot';
 
@@ -227,6 +228,19 @@ export function RecipesPage() {
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, [activeTab, isApk]);
+
+  // 今日打卡弹层同样接入系统返回：冲突确认返回选餐次，选餐次再返回关闭弹层
+  useHistoryOverlay(checkinTarget !== null, 'checkin', () => {
+    if (checkinBusy) return true;
+    if (checkinConflict) {
+      setCheckinConflict(null);
+      return true;
+    }
+    setCheckinTarget(null);
+    setCheckinConflict(null);
+    setCheckinError(null);
+    return false;
+  });
 
   const loadDaily = useCallback(async (targetDate: string) => {
     const cached = recipesSnapshot.getPlan(targetDate);

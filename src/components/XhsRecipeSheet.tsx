@@ -21,6 +21,7 @@ import {
   type XhsSearchResult,
 } from '../lib/xhsRecipesApi';
 import { ApiError } from '../lib/api';
+import { useHistoryOverlay } from '../lib/historyOverlay';
 
 type XhsRecipeSheetProps = {
   open: boolean;
@@ -587,6 +588,24 @@ export function XhsRecipeSheet({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, view, viewer, onClose, backToList, initialNote]);
+
+  // APK 系统返回 / 左滑返回：大图 -> 详情（榜单直达则关闭）-> 备选列表 -> 关闭抽屉，逐级后退，不把底层网页翻走
+  useHistoryOverlay(open, 'xhs-sheet', () => {
+    if (viewer !== null) {
+      setViewer(null);
+      return true;
+    }
+    if (view === 'detail') {
+      if (initialNote) {
+        onClose();
+        return false;
+      }
+      backToList();
+      return true;
+    }
+    onClose();
+    return false;
+  });
 
   const searchSlow = useSlowHint(loading && !result, 3500);
   const detailSlow = useSlowHint(detailLoading && !detail, 3500);

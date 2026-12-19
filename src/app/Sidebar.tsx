@@ -6,6 +6,7 @@ import qGirl from '../assets/q-girl.svg';
 import { filterNavGroups } from './nav';
 
 export function BrandLink({ to = '/' }: { to?: string }) {
+  const isApk = import.meta.env.MODE === 'apk';
   return (
     <Link
       to={to}
@@ -17,7 +18,7 @@ export function BrandLink({ to = '/' }: { to?: string }) {
       >
         <img src={qGirl} alt="" className="size-full object-cover" draggable={false} />
       </span>
-      <span className="whitespace-nowrap">菲比啾比卷卷卷</span>
+      {isApk ? null : <span className="whitespace-nowrap">菲比啾比卷卷卷</span>}
     </Link>
   );
 }

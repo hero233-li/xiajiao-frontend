@@ -66,6 +66,7 @@ export interface CatalogItem {
   tags: string[];
   favorite: boolean;
   viewed: boolean;
+  cached?: boolean;
   lastViewedAt: string | null;
 }
 
@@ -83,10 +84,16 @@ export interface CatalogPage {
 export interface CatalogQuery {
   q?: string;
   sort?: 'hot' | 'recent';
+  category?: string;
   onlyViewed?: boolean;
   onlyFavorite?: boolean;
   offset?: number;
   limit?: number;
+}
+
+export interface CatalogCategory {
+  category: string;
+  count: number;
 }
 
 export interface CheckinInput {
@@ -144,6 +151,9 @@ export const recipesApi = {
       { offset, limit },
       { timeout: 30_000 },
     ),
+
+  listCatalogCategories: () =>
+    request.get<CatalogCategory[]>('/recipes/catalog/categories', undefined, { timeout: 30_000 }),
 
   setCatalogFavorite: (id: string, favorite: boolean) =>
     request.post<CatalogItem>(

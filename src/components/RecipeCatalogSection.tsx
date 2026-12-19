@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BookOpen, Check, Flame, Heart, Loader2, Plus, RefreshCw, Search } from 'lucide-react';
+import { BookOpen, Check, Eye, Flame, Heart, Loader2, Plus, RefreshCw, Search } from 'lucide-react';
 import {
   recipesApi,
   type CatalogItem,
   type CatalogPage,
+  type CatalogCategory,
 } from '../lib/recipesApi';
 
 type CatalogFilter = 'all' | 'viewed' | 'favorite';
@@ -42,6 +43,7 @@ const EMPTY: CatalogState = {
 };
 
 const PAGE_SIZE = 24;
+let catalogCategoriesCache: CatalogCategory[] | null = null;
 
 function formatHeat(value: number): string {
   if (value >= 10000) {
@@ -69,6 +71,8 @@ export function RecipeCatalogSection({
   const [queryInput, setQueryInput] = useState('');
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<CatalogFilter>('all');
+  const [categories, setCategories] = useState<CatalogCategory[]>([]);
+  const [category, setCategory] = useState('');
   const [busyFavoriteId, setBusyFavoriteId] = useState<string | null>(null);
   const [openingId, setOpeningId] = useState<string | null>(null);
 
@@ -85,6 +89,27 @@ export function RecipeCatalogSection({
     const timer = window.setTimeout(() => setQuery(queryInput.trim()), 280);
     return () => window.clearTimeout(timer);
   }, [queryInput]);
+
+  useEffect(() => {
+    if (isFavorites) return;
+    if (catalogCategoriesCache) {
+      setCategories(catalogCategoriesCache);
+      return;
+    }
+    let alive = true;
+    recipesApi
+      .listCatalogCategories()
+      .then((list) => {
+        catalogCategoriesCache = list;
+        if (alive) setCategories(list);
+      })
+      .catch(() => {
+        if (alive) setCategories([]);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [isFavorites]);
 
   const loadPage = useCallback(
     async (reset: boolean) => {
@@ -104,6 +129,7 @@ export function RecipeCatalogSection({
           : await recipesApi.listCatalog({
               q: query || undefined,
               sort: filter === 'viewed' ? 'recent' : undefined,
+              category: category || undefined,
               onlyViewed: filter === 'viewed' || undefined,
               onlyFavorite: filter === 'favorite' || undefined,
               offset,
@@ -135,7 +161,7 @@ export function RecipeCatalogSection({
         if (seq === requestSeq.current) busyRef.current = false;
       }
     },
-    [filter, isFavorites, query, refreshToken],
+    [category, filter, isFavorites, query, refreshToken],
   );
 
   useEffect(() => {
@@ -220,6 +246,11 @@ export function RecipeCatalogSection({
             {countText}
           </span>
         </div>
+        {!isFavorites ? (
+          <p className="text-muted text-[12px]" data-testid="recipe-catalog-legend">
+            眼睛=看过，L=已缓存
+          </p>
+        ) : null}
 
         {!isFavorites ? (
           <>
@@ -258,6 +289,39 @@ export function RecipeCatalogSection({
                 </button>
               ))}
             </div>
+            {categories.length > 0 ? (
+              <div className="flex flex-wrap items-center gap-1.5" data-testid="recipe-catalog-categories">
+                <span className="text-muted shrink-0 text-[12px]">分类</span>
+                <button
+                  type="button"
+                  data-testid="recipe-catalog-category-all"
+                  onClick={() => setCategory('')}
+                  className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
+                    category === ''
+                      ? 'bg-brand-soft text-brand-ink'
+                      : 'bg-surface-2/70 text-secondary hover:text-ink'
+                  }`}
+                >
+                  全部
+                </button>
+                {categories.map((entry) => (
+                  <button
+                    key={entry.category}
+                    type="button"
+                    data-testid={`recipe-catalog-category-${entry.category}`}
+                    onClick={() => setCategory(entry.category)}
+                    className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
+                      category === entry.category
+                        ? 'bg-brand-soft text-brand-ink'
+                        : 'bg-surface-2/70 text-secondary hover:text-ink'
+                    }`}
+                  >
+                    {entry.category}
+                    <span className="ml-1 opacity-60">{entry.count}</span>
+                  </button>
+                ))}
+              </div>
+            ) : null}
           </>
         ) : null}
       </div>
@@ -320,7 +384,24 @@ export function RecipeCatalogSection({
                     {item.name}
                   </button>
                   {item.viewed ? (
-                    <span className="bg-surface-2/80 text-muted rounded-full px-2 py-0.5 text-[11px]">看过</span>
+                    <span
+                      className="text-brand inline-flex items-center"
+                      title="看过"
+                      aria-label="看过"
+                      data-testid={`recipe-catalog-viewed-${item.id}`}
+                    >
+                      <Eye size={13} strokeWidth={2} />
+                    </span>
+                  ) : null}
+                  {item.cached ? (
+                    <span
+                      className="bg-surface-2/80 text-muted inline-flex size-4 items-center justify-center rounded-full text-[10px] font-semibold leading-none"
+                      title="已缓存"
+                      aria-label="已缓存"
+                      data-testid={`recipe-catalog-cached-${item.id}`}
+                    >
+                      L
+                    </span>
                   ) : null}
                 </div>
                 <p className="text-muted mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px]">
