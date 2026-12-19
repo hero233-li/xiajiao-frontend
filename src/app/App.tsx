@@ -17,6 +17,7 @@ import { SchedulePage } from '../pages/zikao/SchedulePage';
 import { PostgradSubjectsPage } from '../pages/kaoyan/SubjectsPage';
 import { KaoyanExercisesPage } from '../pages/kaoyan/ExercisesPage';
 import { EnglishSchedulePage } from '../pages/english/EnglishSchedulePage';
+import { RecipesPage } from '../pages/RecipesPage';
 import { RoadmapPage } from '../pages/code/RoadmapPage';
 import { TrackPage } from '../pages/code/TrackPage';
 import { AiTrainerPage } from '../pages/other/AiTrainerPage';
@@ -198,11 +199,25 @@ export function App() {
         <Route
           path="/english/schedule"
           element={
-            <RequirePermission permission="english">
-              <EnglishSchedulePage />
-            </RequirePermission>
+            import.meta.env.MODE === 'apk' ? (
+              <Navigate to="/recipes" replace />
+            ) : (
+              <RequirePermission permission="english">
+                <EnglishSchedulePage />
+              </RequirePermission>
+            )
           }
         />
+        {import.meta.env.MODE === 'apk' ? (
+          <Route
+            path="/recipes"
+            element={
+              <RequirePermission permission="recipes">
+                <RecipesPage />
+              </RequirePermission>
+            }
+          />
+        ) : null}
         <Route
           path="/code/roadmap"
           element={

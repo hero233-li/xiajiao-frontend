@@ -9,8 +9,11 @@ import {
   ListChecks,
   MessageSquare,
   UserRound,
+  UtensilsCrossed,
   type LucideIcon,
 } from 'lucide-react';
+
+const IS_APK_BUILD = import.meta.env.MODE === 'apk';
 
 export interface NavLeaf {
   to: string;
@@ -73,13 +76,20 @@ export const navGroups: NavGroup[] = [
           { to: '/kaoyan/exercises', label: '考研习题', permission: 'kaoyan' },
         ],
       },
-      {
-        to: '/english/schedule',
-        label: '英语',
-        icon: Languages,
-        permission: 'english',
-        children: [{ to: '/english/schedule', label: '英语考试日程', permission: 'english' }],
-      },
+      IS_APK_BUILD
+        ? {
+            to: '/recipes',
+            label: '今日食谱',
+            icon: UtensilsCrossed,
+            permission: 'recipes',
+          }
+        : {
+            to: '/english/schedule',
+            label: '英语',
+            icon: Languages,
+            permission: 'english',
+            children: [{ to: '/english/schedule', label: '英语考试日程', permission: 'english' }],
+          },
       {
         to: '/code/roadmap',
         label: '编程提升',
@@ -139,6 +149,7 @@ const ROUTE_PERMISSION_RULES: { prefix: string; permission: string }[] = [
   { prefix: '/exams', permission: 'zikao' },
   { prefix: '/kaoyan', permission: 'kaoyan' },
   { prefix: '/english', permission: 'english' },
+  { prefix: '/recipes', permission: 'recipes' },
   { prefix: '/code', permission: 'code' },
   { prefix: '/other/ai-trainer', permission: 'other:ai-trainer' },
   { prefix: '/ai', permission: 'ai' },

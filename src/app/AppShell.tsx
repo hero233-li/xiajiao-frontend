@@ -12,6 +12,7 @@ import {
   RefreshCw,
   Sun,
   UserRound,
+  UtensilsCrossed,
   X,
 } from 'lucide-react';
 import { authApi } from '../lib/api';
@@ -24,6 +25,8 @@ import { useUser } from '../lib/useSession';
 import { AiPage } from '../pages/AiPage';
 import { prefetchDshLaunchUrl } from '../lib/dshAuth';
 
+const IS_APK_BUILD = import.meta.env.MODE === 'apk';
+
 const MOBILE_TABS = [
   { to: '/today', label: '备考', permission: 'today', icon: CalendarCheck, active: (p: string) => p === '/today' },
   {
@@ -34,13 +37,21 @@ const MOBILE_TABS = [
     active: (p: string) => p.startsWith('/tasks'),
   },
   { to: '/ai', label: 'AI对话', permission: 'ai', icon: MessageSquare, active: (p: string) => p.startsWith('/ai') },
-  {
-    to: '/english/schedule',
-    label: '英语',
-    permission: 'english',
-    icon: Languages,
-    active: (p: string) => p.startsWith('/english'),
-  },
+  IS_APK_BUILD
+    ? {
+        to: '/recipes',
+        label: '食谱',
+        permission: 'recipes',
+        icon: UtensilsCrossed,
+        active: (p: string) => p.startsWith('/recipes'),
+      }
+    : {
+        to: '/english/schedule',
+        label: '英语',
+        permission: 'english',
+        icon: Languages,
+        active: (p: string) => p.startsWith('/english'),
+      },
   {
     to: '/other/ai-trainer',
     label: '人工智能三级',
@@ -63,7 +74,7 @@ function MobileTabBar({ permissions }: { permissions: ReadonlySet<string> }) {
     permissions.has('today') &&
     permissions.has('tasks') &&
     permissions.has('ai') &&
-    permissions.has('english');
+    (IS_APK_BUILD ? permissions.has('recipes') : permissions.has('english'));
   const visibleTabs = MOBILE_TABS.filter((tab) => {
     if (tab.permission === null) return true;
     if (tab.permission === 'other:ai-trainer' && hasFullClassicTabs) return false;
