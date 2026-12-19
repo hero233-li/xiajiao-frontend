@@ -314,6 +314,7 @@ export function RecipeCatalogSection({
                     type="button"
                     onClick={() => void handleOpen(item)}
                     disabled={openingId === item.id}
+                    data-testid={`${isFavorites ? 'recipe-favorite-open' : 'recipe-catalog-open'}-${item.id}`}
                     className="text-ink max-w-full truncate text-left text-[14px] font-medium underline decoration-dotted underline-offset-4"
                   >
                     {item.name}
