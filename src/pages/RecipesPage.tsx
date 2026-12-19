@@ -85,7 +85,7 @@ function displayDateLabel(dateStr: string): string {
 
 export function RecipesPage() {
   const [date, setDate] = useState(todayDateStr);
-  const [activeTab, setActiveTab] = useState<'today' | 'pool'>('today');
+  const [activeTab, setActiveTab] = useState<'today' | 'pool' | 'board'>('today');
   const [plan, setPlan] = useState<DailyPlan | null>(() => recipesSnapshot.getPlan(todayDateStr()));
   const [items, setItems] = useState<RecipeItem[]>(() => recipesSnapshot.getItems() ?? []);
   const [loading, setLoading] = useState(() => recipesSnapshot.getPlan(todayDateStr()) === null);
@@ -336,7 +336,7 @@ export function RecipesPage() {
       style={isApk ? { paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))' } : undefined}
     >
       {/* 顶部标题 + 视图切换 */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-ink flex items-center gap-2 text-[22px] font-semibold tracking-tight">
             <span className="bg-brand-soft text-brand-ink grid size-9 place-items-center rounded-full">
@@ -349,29 +349,49 @@ export function RecipesPage() {
           </p>
         </div>
 
-        <div className="glass-panel inline-flex items-center gap-1 rounded-full p-1">
+        <div
+          className={`glass-panel grid w-full items-center gap-1 rounded-full p-1 sm:inline-flex sm:w-auto ${
+            isApk ? 'grid-cols-3' : 'grid-cols-2'
+          }`}
+        >
           <button
             type="button"
+            data-testid="recipes-tab-today"
             onClick={() => setActiveTab('today')}
-            className={`min-h-9 rounded-full px-3.5 text-[13px] font-medium transition-colors ${
+            className={`min-h-9 min-w-0 flex-1 whitespace-nowrap rounded-full px-2 text-[13px] font-medium transition-colors sm:flex-none sm:px-3.5 ${
               activeTab === 'today'
                 ? 'bg-brand-soft text-brand-ink'
                 : 'text-secondary hover:text-ink'
             }`}
           >
-            今日搭配
+            今天
           </button>
           <button
             type="button"
+            data-testid="recipes-tab-pool"
             onClick={() => setActiveTab('pool')}
-            className={`min-h-9 rounded-full px-3.5 text-[13px] font-medium transition-colors ${
+            className={`min-h-9 min-w-0 flex-1 whitespace-nowrap rounded-full px-2 text-[13px] font-medium transition-colors sm:flex-none sm:px-3.5 ${
               activeTab === 'pool'
                 ? 'bg-brand-soft text-brand-ink'
                 : 'text-secondary hover:text-ink'
             }`}
           >
-            菜谱池 {plan ? `(${plan.poolCount})` : ''}
+            菜谱池
           </button>
+          {isApk ? (
+            <button
+              type="button"
+              onClick={() => setActiveTab('board')}
+              data-testid="recipes-tab-board"
+              className={`min-h-9 min-w-0 flex-1 whitespace-nowrap rounded-full px-2 text-[13px] font-medium transition-colors sm:flex-none sm:px-3.5 ${
+                activeTab === 'board'
+                  ? 'bg-brand-soft text-brand-ink'
+                  : 'text-secondary hover:text-ink'
+              }`}
+            >
+              榜单
+            </button>
+          ) : null}
         </div>
       </div>
 
@@ -688,12 +708,12 @@ export function RecipesPage() {
             </div>
           )}
         </>
+      ) : activeTab === 'board' && isApk ? (
+        /* 榜单 Tab：单独挂载，首次切到才加载；会话内缓存复用 */
+        <XhsBoardSection onOpenNote={openXhsBoardNote} onImported={handleBoardImported} />
       ) : (
-        /* 菜谱池 Tab */
+        /* 菜谱池 Tab：只保留个人菜谱池 */
         <section className="flex flex-col gap-3">
-          {isApk ? (
-            <XhsBoardSection onOpenNote={openXhsBoardNote} onImported={handleBoardImported} />
-          ) : null}
           <div className="glass flex flex-wrap items-center justify-between gap-2 p-3.5">
             <div className="flex flex-wrap items-center gap-1.5">
               <button
