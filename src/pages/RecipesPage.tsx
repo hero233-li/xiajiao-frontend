@@ -499,10 +499,21 @@ export function RecipesPage() {
     [loadPool, showToast],
   );
 
+  const isApkHome = isApk && activeTab === 'home';
+
   return (
     <div
-      className={`flex flex-col gap-4 ${isApk && activeTab === 'home' ? '' : 'pb-24 lg:pb-8'}`}
-      style={isApk ? { paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))' } : undefined}
+      className={`flex flex-col gap-4 ${isApkHome ? '' : 'pb-24 lg:pb-8'}`}
+      style={
+        isApk
+          ? {
+              paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))',
+              ...(isApkHome
+                ? { marginBottom: 'calc(-5.5rem - env(safe-area-inset-bottom, 0px))' }
+                : {}),
+            }
+          : undefined
+      }
     >
       {/* APK 子页面：只保留返回首页与当前页标题；首页由 RecipesHome 展示自己的标题 */}
       {isApk && activeTab !== 'home' && activeTab !== 'search' ? (
