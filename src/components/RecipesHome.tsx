@@ -33,7 +33,7 @@ const CLOUD_SIZE = 56;
 const RESULT_PAGE_SIZE = 40;
 const CLOUD_RADIUS_X = 0.4;
 const CLOUD_RADIUS_Y = 0.44;
-const CLOUD_ZONE_PAD = 10;
+const CLOUD_ZONE_PAD = 6;
 const ROTATE_K = 0.006;
 const AUTO_ROTATE = 0.0014;
 
@@ -269,7 +269,7 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
         return;
       }
       const stageRect = stage.getBoundingClientRect();
-      zones = Array.from(stage.parentElement?.querySelectorAll<HTMLElement>('[data-cloud-ui]') ?? [])
+      const raw = Array.from(stage.parentElement?.querySelectorAll<HTMLElement>('[data-cloud-ui]') ?? [])
         .map((el) => {
           const r = el.getBoundingClientRect();
           return {
@@ -280,6 +280,26 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
           };
         })
         .filter((zone) => zone.right > zone.left && zone.bottom > zone.top);
+      // 搜索框与入口只隔 12px：把它们及贴得很近的避让区合并成一个整体，
+      // 否则词条会在两个 zone 之间来回弹，最后压到搜索框上。
+      const merged = [...raw];
+      for (let i = 0; i < merged.length; i += 1) {
+        for (let j = i + 1; j < merged.length; j += 1) {
+          const a = merged[i];
+          const b = merged[j];
+          if (a.left <= b.right + 2 && a.right >= b.left - 2 && a.top <= b.bottom + 2 && a.bottom >= b.top - 2) {
+            merged[i] = {
+              left: Math.min(a.left, b.left),
+              top: Math.min(a.top, b.top),
+              right: Math.max(a.right, b.right),
+              bottom: Math.max(a.bottom, b.bottom),
+            };
+            merged.splice(j, 1);
+            j -= 1;
+          }
+        }
+      }
+      zones = merged;
     };
     measureZones();
 
