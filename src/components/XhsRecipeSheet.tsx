@@ -1,4 +1,13 @@
-import { useCallback, useEffect, useRef, useState, type SyntheticEvent, type UIEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type SyntheticEvent,
+  type TouchEvent as ReactTouchEvent,
+  type UIEvent,
+  type WheelEvent,
+} from 'react';
 import { createPortal } from 'react-dom';
 import {
   BookOpen,
@@ -290,6 +299,7 @@ export function XhsRecipeSheet({
   const commentsBusyRef = useRef(false);
   const resultRef = useRef<XhsSearchResult | null>(null);
   const listBusyRef = useRef(false);
+  const listTouchStartY = useRef<number | null>(null);
 
   const applyResult = useCallback((next: XhsSearchResult | null) => {
     resultRef.current = next;
@@ -338,6 +348,7 @@ export function XhsRecipeSheet({
     const cursor = poolCursor(cur);
     const run = ++searchRunRef.current;
     listBusyRef.current = true;
+    setNotice(null);
     setLoadingMore(true);
     try {
       const data = await xhsRecipesApi.searchByDish(dish, false, cursor, PAGE_SIZE);
@@ -360,6 +371,7 @@ export function XhsRecipeSheet({
     } catch (err) {
       if (run !== searchRunRef.current) return;
       setNotice(messageOf(err, '加载更多失败，请稍后再试'));
+      scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
     } finally {
       if (run === searchRunRef.current) {
         setLoadingMore(false);
@@ -647,7 +659,7 @@ export function XhsRecipeSheet({
       : rawCards.filter((card) => (typeFilter === 'video' ? card.noteType === 'video' : card.noteType !== 'video'));
   const cursor = result ? poolCursor(result) : 0;
   const total = result ? poolTotal(result) : 0;
-  const canLoadMore = Boolean(result) && cursor <= total;
+  const canLoadMore = Boolean(result) && rawCards.length > 0 && cursor <= total;
   const listBusy = loading || loadingMore || rotating;
 
   const video = detail?.video ?? null;
@@ -663,6 +675,27 @@ export function XhsRecipeSheet({
 
   const handleListScroll = (event: UIEvent<HTMLDivElement>) => {
     if (view !== 'list') return;
+    const el = event.currentTarget;
+    if (el.scrollHeight - el.scrollTop - el.clientHeight <= 200) void loadMore();
+  };
+
+  // 候选不足一屏时容器没有可滚动距离，scroll 事件不会触发；用滚轮/上滑手势兜底。
+  const handleListWheel = (event: WheelEvent<HTMLDivElement>) => {
+    if (view !== 'list' || !canLoadMore || event.deltaY <= 0) return;
+    const el = event.currentTarget;
+    if (el.scrollHeight - el.scrollTop - el.clientHeight <= 200) void loadMore();
+  };
+
+  const handleListTouchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
+    listTouchStartY.current = event.touches[0]?.clientY ?? null;
+  };
+
+  const handleListTouchEnd = (event: ReactTouchEvent<HTMLDivElement>) => {
+    const startY = listTouchStartY.current;
+    listTouchStartY.current = null;
+    if (view !== 'list' || !canLoadMore || startY == null) return;
+    const endY = event.changedTouches[0]?.clientY;
+    if (endY == null || startY - endY < 48) return;
     const el = event.currentTarget;
     if (el.scrollHeight - el.scrollTop - el.clientHeight <= 200) void loadMore();
   };
@@ -778,6 +811,9 @@ export function XhsRecipeSheet({
           ref={scrollRef}
           data-testid="xhs-sheet-scroll"
           onScroll={handleListScroll}
+          onWheel={handleListWheel}
+          onTouchStart={handleListTouchStart}
+          onTouchEnd={handleListTouchEnd}
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))]"
         >
           {view === 'list' ? (
@@ -894,7 +930,7 @@ export function XhsRecipeSheet({
                       {visibleCards.length === 0 ? (
                         <p className="text-secondary bg-surface-2 rounded-[14px] px-3 py-4 text-center text-[13px]">
                           {typeFilter === 'video' ? '这一批里没有视频笔记' : '这一批里没有图文笔记'}
-                          {canLoadMore ? '，继续上滑加载更多' : '，可以点「换一批」看看'}
+                          {canLoadMore ? '，继续上滑或点击加载下一批' : '，可以点「换一批」看看'}
                         </p>
                       ) : (
                         <div className="flex flex-col gap-2.5" data-testid="xhs-card-list">
@@ -968,7 +1004,14 @@ export function XhsRecipeSheet({
                         </div>
                       ) : null}
                       {!loadingMore && canLoadMore ? (
-                        <p className="text-muted py-2 text-center text-[12px]">继续上滑加载更多</p>
+                        <button
+                          type="button"
+                          data-testid="xhs-load-more"
+                          onClick={() => void loadMore()}
+                          className="text-muted flex min-h-11 w-full items-center justify-center py-2 text-center text-[12px] active:opacity-60"
+                        >
+                          {cursor < total ? '继续上滑或点击加载更多' : '继续上滑或点击加载下一批'}
+                        </button>
                       ) : null}
                     </>
                   )}
