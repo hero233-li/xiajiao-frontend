@@ -29,10 +29,11 @@ interface Props {
   onFavoriteChanged?: () => void;
 }
 
-const CLOUD_SIZE = 110;
+const CLOUD_SIZE = 56;
 const RESULT_PAGE_SIZE = 40;
-const CLOUD_RADIUS_X = 0.36;
-const CLOUD_RADIUS_Y = 0.31;
+const CLOUD_RADIUS_X = 0.4;
+const CLOUD_RADIUS_Y = 0.44;
+const CLOUD_ZONE_PAD = 10;
 const ROTATE_K = 0.006;
 const AUTO_ROTATE = 0.0014;
 
@@ -93,9 +94,13 @@ function buildCloudWords(names: string[]): CloudWord[] {
     const y = 1 - ((index + 0.5) / total) * 2;
     const ring = Math.sqrt(Math.max(0, 1 - y * y));
     const theta = index * 2.399963229728653 + (Math.random() - 0.5) * 0.55;
-    const shell = 0.55 + Math.random() * 0.45;
-    const baseSize = 14 + Math.floor(Math.random() * 9);
-    const size = Math.max(11, Math.min(baseSize, 168 / Math.max(word.length, 3)));
+    const shell = 0.7 + Math.random() * 0.32;
+    // 少量大词，其余以 12–15px 为主，整体比上一版更克制
+    let baseSize = 12 + Math.floor(Math.random() * 3);
+    if (index % 14 === 0) baseSize = 19 + Math.floor(Math.random() * 2);
+    else if (index % 5 === 0) baseSize = 16 + Math.floor(Math.random() * 3);
+    else if (index % 3 === 0) baseSize = 14 + Math.floor(Math.random() * 2);
+    const size = Math.max(12, Math.min(baseSize, Math.floor(200 / Math.max(word.length, 3))));
     return {
       word,
       x: Math.cos(theta) * ring * shell,
@@ -121,8 +126,9 @@ function messageOf(err: unknown, fallback: string): string {
 
 /**
  * 食谱首页：今天想吃什么。
- * 全目录菜名一次读取后在模块内缓存；每次进入随机取 110 个，用 3D 球面投影绘制，
+ * 全目录菜名一次读取后在模块内缓存；每次进入随机取 56 个，用 3D 球面投影绘制，
  * 支持鼠标 / 触摸拖动旋转与惯性自转，离屏时暂停 requestAnimationFrame。
+ * 搜索框和四个入口是词云容器内的布局槽位，投影时会为它们留出避让区。
  */
 export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChanged }: Props) {
   const [names, setNames] = useState<string[] | null>(namesCache);
@@ -142,6 +148,7 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
   const [openingId, setOpeningId] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const requestSeq = useRef(0);
+  const searchActive = debounced.length > 0;
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const rotationRef = useRef({ yaw: Math.random() * Math.PI * 2, pitch: -0.22 });
@@ -222,7 +229,10 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
     void runSearch(debounced, 0, false);
   }, [debounced, runSearch]);
 
-  /** 3D 球面投影：每个词只改自己的 transform / opacity / z-index，不触发 React 重渲染。 */
+  /**
+   * 3D 球面投影：每个词只改自己的 transform / opacity / z-index，不触发 React 重渲染。
+   * 投影后做两层避让：搜索框/四入口槽位（zones）与词条互相挤压，保证输入区周围留白。
+   */
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage || words.length === 0) return;
@@ -237,10 +247,72 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
     const reduced =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sizes = nodes.map((node) => ({
+      w: node.offsetWidth || 24,
+      h: node.offsetHeight || 16,
+    }));
+
+    interface Box {
+      node: HTMLElement;
+      depth: number;
+      scale: number;
+      halfW: number;
+      halfH: number;
+      cx: number;
+      cy: number;
+    }
+    let zones: Array<{ left: number; top: number; right: number; bottom: number }> = [];
+
+    const measureZones = () => {
+      if (searchActive) {
+        zones = [];
+        return;
+      }
+      const stageRect = stage.getBoundingClientRect();
+      zones = Array.from(stage.parentElement?.querySelectorAll<HTMLElement>('[data-cloud-ui]') ?? [])
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          return {
+            left: r.left - stageRect.left - CLOUD_ZONE_PAD,
+            top: r.top - stageRect.top - CLOUD_ZONE_PAD,
+            right: r.right - stageRect.left + CLOUD_ZONE_PAD,
+            bottom: r.bottom - stageRect.top + CLOUD_ZONE_PAD,
+          };
+        })
+        .filter((zone) => zone.right > zone.left && zone.bottom > zone.top);
+    };
+    measureZones();
+
+    const separateFromZones = (item: Box) => {
+      for (let pass = 0; pass < 4; pass += 1) {
+        let moved = false;
+        for (const zone of zones) {
+          const overlapX =
+            Math.min(item.cx + item.halfW, zone.right) - Math.max(item.cx - item.halfW, zone.left);
+          const overlapY =
+            Math.min(item.cy + item.halfH, zone.bottom) - Math.max(item.cy - item.halfH, zone.top);
+          if (overlapX <= 0 || overlapY <= 0) continue;
+          const pushLeft = item.cx + item.halfW - zone.left;
+          const pushRight = zone.right - (item.cx - item.halfW);
+          const pushUp = item.cy + item.halfH - zone.top;
+          const pushDown = zone.bottom - (item.cy - item.halfH);
+          const minPush = Math.min(pushLeft, pushRight, pushUp, pushDown);
+          if (minPush === pushLeft) item.cx -= pushLeft + 1;
+          else if (minPush === pushRight) item.cx += pushRight + 1;
+          else if (minPush === pushUp) item.cy -= pushUp + 1;
+          else item.cy += pushDown + 1;
+          moved = true;
+        }
+        item.cx = Math.max(item.halfW + 4, Math.min(width - item.halfW - 4, item.cx));
+        item.cy = Math.max(item.halfH + 4, Math.min(height - item.halfH - 4, item.cy));
+        if (!moved) break;
+      }
+    };
 
     const resizeObserver = new ResizeObserver(() => {
       width = stage.clientWidth || 1;
       height = stage.clientHeight || 1;
+      measureZones();
     });
     resizeObserver.observe(stage);
 
@@ -280,21 +352,65 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
       const sinPitch = Math.sin(rotation.pitch);
       const radiusX = width * CLOUD_RADIUS_X;
       const radiusY = height * CLOUD_RADIUS_Y;
+      const count = Math.min(nodes.length, words.length);
+      const items: Box[] = new Array(count);
 
-      for (let index = 0; index < nodes.length && index < words.length; index += 1) {
+      for (let index = 0; index < count; index += 1) {
         const word = words[index];
-        const node = nodes[index];
         const x1 = word.x * cosYaw + word.z * sinYaw;
         const z1 = -word.x * sinYaw + word.z * cosYaw;
         const y2 = word.y * cosPitch - z1 * sinPitch;
         const z2 = word.y * sinPitch + z1 * cosPitch;
         const depth = Math.max(0, Math.min(1, (z2 + 1) / 2));
-        const scale = 0.5 + 0.68 * depth;
-        const dx = x1 * radiusX;
-        const dy = y2 * radiusY;
-        node.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
-        node.style.opacity = (0.16 + depth * 0.82).toFixed(3);
-        node.style.zIndex = String(Math.round(depth * 1000));
+        const scale = 0.72 + 0.38 * depth;
+        items[index] = {
+          node: nodes[index],
+          depth,
+          scale,
+          halfW: (sizes[index].w * scale) / 2,
+          halfH: (sizes[index].h * scale) / 2,
+          cx: width / 2 + x1 * radiusX,
+          cy: height / 2 + y2 * radiusY,
+        };
+      }
+
+      for (const item of items) separateFromZones(item);
+
+      // 2D 松弛：词条间保留 1px 以上的呼吸空间，避免高中低前后景叠成一坨
+      for (let pass = 0; pass < 3; pass += 1) {
+        let collided = false;
+        for (let i = 0; i < count; i += 1) {
+          for (let j = i + 1; j < count; j += 1) {
+            const a = items[i];
+            const b = items[j];
+            const overlapX = Math.min(a.cx + a.halfW, b.cx + b.halfW) - Math.max(a.cx - a.halfW, b.cx - b.halfW);
+            const overlapY = Math.min(a.cy + a.halfH, b.cy + b.halfH) - Math.max(a.cy - a.halfH, b.cy - b.halfH);
+            if (overlapX <= 0 || overlapY <= 0) continue;
+            collided = true;
+            if (overlapX < overlapY) {
+              const dir = a.cx < b.cx ? -1 : a.cx > b.cx ? 1 : (i + j) % 2 === 0 ? -1 : 1;
+              const shift = overlapX / 2 + 0.25;
+              a.cx += dir * shift;
+              b.cx -= dir * shift;
+            } else {
+              const dir = a.cy < b.cy ? -1 : a.cy > b.cy ? 1 : (i + j) % 2 === 0 ? -1 : 1;
+              const shift = overlapY / 2 + 0.25;
+              a.cy += dir * shift;
+              b.cy -= dir * shift;
+            }
+          }
+        }
+        if (!collided) break;
+        for (const item of items) separateFromZones(item);
+      }
+
+      for (let index = 0; index < count; index += 1) {
+        const item = items[index];
+        const dx = item.cx - width / 2;
+        const dy = item.cy - height / 2;
+        item.node.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) translate(-50%, -50%) scale(${item.scale.toFixed(3)})`;
+        item.node.style.opacity = (0.2 + item.depth * 0.78).toFixed(3);
+        item.node.style.zIndex = String(Math.round(item.depth * 1000));
       }
     };
     raf = window.requestAnimationFrame(tick);
@@ -304,7 +420,7 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
     };
-  }, [words]);
+  }, [words, searchActive]);
 
   const clearSearch = () => {
     setQuery('');
@@ -422,8 +538,6 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
     }
   };
 
-  const searchActive = debounced.length > 0;
-
   return (
     <div className="flex flex-col gap-3" data-testid="recipes-home">
       <h1
@@ -449,7 +563,7 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
           onClickCapture={handleStageClickCapture}
         >
           {namesError ? (
-            <div className="absolute inset-x-4 top-[58%] flex flex-col items-center gap-2 text-center">
+            <div className="absolute inset-x-4 top-[18%] flex flex-col items-center gap-2 text-center">
               <p className="text-danger-ink text-[13px]" data-testid="home-names-error">
                 {namesError}
               </p>
@@ -488,7 +602,7 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
                 data-word={word.word}
                 aria-label={`搜索 ${word.word}`}
                 onClick={() => handleWord(word.word)}
-                className={`absolute left-1/2 top-[44%] rounded-full px-1.5 font-semibold leading-none tracking-tight will-change-transform ${word.color}`}
+                className={`absolute left-1/2 top-1/2 rounded-full px-1.5 font-semibold leading-none tracking-tight will-change-transform ${word.color}`}
                 style={{ fontSize: `${word.size}px`, opacity: 0 }}
               >
                 {word.word}
@@ -497,11 +611,70 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
           )}
         </div>
 
-        <div className="pointer-events-none absolute inset-0 z-20">
+        <div className="pointer-events-none relative z-10 flex h-full flex-col px-3 pb-3">
+          <div className="h-[48%] shrink-0" aria-hidden="true" />
+
+          <div
+            data-cloud-ui="search"
+            className="pointer-events-auto mx-auto w-full max-w-[264px]"
+          >
+            {!searchOpen ? (
+              <button
+                type="button"
+                data-testid="home-search-toggle"
+                onClick={() => setSearchOpen(true)}
+                className="text-ink flex h-[46px] w-full items-center gap-2 rounded-full bg-transparent px-4 text-left"
+                style={{ border: '0.5px solid var(--glass-hairline)' }}
+              >
+                <Search size={17} className="text-brand-ink shrink-0" />
+                <span className="text-secondary text-[15px]">搜索菜名或食材</span>
+              </button>
+            ) : (
+              <form
+                onSubmit={submitSearch}
+                className="flex h-[46px] items-center gap-2 rounded-full bg-transparent px-4"
+                style={{ border: '0.5px solid var(--glass-hairline)' }}
+              >
+                <Search size={17} className="text-brand-ink shrink-0" />
+                <input
+                  ref={inputRef}
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="搜索菜名或食材"
+                  aria-label="搜索菜名或食材"
+                  data-testid="home-search-input"
+                  className="text-ink placeholder:text-muted min-w-0 flex-1 bg-transparent py-1.5 text-[15px] outline-none"
+                />
+                {query ? (
+                  <button
+                    type="button"
+                    data-testid="home-search-clear"
+                    aria-label="清空搜索"
+                    onClick={clearSearch}
+                    className="text-secondary hover:text-ink grid size-7 shrink-0 place-items-center rounded-full"
+                  >
+                    <X size={16} />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    data-testid="home-search-cancel"
+                    onClick={() => setSearchOpen(false)}
+                    className="text-secondary hover:text-ink shrink-0 px-1 text-[13px]"
+                  >
+                    取消
+                  </button>
+                )}
+              </form>
+            )}
+          </div>
+
           {searchActive ? (
             <section
               data-testid="home-search-results"
-              className="glass-panel pointer-events-auto absolute inset-x-3 top-[68px] bottom-[94px] flex flex-col gap-2 overflow-y-auto rounded-[20px] p-2.5"
+              className="bg-surface pointer-events-auto mt-2 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-[20px] p-2.5"
+              style={{ border: '0.5px solid var(--glass-hairline)' }}
             >
               <div className="flex items-center justify-between px-1 text-[13px]">
                 <span className="text-secondary" data-testid="home-search-total">
@@ -612,64 +785,8 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
           ) : null}
 
           <div
-            data-cloud-ui="search"
-            className={`pointer-events-auto absolute left-4 right-4 transition-[top,transform] duration-200 ${
-              searchActive ? 'top-3' : 'top-[42%] -translate-y-1/2'
-            }`}
-          >
-            {!searchOpen ? (
-              <button
-                type="button"
-                data-testid="home-search-toggle"
-                onClick={() => setSearchOpen(true)}
-                className="glass-panel flex w-full items-center gap-2 rounded-full px-4 py-3 text-left"
-              >
-                <Search size={17} className="text-brand-ink shrink-0" />
-                <span className="text-secondary text-[15px]">搜索菜名或食材</span>
-              </button>
-            ) : (
-              <form
-                onSubmit={submitSearch}
-                className="glass-panel flex items-center gap-2 rounded-full px-4 py-2"
-              >
-                <Search size={17} className="text-brand-ink shrink-0" />
-                <input
-                  ref={inputRef}
-                  type="search"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="搜索菜名或食材"
-                  aria-label="搜索菜名或食材"
-                  data-testid="home-search-input"
-                  className="min-w-0 flex-1 bg-transparent py-1.5 text-[15px] outline-none"
-                />
-                {query ? (
-                  <button
-                    type="button"
-                    data-testid="home-search-clear"
-                    aria-label="清空搜索"
-                    onClick={clearSearch}
-                    className="text-secondary hover:text-ink grid size-7 shrink-0 place-items-center rounded-full"
-                  >
-                    <X size={16} />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    data-testid="home-search-cancel"
-                    onClick={() => setSearchOpen(false)}
-                    className="text-secondary hover:text-ink shrink-0 px-1 text-[13px]"
-                  >
-                    取消
-                  </button>
-                )}
-              </form>
-            )}
-          </div>
-
-          <div
             data-cloud-ui="entries"
-            className="pointer-events-auto absolute inset-x-3 bottom-3 grid grid-cols-4 gap-2"
+            className={`pointer-events-auto grid grid-cols-4 gap-2 ${searchActive ? 'mt-2' : 'mt-3'}`}
             data-testid="home-entries"
           >
             {(
@@ -685,13 +802,16 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
                 type="button"
                 data-testid={`home-entry-${id}`}
                 onClick={() => onOpenTab(id)}
-                className="glass-panel text-ink flex h-[64px] flex-col items-center justify-center gap-1 rounded-[18px] px-1 text-[13px] font-medium transition-transform active:scale-95"
+                className="text-ink flex h-[58px] flex-col items-center justify-center gap-1 rounded-[18px] bg-transparent px-1 text-[13px] font-medium transition-transform active:scale-95"
+                style={{ border: '0.5px solid var(--glass-hairline)' }}
               >
                 <Icon size={18} strokeWidth={2} className="text-brand-ink" />
                 <span className="whitespace-nowrap">{label}</span>
               </button>
             ))}
           </div>
+
+          {!searchActive ? <div className="min-h-0 flex-1" aria-hidden="true" /> : null}
         </div>
       </section>
     </div>
