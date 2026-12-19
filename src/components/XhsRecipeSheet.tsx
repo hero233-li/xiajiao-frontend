@@ -1,8 +1,19 @@
 import { useCallback, useEffect, useRef, useState, type SyntheticEvent, type UIEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { BookOpen, ChevronLeft, ExternalLink, Heart, Loader2, RefreshCw, X } from 'lucide-react';
+import {
+  BookOpen,
+  ChevronLeft,
+  ExternalLink,
+  Heart,
+  Loader2,
+  MessageCircle,
+  Play,
+  RefreshCw,
+  X,
+} from 'lucide-react';
 import {
   xhsRecipesApi,
+  type XhsNoteComment,
   type XhsNoteDetail,
   type XhsRecipeCard,
   type XhsSearchResult,
@@ -17,6 +28,14 @@ type XhsRecipeSheetProps = {
 };
 
 type SheetView = 'list' | 'detail';
+type TypeFilter = 'all' | 'normal' | 'video';
+
+const PAGE_SIZE = 10;
+const FILTERS: { key: TypeFilter; label: string }[] = [
+  { key: 'all', label: '全部' },
+  { key: 'normal', label: '图文' },
+  { key: 'video', label: '视频' },
+];
 
 function formatLikes(count: number): string {
   if (count >= 10000) {
@@ -24,6 +43,29 @@ function formatLikes(count: number): string {
     return `${value >= 10 ? Math.round(value) : value.toFixed(1).replace(/\.0$/, '')}万`;
   }
   return String(count);
+}
+
+function formatDuration(seconds: number): string {
+  if (!seconds || seconds <= 0) return '';
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${String(secs).padStart(2, '0')}`;
+}
+
+function formatCommentTime(ms: number): string {
+  if (!ms || ms <= 0) return '';
+  const date = new Date(ms);
+  if (Number.isNaN(date.getTime())) return '';
+  const diff = Date.now() - ms;
+  if (diff >= 0 && diff < 60_000) return '刚刚';
+  if (diff >= 0 && diff < 3_600_000) return `${Math.floor(diff / 60_000)} 分钟前`;
+  if (diff >= 0 && diff < 86_400_000) return `${Math.floor(diff / 3_600_000)} 小时前`;
+  if (diff >= 0 && diff < 7 * 86_400_000) return `${Math.floor(diff / 86_400_000)} 天前`;
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return date.getFullYear() === new Date().getFullYear()
+    ? `${month}-${day}`
+    : `${date.getFullYear()}-${month}-${day}`;
 }
 
 function messageOf(error: unknown, fallback: string): string {
@@ -39,6 +81,14 @@ function xhsSearchUrl(dishName: string): string {
   return `https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(`${dishName} 做法`)}`;
 }
 
+function poolCursor(result: XhsSearchResult): number {
+  return (result.offset ?? 0) + result.cards.length;
+}
+
+function poolTotal(result: XhsSearchResult): number {
+  return result.total ?? result.cards.length;
+}
+
 function CardSkeleton() {
   return (
     <div className="bg-surface-2 flex animate-pulse items-stretch gap-3 rounded-[18px] p-2.5">
@@ -52,7 +102,96 @@ function CardSkeleton() {
   );
 }
 
-/** 仅 APK 可用的「小红书做法」底部抽屉：3 张备选卡片 -> 笔记详情（转存图片 + 正文）。 */
+function CommentAvatar({ url, name, size = 32 }: { url: string | null; name: string; size?: number }) {
+  const [failed, setFailed] = useState(false);
+  if (!url || failed) {
+    return (
+      <span
+        style={{ width: size, height: size }}
+        className="bg-brand-soft text-brand-ink grid shrink-0 place-items-center rounded-full text-[12px] font-medium"
+        aria-hidden="true"
+      >
+        {(name || '小').trim().slice(0, 1)}
+      </span>
+    );
+  }
+  return (
+    <img
+      src={url}
+      alt=""
+      loading="lazy"
+      width={size}
+      height={size}
+      onError={() => setFailed(true)}
+      style={{ width: size, height: size }}
+      className="bg-surface shrink-0 rounded-full object-cover"
+    />
+  );
+}
+
+function CommentItem({ comment }: { comment: XhsNoteComment }) {
+  const replies = comment.replies ?? [];
+  return (
+    <div data-testid="xhs-comment" className="flex items-start gap-2.5">
+      <CommentAvatar url={comment.authorAvatar} name={comment.authorName} />
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-x-1.5 text-[12px]">
+          <span className="text-secondary truncate font-medium">{comment.authorName || '小红书用户'}</span>
+          {comment.ipLocation ? <span className="text-muted shrink-0">{comment.ipLocation}</span> : null}
+        </div>
+        <p className="text-ink mt-1 text-[13px] leading-relaxed break-words whitespace-pre-line">
+          {comment.content}
+        </p>
+        {replies.length > 0 ? (
+          <div className="bg-surface-2 mt-2 flex flex-col gap-2.5 rounded-[14px] p-2.5">
+            {replies.map((reply, index) => (
+              <div key={reply.id || `${comment.id}-r${index}`} className="flex items-start gap-2">
+                <CommentAvatar url={reply.authorAvatar} name={reply.authorName} size={22} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-x-1.5 text-[12px]">
+                    <span className="text-secondary truncate font-medium">
+                      {reply.authorName || '小红书用户'}
+                    </span>
+                    {reply.isAuthor ? (
+                      <span className="bg-brand-soft text-brand-ink rounded-full px-1.5 py-0.5 text-[11px]">
+                        作者
+                      </span>
+                    ) : null}
+                    {reply.ipLocation ? <span className="text-muted shrink-0">{reply.ipLocation}</span> : null}
+                  </div>
+                  <p className="text-ink mt-0.5 text-[13px] leading-relaxed break-words whitespace-pre-line">
+                    {reply.content}
+                  </p>
+                  <div className="text-muted mt-1 flex items-center justify-between gap-2 text-[12px]">
+                    <span>{formatCommentTime(reply.createTime)}</span>
+                    <span className="inline-flex items-center gap-0.5">
+                      <Heart size={11} />
+                      {formatLikes(reply.likesCount)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+            {comment.replyCount > replies.length ? (
+              <p className="text-muted text-[12px]">
+                共 {comment.replyCount} 条回复，这里显示了 {replies.length} 条
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+        <div className="text-muted mt-1.5 flex items-center justify-between gap-2 text-[12px]">
+          <span>{formatCommentTime(comment.createTime)}</span>
+          <span className="inline-flex shrink-0 items-center gap-0.5">
+            <Heart size={12} />
+            {formatLikes(comment.likesCount)}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** 仅 APK 可用的「小红书做法」底部抽屉：10 个备选（滚动加载到 20）-> 换一批 / 图文视频筛选 -> 笔记详情（多图或视频 + 评论）。 */
 export function XhsRecipeSheet({
   open,
   dishName,
@@ -65,17 +204,23 @@ export function XhsRecipeSheet({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [rotating, setRotating] = useState(false);
+  const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
   const [detail, setDetail] = useState<XhsNoteDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState<string | null>(null);
   const [activeCard, setActiveCard] = useState<XhsRecipeCard | null>(null);
   const [slide, setSlide] = useState(0);
   const [viewer, setViewer] = useState<number | null>(null);
+  const [videoFailed, setVideoFailed] = useState(false);
 
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
   const searchRunRef = useRef(0);
   const detailRunRef = useRef(0);
   const resultRef = useRef<XhsSearchResult | null>(null);
+  const listBusyRef = useRef(false);
 
   const applyResult = useCallback((next: XhsSearchResult | null) => {
     resultRef.current = next;
@@ -87,13 +232,17 @@ export function XhsRecipeSheet({
       const dish = dishName.trim();
       if (!dish) return;
       const run = ++searchRunRef.current;
+      listBusyRef.current = true;
       setLoading(true);
+      setLoadingMore(false);
+      setRotating(false);
       setError(null);
       setNotice(null);
       try {
-        const data = await xhsRecipesApi.searchByDish(dish, force);
+        const data = await xhsRecipesApi.searchByDish(dish, force, 0, PAGE_SIZE);
         if (run !== searchRunRef.current) return;
         applyResult(data);
+        scrollRef.current?.scrollTo({ top: 0 });
       } catch (err) {
         if (run !== searchRunRef.current) return;
         const message = messageOf(err, '搜索失败，请稍后再试');
@@ -104,11 +253,71 @@ export function XhsRecipeSheet({
           setError(message);
         }
       } finally {
-        if (run === searchRunRef.current) setLoading(false);
+        if (run === searchRunRef.current) {
+          setLoading(false);
+          listBusyRef.current = false;
+        }
       }
     },
     [applyResult, dishName],
   );
+
+  const loadMore = useCallback(async () => {
+    const cur = resultRef.current;
+    const dish = dishName.trim();
+    if (!cur || !dish || listBusyRef.current) return;
+    const cursor = poolCursor(cur);
+    if (cursor >= poolTotal(cur)) return;
+    const run = ++searchRunRef.current;
+    listBusyRef.current = true;
+    setLoadingMore(true);
+    try {
+      const data = await xhsRecipesApi.searchByDish(dish, false, cursor, PAGE_SIZE);
+      if (run !== searchRunRef.current) return;
+      const latest = resultRef.current ?? cur;
+      applyResult({
+        ...latest,
+        ...data,
+        offset: latest.offset ?? 0,
+        limit: latest.limit ?? PAGE_SIZE,
+        cards: [...latest.cards, ...data.cards],
+        hasMore: data.hasMore ?? false,
+      });
+    } catch (err) {
+      if (run !== searchRunRef.current) return;
+      setNotice(messageOf(err, '加载更多失败，请稍后再试'));
+    } finally {
+      if (run === searchRunRef.current) {
+        setLoadingMore(false);
+        listBusyRef.current = false;
+      }
+    }
+  }, [applyResult, dishName]);
+
+  const rotateBatch = useCallback(async () => {
+    const cur = resultRef.current;
+    const dish = dishName.trim();
+    if (!cur || !dish || listBusyRef.current) return;
+    const run = ++searchRunRef.current;
+    listBusyRef.current = true;
+    setRotating(true);
+    setNotice(null);
+    try {
+      // 先翻到缓存池里还没展示过的候选；缓存池耗尽时由后端判断冷却（友好提示）或回源换新一组
+      const data = await xhsRecipesApi.searchByDish(dish, false, poolCursor(cur), PAGE_SIZE);
+      if (run !== searchRunRef.current) return;
+      applyResult(data);
+      scrollRef.current?.scrollTo({ top: 0 });
+    } catch (err) {
+      if (run !== searchRunRef.current) return;
+      setNotice(messageOf(err, '换一批失败，请稍后再试'));
+    } finally {
+      if (run === searchRunRef.current) {
+        setRotating(false);
+        listBusyRef.current = false;
+      }
+    }
+  }, [applyResult, dishName]);
 
   const openCard = useCallback(
     async (card: XhsRecipeCard) => {
@@ -120,6 +329,8 @@ export function XhsRecipeSheet({
       setDetailLoading(true);
       setViewer(null);
       setSlide(0);
+      setVideoFailed(false);
+      scrollRef.current?.scrollTo({ top: 0 });
       try {
         const data = await xhsRecipesApi.getNoteDetail(card.noteId, dishName);
         if (run !== detailRunRef.current) return;
@@ -138,6 +349,7 @@ export function XhsRecipeSheet({
     detailRunRef.current += 1;
     setView('list');
     setViewer(null);
+    scrollRef.current?.scrollTo({ top: 0 });
   }, []);
 
   // 打开 / 换菜：重置并自动搜索
@@ -145,10 +357,14 @@ export function XhsRecipeSheet({
     if (!open) return;
     searchRunRef.current += 1;
     detailRunRef.current += 1;
+    listBusyRef.current = false;
     applyResult(null);
     setView('list');
     setError(null);
     setNotice(null);
+    setLoadingMore(false);
+    setRotating(false);
+    setTypeFilter('all');
     setDetail(null);
     setDetailError(null);
     setDetailLoading(false);
@@ -156,6 +372,8 @@ export function XhsRecipeSheet({
     setLoading(false);
     setViewer(null);
     setSlide(0);
+    setVideoFailed(false);
+    scrollRef.current?.scrollTo({ top: 0 });
     void runSearch(false);
   }, [open, dishName, runSearch, applyResult]);
 
@@ -164,6 +382,7 @@ export function XhsRecipeSheet({
     if (open) return;
     searchRunRef.current += 1;
     detailRunRef.current += 1;
+    listBusyRef.current = false;
   }, [open]);
 
   // 打开期间锁定页面滚动，关闭后恢复
@@ -209,13 +428,33 @@ export function XhsRecipeSheet({
   const detailImages = detail?.images ?? [];
   const fallbackUrl = result?.fallbackSearchUrl || xhsSearchUrl(dish);
   const hasFallback = Boolean(fallbackIngredients?.trim() || fallbackSteps?.trim());
-  const cardCount = result?.cards.length ?? 0;
+  const originalUrl = detail?.sourceUrl || activeCard?.sourceUrl || null;
+
+  const rawCards = result?.cards ?? [];
+  const visibleCards =
+    typeFilter === 'all'
+      ? rawCards
+      : rawCards.filter((card) => (typeFilter === 'video' ? card.noteType === 'video' : card.noteType !== 'video'));
+  const cursor = result ? poolCursor(result) : 0;
+  const total = result ? poolTotal(result) : 0;
+  const canLoadMore = Boolean(result) && cursor < total;
+  const listBusy = loading || loadingMore || rotating;
+
+  const video = detail?.video ?? null;
+  const poster = detailImages[0]?.url ?? null;
+  const videoPlayable = detail?.noteType === 'video' && Boolean(video?.url) && !videoFailed;
 
   const handleGalleryScroll = (event: UIEvent<HTMLDivElement>) => {
     const el = event.currentTarget;
     if (el.clientWidth <= 0) return;
     const next = Math.round(el.scrollLeft / el.clientWidth);
     setSlide(Math.min(Math.max(next, 0), Math.max(detailImages.length - 1, 0)));
+  };
+
+  const handleListScroll = (event: UIEvent<HTMLDivElement>) => {
+    if (view !== 'list') return;
+    const el = event.currentTarget;
+    if (el.scrollHeight - el.scrollTop - el.clientHeight <= 200) void loadMore();
   };
 
   const handleImgError = (event: SyntheticEvent<HTMLImageElement>) => {
@@ -298,8 +537,8 @@ export function XhsRecipeSheet({
               <button
                 type="button"
                 aria-label="刷新小红书做法"
-                title="刷新"
-                disabled={loading}
+                title="刷新（24 小时内限一次）"
+                disabled={listBusy}
                 onClick={() => void runSearch(true)}
                 className="pill size-9 justify-center p-0"
               >
@@ -318,7 +557,12 @@ export function XhsRecipeSheet({
           </div>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))]">
+        <div
+          ref={scrollRef}
+          data-testid="xhs-sheet-scroll"
+          onScroll={handleListScroll}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom,0px))]"
+        >
           {view === 'list' ? (
             <>
               {loading && !result ? (
@@ -350,12 +594,16 @@ export function XhsRecipeSheet({
               {result ? (
                 <>
                   {notice ? (
-                    <p className="bg-warn-soft text-warn mb-2.5 rounded-[14px] px-3 py-2 text-[13px]">
+                    <p
+                      role="status"
+                      data-testid="xhs-notice"
+                      className="bg-warn-soft text-warn mb-2.5 rounded-[14px] px-3 py-2 text-[13px]"
+                    >
                       {notice}
                     </p>
                   ) : null}
 
-                  {cardCount === 0 ? (
+                  {rawCards.length === 0 ? (
                     <div className="flex flex-col gap-3">
                       <p className="text-secondary py-2 text-center text-[13px]">
                         没有找到这道菜的小红书做法
@@ -364,47 +612,134 @@ export function XhsRecipeSheet({
                       {externalButton(fallbackUrl)}
                     </div>
                   ) : (
-                    <div className="flex flex-col gap-2.5">
-                      {result.cards.map((card) => (
+                    <>
+                      <div className="mb-2 flex items-center justify-between gap-2">
+                        <span className="text-muted text-[12px]" data-testid="xhs-list-count">
+                          已显示 {rawCards.length} / {total} 个备选
+                        </span>
                         <button
-                          key={card.noteId}
                           type="button"
-                          onClick={() => void openCard(card)}
-                          className="bg-surface-2 flex w-full items-stretch gap-3 rounded-[18px] p-2.5 text-left transition-transform duration-150 active:scale-[0.99]"
+                          data-testid="xhs-rotate"
+                          disabled={listBusy}
+                          onClick={() => void rotateBatch()}
+                          className="pill h-8 gap-1 px-3 text-[12px]"
                         >
-                          {card.coverUrl ? (
-                            <img
-                              src={card.coverUrl}
-                              alt=""
-                              loading="lazy"
-                              onError={handleImgError}
-                              className="bg-surface h-[92px] w-[92px] shrink-0 rounded-[14px] object-cover"
-                            />
-                          ) : (
-                            <span className="bg-surface text-muted grid h-[92px] w-[92px] shrink-0 place-items-center rounded-[14px]">
-                              <BookOpen size={22} strokeWidth={1.7} />
-                            </span>
-                          )}
-                          <span className="flex min-w-0 flex-1 flex-col py-0.5">
-                            <span className="text-ink line-clamp-2 text-[15px] leading-snug font-medium">
-                              {card.title}
-                            </span>
-                            <span className="text-muted mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-1.5 text-[12px]">
-                              <span className="truncate">{card.authorName || '小红书用户'}</span>
-                              <span className="inline-flex shrink-0 items-center gap-0.5">
-                                <Heart size={12} />
-                                {formatLikes(card.likesCount)}
-                              </span>
-                              {card.detailCached ? (
-                                <span className="bg-success-soft text-success-ink rounded-full px-1.5 py-0.5">
-                                  详情已缓存
-                                </span>
-                              ) : null}
-                            </span>
-                          </span>
+                          <RefreshCw size={13} className={rotating ? 'animate-spin' : ''} />
+                          {rotating ? '换一批中' : '换一批'}
                         </button>
-                      ))}
-                    </div>
+                      </div>
+
+                      <div
+                        className="mb-2.5 flex items-center gap-1.5"
+                        role="group"
+                        aria-label="按笔记类型筛选"
+                      >
+                        {FILTERS.map((item) => {
+                          const active = typeFilter === item.key;
+                          return (
+                            <button
+                              key={item.key}
+                              type="button"
+                              data-testid={`xhs-filter-${item.key}`}
+                              aria-pressed={active}
+                              onClick={() => setTypeFilter(item.key)}
+                              className={
+                                active
+                                  ? 'pill pill--solid h-8 px-3 text-[12px]'
+                                  : 'pill h-8 px-3 text-[12px]'
+                              }
+                            >
+                              {item.label}
+                            </button>
+                          );
+                        })}
+                        {typeFilter !== 'all' ? (
+                          <span className="text-muted ml-auto text-[12px]" data-testid="xhs-filter-count">
+                            {visibleCards.length} 条
+                          </span>
+                        ) : null}
+                      </div>
+
+                      {visibleCards.length === 0 ? (
+                        <p className="text-secondary bg-surface-2 rounded-[14px] px-3 py-4 text-center text-[13px]">
+                          {typeFilter === 'video' ? '这一批里没有视频笔记' : '这一批里没有图文笔记'}
+                          {canLoadMore ? '，继续上滑加载更多' : '，可以点「换一批」看看'}
+                        </p>
+                      ) : (
+                        <div className="flex flex-col gap-2.5" data-testid="xhs-card-list">
+                          {visibleCards.map((card) => {
+                            const isVideo = card.noteType === 'video';
+                            return (
+                              <button
+                                key={card.noteId}
+                                type="button"
+                                data-testid="xhs-card"
+                                data-note-id={card.noteId}
+                                data-note-type={isVideo ? 'video' : 'normal'}
+                                onClick={() => void openCard(card)}
+                                className="bg-surface-2 flex w-full items-stretch gap-3 rounded-[18px] p-2.5 text-left transition-transform duration-150 active:scale-[0.99]"
+                              >
+                                <span className="relative block h-[92px] w-[92px] shrink-0">
+                                  {card.coverUrl ? (
+                                    <img
+                                      src={card.coverUrl}
+                                      alt=""
+                                      loading="lazy"
+                                      onError={handleImgError}
+                                      className="bg-surface h-full w-full rounded-[14px] object-cover"
+                                    />
+                                  ) : (
+                                    <span className="bg-surface text-muted grid h-full w-full place-items-center rounded-[14px]">
+                                      <BookOpen size={22} strokeWidth={1.7} />
+                                    </span>
+                                  )}
+                                  <span
+                                    className={
+                                      isVideo
+                                        ? 'absolute bottom-1.5 left-1.5 inline-flex items-center gap-0.5 rounded-full bg-black/65 px-1.5 py-0.5 text-[11px] font-medium text-white'
+                                        : 'text-ink absolute bottom-1.5 left-1.5 inline-flex items-center rounded-full bg-white/85 px-1.5 py-0.5 text-[11px] font-medium'
+                                    }
+                                  >
+                                    {isVideo ? <Play size={10} fill="currentColor" /> : null}
+                                    {isVideo ? '视频' : '图文'}
+                                  </span>
+                                </span>
+                                <span className="flex min-w-0 flex-1 flex-col py-0.5">
+                                  <span className="text-ink line-clamp-2 text-[15px] leading-snug font-medium">
+                                    {card.title}
+                                  </span>
+                                  <span className="text-muted mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-1.5 text-[12px]">
+                                    <span className="truncate">{card.authorName || '小红书用户'}</span>
+                                    <span className="inline-flex shrink-0 items-center gap-0.5">
+                                      <Heart size={12} />
+                                      {formatLikes(card.likesCount)}
+                                    </span>
+                                    {card.detailCached ? (
+                                      <span className="bg-success-soft text-success-ink rounded-full px-1.5 py-0.5">
+                                        详情已缓存
+                                      </span>
+                                    ) : null}
+                                  </span>
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {loadingMore ? (
+                        <div
+                          data-testid="xhs-loading-more"
+                          className="text-secondary flex items-center justify-center gap-1.5 py-3 text-[12px]"
+                        >
+                          <Loader2 size={13} className="animate-spin" />
+                          正在加载更多备选
+                        </div>
+                      ) : null}
+                      {!loadingMore && canLoadMore ? (
+                        <p className="text-muted py-2 text-center text-[12px]">继续上滑加载更多</p>
+                      ) : null}
+                    </>
                   )}
                 </>
               ) : null}
@@ -418,21 +753,12 @@ export function XhsRecipeSheet({
                   className="pill h-9 gap-1 px-3 text-[12px]"
                 >
                   <ChevronLeft size={14} />
-                  返回 {cardCount} 个备选
+                  返回备选
                 </button>
-                {detail?.sourceUrl ? (
+                {originalUrl ? (
                   <button
                     type="button"
-                    onClick={() => openExternal(detail.sourceUrl as string)}
-                    className="pill h-9 gap-1 px-3 text-[12px]"
-                  >
-                    <ExternalLink size={13} />
-                    打开原笔记
-                  </button>
-                ) : activeCard?.sourceUrl ? (
-                  <button
-                    type="button"
-                    onClick={() => openExternal(activeCard.sourceUrl as string)}
+                    onClick={() => openExternal(originalUrl)}
                     className="pill h-9 gap-1 px-3 text-[12px]"
                   >
                     <ExternalLink size={13} />
@@ -472,9 +798,62 @@ export function XhsRecipeSheet({
 
               {detail ? (
                 <div className="mt-3 flex flex-col gap-3 pb-2">
-                  {detailImages.length > 0 ? (
+                  {detail.noteType === 'video' ? (
+                    videoPlayable ? (
+                      <div className="relative overflow-hidden rounded-[18px]">
+                        <video
+                          data-testid="xhs-video"
+                          src={video?.url}
+                          poster={poster ?? undefined}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          onError={() => setVideoFailed(true)}
+                          className="h-[min(52dvh,400px)] w-full bg-black object-contain"
+                        />
+                        {video && video.durationSeconds > 0 ? (
+                          <span className="absolute top-2.5 right-2.5 rounded-full bg-black/60 px-2 py-0.5 text-[12px] text-white">
+                            {formatDuration(video.durationSeconds)}
+                          </span>
+                        ) : null}
+                      </div>
+                    ) : (
+                      <div className="flex flex-col gap-2">
+                        {poster ? (
+                          <button
+                            type="button"
+                            aria-label="打开原笔记观看视频"
+                            onClick={() => originalUrl && openExternal(originalUrl)}
+                            className="relative block overflow-hidden rounded-[18px]"
+                          >
+                            <img
+                              src={poster}
+                              alt={`${detail.title} 视频封面`}
+                              loading="eager"
+                              onError={handleImgError}
+                              className="bg-surface-2 h-[min(52dvh,400px)] w-full object-contain"
+                            />
+                            <span className="absolute inset-0 grid place-items-center">
+                              <span className="grid size-12 place-items-center rounded-full bg-black/55 text-white">
+                                <Play size={22} fill="currentColor" />
+                              </span>
+                            </span>
+                          </button>
+                        ) : (
+                          <div className="bg-surface-2 text-muted flex h-40 flex-col items-center justify-center gap-1 rounded-[18px] text-[13px]">
+                            <Play size={24} strokeWidth={1.7} />
+                            暂无视频封面
+                          </div>
+                        )}
+                        <p className="text-secondary bg-surface-2 rounded-[14px] px-3 py-2 text-[13px]">
+                          视频暂时无法在站内播放，可查看封面或点右上角打开原笔记。
+                        </p>
+                      </div>
+                    )
+                  ) : detailImages.length > 0 ? (
                     <div className="relative overflow-hidden rounded-[18px]">
                       <div
+                        data-testid="xhs-gallery"
                         className="flex snap-x snap-mandatory overflow-x-auto"
                         style={{ scrollbarWidth: 'none' }}
                         onScroll={handleGalleryScroll}
@@ -509,20 +888,16 @@ export function XhsRecipeSheet({
                   )}
 
                   <div>
-                    <h3 className="text-ink text-[15px] leading-snug font-semibold">
-                      {detail.title}
-                    </h3>
+                    <h3 className="text-ink text-[15px] leading-snug font-semibold">{detail.title}</h3>
                     <p className="text-muted mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px]">
                       <span>{detail.authorName || '小红书用户'}</span>
                       <span className="inline-flex items-center gap-0.5">
                         <Heart size={12} />
                         {formatLikes(detail.likesCount)}
                       </span>
-                      {detail.noteType === 'video' ? (
-                        <span className="bg-brand-soft text-brand-ink rounded-full px-1.5 py-0.5">
-                          视频笔记
-                        </span>
-                      ) : null}
+                      <span className="bg-brand-soft text-brand-ink rounded-full px-1.5 py-0.5">
+                        {detail.noteType === 'video' ? '视频' : '图文'}
+                      </span>
                     </p>
                   </div>
 
@@ -548,6 +923,34 @@ export function XhsRecipeSheet({
                       原作者没有写正文，可以查看图片或打开原笔记。
                     </p>
                   )}
+
+                  <section
+                    data-testid="xhs-comments-section"
+                    className="mt-1 flex flex-col gap-3 border-t border-[color:var(--glass-hairline)] pt-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <h4 className="text-ink flex items-center gap-1.5 text-[15px] font-semibold">
+                        <MessageCircle size={15} />
+                        评论
+                      </h4>
+                      {detail.comments.length > 0 ? (
+                        <span className="text-muted text-[12px]">{detail.comments.length} 条</span>
+                      ) : null}
+                    </div>
+                    {detail.comments.length === 0 ? (
+                      <p className="text-secondary text-[13px]">这篇笔记没有可显示的评论</p>
+                    ) : (
+                      <div
+                        data-testid="xhs-comments"
+                        className="flex max-h-[46dvh] flex-col gap-4 overflow-y-auto overscroll-contain pr-1"
+                        style={{ scrollbarWidth: 'thin' }}
+                      >
+                        {detail.comments.map((comment) => (
+                          <CommentItem key={comment.id} comment={comment} />
+                        ))}
+                      </div>
+                    )}
+                  </section>
                 </div>
               ) : null}
             </>
@@ -555,7 +958,7 @@ export function XhsRecipeSheet({
         </div>
       </div>
 
-      {viewer !== null && detailImages[viewer] ? (
+      {viewer !== null && detail?.noteType !== 'video' && detailImages[viewer] ? (
         <div
           role="dialog"
           aria-modal="true"

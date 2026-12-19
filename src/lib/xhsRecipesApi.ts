@@ -23,12 +23,46 @@ export interface XhsSearchResult {
   fetchedAt: string | null;
   fallbackSearchUrl: string;
   cards: XhsRecipeCard[];
+  offset: number;
+  limit: number;
+  total: number;
+  hasMore: boolean;
 }
 
 export interface XhsRecipeImage {
   url: string;
   sourceUrl: string | null;
   mediaKey: string;
+}
+
+export interface XhsNoteVideo {
+  url: string;
+  durationSeconds: number;
+  width: number;
+  height: number;
+}
+
+export interface XhsNoteCommentReply {
+  id: string;
+  authorName: string;
+  authorAvatar: string | null;
+  content: string;
+  likesCount: number;
+  createTime: number;
+  ipLocation: string;
+  isAuthor: boolean;
+}
+
+export interface XhsNoteComment {
+  id: string;
+  authorName: string;
+  authorAvatar: string | null;
+  content: string;
+  likesCount: number;
+  createTime: number;
+  ipLocation: string;
+  replyCount: number;
+  replies: XhsNoteCommentReply[];
 }
 
 export interface XhsNoteDetail {
@@ -45,13 +79,15 @@ export interface XhsNoteDetail {
   stale: boolean;
   detailFetchedAt: string | null;
   fallbackSearchUrl: string | null;
+  video: XhsNoteVideo | null;
+  comments: XhsNoteComment[];
 }
 
 export const xhsRecipesApi = {
-  searchByDish: (dishName: string, forceRefresh = false) =>
+  searchByDish: (dishName: string, forceRefresh = false, offset = 0, limit = 10) =>
     request.get<XhsSearchResult>(
       '/recipes/xhs/search',
-      { dishName, forceRefresh: forceRefresh || undefined },
+      { dishName, forceRefresh: forceRefresh || undefined, offset: offset || undefined, limit },
       { timeout: XHS_TIMEOUT_MS },
     ),
 
