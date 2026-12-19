@@ -182,8 +182,24 @@ async function raw<T>(config: AxiosRequestConfig): Promise<T> {
   } catch (error) {
     if (axios.isAxiosError(error)) {
       const body = error.response?.data as ApiEnvelope<unknown> | undefined;
-      if (body && typeof body.code === 'number') throw new ApiError(body.message, body.code, error.response?.status);
-      throw new ApiError(error.message || '网络异常，请稍后再试', -1, error.response?.status);
+      const status = error.response?.status;
+      const bodyMessage = body && typeof body.code === 'number' && typeof body.message === 'string' ? body.message.trim() : '';
+      const englishNetwork = /^(network error|timeout of \d+ms exceeded|timeout \d+ms exceeded)$/i.test(bodyMessage);
+      if (body && typeof body.code === 'number' && bodyMessage && !englishNetwork) {
+        throw new ApiError(bodyMessage, body.code, status);
+      }
+      if (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT') {
+        throw new ApiError('请求超时，请稍后重试', -1, status);
+      }
+      if (status === 429) throw new ApiError('请求过于频繁，请稍后再试', -1, 429);
+      if (status === 502) throw new ApiError('服务暂时不可用，请稍后重试', -1, 502);
+      if (status === 503) throw new ApiError('服务暂时不可用，请稍后重试', -1, 503);
+      if (status === 504) throw new ApiError('请求超时，请稍后重试', -1, 504);
+      if (status) throw new ApiError(`请求失败（${status}），请稍后重试`, -1, status);
+      const msg = error.message || '';
+      if (/network error/i.test(msg)) throw new ApiError('网络连接失败，请检查网络后重试', -1);
+      if (/timeout/i.test(msg)) throw new ApiError('请求超时，请稍后重试', -1);
+      throw new ApiError('网络连接失败，请检查网络后重试', -1);
     }
     throw error;
   }

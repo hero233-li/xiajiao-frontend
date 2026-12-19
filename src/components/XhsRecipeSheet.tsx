@@ -20,6 +20,7 @@ import {
   type XhsRecipeCard,
   type XhsSearchResult,
 } from '../lib/xhsRecipesApi';
+import { ApiError } from '../lib/api';
 
 type XhsRecipeSheetProps = {
   open: boolean;
@@ -74,7 +75,20 @@ function formatCommentTime(ms: number): string {
 }
 
 function messageOf(error: unknown, fallback: string): string {
-  return error instanceof Error && error.message ? error.message : fallback;
+  if (error instanceof ApiError) {
+    if (error.status === 429 || error.status === 502) return '小红书安全验证中，请稍后重试';
+    if (error.status === 504 && error.code === -1) return '小红书做法查询超时，请稍后重试';
+    if (error.status === 503 && error.code === -1) return '小红书安全验证中，请稍后重试';
+    if (error.code === -1 && /network error/i.test(error.message)) return '网络连接失败，请检查网络后重试';
+    if (error.code === -1 && /timeout/i.test(error.message)) return '请求超时，请稍后重试';
+    return error.message || fallback;
+  }
+  if (error instanceof Error && error.message) {
+    if (/network error/i.test(error.message)) return '网络连接失败，请检查网络后重试';
+    if (/timeout/i.test(error.message)) return '请求超时，请稍后重试';
+    return error.message;
+  }
+  return fallback;
 }
 
 /** 慢请求提示：超过阈值切到「首次抓取中，请继续等待」，但绝不主动取消请求。 */
@@ -753,6 +767,15 @@ export function XhsRecipeSheet({
                     <p className="text-ink text-[15px] font-medium">暂时没拿到小红书做法</p>
                     <p className="text-secondary text-[13px]">{error}</p>
                   </div>
+                  <button
+                    type="button"
+                    data-testid="xhs-search-retry"
+                    onClick={() => void runSearch(false)}
+                    className="pill min-h-11 w-full justify-center text-[13px] font-medium"
+                  >
+                    <RefreshCw size={14} />
+                    刷新重试
+                  </button>
                   {fallbackBlock}
                   {externalButton(fallbackUrl)}
                 </div>
