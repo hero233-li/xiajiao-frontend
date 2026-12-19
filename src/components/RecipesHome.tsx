@@ -397,7 +397,7 @@ export function RecipesHome({ onOpenTab, onOpenItem, onCheckin, onFavoriteChange
       for (const item of items) separateFromZones(item);
 
       // 2D 松弛：词条间保留 1px 以上的呼吸空间，避免高中低前后景叠成一坨
-      for (let pass = 0; pass < 3; pass += 1) {
+      for (let pass = 0; pass < 120; pass += 1) {
         let collided = false;
         for (let i = 0; i < count; i += 1) {
           for (let j = i + 1; j < count; j += 1) {
