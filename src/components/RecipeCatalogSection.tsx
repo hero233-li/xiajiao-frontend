@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BookOpen, Check, Eye, Flame, Heart, Loader2, Plus, RefreshCw, Search } from 'lucide-react';
+import { BookOpen, Check, Eye, Flame, Heart, Loader2, Plus, RefreshCw, Search, X } from 'lucide-react';
 import {
   recipesApi,
   type CatalogItem,
@@ -80,6 +80,7 @@ export function RecipeCatalogSection({
   const requestSeq = useRef(0);
   const busyRef = useRef(false);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     stateRef.current = state;
@@ -254,17 +255,43 @@ export function RecipeCatalogSection({
 
         {!isFavorites ? (
           <>
-            <label className="field flex items-center gap-2 py-0">
-              <Search size={15} className="text-muted shrink-0" />
+            <label
+              className="flex h-12 items-center gap-2 rounded-full px-3"
+              style={{
+                backgroundColor: 'var(--slate-1)',
+                border: '2px solid var(--iris-8)',
+                outline: 'none',
+              }}
+            >
+              <Search size={18} strokeWidth={2.4} className="text-brand shrink-0" />
               <input
-                type="search"
+                ref={searchInputRef}
+                type="text"
+                inputMode="search"
+                enterKeyHint="search"
+                autoComplete="off"
                 value={queryInput}
                 onChange={(e) => setQueryInput(e.target.value)}
                 placeholder="搜菜名，比如番茄炒蛋"
                 aria-label="搜索全菜谱"
                 data-testid="recipe-catalog-search"
-                className="min-w-0 flex-1 bg-transparent py-2 text-[13px] outline-none"
+                className="text-ink placeholder:text-muted min-w-0 flex-1 bg-transparent py-1 text-[15px] outline-none"
+                style={{ outline: 'none' }}
               />
+              {queryInput ? (
+                <button
+                  type="button"
+                  data-testid="recipe-catalog-search-clear"
+                  aria-label="清空搜索"
+                  onClick={() => {
+                    setQueryInput('');
+                    searchInputRef.current?.focus();
+                  }}
+                  className="text-secondary hover:text-ink grid size-7 shrink-0 place-items-center rounded-full"
+                >
+                  <X size={16} />
+                </button>
+              ) : null}
             </label>
             <div className="flex flex-wrap items-center gap-1.5">
               {(

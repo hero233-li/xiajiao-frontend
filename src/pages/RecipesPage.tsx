@@ -419,8 +419,10 @@ export function RecipesPage() {
   const openXhsBoardNote = useCallback((card: XhsBoardCard) => {
     setXhsDish(null);
     setXhsBoardNote(card);
-    // 榜单笔记标题多半带修饰语，后端会从标题里匹配最长的目录菜名再记浏览。
-    void recipesApi.recordCatalogViewByName(card.title).catch(() => {});
+  }, []);
+  const handleXhsNoteViewed = useCallback((title: string) => {
+    // 详情真正拿到缓存后再记浏览；标题已在后端按正文/目录规范成菜名。
+    void recipesApi.recordCatalogViewByName(title).catch(() => {});
   }, []);
 
   /** 全菜谱/我的收藏点击菜名：先按目录 id 记浏览，再打开现有小红书做法详情。 */
@@ -1181,6 +1183,7 @@ export function RecipesPage() {
           fallbackIngredients={xhsDish?.ingredients}
           fallbackSteps={xhsDish?.steps}
           initialNote={xhsBoardNote}
+          onNoteViewed={handleXhsNoteViewed}
           onImported={handleBoardImported}
           onClose={closeXhsDish}
         />

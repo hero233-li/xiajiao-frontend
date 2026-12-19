@@ -31,6 +31,8 @@ type XhsRecipeSheetProps = {
   fallbackSteps?: string;
   /** 从榜单卡片进入时直接打开该笔记详情，不触发关键词搜索。 */
   initialNote?: XhsRecipeCard | null;
+  /** 笔记详情真正加载成功后再记一次浏览，保证「看过」对应已有缓存的内容。 */
+  onNoteViewed?: (title: string) => void;
   onImported?: (noteId: string, duplicate: boolean, dishName?: string) => void;
   onClose: () => void;
 };
@@ -249,6 +251,7 @@ export function XhsRecipeSheet({
   fallbackIngredients,
   fallbackSteps,
   initialNote = null,
+  onNoteViewed,
   onImported,
   onClose,
 }: XhsRecipeSheetProps) {
@@ -454,6 +457,7 @@ export function XhsRecipeSheet({
         if (run !== detailRunRef.current) return;
         if (data.noteType === 'video' && data.video?.url) enableXhsNoReferrer();
         setDetail(data);
+        onNoteViewed?.(data.title || card.title);
         // 旧缓存（拆分前）可能自带评论，先用上；新抓的核心详情不带评论，异步单独拉取
         const preloaded = data.comments ?? [];
         if (preloaded.length > 0) {
@@ -471,7 +475,7 @@ export function XhsRecipeSheet({
         if (run === detailRunRef.current) setDetailLoading(false);
       }
     },
-    [dishName, fetchComments],
+    [dishName, fetchComments, onNoteViewed],
   );
 
   const backToList = useCallback(() => {
