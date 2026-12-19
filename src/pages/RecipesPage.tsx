@@ -578,6 +578,10 @@ export function RecipesPage() {
           initialQuery={searchQuery}
           onBack={goBackRecipes}
           onOpenItem={openCatalogItem}
+          onSearchXhs={(dish) => {
+            setXhsBoardNote(null);
+            setXhsDish({ name: dish });
+          }}
           onCheckin={requestCheckin}
           onFavoriteChanged={() => setFavoriteVersion((v) => v + 1)}
         />

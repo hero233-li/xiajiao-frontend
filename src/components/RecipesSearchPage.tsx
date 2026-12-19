@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, Flame, Heart, Loader2, RefreshCw, Search, X } from 'lucide-react';
+import { ChevronLeft, Flame, Heart, Loader2, RefreshCw, Search, Sparkles, X } from 'lucide-react';
 import { recipesApi, type CatalogItem } from '../lib/recipesApi';
 
 interface Props {
   initialQuery: string;
   onBack: () => void;
   onOpenItem: (item: CatalogItem) => void | Promise<void>;
+  onSearchXhs?: (dishName: string) => void;
   onCheckin: (item: CatalogItem) => void;
   onFavoriteChanged?: () => void;
 }
@@ -28,7 +29,14 @@ function messageOf(err: unknown, fallback: string): string {
  * 独立搜索页：数据全部来自菜谱大全（GET /recipes/catalog?q=…），
  * 首页只提供入口，不再在词云里内联搜索。分页加载、收藏与打卡都走目录接口。
  */
-export function RecipesSearchPage({ initialQuery, onBack, onOpenItem, onCheckin, onFavoriteChanged }: Props) {
+export function RecipesSearchPage({
+  initialQuery,
+  onBack,
+  onOpenItem,
+  onSearchXhs,
+  onCheckin,
+  onFavoriteChanged,
+}: Props) {
   const [query, setQuery] = useState(initialQuery);
   const [debounced, setDebounced] = useState(initialQuery.trim());
   const [items, setItems] = useState<CatalogItem[]>([]);
@@ -168,7 +176,13 @@ export function RecipesSearchPage({ initialQuery, onBack, onOpenItem, onCheckin,
               autoComplete="off"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="搜索菜谱大全"
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && query.trim() && onSearchXhs) {
+                  event.preventDefault();
+                  onSearchXhs(query.trim());
+                }
+              }}
+              placeholder="搜菜名，回车可直搜小红书做法"
               aria-label="搜索菜谱大全"
               data-testid="recipes-search-input"
               className="text-ink placeholder:text-muted min-w-0 flex-1 bg-transparent py-1 text-[15px] outline-none"
@@ -202,6 +216,23 @@ export function RecipesSearchPage({ initialQuery, onBack, onOpenItem, onCheckin,
         </span>
         <span className="text-muted">每日自动补充</span>
       </div>
+
+      {onSearchXhs && query.trim() ? (
+        <button
+          type="button"
+          data-testid="recipes-search-direct-xhs"
+          onClick={() => onSearchXhs(query.trim())}
+          className="glass flex min-h-12 items-center justify-between gap-2 px-4 py-2.5 text-left transition-colors active:opacity-80"
+        >
+          <span className="text-ink flex min-w-0 items-center gap-2 text-[14px] font-medium">
+            <Sparkles size={16} className="text-brand-ink shrink-0" />
+            <span className="truncate">去小红书直接搜「{query.trim()}」做法</span>
+          </span>
+          <span className="bg-brand-soft text-brand-ink shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-medium">
+            立即搜
+          </span>
+        </button>
+      ) : null}
 
       {error ? (
         <div
