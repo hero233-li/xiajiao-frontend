@@ -2,11 +2,13 @@ import { useCallback, useEffect, useRef, useState, type SyntheticEvent, type UIE
 import { createPortal } from 'react-dom';
 import {
   BookOpen,
+  Check,
   ChevronLeft,
   ExternalLink,
   Heart,
   Loader2,
   MessageCircle,
+  Plus,
   Play,
   RefreshCw,
   X,
@@ -24,6 +26,9 @@ type XhsRecipeSheetProps = {
   dishName: string;
   fallbackIngredients?: string;
   fallbackSteps?: string;
+  /** 从榜单卡片进入时直接打开该笔记详情，不触发关键词搜索。 */
+  initialNote?: XhsRecipeCard | null;
+  onImported?: (noteId: string, duplicate: boolean) => void;
   onClose: () => void;
 };
 
@@ -225,6 +230,8 @@ export function XhsRecipeSheet({
   dishName,
   fallbackIngredients,
   fallbackSteps,
+  initialNote = null,
+  onImported,
   onClose,
 }: XhsRecipeSheetProps) {
   const [view, setView] = useState<SheetView>('list');
@@ -249,6 +256,8 @@ export function XhsRecipeSheet({
   const [commentsLoading, setCommentsLoading] = useState(false);
   const [commentsMoreLoading, setCommentsMoreLoading] = useState(false);
   const [commentsError, setCommentsError] = useState<string | null>(null);
+  const [importing, setImporting] = useState(false);
+  const [importNotice, setImportNotice] = useState<string | null>(null);
 
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -451,6 +460,21 @@ export function XhsRecipeSheet({
     scrollRef.current?.scrollTo({ top: 0 });
   }, []);
 
+  const importCurrentNote = useCallback(async () => {
+    if (!detail || importing) return;
+    setImporting(true);
+    setImportNotice(null);
+    try {
+      const res = await xhsRecipesApi.importBoardNote(detail.noteId);
+      setImportNotice(res.notice || (res.duplicate ? '已在你的菜谱池中' : '已加入你的菜谱池'));
+      onImported?.(detail.noteId, res.duplicate);
+    } catch (err) {
+      setImportNotice(messageOf(err, '加入菜谱池失败，请稍后再试'));
+    } finally {
+      setImporting(false);
+    }
+  }, [detail, importing, onImported]);
+
   // 打开 / 换菜：重置并自动搜索
   useEffect(() => {
     if (!open) return;
@@ -481,9 +505,15 @@ export function XhsRecipeSheet({
     setCommentsLoading(false);
     setCommentsMoreLoading(false);
     setCommentsError(null);
+    setImporting(false);
+    setImportNotice(null);
     scrollRef.current?.scrollTo({ top: 0 });
-    void runSearch(false);
-  }, [open, dishName, runSearch, applyResult]);
+    if (initialNote) {
+      void openCard(initialNote);
+    } else {
+      void runSearch(false);
+    }
+  }, [open, dishName, initialNote, runSearch, applyResult, openCard]);
 
   // 视频详情展示期间临时去掉文档 Referer，CDN 才放行视频流
   useEffect(() => {
@@ -532,14 +562,15 @@ export function XhsRecipeSheet({
         return;
       }
       if (view === 'detail') {
-        backToList();
+        if (initialNote) onClose();
+        else backToList();
         return;
       }
       onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, view, viewer, onClose, backToList]);
+  }, [open, view, viewer, onClose, backToList, initialNote]);
 
   const searchSlow = useSlowHint(loading && !result, 3500);
   const detailSlow = useSlowHint(detailLoading && !detail, 3500);
@@ -547,6 +578,8 @@ export function XhsRecipeSheet({
   if (!open) return null;
 
   const dish = dishName.trim();
+  const boardEntry = Boolean(initialNote);
+  const heading = dish || initialNote?.title || '小红书笔记';
   const detailImages = detail?.images ?? [];
   const fallbackUrl = result?.fallbackSearchUrl || xhsSearchUrl(dish);
   const hasFallback = Boolean(fallbackIngredients?.trim() || fallbackSteps?.trim());
@@ -630,18 +663,18 @@ export function XhsRecipeSheet({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={`${dish || '菜谱'}的小红书做法`}
+        aria-label={`${heading}的小红书做法`}
         className="media-sheet-panel bg-canvas text-ink relative flex max-h-[92dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-[28px] shadow-[0_-18px_50px_rgba(15,23,42,0.18)]"
       >
         <div className="bg-line mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full" />
 
         <div className="flex items-start justify-between gap-2 px-4 pt-3">
           <div className="min-w-0 flex-1">
-            <h2 className="text-ink truncate text-[15px] font-semibold">{dish}</h2>
+            <h2 className="text-ink truncate text-[15px] font-semibold">{heading}</h2>
             <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px]">
-              <span className="bg-brand-soft text-brand-ink inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium">
+              <span className="bg-brand-soft text-brand-ink inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium" data-testid="xhs-sheet-entry">
                 <BookOpen size={12} />
-                小红书做法
+                {boardEntry ? '小红书榜单' : '小红书做法'}
               </span>
               {view === 'list' && result ? (
                 <span className="bg-surface-2 text-secondary rounded-full px-2 py-0.5">
@@ -881,14 +914,26 @@ export function XhsRecipeSheet({
           ) : (
             <>
               <div className="flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={backToList}
-                  className="pill h-9 gap-1 px-3 text-[12px]"
-                >
-                  <ChevronLeft size={14} />
-                  返回备选
-                </button>
+                {boardEntry ? (
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="pill h-9 gap-1 px-3 text-[12px]"
+                    data-testid="xhs-detail-close"
+                  >
+                    <X size={14} />
+                    关闭
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={backToList}
+                    className="pill h-9 gap-1 px-3 text-[12px]"
+                  >
+                    <ChevronLeft size={14} />
+                    返回备选
+                  </button>
+                )}
                 {originalUrl ? (
                   <button
                     type="button"
@@ -1051,6 +1096,34 @@ export function XhsRecipeSheet({
                       ))}
                     </div>
                   ) : null}
+
+                  <div className="flex flex-col gap-1.5">
+                    <button
+                      type="button"
+                      data-testid="xhs-detail-import"
+                      onClick={() => void importCurrentNote()}
+                      disabled={importing}
+                      className="pill pill--solid min-h-11 w-full justify-center gap-1.5 text-[13px] font-medium disabled:opacity-50"
+                    >
+                      {importing ? (
+                        <Loader2 size={14} className="animate-spin" />
+                      ) : importNotice?.includes('已') ? (
+                        <Check size={14} />
+                      ) : (
+                        <Plus size={14} />
+                      )}
+                      {importing ? '正在加入' : '加入我的菜谱池'}
+                    </button>
+                    {importNotice ? (
+                      <p
+                        role="status"
+                        data-testid="xhs-detail-import-notice"
+                        className="text-secondary text-center text-[12px]"
+                      >
+                        {importNotice}
+                      </p>
+                    ) : null}
+                  </div>
 
                   {detail.content.trim() ? (
                     <p className="text-ink text-[15px] leading-relaxed break-words whitespace-pre-line">

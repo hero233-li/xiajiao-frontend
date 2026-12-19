@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   BookOpen,
   Check,
@@ -27,7 +27,9 @@ import {
   type RecipeItem,
 } from '../lib/recipesApi';
 import { XhsRecipeSheet } from '../components/XhsRecipeSheet';
-import { xhsRecipesApi } from '../lib/xhsRecipesApi';
+import { XhsBoardSection } from '../components/XhsBoardSection';
+import { xhsRecipesApi, type XhsBoardCard } from '../lib/xhsRecipesApi';
+import { recipesSnapshot } from '../lib/recipesSnapshot';
 
 const MEAL_META: Record<
   MealType,
@@ -84,9 +86,9 @@ function displayDateLabel(dateStr: string): string {
 export function RecipesPage() {
   const [date, setDate] = useState(todayDateStr);
   const [activeTab, setActiveTab] = useState<'today' | 'pool'>('today');
-  const [plan, setPlan] = useState<DailyPlan | null>(null);
-  const [items, setItems] = useState<RecipeItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [plan, setPlan] = useState<DailyPlan | null>(() => recipesSnapshot.getPlan(todayDateStr()));
+  const [items, setItems] = useState<RecipeItem[]>(() => recipesSnapshot.getItems() ?? []);
+  const [loading, setLoading] = useState(() => recipesSnapshot.getPlan(todayDateStr()) === null);
   const [drawingSlot, setDrawingSlot] = useState<MealType | 'ALL' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -105,6 +107,7 @@ export function RecipesPage() {
     ingredients?: string;
     steps?: string;
   } | null>(null);
+  const [xhsBoardNote, setXhsBoardNote] = useState<XhsBoardCard | null>(null);
 
   // 菜谱池筛选与新增表单
   const [poolFilter, setPoolFilter] = useState<MealType | 'ALL'>('ALL');
@@ -117,6 +120,8 @@ export function RecipesPage() {
   const [newPrepMinutes, setNewPrepMinutes] = useState('15');
   const [newIngredients, setNewIngredients] = useState('');
   const [newSteps, setNewSteps] = useState('');
+  const [poolVisible, setPoolVisible] = useState(20);
+  const poolLoadedRef = useRef(false);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -126,13 +131,16 @@ export function RecipesPage() {
   }, []);
 
   const loadDaily = useCallback(async (targetDate: string) => {
-    setLoading(true);
+    const cached = recipesSnapshot.getPlan(targetDate);
+    setPlan(cached);
+    setLoading(cached === null);
     setError(null);
     try {
       const data = await recipesApi.getDaily(targetDate);
       setPlan(data);
+      recipesSnapshot.setPlan(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : '加载今日食谱失败');
+      if (!cached) setError(err instanceof Error ? err.message : '加载今日食谱失败');
     } finally {
       setLoading(false);
     }
@@ -142,7 +150,9 @@ export function RecipesPage() {
     try {
       const list = await recipesApi.listItems();
       setItems(list);
+      recipesSnapshot.setItems(list);
     } catch (err) {
+      poolLoadedRef.current = false;
       setError(err instanceof Error ? err.message : '加载菜谱池失败');
     }
   }, []);
@@ -152,10 +162,17 @@ export function RecipesPage() {
   }, [date, loadDaily]);
 
   useEffect(() => {
-    if (activeTab === 'pool' && items.length === 0) {
-      void loadPool();
+    if (activeTab === 'pool' && !poolLoadedRef.current) {
+      poolLoadedRef.current = true;
+      if ((recipesSnapshot.getItems()?.length ?? 0) === 0) {
+        void loadPool();
+      }
     }
-  }, [activeTab, items.length, loadPool]);
+  }, [activeTab, loadPool]);
+
+  useEffect(() => {
+    setPoolVisible(20);
+  }, [poolFilter]);
 
   const handleDrawAll = async () => {
     setDrawingSlot('ALL');
@@ -269,13 +286,22 @@ export function RecipesPage() {
     );
   };
 
-  const filteredPool = useMemo(() => {
+  const filteredPoolAll = useMemo(() => {
     if (poolFilter === 'ALL') return items;
     return items.filter((item) => item.mealType === poolFilter);
   }, [items, poolFilter]);
+  const filteredPool = useMemo(
+    () => filteredPoolAll.slice(0, poolVisible),
+    [filteredPoolAll, poolVisible],
+  );
 
   const openXhsDish = useCallback((name: string, ingredients?: string, steps?: string) => {
+    setXhsBoardNote(null);
     setXhsDish({ name, ingredients, steps });
+  }, []);
+  const openXhsBoardNote = useCallback((card: XhsBoardCard) => {
+    setXhsDish(null);
+    setXhsBoardNote(card);
   }, []);
 
   // 打开今日食谱页时静默预热抓取桥 Chrome，用户点开「小红书做法」时首次搜索更快
@@ -289,7 +315,18 @@ export function RecipesPage() {
       window.clearTimeout(timer);
     };
   }, []);
-  const closeXhsDish = useCallback(() => setXhsDish(null), []);
+  const closeXhsDish = useCallback(() => {
+    setXhsDish(null);
+    setXhsBoardNote(null);
+  }, []);
+  const handleBoardImported = useCallback(
+    (noteId: string, duplicate: boolean) => {
+      void loadPool();
+      void noteId;
+      if (!duplicate) showToast('已加入你的菜谱池');
+    },
+    [loadPool, showToast],
+  );
 
   const isApk = import.meta.env.MODE === 'apk';
 
@@ -654,6 +691,9 @@ export function RecipesPage() {
       ) : (
         /* 菜谱池 Tab */
         <section className="flex flex-col gap-3">
+          {isApk ? (
+            <XhsBoardSection onOpenNote={openXhsBoardNote} onImported={handleBoardImported} />
+          ) : null}
           <div className="glass flex flex-wrap items-center justify-between gap-2 p-3.5">
             <div className="flex flex-wrap items-center gap-1.5">
               <button
@@ -875,16 +915,28 @@ export function RecipesPage() {
                 该分类下暂无菜谱，点击右上角「添加私房菜」新增一道吧。
               </div>
             ) : null}
+            {filteredPoolAll.length > filteredPool.length ? (
+              <button
+                type="button"
+                data-testid="recipe-pool-more"
+                onClick={() => setPoolVisible((value) => value + 20)}
+                className="pill min-h-11 w-full justify-center text-[13px]"
+              >
+                加载更多菜谱（还有 {filteredPoolAll.length - filteredPool.length} 道）
+              </button>
+            ) : null}
           </div>
         </section>
       )}
 
       {isApk ? (
         <XhsRecipeSheet
-          open={xhsDish !== null}
+          open={xhsDish !== null || xhsBoardNote !== null}
           dishName={xhsDish?.name ?? ''}
           fallbackIngredients={xhsDish?.ingredients}
           fallbackSteps={xhsDish?.steps}
+          initialNote={xhsBoardNote}
+          onImported={handleBoardImported}
           onClose={closeXhsDish}
         />
       ) : null}

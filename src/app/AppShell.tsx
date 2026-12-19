@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Award,
@@ -22,10 +22,12 @@ import { NavDrawerContext } from './NavDrawerContext';
 import { DesktopSidebar, NavTree, BrandLink } from './Sidebar';
 import { SiteFooter } from './SiteFooter';
 import { useUser } from '../lib/useSession';
-import { AiPage } from '../pages/AiPage';
+import { RouteFallback } from '../components/RouteFallback';
+import { prefetchRoute } from './routePrefetch';
 import { prefetchDshLaunchUrl } from '../lib/dshAuth';
 
 const IS_APK_BUILD = import.meta.env.MODE === 'apk';
+const AiPage = lazy(() => import('../pages/AiPage').then((m) => ({ default: m.AiPage })));
 
 const MOBILE_TABS = [
   { to: '/today', label: '备考', permission: 'today', icon: CalendarCheck, active: (p: string) => p === '/today' },
@@ -127,6 +129,24 @@ export function AppShell() {
   const [accountOpen, setAccountOpen] = useState(false);
   const [dark, setDark] = useState(() => initialTheme());
   const canAccessAi = access.status === 'ready' && access.permissionSet.has('ai');
+
+  // 悬停、按下或聚焦导航链接时预取目标路由 chunk，减少点击后的等待
+  useEffect(() => {
+    const onIntent = (event: Event) => {
+      const target = event.target as Element | null;
+      const anchor = target?.closest?.('a[href]');
+      const href = anchor?.getAttribute('href');
+      if (href && href.startsWith('/')) prefetchRoute(href);
+    };
+    document.addEventListener('pointerover', onIntent, { passive: true });
+    document.addEventListener('pointerdown', onIntent, { passive: true });
+    document.addEventListener('focusin', onIntent);
+    return () => {
+      document.removeEventListener('pointerover', onIntent);
+      document.removeEventListener('pointerdown', onIntent);
+      document.removeEventListener('focusin', onIntent);
+    };
+  }, []);
   const defaultRoute = access.summary?.defaultRoute || '/';
 
   const [aiMounted, setAiMounted] = useState(false);
@@ -311,8 +331,10 @@ export function AppShell() {
 
           <div className={`min-w-0 flex-1 lg:pt-5 ${isAi ? 'flex min-h-0 flex-col' : ''}`}>
             <main className={isAi ? 'flex min-h-0 flex-1 flex-col' : undefined}>
-              <Outlet />
-              {canAccessAi && (aiMounted || isAi) ? <AiPage active={isAi} /> : null}
+              <Suspense fallback={<RouteFallback />}>
+                <Outlet />
+                {canAccessAi && (aiMounted || isAi) ? <AiPage active={isAi} /> : null}
+              </Suspense>
             </main>
             {!isAi && <SiteFooter />}
           </div>

@@ -1,27 +1,49 @@
-import type { ReactNode } from 'react';
+import { Suspense, lazy, type ReactNode } from 'react';
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ShieldAlert } from 'lucide-react';
 import { AppShell } from './AppShell';
 import { useSession } from '../lib/useSession';
 import { useAccess } from '../lib/permissions';
 import { CODE_TRACKS } from '../data/codeTracks';
-import { HomePage } from '../pages/HomePage';
-import { TasksPage } from '../pages/TasksPage';
-import { BooksPage } from '../pages/BooksPage';
-import { LoginPage } from '../pages/LoginPage';
-import { Placeholder } from '../pages/Placeholder';
-import { CoursesPage } from '../pages/zikao/CoursesPage';
-import { ZikaoExercisesPage } from '../pages/zikao/ExercisesPage';
-import { PlanPage } from '../pages/zikao/PlanPage';
-import { SchedulePage } from '../pages/zikao/SchedulePage';
-import { PostgradSubjectsPage } from '../pages/kaoyan/SubjectsPage';
-import { KaoyanExercisesPage } from '../pages/kaoyan/ExercisesPage';
-import { EnglishSchedulePage } from '../pages/english/EnglishSchedulePage';
-import { RecipesPage } from '../pages/RecipesPage';
-import { RoadmapPage } from '../pages/code/RoadmapPage';
-import { TrackPage } from '../pages/code/TrackPage';
-import { AiTrainerPage } from '../pages/other/AiTrainerPage';
-import { MyPage } from '../pages/MyPage';
+import { RouteFallback } from '../components/RouteFallback';
+
+const HomePage = lazy(() => import('../pages/HomePage').then((m) => ({ default: m.HomePage })));
+const TasksPage = lazy(() => import('../pages/TasksPage').then((m) => ({ default: m.TasksPage })));
+const BooksPage = lazy(() => import('../pages/BooksPage').then((m) => ({ default: m.BooksPage })));
+const LoginPage = lazy(() => import('../pages/LoginPage').then((m) => ({ default: m.LoginPage })));
+const Placeholder = lazy(() => import('../pages/Placeholder').then((m) => ({ default: m.Placeholder })));
+const CoursesPage = lazy(() =>
+  import('../pages/zikao/CoursesPage').then((m) => ({ default: m.CoursesPage })),
+);
+const ZikaoExercisesPage = lazy(() =>
+  import('../pages/zikao/ExercisesPage').then((m) => ({ default: m.ZikaoExercisesPage })),
+);
+const PlanPage = lazy(() => import('../pages/zikao/PlanPage').then((m) => ({ default: m.PlanPage })));
+const SchedulePage = lazy(() =>
+  import('../pages/zikao/SchedulePage').then((m) => ({ default: m.SchedulePage })),
+);
+const PostgradSubjectsPage = lazy(() =>
+  import('../pages/kaoyan/SubjectsPage').then((m) => ({ default: m.PostgradSubjectsPage })),
+);
+const KaoyanExercisesPage = lazy(() =>
+  import('../pages/kaoyan/ExercisesPage').then((m) => ({ default: m.KaoyanExercisesPage })),
+);
+const EnglishSchedulePage = lazy(() =>
+  import('../pages/english/EnglishSchedulePage').then((m) => ({ default: m.EnglishSchedulePage })),
+);
+const RecipesPage = lazy(() =>
+  import('../pages/RecipesPage').then((m) => ({ default: m.RecipesPage })),
+);
+const RoadmapPage = lazy(() =>
+  import('../pages/code/RoadmapPage').then((m) => ({ default: m.RoadmapPage })),
+);
+const TrackPage = lazy(() =>
+  import('../pages/code/TrackPage').then((m) => ({ default: m.TrackPage })),
+);
+const AiTrainerPage = lazy(() =>
+  import('../pages/other/AiTrainerPage').then((m) => ({ default: m.AiTrainerPage })),
+);
+const MyPage = lazy(() => import('../pages/MyPage').then((m) => ({ default: m.MyPage })));
 
 function RequireAuth() {
   const session = useSession();
@@ -80,7 +102,8 @@ function AiRoute() {
 
 export function App() {
   return (
-    <Routes>
+    <Suspense fallback={<RouteFallback />}>
+      <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route element={<RequireAuth />}>
         <Route index element={<IndexRedirect />} />
@@ -297,6 +320,7 @@ export function App() {
         />
         <Route path="*" element={<NotFound />} />
       </Route>
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 }

@@ -90,6 +90,56 @@ export interface XhsCommentsResult {
   fromCache: boolean;
 }
 
+export interface XhsBoardCard {
+  noteId: string;
+  title: string;
+  authorName: string;
+  noteType: string;
+  coverUrl: string | null;
+  sourceUrl: string | null;
+  detailCached: boolean;
+  likesCount: number;
+  collectedCount: number;
+  commentCount: number;
+  shareCount: number;
+  heatScore: number;
+  publishedAt: number;
+}
+
+export interface XhsBoardPage {
+  category: string;
+  label: string;
+  periodKey: string;
+  rankingNote: string;
+  estimated: boolean;
+  refreshedAt: string | null;
+  stale: boolean;
+  refreshing: boolean;
+  message: string | null;
+  items: XhsBoardCard[];
+  offset: number;
+  limit: number;
+  total: number;
+  hasMore: boolean;
+}
+
+export interface XhsBoardImportResult {
+  item: {
+    id: string;
+    name: string;
+    mealType: string;
+    tags: string[];
+    calories: number;
+    prepMinutes: number;
+    ingredients: string;
+    steps: string;
+    favorite: boolean;
+  };
+  duplicate: boolean;
+  missingFields: string[];
+  notice: string;
+}
+
 export const xhsRecipesApi = {
   searchByDish: (dishName: string, forceRefresh = false, offset = 0, limit = 10) =>
     request.get<XhsSearchResult>(
@@ -115,4 +165,20 @@ export const xhsRecipesApi = {
 
   /** 轻量预热抓取桥的 Chrome（不占抓取额度，失败静默）。 */
   warm: () => request.post<{ warmed: boolean }>('/recipes/xhs/warm', {}, { timeout: 25_000 }),
+
+  /** 小红书公共榜单（后端全局缓存；首次可能需要异步整理，返回 refreshing=true）。 */
+  getPool: (category: string, offset = 0, limit = 10) =>
+    request.get<XhsBoardPage>(
+      '/recipes/xhs/pool',
+      { category, offset: offset || undefined, limit },
+      { timeout: 60_000 },
+    ),
+
+  /** 把榜单里的笔记转换为当前用户自己的菜谱条目。 */
+  importBoardNote: (noteId: string) =>
+    request.post<XhsBoardImportResult>(
+      '/recipes/xhs/pool/import',
+      { noteId },
+      { timeout: XHS_TIMEOUT_MS },
+    ),
 };
