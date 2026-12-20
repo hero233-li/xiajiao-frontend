@@ -425,13 +425,9 @@ export function RecipesPage() {
     void recipesApi.recordCatalogViewByName(title).catch(() => {});
   }, []);
 
-  /** 全菜谱/我的收藏点击菜名：先按目录 id 记浏览，再打开现有小红书做法详情。 */
-  const openCatalogItem = useCallback(async (item: CatalogItem) => {
-    try {
-      await recipesApi.recordCatalogView(item.id);
-    } catch {
-      /* 浏览记录失败不挡查看做法 */
-    }
+  /** 全菜谱/我的收藏点击菜名：异步记浏览，立即打开小红书做法抽屉不阻塞首屏搜索。 */
+  const openCatalogItem = useCallback((item: CatalogItem) => {
+    void recipesApi.recordCatalogView(item.id).catch(() => {});
     setXhsBoardNote(null);
     setXhsDish({ name: item.name });
   }, []);
