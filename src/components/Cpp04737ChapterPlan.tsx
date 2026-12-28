@@ -22,6 +22,7 @@ import {
   type ExerciseCourseBank,
   type QuestionType,
 } from '../data/exercises/types';
+import { getCpp04737KnowledgePoints } from '../data/cpp04737KnowledgePoints';
 
 interface ChapterStat {
   total: number;
@@ -176,6 +177,7 @@ export function Cpp04737ChapterPlan() {
       {CPP04737_CHAPTER_PLANS.map((plan) => {
         const stat = stats.get(plan.chapterId);
         const open = openIds.includes(plan.chapterId);
+        const knowledge = getCpp04737KnowledgePoints(plan.chapterId);
         return (
           <section key={plan.chapterId} id={plan.chapterId} className="glass overflow-hidden">
             <button
@@ -264,6 +266,38 @@ export function Cpp04737ChapterPlan() {
                     ))}
                   </ul>
                 </Block>
+
+                {knowledge.length > 0 && (
+                  <Block
+                    icon={<Lightbulb size={14} strokeWidth={1.9} className="text-brand-ink" />}
+                    title={`核心知识点总结（${knowledge.length} 个考点）`}
+                  >
+                    <div className="flex flex-col gap-2.5">
+                      {knowledge.map((kp) => (
+                        <div
+                          key={kp.topic}
+                          className="border-line/60 bg-[var(--glass-fill-quiet)] space-y-2 rounded-xl border p-3"
+                        >
+                          <p className="text-ink text-[13px] font-semibold">{kp.topic}</p>
+                          <p className="text-secondary text-[12.5px] leading-relaxed">
+                            {kp.summary}
+                          </p>
+                          {kp.codeOrFormula && (
+                            <pre className="bg-[var(--glass-fill-strong)] text-ink overflow-x-auto rounded-lg p-2.5 font-mono text-[12px] leading-relaxed">
+                              <code>{kp.codeOrFormula}</code>
+                            </pre>
+                          )}
+                          {kp.examTrap && (
+                            <div className="bg-warn-soft text-warn rounded-lg px-2.5 py-1.5 text-[12px] leading-relaxed">
+                              <span className="font-semibold">易错点：</span>
+                              {kp.examTrap}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </Block>
+                )}
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Block
