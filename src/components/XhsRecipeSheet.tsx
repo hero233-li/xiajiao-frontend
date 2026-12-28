@@ -1403,7 +1403,8 @@ export function XhsRecipeSheet({
                               <img
                                 src={image.url}
                                 alt={`${detail.title} 图片 ${index + 1}`}
-                                loading={index === 0 ? 'eager' : 'lazy'}
+                                loading={index < 3 ? 'eager' : 'lazy'}
+                                decoding="async"
                                 onError={handleImgError}
                                 className="block h-auto w-full"
                               />

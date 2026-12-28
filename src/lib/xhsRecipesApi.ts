@@ -349,15 +349,42 @@ export function peekNoteDetailCache(noteId: string): XhsNoteDetail | null {
   return isCacheableDetail(hit) ? hit : null;
 }
 
+/** 已预热的图片 URL，避免同一张首图被反复预热；最多保留 120 条，超出后清空重新计数。 */
+const warmedImageUrls = new Set<string>();
+const WARMED_IMAGE_URLS_MAX = 120;
+
+/** 预热图片进浏览器缓存：提前发一次 Image 请求，命中 nginx 下发的 max-age=86400。 */
+export function warmImageUrl(url?: string | null): void {
+  if (!url || typeof Image === 'undefined' || warmedImageUrls.has(url)) return;
+  if (warmedImageUrls.size >= WARMED_IMAGE_URLS_MAX) warmedImageUrls.clear();
+  warmedImageUrls.add(url);
+  try {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = url;
+  } catch {
+    /* 预热失败无所谓，真正展示时浏览器会再请求一次 */
+  }
+}
+
 /** 后台静默预取详情：已缓存或正在请求时直接跳过；失败静默吞掉，绝不影响主流程。 */
 export function prefetchNoteDetail(noteId: string, dishName?: string): void {
   const id = (noteId || '').trim();
   if (!id) return;
-  if (peekNoteDetailCache(id)) return;
+  const cached = peekNoteDetailCache(id);
+  if (cached) {
+    // 详情已在缓存里：直接把首图预热进浏览器缓存，打开弹层时秒出图。
+    warmImageUrl(cached.images?.[0]?.url);
+    return;
+  }
   if (detailInflight.has(id)) return;
-  void getNoteDetail(id, dishName).catch(() => {
-    /* 预取失败无所谓，用户点击时再取一次 */
-  });
+  void getNoteDetail(id, dishName)
+    .then((data) => {
+      warmImageUrl(data.images?.[0]?.url);
+    })
+    .catch(() => {
+      /* 预取失败无所谓，用户点击时再取一次 */
+    });
 }
 
 /** 搜索：offset=0 且非强制刷新时优先命中缓存 / in-flight；新结果（含 force 刷新）写回缓存。 */
