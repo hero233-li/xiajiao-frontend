@@ -40,8 +40,6 @@ export function useHistoryOverlay(
   const normalizedDepth = Number.isFinite(depth) && depth > 0 ? Math.floor(depth) : 0;
 
   useLayoutEffect(() => {
-    if (import.meta.env.MODE !== 'apk') return;
-
     if (normalizedDepth > pushedDepthRef.current) {
       // 逐级入栈：在 layout 阶段同步完成，保证 pushState 仍处于用户点击的手势激活窗口内。
       try {
@@ -84,8 +82,6 @@ export function useHistoryOverlay(
   }, [normalizedDepth, overlay]);
 
   useEffect(() => {
-    if (import.meta.env.MODE !== 'apk') return;
-
     const onPopState = () => {
       if (pendingBackRef.current > 0) {
         pendingBackRef.current -= 1;
