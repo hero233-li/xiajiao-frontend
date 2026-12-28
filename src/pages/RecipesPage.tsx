@@ -109,7 +109,8 @@ function displayDateLabel(dateStr: string): string {
 }
 
 export function RecipesPage() {
-  const isApk = import.meta.env.MODE === 'apk';
+  // Web 与 APK 统一启用完整食谱体验（首页 / 搜索页 / 小红书做法抽屉 / 多级返回栈）
+  const isApk = true;
   const [date, setDate] = useState(todayDateStr);
   const [activeTab, setActiveTab] = useState<RecipesTab>(() => recipeTabFromHistory(isApk));
   const [searchQuery, setSearchQuery] = useState(() => recipeQueryFromHistory(isApk));

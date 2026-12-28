@@ -56,7 +56,9 @@ function RequireAuth() {
 
 function ForbiddenView({ title = '无访问权限', note = '当前账号未开通该页面或考试模块的权限。' }: { title?: string; note?: string }) {
   const access = useAccess();
-  const home = access.summary?.defaultRoute;
+  const location = useLocation();
+  const rawHome = access.summary?.defaultRoute;
+  const home = rawHome && rawHome !== location.pathname ? rawHome : '/me';
   return (
     <div className="glass mx-auto mt-6 flex max-w-[460px] flex-col items-center gap-3 p-6 text-center">
       <span className="bg-danger-soft text-danger-ink grid size-11 place-items-center rounded-full">
@@ -64,11 +66,9 @@ function ForbiddenView({ title = '无访问权限', note = '当前账号未开�
       </span>
       <h1 className="page-title">{title}</h1>
       <p className="text-secondary text-[13px]">{note}</p>
-      {home ? (
-        <Link to={home} replace className="pill pill--solid mt-1 min-h-11 px-5 text-[13px]">
-          返回已授权入口
-        </Link>
-      ) : null}
+      <Link to={home} replace className="pill pill--solid mt-1 min-h-11 px-5 text-[13px]">
+        返回已授权入口
+      </Link>
     </div>
   );
 }
@@ -231,16 +231,14 @@ export function App() {
             )
           }
         />
-        {import.meta.env.MODE === 'apk' ? (
-          <Route
-            path="/recipes"
-            element={
-              <RequirePermission permission="recipes">
-                <RecipesPage />
-              </RequirePermission>
-            }
-          />
-        ) : null}
+        <Route
+          path="/recipes"
+          element={
+            <RequirePermission permission="recipes">
+              <RecipesPage />
+            </RequirePermission>
+          }
+        />
         <Route
           path="/code/roadmap"
           element={

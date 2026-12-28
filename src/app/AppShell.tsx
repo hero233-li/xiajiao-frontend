@@ -39,21 +39,24 @@ const MOBILE_TABS = [
     active: (p: string) => p.startsWith('/tasks'),
   },
   { to: '/ai', label: 'AI对话', permission: 'ai', icon: MessageSquare, active: (p: string) => p.startsWith('/ai') },
-  IS_APK_BUILD
-    ? {
-        to: '/recipes',
-        label: '食谱',
-        permission: 'recipes',
-        icon: UtensilsCrossed,
-        active: (p: string) => p.startsWith('/recipes'),
-      }
-    : {
-        to: '/english/schedule',
-        label: '英语',
-        permission: 'english',
-        icon: Languages,
-        active: (p: string) => p.startsWith('/english'),
-      },
+  {
+    to: '/recipes',
+    label: '食谱',
+    permission: 'recipes',
+    icon: UtensilsCrossed,
+    active: (p: string) => p.startsWith('/recipes'),
+  },
+  ...(IS_APK_BUILD
+    ? []
+    : [
+        {
+          to: '/english/schedule',
+          label: '英语',
+          permission: 'english',
+          icon: Languages,
+          active: (p: string) => p.startsWith('/english'),
+        },
+      ]),
   {
     to: '/other/ai-trainer',
     label: '人工智能三级',

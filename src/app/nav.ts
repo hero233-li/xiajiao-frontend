@@ -76,20 +76,23 @@ export const navGroups: NavGroup[] = [
           { to: '/kaoyan/exercises', label: '考研习题', permission: 'kaoyan' },
         ],
       },
-      IS_APK_BUILD
-        ? {
-            to: '/recipes',
-            label: '今日食谱',
-            icon: UtensilsCrossed,
-            permission: 'recipes',
-          }
-        : {
-            to: '/english/schedule',
-            label: '英语',
-            icon: Languages,
-            permission: 'english',
-            children: [{ to: '/english/schedule', label: '英语考试日程', permission: 'english' }],
-          },
+      {
+        to: '/recipes',
+        label: '今日食谱',
+        icon: UtensilsCrossed,
+        permission: 'recipes',
+      },
+      ...(IS_APK_BUILD
+        ? []
+        : [
+            {
+              to: '/english/schedule',
+              label: '英语',
+              icon: Languages,
+              permission: 'english',
+              children: [{ to: '/english/schedule', label: '英语考试日程', permission: 'english' }],
+            },
+          ]),
       {
         to: '/code/roadmap',
         label: '编程提升',
