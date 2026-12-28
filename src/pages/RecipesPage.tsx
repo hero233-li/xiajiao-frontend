@@ -230,16 +230,15 @@ export function RecipesPage() {
   }, [activeTab, isApk]);
 
   // 今日打卡弹层同样接入系统返回：冲突确认返回选餐次，选餐次再返回关闭弹层
-  useHistoryOverlay(checkinTarget !== null, 'checkin', () => {
-    if (checkinBusy) return true;
-    if (checkinConflict) {
+  const checkinDepth = checkinTarget === null ? 0 : checkinConflict ? 2 : 1;
+  useHistoryOverlay(checkinDepth, 'checkin', (targetDepth) => {
+    if (targetDepth >= 1) {
       setCheckinConflict(null);
-      return true;
+      return;
     }
     setCheckinTarget(null);
     setCheckinConflict(null);
     setCheckinError(null);
-    return false;
   });
 
   const loadDaily = useCallback(async (targetDate: string) => {

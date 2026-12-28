@@ -671,22 +671,38 @@ export function XhsRecipeSheet({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, view, viewer, onClose, backToList, initialNote]);
 
-  // APK 系统返回 / 左滑返回：大图 -> 详情（榜单直达则关闭）-> 备选列表 -> 关闭抽屉，逐级后退，不把底层网页翻走
-  useHistoryOverlay(open, 'xhs-sheet', () => {
-    if (viewer !== null) {
-      setViewer(null);
-      return true;
-    }
-    if (view === 'detail') {
-      if (initialNote) {
-        onClose();
-        return false;
+  // 当前弹层层级：列表 1 -> 做法详情 2 -> 大图预览 3；榜单直达无列表层，详情 1 -> 大图 2。
+  const overlayDepth = !open
+    ? 0
+    : initialNote
+      ? viewer !== null
+        ? 2
+        : 1
+      : viewer !== null
+        ? 3
+        : view === 'detail'
+          ? 2
+          : 1;
+
+  // APK 系统返回 / 左滑返回：按 history 栈逐级退回（大图 -> 详情 -> 备选列表 -> 关闭抽屉），不把底层网页翻走。
+  useHistoryOverlay(overlayDepth, 'xhs-sheet', (targetDepth) => {
+    if (initialNote) {
+      if (targetDepth >= 1) {
+        setViewer(null);
+        return;
       }
+      onClose();
+      return;
+    }
+    if (targetDepth >= 2) {
+      setViewer(null);
+      return;
+    }
+    if (targetDepth === 1) {
       backToList();
-      return true;
+      return;
     }
     onClose();
-    return false;
   });
 
   const searchSlow = useSlowHint(loading && !result, 3500);
