@@ -147,15 +147,15 @@ export interface XhsBoardImportResult {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 前端轻量缓存层：内存 Map + sessionStorage，读写全部 try/catch 静默降级        */
+/* 前端轻量缓存层：内存 Map + localStorage，读写全部 try/catch 静默降级         */
 /* -------------------------------------------------------------------------- */
 
-/** 搜索结果（仅 offset=0）缓存 15 分钟，最多 40 条；详情缓存 30 分钟，最多 60 条。 */
+/** 搜索结果（仅 offset=0）缓存 15 分钟，最多 40 条；详情缓存 60 分钟，最多 60 条。 */
 const SEARCH_CACHE_TTL_MS = 15 * 60_000;
-const DETAIL_CACHE_TTL_MS = 30 * 60_000;
+const DETAIL_CACHE_TTL_MS = 60 * 60_000;
 const SEARCH_CACHE_MAX = 40;
 const DETAIL_CACHE_MAX = 60;
-/** 单条记录超过该长度就不落 sessionStorage（只留内存），避免撑爆配额。 */
+/** 单条记录超过该长度就不落 localStorage（只留内存），避免撑爆配额。 */
 const MAX_PERSIST_CHARS = 256 * 1024;
 const SEARCH_STORAGE_PREFIX = 'xj.xhs.search.';
 const DETAIL_STORAGE_PREFIX = 'xj.xhs.note.';
@@ -187,7 +187,7 @@ function noteCacheKey(noteId: string): string {
 
 function readRaw(key: string): string | null {
   try {
-    return sessionStorage.getItem(key);
+    return localStorage.getItem(key);
   } catch {
     return null;
   }
@@ -195,7 +195,7 @@ function readRaw(key: string): string | null {
 
 function removeRaw(key: string): void {
   try {
-    sessionStorage.removeItem(key);
+    localStorage.removeItem(key);
   } catch {
     /* 隐私模式下忽略 */
   }
@@ -207,22 +207,22 @@ function writeRaw(key: string, value: string): void {
     return;
   }
   try {
-    sessionStorage.setItem(key, value);
+    localStorage.setItem(key, value);
   } catch {
     /* 隐私模式 / 超配额：只留内存缓存，不影响功能 */
   }
 }
 
-/** 清理同前缀的过期记录与超量记录（内存里仍热的记录不动），把 sessionStorage 控制在 max 条内。 */
+/** 清理同前缀的过期记录与超量记录（内存里仍热的记录不动），把 localStorage 控制在 max 条内。 */
 function pruneStorage<T>(memory: Map<string, CacheEntry<T>>, prefix: string, max: number): void {
   try {
     const now = Date.now();
     const stale: string[] = [];
     const alive: { key: string; savedAt: number }[] = [];
-    for (let i = 0; i < sessionStorage.length; i += 1) {
-      const key = sessionStorage.key(i);
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
       if (!key || !key.startsWith(prefix) || memory.has(key)) continue;
-      const raw = sessionStorage.getItem(key);
+      const raw = localStorage.getItem(key);
       let savedAt = 0;
       let expiresAt = 0;
       try {
@@ -235,11 +235,11 @@ function pruneStorage<T>(memory: Map<string, CacheEntry<T>>, prefix: string, max
       if (expiresAt <= now) stale.push(key);
       else alive.push({ key, savedAt });
     }
-    for (const key of stale) sessionStorage.removeItem(key);
+    for (const key of stale) localStorage.removeItem(key);
     const budget = Math.max(max - memory.size, 0);
     if (alive.length > budget) {
       alive.sort((a, b) => a.savedAt - b.savedAt);
-      for (const item of alive.slice(0, alive.length - budget)) sessionStorage.removeItem(item.key);
+      for (const item of alive.slice(0, alive.length - budget)) localStorage.removeItem(item.key);
     }
   } catch {
     /* 忽略 */
@@ -281,7 +281,7 @@ function readEntry<T>(memory: Map<string, CacheEntry<T>>, key: string): T | null
   }
 }
 
-/** 写缓存：内存 LRU 淘汰（超出 max 逐出最旧）+ sessionStorage 持久化。 */
+/** 写缓存：内存 LRU 淘汰（超出 max 逐出最旧）+ localStorage 持久化（跨刷新 / 重进页面 0ms 秒读）。 */
 function writeEntry<T>(
   memory: Map<string, CacheEntry<T>>,
   prefix: string,
@@ -319,7 +319,7 @@ function writeSearchCache(dishName: string, data: XhsSearchResult | null | undef
 
 function isCacheableDetail(data: XhsNoteDetail | null | undefined): data is XhsNoteDetail {
   if (!data || typeof data.noteId !== 'string' || !data.noteId) return false;
-  /** 必须真有内容（图片 / 视频 / 正文）才缓存，避免把半成品空壳缓存 30 分钟。 */
+  /** 必须真有内容（图片 / 视频 / 正文）才缓存，避免把半成品空壳缓存 60 分钟。 */
   return (
     (Array.isArray(data.images) && data.images.length > 0) ||
     Boolean(data.video && data.video.url) ||
@@ -345,7 +345,8 @@ export function peekNoteDetailCache(noteId: string): XhsNoteDetail | null {
   const id = (noteId || '').trim();
   if (!id) return null;
   const hit = readEntry(detailMemory, noteCacheKey(id));
-  return hit && Array.isArray(hit.images) ? hit : null;
+  /** 与写入判定（isCacheableDetail）保持一致：视频笔记 images_json 常为 NULL，不能因缺图判废。 */
+  return isCacheableDetail(hit) ? hit : null;
 }
 
 /** 后台静默预取详情：已缓存或正在请求时直接跳过；失败静默吞掉，绝不影响主流程。 */

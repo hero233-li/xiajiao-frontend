@@ -51,10 +51,10 @@ type SheetView = 'list' | 'detail';
 type TypeFilter = 'all' | 'normal' | 'video';
 
 const PAGE_SIZE = 20;
-/** 详情预取：首张延迟 60ms 起，每 2 张错开 120ms（并发度 2），快速关闭抽屉时会被取消。 */
-const PREFETCH_DELAY_MS = 60;
-const PREFETCH_CONCURRENCY = 2;
-const PREFETCH_STAGGER_MS = 120;
+/** 详情预取：列表返回后立刻并发 3 张、每 3 张错开 80ms，快速关闭抽屉时会被取消。 */
+const PREFETCH_DELAY_MS = 0;
+const PREFETCH_CONCURRENCY = 3;
+const PREFETCH_STAGGER_MS = 80;
 const FILTERS: { key: TypeFilter; label: string }[] = [
   { key: 'all', label: '全部' },
   { key: 'normal', label: '图文' },
@@ -129,19 +129,49 @@ function openExternal(url: string) {
 }
 
 const XHS_REFERRER_META = 'xj-xhs-referrer';
-// 小红书视频 CDN 会拒绝带本站 Referer 的请求（403），播放视频期间临时将文档 referrer 策略设为 no-referrer
+/**
+ * 小红书视频 CDN 会拒绝带本站 Referer 的请求（403），播放视频期间临时把文档级 referrer 策略切成 no-referrer。
+ * 浏览器只认文档里第一个 <meta name="referrer">，所以：页面已有该 meta 且策略不同时必须就地覆盖（并记住原值，
+ * 卸载时还原）；没有才插入自己的那份，保证 <video> 渲染前 no-referrer 100% 生效。
+ */
+let xhsReferrerBackup: { meta: HTMLMetaElement; content: string | null } | null = null;
 function enableXhsNoReferrer() {
-  let meta = document.head.querySelector<HTMLMetaElement>(`meta[data-xj-referrer="${XHS_REFERRER_META}"]`);
-  if (!meta) {
-    meta = document.createElement('meta');
-    meta.dataset.xjReferrer = XHS_REFERRER_META;
-    meta.name = 'referrer';
-    meta.content = 'no-referrer';
-    document.head.appendChild(meta);
+  const own = document.head.querySelector<HTMLMetaElement>(`meta[data-xj-referrer="${XHS_REFERRER_META}"]`);
+  if (own) {
+    own.content = 'no-referrer';
+    return;
   }
+  const existing = document.head.querySelector<HTMLMetaElement>('meta[name="referrer"]');
+  if (existing) {
+    // 已经是 no-referrer 就无需改动；否则记录原值后覆盖，避免被先出现的同名 meta 抢先生效。
+    if (existing.content === 'no-referrer' || xhsReferrerBackup) return;
+    xhsReferrerBackup = { meta: existing, content: existing.getAttribute('content') };
+    existing.content = 'no-referrer';
+    return;
+  }
+  const meta = document.createElement('meta');
+  meta.dataset.xjReferrer = XHS_REFERRER_META;
+  meta.name = 'referrer';
+  meta.content = 'no-referrer';
+  document.head.appendChild(meta);
 }
 function disableXhsNoReferrer() {
   document.head.querySelector(`meta[data-xj-referrer="${XHS_REFERRER_META}"]`)?.remove();
+  const backup = xhsReferrerBackup;
+  xhsReferrerBackup = null;
+  if (!backup) return;
+  if (backup.content === null) backup.meta.removeAttribute('content');
+  else backup.meta.content = backup.content;
+}
+
+/** https 页面下把后端返回的 http 视频流升级为 https，避免混合内容被浏览器直接拦截。 */
+function normalizeVideoUrl(url: string | null | undefined): string {
+  const raw = (url || '').trim();
+  if (!raw) return '';
+  if (raw.startsWith('http://') && typeof window !== 'undefined' && window.location.protocol === 'https:') {
+    return `https://${raw.slice('http://'.length)}`;
+  }
+  return raw;
 }
 
 function xhsSearchUrl(dishName: string): string {
@@ -301,6 +331,8 @@ export function XhsRecipeSheet({
   const viewerScrollRef = useRef<HTMLDivElement | null>(null);
   const searchRunRef = useRef(0);
   const detailRunRef = useRef(0);
+  /** 记录已经从后端刷新过一次视频流的 noteId，避免 onError 无限重试。 */
+  const videoRetriedRef = useRef<string | null>(null);
   const commentsRunRef = useRef(0);
   const commentsBusyRef = useRef(false);
   const resultRef = useRef<XhsSearchResult | null>(null);
@@ -513,6 +545,7 @@ export function XhsRecipeSheet({
       setViewer(null);
       setSlide(0);
       setVideoFailed(false);
+      videoRetriedRef.current = null;
       setTallImageNote(false);
       setComments([]);
       setCommentsTotal(0);
@@ -598,6 +631,7 @@ export function XhsRecipeSheet({
     setViewer(null);
     setSlide(0);
     setVideoFailed(false);
+    videoRetriedRef.current = null;
     setTallImageNote(false);
     setComments([]);
     setCommentsTotal(0);
@@ -617,14 +651,14 @@ export function XhsRecipeSheet({
 
   /**
    * 列表返回后静默预取「后端已确认缓存」的详情（card.detailCached === true）。
-   * 只碰后端已有缓存，绝不触发上游抓小红书；延迟 60ms + 两两错峰，避免抢占主线程与带宽。
+   * 只碰后端已有缓存，绝不触发上游抓小红书；列表返回即刻并发 3 张、按 80ms 错峰推进前 6 张。
    */
   useEffect(() => {
     if (!open || !result) return;
     const dish = dishName.trim();
     const targets = result.cards
       .filter((card) => card.detailCached && !xhsRecipesApi.peekNoteDetailCache(card.noteId))
-      .slice(0, 4)
+      .slice(0, 6)
       .map((card) => card.noteId);
     if (targets.length === 0) return;
     let cancelled = false;
@@ -792,10 +826,41 @@ export function XhsRecipeSheet({
 
   const video = detail?.video ?? null;
   const poster = detailImages[0]?.url ?? null;
-  const videoPlayable = detail?.noteType === 'video' && Boolean(video?.url) && !videoFailed;
+  const videoSrc = normalizeVideoUrl(video?.url);
+  const videoPlayable = detail?.noteType === 'video' && Boolean(videoSrc) && !videoFailed;
   const tallTextFirst = Boolean(
     detail && detail.noteType !== 'video' && tallImageNote && detail.content.trim(),
   );
+
+  /**
+   * 视频播放失败（CDN 拒绝 Referer 403 / 签名链接超过 t= 过期 403）：
+   * 静默向后端强制刷新一次详情拿最新签名链接，成功后用新链接重载 <video>；仍失败则降级为「打开原笔记观看视频」。
+   */
+  const handleVideoError = async () => {
+    const noteId = detail?.noteId || activeCard?.noteId || '';
+    if (!noteId || videoRetriedRef.current === noteId) {
+      setVideoFailed(true);
+      return;
+    }
+    videoRetriedRef.current = noteId;
+    const run = detailRunRef.current;
+    const prevUrl = normalizeVideoUrl(detail?.video?.url);
+    try {
+      const data = await xhsRecipesApi.getNoteDetail(noteId, dishName, true);
+      if (run !== detailRunRef.current) return;
+      const nextUrl = normalizeVideoUrl(data.video?.url);
+      if (!nextUrl || nextUrl === prevUrl) {
+        setVideoFailed(true);
+        return;
+      }
+      enableXhsNoReferrer();
+      setDetail(data);
+      setVideoFailed(false);
+    } catch {
+      if (run !== detailRunRef.current) return;
+      setVideoFailed(true);
+    }
+  };
 
   const handleGalleryScroll = (event: UIEvent<HTMLDivElement>) => {
     const el = event.currentTarget;
@@ -1264,13 +1329,14 @@ export function XhsRecipeSheet({
                     videoPlayable ? (
                       <div className="relative overflow-hidden rounded-[18px]">
                         <video
+                          key={videoSrc}
                           data-testid="xhs-video"
-                          src={video?.url}
+                          src={videoSrc}
                           poster={poster ?? undefined}
                           controls
                           playsInline
                           preload="metadata"
-                          onError={() => setVideoFailed(true)}
+                          onError={() => void handleVideoError()}
                           className="h-[min(52dvh,400px)] w-full bg-black object-contain"
                         />
                         {video && video.durationSeconds > 0 ? (
