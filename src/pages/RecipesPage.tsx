@@ -123,6 +123,7 @@ export function RecipesPage() {
   const [items, setItems] = useState<RecipeItem[]>(() => recipesSnapshot.getItems() ?? []);
   const [loading, setLoading] = useState(() => recipesSnapshot.getPlan(todayDateStr()) === null);
   const [drawingSlot, setDrawingSlot] = useState<MealType | 'ALL' | null>(null);
+  const [drawingSlotId, setDrawingSlotId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -163,11 +164,14 @@ export function RecipesPage() {
   const [poolVisible, setPoolVisible] = useState(20);
   const poolLoadedRef = useRef(false);
 
+  const toastTimerRef = useRef<number | null>(null);
   const showToast = useCallback((msg: string) => {
     setToast(msg);
-    window.setTimeout(() => {
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => {
+      toastTimerRef.current = null;
       setToast((prev) => (prev === msg ? null : prev));
-    }, 2200);
+    }, 2800);
   }, []);
 
   /** 页面内入口统一 push 一条 history，Android 返回键/左滑回到上一级而不是退出功能区。 */
@@ -290,6 +294,17 @@ export function RecipesPage() {
     setPoolVisible(20);
   }, [poolFilter]);
 
+  // 组件卸载时清理 toast 定时器，避免卸载后 setState
+  useEffect(
+    () => () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+        toastTimerRef.current = null;
+      }
+    },
+    [],
+  );
+
   const handleDrawAll = async () => {
     setDrawingSlot('ALL');
     setError(null);
@@ -309,13 +324,15 @@ export function RecipesPage() {
     }
   };
 
-  const handleDrawSlot = async (mealType: MealType) => {
+  const handleDrawSlot = async (mealType: MealType, slotId?: string) => {
     setDrawingSlot(mealType);
+    setDrawingSlotId(slotId ?? null);
     setError(null);
     try {
       const next = await recipesApi.drawDaily({
         date,
         mealType,
+        slotId,
         tag: selectedTag || undefined,
         favoritesOnly,
       });
@@ -325,15 +342,33 @@ export function RecipesPage() {
       setError(err instanceof Error ? err.message : '换菜失败');
     } finally {
       setDrawingSlot(null);
+      setDrawingSlotId(null);
     }
   };
 
   const handleToggleEaten = async (slot: DailyMealSlot) => {
     try {
-      const next = await recipesApi.setSlotEaten(date, slot.mealType, !slot.eaten);
+      const next = await recipesApi.setSlotEaten(date, slot.mealType, !slot.eaten, slot.id);
       setPlan(next);
     } catch (err) {
       setError(err instanceof Error ? err.message : '更新打卡状态失败');
+    }
+  };
+
+  const handleDeleteSlot = async (slot: DailyMealSlot) => {
+    try {
+      const next = await recipesApi.deleteSlot(slot.id);
+      setPlan(next);
+      recipesSnapshot.setPlan(next);
+      setExpandedSlots((prev) => {
+        if (!(slot.id in prev)) return prev;
+        const rest = { ...prev };
+        delete rest[slot.id];
+        return rest;
+      });
+      showToast(`已移除：${slot.recipeName}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '移除菜品失败');
     }
   };
 
@@ -341,7 +376,10 @@ export function RecipesPage() {
     try {
       const next = await recipesApi.setSlot(date, item.mealType, item.id);
       setPlan(next);
-      showToast(`已将「${item.name}」设为${displayDateLabel(date)}${MEAL_META[item.mealType].label}`);
+      recipesSnapshot.setPlan(next);
+      showToast(
+        `已添加到${displayDateLabel(date)}${MEAL_META[item.mealType].label}：${item.name}`,
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : '设置食谱失败');
     }
@@ -411,6 +449,12 @@ export function RecipesPage() {
     [filteredPoolAll, poolVisible],
   );
 
+  /** 打卡弹窗：所选餐次当前已有几道菜（用于提示可继续添加）。 */
+  const existingInMealCount = useMemo(
+    () => (plan?.meals ?? []).filter((meal) => meal.mealType === checkinMeal).length,
+    [plan, checkinMeal],
+  );
+
   const openXhsDish = useCallback((name: string, ingredients?: string, steps?: string) => {
     setXhsBoardNote(null);
     setXhsDish({ name, ingredients, steps });
@@ -458,7 +502,11 @@ export function RecipesPage() {
         setPlan(result.plan);
         recipesSnapshot.setPlan(result.plan);
         if (result.date !== date) setDate(result.date);
-        showToast(`已加入${MEAL_META[result.mealType].label}：${result.dishName}`);
+        showToast(
+          result.existingName === result.dishName
+            ? `「${result.dishName}」已在今日${MEAL_META[result.mealType].label}中`
+            : `已添加到今日${MEAL_META[result.mealType].label}：${result.dishName}`,
+        );
         setCheckinTarget(null);
         setCheckinConflict(null);
       } catch (err) {
@@ -583,12 +631,29 @@ export function RecipesPage() {
         />
       ) : null}
 
-      {/* 提示消息 */}
-      {toast ? (
-        <div className="bg-success-soft text-success-ink rounded-[16px] px-4 py-2.5 text-[13px] font-medium">
-          {toast}
-        </div>
-      ) : null}
+      {/* 提示消息（Portal 到 body，视口顶部居中） */}
+      {toast
+        ? createPortal(
+            <div
+              className="pointer-events-none fixed inset-x-4 top-[max(1rem,env(safe-area-inset-top))] z-[160] flex justify-center"
+              role="status"
+              aria-live="polite"
+              data-testid="recipes-toast"
+            >
+              <div
+                className="pointer-events-auto inline-flex max-w-sm items-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-medium shadow-lg"
+                style={{
+                  backgroundColor: 'var(--green-9)',
+                  color: 'var(--slate-1)',
+                }}
+              >
+                <Check size={15} strokeWidth={2.4} className="shrink-0" />
+                <span>{toast}</span>
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
 
       {error ? (
         <div className="bg-danger-soft text-danger-ink flex items-center justify-between gap-2 rounded-[16px] px-4 py-2.5 text-[13px]">
@@ -743,12 +808,15 @@ export function RecipesPage() {
             <div className="flex flex-col gap-3">
               {plan.meals.map((slot) => {
                 const meta = MEAL_META[slot.mealType];
-                const expanded = !!expandedSlots[slot.mealType];
-                const isRolling = drawingSlot === slot.mealType || drawingSlot === 'ALL';
+                const expanded = !!expandedSlots[slot.id];
+                const isRolling =
+                  drawingSlot === 'ALL' ||
+                  (drawingSlot === slot.mealType &&
+                    (drawingSlotId === null || drawingSlotId === slot.id));
 
                 return (
                   <article
-                    key={slot.mealType}
+                    key={slot.id}
                     className={`glass p-4 transition-opacity sm:p-5 ${
                       slot.eaten ? 'opacity-80' : ''
                     }`}
@@ -819,7 +887,7 @@ export function RecipesPage() {
                         ) : null}
                         <button
                           type="button"
-                          onClick={() => void handleDrawSlot(slot.mealType)}
+                          onClick={() => void handleDrawSlot(slot.mealType, slot.id)}
                           disabled={isRolling}
                           className="pill h-9 gap-1 px-3 text-[12px]"
                           title="重抽这一餐"
@@ -839,6 +907,15 @@ export function RecipesPage() {
                           <Check size={13} />
                           {slot.eaten ? '已吃' : '打卡'}
                         </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleDeleteSlot(slot)}
+                          className="pill text-secondary hover:text-danger-ink h-9 gap-1 px-2.5 text-[12px]"
+                          aria-label={`移除${slot.recipeName}`}
+                          title="从该餐次移除"
+                        >
+                          <Trash2 size={13} />
+                        </button>
                       </div>
                     </div>
 
@@ -850,7 +927,7 @@ export function RecipesPage() {
                           onClick={() =>
                             setExpandedSlots((prev) => ({
                               ...prev,
-                              [slot.mealType]: !prev[slot.mealType],
+                              [slot.id]: !prev[slot.id],
                             }))
                           }
                           className="text-secondary hover:text-ink inline-flex items-center gap-1 text-[12px] font-medium"
@@ -1276,6 +1353,11 @@ export function RecipesPage() {
                         </button>
                       ))}
                     </div>
+                    {existingInMealCount > 0 ? (
+                      <p className="text-muted mt-2 text-[12px]" data-testid="checkin-meal-hint">
+                        当前{MEAL_META[checkinMeal].label}已有 {existingInMealCount} 道菜，可继续添加
+                      </p>
+                    ) : null}
                     {checkinError ? (
                       <p className="text-danger-ink mt-2 text-[12px]" data-testid="checkin-error">
                         {checkinError}

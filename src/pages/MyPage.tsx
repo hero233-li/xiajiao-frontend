@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Bot,
+  ChevronRight,
   Database,
   HardDrive,
   Laptop,
@@ -11,6 +12,7 @@ import {
   RefreshCw,
   Server,
   ShieldCheck,
+  SlidersHorizontal,
   Smartphone,
   type LucideIcon,
 } from 'lucide-react';
@@ -23,6 +25,7 @@ import { useOpenNavDrawer } from '../app/NavDrawerContext';
 import { filterNavGroups } from '../app/nav';
 import { AdminPermissionsPanel } from '../components/AdminPermissionsPanel';
 import { AdminApkRolloutPanel } from '../components/AdminApkRolloutPanel';
+import { getVisibleMobileTabs, useCustomVisibleTabIds } from '../lib/tabPreferences';
 
 type ProbeState = 'checking' | 'up' | 'warn' | 'down';
 
@@ -340,6 +343,7 @@ export function MyPage() {
   const access = useAccess();
   const cachedUser = session?.user ?? null;
   const navigate = useNavigate();
+  const customVisibleTabIds = useCustomVisibleTabIds();
   const openDrawer = useOpenNavDrawer();
 
   const [profile, setProfile] = useState<User | null>(cachedUser);
@@ -549,6 +553,29 @@ export function MyPage() {
 
       {!isApk && isAdmin ? <AdminPermissionsPanel /> : null}
       {!isApk && isAdmin ? <AdminApkRolloutPanel /> : null}
+
+      <Link
+        to="/me/tabs"
+        className={`glass flex items-center gap-3 p-4 transition-colors hover:bg-glass-fill-quiet sm:p-5${showServerPanel ? '' : ' max-w-[560px]'}${isApk ? '' : ' lg:hidden'}`}
+        aria-label="底部导航栏设置"
+      >
+        <span className="bg-brand-soft text-brand-ink grid size-9 shrink-0 place-items-center rounded-full">
+          <SlidersHorizontal size={16} strokeWidth={1.8} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-ink text-[15px] font-semibold">底部导航栏设置</h2>
+          <p className="text-muted mt-0.5 truncate text-[12px]">
+            当前显示：
+            {getVisibleMobileTabs(
+              access.status === 'ready' ? access.permissionSet : new Set<string>(),
+              customVisibleTabIds,
+            )
+              .map((t) => t.label)
+              .join('、')}
+          </p>
+        </div>
+        <ChevronRight size={18} strokeWidth={1.8} className="text-muted shrink-0" />
+      </Link>
 
       <section
         className={`glass flex flex-wrap items-center gap-3 p-4 sm:p-5${showServerPanel ? '' : ' max-w-[560px]'}`}

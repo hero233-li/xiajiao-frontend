@@ -19,6 +19,9 @@ const ZikaoExercisesPage = lazy(() =>
   import('../pages/zikao/ExercisesPage').then((m) => ({ default: m.ZikaoExercisesPage })),
 );
 const PlanPage = lazy(() => import('../pages/zikao/PlanPage').then((m) => ({ default: m.PlanPage })));
+const ZikaoZonePage = lazy(() =>
+  import('../pages/zikao/ZikaoZonePage').then((m) => ({ default: m.ZikaoZonePage })),
+);
 const SchedulePage = lazy(() =>
   import('../pages/zikao/SchedulePage').then((m) => ({ default: m.SchedulePage })),
 );
@@ -44,6 +47,15 @@ const AiTrainerPage = lazy(() =>
   import('../pages/other/AiTrainerPage').then((m) => ({ default: m.AiTrainerPage })),
 );
 const MyPage = lazy(() => import('../pages/MyPage').then((m) => ({ default: m.MyPage })));
+const TabSettingsPage = lazy(() =>
+  import('../pages/TabSettingsPage').then((m) => ({ default: m.TabSettingsPage })),
+);
+const Pets3PlaceholderPage = lazy(() =>
+  import('../pages/Pets3PlaceholderPage').then((m) => ({ default: m.Pets3PlaceholderPage })),
+);
+const Pets3OverviewPage = lazy(() =>
+  import('../pages/pets3/Pets3OverviewPage').then((m) => ({ default: m.Pets3OverviewPage })),
+);
 
 function RequireAuth() {
   const session = useSession();
@@ -300,6 +312,44 @@ export function App() {
           }
         />
         <Route path="/me" element={<MyPage />} />
+        <Route path="/me/tabs" element={<TabSettingsPage />} />
+        <Route path="/tab-settings" element={<TabSettingsPage />} />
+        <Route
+          path="/pets3"
+          element={
+            <RequirePermission permission="english">
+              <Navigate to="/pets3/overview" replace />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="/pets3/overview"
+          element={
+            <RequirePermission permission="english">
+              <Pets3OverviewPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="/pets3/practice"
+          element={
+            <RequirePermission permission="english">
+              <Pets3PlaceholderPage
+                tab="practice"
+                title="PETS-3 专项练习"
+                note="PETS-3 专区占位页面 2，后续补充词汇、阅读与真题练习。"
+              />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="/zikao-zone"
+          element={
+            <RequirePermission permission="zikao">
+              <ZikaoZonePage />
+            </RequirePermission>
+          }
+        />
         <Route
           path="/exams"
           element={

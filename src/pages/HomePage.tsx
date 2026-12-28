@@ -31,7 +31,7 @@ const WEEK_LABELS = ['一', '二', '三', '四', '五', '六', '日'];
 const PLAN_ROUTES: Record<string, string> = {
   'ai-l3': '/other/ai-trainer',
   'zikao-2027-04': '/zikao/plan',
-  'pets-3': '/english/schedule',
+  'pets-3': '/pets3/overview',
   ielts: '/english/schedule',
   'zikao-2027-10': '/zikao/schedule',
   'kaoyan-2027-12': '/kaoyan/subjects',

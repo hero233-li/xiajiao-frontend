@@ -67,6 +67,22 @@ export const navGroups: NavGroup[] = [
         ],
       },
       {
+        to: '/zikao-zone',
+        label: '自考学习专区',
+        icon: BookOpen,
+        permission: 'zikao',
+      },
+      {
+        to: '/pets3/overview',
+        label: 'PETS-3 专区',
+        icon: Languages,
+        permission: 'english',
+        children: [
+          { to: '/pets3/overview', label: 'PETS-3 备考概览', permission: 'english' },
+          { to: '/pets3/practice', label: 'PETS-3 专项练习', permission: 'english' },
+        ],
+      },
+      {
         to: '/kaoyan/subjects',
         label: '考研',
         icon: GraduationCap,
@@ -147,7 +163,9 @@ const ROUTE_PERMISSION_RULES: { prefix: string; permission: string }[] = [
   { prefix: '/today', permission: 'today' },
   { prefix: '/tasks', permission: 'tasks' },
   { prefix: '/books', permission: 'books' },
+  { prefix: '/zikao-zone', permission: 'zikao' },
   { prefix: '/zikao', permission: 'zikao' },
+  { prefix: '/pets3', permission: 'english' },
   { prefix: '/courses', permission: 'zikao' },
   { prefix: '/exams', permission: 'zikao' },
   { prefix: '/kaoyan', permission: 'kaoyan' },

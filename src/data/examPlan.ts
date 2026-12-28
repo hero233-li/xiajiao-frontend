@@ -17,8 +17,8 @@ export const EXAM_PLAN: PlanItem[] = [
     id: 'pets-3',
     title: '公共英语三级（PETS-3 笔试）',
     date: '2027-03-20',
-    note: '只报笔试不报口语；目标冲 80–85+，免考自考 13000；2026 年 12 月下旬盯紧上海抢报',
-    confirmed: false,
+    note: '3 月 20–21 日开考（地方教育考试院公告已确认）；上海报名公告待出：预计 12 月底信息采集、1 月上旬报名，盯 pets.neea.edu.cn。只报笔试不报口语；目标冲 80–85+，免考自考 13000',
+    confirmed: true,
   },
   {
     id: 'zikao-2027-04',

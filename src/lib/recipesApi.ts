@@ -38,6 +38,7 @@ export interface DailyPlan {
 export interface DrawRecipeInput {
   date?: string;
   mealType?: MealType;
+  slotId?: string;
   tag?: string;
   favoritesOnly?: boolean;
   includeSnack?: boolean;
@@ -124,8 +125,11 @@ export const recipesApi = {
   setSlot: (date: string, mealType: MealType, recipeId: string) =>
     request.put<DailyPlan>('/recipes/daily/slot', { date, mealType, recipeId }),
 
-  setSlotEaten: (date: string, mealType: MealType, eaten: boolean) =>
-    request.patch<DailyPlan>('/recipes/daily/slot/eaten', { date, mealType, eaten }),
+  setSlotEaten: (date: string, mealType: MealType, eaten: boolean, slotId?: string) =>
+    request.patch<DailyPlan>('/recipes/daily/slot/eaten', { date, mealType, eaten, slotId }),
+
+  deleteSlot: (id: string) =>
+    request.delete<DailyPlan>(`/recipes/daily/slot/${encodeURIComponent(id)}`),
 
   listItems: (mealType?: MealType) =>
     request.get<RecipeItem[]>('/recipes/items', mealType ? { mealType } : undefined),

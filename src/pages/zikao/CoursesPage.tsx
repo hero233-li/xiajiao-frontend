@@ -1,4 +1,5 @@
 import { courses, major } from '../../data/zikao';
+import { Cpp04737ChapterPlan } from '../../components/Cpp04737ChapterPlan';
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
@@ -70,6 +71,8 @@ export function CoursesPage() {
           </table>
         </div>
       </section>
+
+      <Cpp04737ChapterPlan />
     </div>
   );
 }

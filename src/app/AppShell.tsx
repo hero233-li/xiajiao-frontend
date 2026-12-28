@@ -1,18 +1,11 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Award,
-  CalendarCheck,
-  Languages,
-  ListChecks,
   Loader2,
   LogOut,
-  MessageSquare,
   Moon,
   RefreshCw,
   Sun,
-  UserRound,
-  UtensilsCrossed,
   X,
 } from 'lucide-react';
 import { authApi } from '../lib/api';
@@ -26,67 +19,21 @@ import { RouteFallback } from '../components/RouteFallback';
 import { prefetchRoute } from './routePrefetch';
 import { prefetchDshLaunchUrl } from '../lib/dshAuth';
 
-const IS_APK_BUILD = import.meta.env.MODE === 'apk';
-const AiPage = lazy(() => import('../pages/AiPage').then((m) => ({ default: m.AiPage })));
+import {
+  getEligibleMobileTabs,
+  getVisibleMobileTabs,
+  useCustomVisibleTabIds,
+} from '../lib/tabPreferences';
 
-const MOBILE_TABS = [
-  { to: '/today', label: '备考', permission: 'today', icon: CalendarCheck, active: (p: string) => p === '/today' },
-  {
-    to: '/tasks/daily',
-    label: '任务',
-    permission: 'tasks',
-    icon: ListChecks,
-    active: (p: string) => p.startsWith('/tasks'),
-  },
-  { to: '/ai', label: 'AI对话', permission: 'ai', icon: MessageSquare, active: (p: string) => p.startsWith('/ai') },
-  {
-    to: '/recipes',
-    label: '食谱',
-    permission: 'recipes',
-    icon: UtensilsCrossed,
-    active: (p: string) => p.startsWith('/recipes'),
-  },
-  ...(IS_APK_BUILD
-    ? []
-    : [
-        {
-          to: '/english/schedule',
-          label: '英语',
-          permission: 'english',
-          icon: Languages,
-          active: (p: string) => p.startsWith('/english'),
-        },
-      ]),
-  {
-    to: '/other/ai-trainer',
-    label: '人工智能三级',
-    permission: 'other:ai-trainer',
-    icon: Award,
-    active: (p: string) => p.startsWith('/other/ai-trainer'),
-  },
-  {
-    to: '/me',
-    label: '我的',
-    permission: null as string | null,
-    icon: UserRound,
-    active: (p: string) => p === '/me',
-  },
-];
+const AiPage = lazy(() => import('../pages/AiPage').then((m) => ({ default: m.AiPage })));
 
 function MobileTabBar({ permissions }: { permissions: ReadonlySet<string> }) {
   const { pathname } = useLocation();
-  const hasFullClassicTabs =
-    permissions.has('today') &&
-    permissions.has('tasks') &&
-    permissions.has('ai') &&
-    (IS_APK_BUILD ? permissions.has('recipes') : permissions.has('english'));
-  const visibleTabs = MOBILE_TABS.filter((tab) => {
-    if (tab.permission === null) return true;
-    if (tab.permission === 'other:ai-trainer' && hasFullClassicTabs) return false;
-    return permissions.has(tab.permission);
-  });
+  const customVisibleIds = useCustomVisibleTabIds();
+  const eligibleTabs = getEligibleMobileTabs(permissions);
+  const visibleTabs = getVisibleMobileTabs(permissions, customVisibleIds);
 
-  if (visibleTabs.length <= 1) return null;
+  if (eligibleTabs.length <= 1) return null;
 
   const isAi = pathname.startsWith('/ai');
   const itemClass = (active: boolean) =>

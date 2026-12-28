@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   BookOpen,
   Check,
@@ -562,7 +563,16 @@ function NotesSummaryView({
 }
 
 export function ExerciseWorkspace({ title, subtitle, courses }: ExerciseWorkspaceProps) {
-  const [selectedCourseId, setSelectedCourseId] = useState(courses[0]?.courseId ?? '');
+  /** 支持 /zikao/exercises?course=cpp04737&chapter=ch3 这类直达链接 */
+  const [searchParams] = useSearchParams();
+  const [selectedCourseId, setSelectedCourseId] = useState(() => {
+    const wantCourse = searchParams.get('course');
+    return wantCourse && courses.some((course) => course.courseId === wantCourse)
+      ? wantCourse
+      : (courses[0]?.courseId ?? '');
+  });
+  /** 同一个 chapter 参数只应用一次，避免覆盖用户手动点击的章节 */
+  const appliedChapterParam = useRef<string | null>(null);
   const [bankCache, setBankCache] = useState<Record<string, ExerciseCourseBank>>({});
   const [loadingBank, setLoadingBank] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -577,6 +587,18 @@ export function ExerciseWorkspace({ title, subtitle, courses }: ExerciseWorkspac
 
   const currentCourse = courses.find((c) => c.courseId === selectedCourseId) ?? courses[0];
   const currentBank = currentCourse ? bankCache[currentCourse.courseId] : undefined;
+
+  // URL ?chapter=chN 直达章节（题库加载完成后再定位）
+  useEffect(() => {
+    const wantChapter = searchParams.get('chapter');
+    if (!wantChapter || !currentBank) return;
+    if (appliedChapterParam.current === wantChapter) return;
+    appliedChapterParam.current = wantChapter;
+    if (!currentBank.chapters.some((chapter) => chapter.id === wantChapter)) return;
+    setActiveChapterId(wantChapter);
+    setFilterMode('all');
+    setTypeFilter('all');
+  }, [currentBank, searchParams]);
 
   useEffect(() => {
     if (!currentCourse?.loader) {
