@@ -51,6 +51,10 @@ type SheetView = 'list' | 'detail';
 type TypeFilter = 'all' | 'normal' | 'video';
 
 const PAGE_SIZE = 20;
+/** 详情预取：首张延迟 60ms 起，每 2 张错开 120ms（并发度 2），快速关闭抽屉时会被取消。 */
+const PREFETCH_DELAY_MS = 60;
+const PREFETCH_CONCURRENCY = 2;
+const PREFETCH_STAGGER_MS = 120;
 const FILTERS: { key: TypeFilter; label: string }[] = [
   { key: 'all', label: '全部' },
   { key: 'normal', label: '图文' },
@@ -330,13 +334,22 @@ export function XhsRecipeSheet({
       if (!dish) return;
       const run = ++searchRunRef.current;
       listBusyRef.current = true;
-      setLoading(true);
       setLoadingMore(false);
       loadMoreBlockedRef.current = false;
       setLoadMoreBlocked(false);
       setRotating(false);
       setError(null);
       setNotice(null);
+      // 0ms 命中：本地已有这道菜的搜索结果就同步渲染，不发请求、不白屏。
+      const cached = force ? null : xhsRecipesApi.peekSearchCache(dish);
+      if (cached) {
+        applyResult(cached);
+        setLoading(false);
+        listBusyRef.current = false;
+        scrollRef.current?.scrollTo({ top: 0 });
+        return;
+      }
+      setLoading(true);
       try {
         const data = await xhsRecipesApi.searchByDish(dish, force, 0, PAGE_SIZE);
         if (run !== searchRunRef.current) return;
@@ -466,6 +479,29 @@ export function XhsRecipeSheet({
     void fetchComments(noteId, true);
   }, [activeCard?.noteId, commentsHasMore, fetchComments]);
 
+  /** 详情数据落地：缓存命中和网络返回走同一条路径，保证两种入口表现完全一致。 */
+  const applyDetailData = useCallback(
+    (data: XhsNoteDetail, card: XhsRecipeCard) => {
+      if (data.noteType === 'video' && data.video?.url) enableXhsNoReferrer();
+      setDetail(data);
+      onNoteViewed?.(data.title || card.title);
+      markCardViewed(card.noteId);
+      // 旧缓存（拆分前）可能自带评论，先用上；新抓的核心详情不带评论，异步单独拉取
+      const preloaded = data.comments ?? [];
+      if (preloaded.length > 0) {
+        setComments(preloaded);
+        setCommentsTotal(preloaded.length);
+        setCommentsHasMore(preloaded.length < 60);
+      } else if (data.commentsLoaded) {
+        // 后端已有评论加载记录（包括确认 0 条），不再重复请求评论接口。
+        setCommentsHasMore(false);
+      } else {
+        void fetchComments(card.noteId, false);
+      }
+    },
+    [fetchComments, markCardViewed, onNoteViewed],
+  );
+
   const openCard = useCallback(
     async (card: XhsRecipeCard) => {
       const run = ++detailRunRef.current;
@@ -473,9 +509,7 @@ export function XhsRecipeSheet({
       commentsBusyRef.current = false;
       setActiveCard(card);
       setView('detail');
-      setDetail(null);
       setDetailError(null);
-      setDetailLoading(true);
       setViewer(null);
       setSlide(0);
       setVideoFailed(false);
@@ -487,25 +521,22 @@ export function XhsRecipeSheet({
       setCommentsMoreLoading(false);
       setCommentsError(null);
       scrollRef.current?.scrollTo({ top: 0 });
+
+      // 0ms 秒开：详情已在本地（含后台预取结果）时同步渲染，没有任何 loading 闪烁。
+      const cachedDetail = xhsRecipesApi.peekNoteDetailCache(card.noteId);
+      if (cachedDetail) {
+        setDetailLoading(false);
+        applyDetailData(cachedDetail, card);
+        return;
+      }
+
+      setDetail(null);
+      setDetailLoading(true);
       try {
+        // 若后台预取还在进行中，这里会复用同一个 in-flight Promise，等待时间大幅缩短。
         const data = await xhsRecipesApi.getNoteDetail(card.noteId, dishName);
         if (run !== detailRunRef.current) return;
-        if (data.noteType === 'video' && data.video?.url) enableXhsNoReferrer();
-        setDetail(data);
-        onNoteViewed?.(data.title || card.title);
-        markCardViewed(card.noteId);
-        // 旧缓存（拆分前）可能自带评论，先用上；新抓的核心详情不带评论，异步单独拉取
-        const preloaded = data.comments ?? [];
-        if (preloaded.length > 0) {
-          setComments(preloaded);
-          setCommentsTotal(preloaded.length);
-          setCommentsHasMore(preloaded.length < 60);
-        } else if (data.commentsLoaded) {
-          // 后端已有评论加载记录（包括确认 0 条），不再重复请求评论接口。
-          setCommentsHasMore(false);
-        } else {
-          void fetchComments(card.noteId, false);
-        }
+        applyDetailData(data, card);
       } catch (err) {
         if (run !== detailRunRef.current) return;
         setDetailError(messageOf(err, '加载小红书做法失败，请稍后再试'));
@@ -513,7 +544,7 @@ export function XhsRecipeSheet({
         if (run === detailRunRef.current) setDetailLoading(false);
       }
     },
-    [dishName, fetchComments, markCardViewed, onNoteViewed],
+    [applyDetailData, dishName],
   );
 
   const backToList = useCallback(() => {
@@ -583,6 +614,36 @@ export function XhsRecipeSheet({
       void runSearch(false);
     }
   }, [open, dishName, initialNote, runSearch, applyResult, openCard]);
+
+  /**
+   * 列表返回后静默预取「后端已确认缓存」的详情（card.detailCached === true）。
+   * 只碰后端已有缓存，绝不触发上游抓小红书；延迟 60ms + 两两错峰，避免抢占主线程与带宽。
+   */
+  useEffect(() => {
+    if (!open || !result) return;
+    const dish = dishName.trim();
+    const targets = result.cards
+      .filter((card) => card.detailCached && !xhsRecipesApi.peekNoteDetailCache(card.noteId))
+      .slice(0, 4)
+      .map((card) => card.noteId);
+    if (targets.length === 0) return;
+    let cancelled = false;
+    const timers: number[] = [];
+    targets.forEach((noteId, index) => {
+      const timer = window.setTimeout(
+        () => {
+          if (cancelled) return;
+          xhsRecipesApi.prefetchNoteDetail(noteId, dish || undefined);
+        },
+        PREFETCH_DELAY_MS + Math.floor(index / PREFETCH_CONCURRENCY) * PREFETCH_STAGGER_MS,
+      );
+      timers.push(timer);
+    });
+    return () => {
+      cancelled = true;
+      for (const timer of timers) window.clearTimeout(timer);
+    };
+  }, [open, result, dishName]);
 
   // 视频详情展示期间临时去掉文档 Referer，CDN 才放行视频流
   useEffect(() => {
@@ -1131,13 +1192,47 @@ export function XhsRecipeSheet({
               </div>
 
               {detailLoading && !detail ? (
-                <div className="flex flex-col items-center gap-2 py-10 text-center">
-                  <Loader2 size={18} className="animate-spin text-secondary" />
-                  <p data-testid="xhs-detail-loading" className="text-secondary text-[13px]">
-                    {detailSlow
-                      ? '首次抓取中，正在等待小红书返回正文与媒体，请继续等待（最多 60 秒，不会中断）'
-                      : '正在加载笔记图片/视频与正文（首次抓取中，评论稍后单独加载）'}
-                  </p>
+                <div className="mt-3 flex flex-col gap-3">
+                  {/* 先用卡片自带的标题/封面/作者撑起首屏，彻底消灭纯白屏感。 */}
+                  {activeCard ? (
+                    <div
+                      data-testid="xhs-detail-skeleton"
+                      className="bg-surface-2 flex items-stretch gap-3 rounded-[18px] p-2.5"
+                    >
+                      {activeCard.coverUrl ? (
+                        <img
+                          src={activeCard.coverUrl}
+                          alt=""
+                          onError={handleImgError}
+                          className="bg-surface h-[132px] w-[99px] shrink-0 rounded-[14px] object-cover"
+                        />
+                      ) : (
+                        <span className="bg-surface text-muted grid h-[132px] w-[99px] shrink-0 place-items-center rounded-[14px]">
+                          <BookOpen size={22} strokeWidth={1.7} />
+                        </span>
+                      )}
+                      <div className="flex min-w-0 flex-1 flex-col py-0.5">
+                        <p className="text-ink line-clamp-2 text-[15px] leading-snug font-medium">
+                          {activeCard.title}
+                        </p>
+                        <p className="text-muted mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-1.5 text-[12px]">
+                          <span className="truncate">{activeCard.authorName || '小红书用户'}</span>
+                          <span className="inline-flex shrink-0 items-center gap-0.5">
+                            <Heart size={12} />
+                            {formatLikes(activeCard.likesCount)}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+                  ) : null}
+                  <div className="flex flex-col items-center gap-2 py-6 text-center">
+                    <Loader2 size={18} className="animate-spin text-secondary" />
+                    <p data-testid="xhs-detail-loading" className="text-secondary text-[13px]">
+                      {detailSlow
+                        ? '首次抓取中，正在等待小红书返回正文与媒体，请继续等待（最多 60 秒，不会中断）'
+                        : '正在加载笔记图片/视频与正文（首次抓取中，评论稍后单独加载）'}
+                    </p>
+                  </div>
                 </div>
               ) : null}
 
