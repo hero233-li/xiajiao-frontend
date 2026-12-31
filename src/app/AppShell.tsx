@@ -201,7 +201,7 @@ export function AppShell() {
   const initial = (user?.username ?? '?').slice(0, 1).toUpperCase();
   const isAi = canAccessAi && pathname.startsWith('/ai');
   const isApk = import.meta.env.MODE === 'apk';
-  const showMobileHeader = !isApk || pathname === '/me';
+  const showMobileHeader = !isApk || pathname === '/me' || pathname.startsWith('/me/');
 
   return (
     <NavDrawerContext.Provider value={openDrawer}>

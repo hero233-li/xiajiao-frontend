@@ -20,7 +20,11 @@ const ROUTE_LOADERS: Array<[string, () => Promise<unknown>]> = [
   ['/backend/', () => import('../pages/code/PythonFdeStudioPage')],
   ['/other/ai-trainer', () => import('../pages/other/AiTrainerPage')],
   ['/ai', () => import('../pages/AiPage')],
-  ['/me', () => import('../pages/MyPage')],
+  ['/me/profile', () => import('../pages/MeProfilePage')],
+  ['/me/server', () => import('../pages/MeServerPage')],
+  ['/me/users', () => import('../pages/MeUsersPage')],
+  ['/me/apk-rollout', () => import('../pages/MeApkRolloutPage')],
+  ['/me/tabs', () => import('../pages/TabSettingsPage')],
   ['/login', () => import('../pages/LoginPage')],
 ];
 

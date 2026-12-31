@@ -196,17 +196,65 @@ export interface DesktopVersionInfo {
   arch: string;
 }
 
-/** checkUpdate() 返回的更新检测结果（主进程 checkForUpdate）。 */
+/** checkUpdate() / onUpdateAvailable 返回的更新检测结果（主进程 checkForUpdate / buildUpdateEvent）。 */
 export interface DesktopUpdateInfo {
   ok: boolean;
   hasUpdate: boolean;
   currentVersion: string;
   latestVersion: string | null;
+  /** 与 latestVersion 同值，语义化别名（美化弹窗用）。 */
+  version?: string | null;
   url: string | null;
   fileName: string | null;
   sha256: string | null;
   notes: string;
   publishedAt: string | null;
+  /** 安装包字节数（本机镜像存在时由主进程 stat 兜底给出）。 */
+  size?: number | null;
+  /** 本机 Mac DMG 绝对路径（更新清单 localPath 字段，可选）。 */
+  localPath?: string | null;
+  /** 本机镜像是否真实存在（true 时主进程走「复制副本」极速更新，绝不改动源文件）。 */
+  hasLocalSource?: boolean;
+  /** 是否为该版本首次自动弹窗提示（同一版本仅首次为 true）。 */
+  autoPrompt?: boolean;
+  error?: string;
+}
+
+/** onUpdateProgress 事件载荷（主进程 broadcast('desktop:update-progress')）。 */
+export interface DesktopUpdateProgress {
+  stage: 'downloading' | 'verifying' | 'installing' | 'restarting' | 'error';
+  /** downloading 阶段的有效来源：local=复制本机镜像，remote=云端下载。 */
+  source?: 'local' | 'remote';
+  /** 0–100 */
+  percent: number;
+  downloadedBytes?: number;
+  totalBytes?: number;
+  speedBytesPerSec?: number;
+  message: string;
+  error?: string;
+  at?: number;
+}
+
+/** installUpdate() 参数（缺省字段由主进程用最近一次检测结果补齐）。 */
+export interface InstallUpdatePayload {
+  version?: string;
+  latestVersion?: string | null;
+  url?: string | null;
+  localPath?: string | null;
+  sha256?: string | null;
+  size?: number | null;
+}
+
+/** installUpdate() 返回结果。 */
+export interface InstallUpdateResult {
+  ok: boolean;
+  version?: string;
+  source?: 'local' | 'remote';
+  sha256?: string;
+  bytes?: number;
+  verified?: boolean;
+  restarted?: boolean;
+  message?: string;
   error?: string;
 }
 
@@ -255,8 +303,11 @@ export interface XiajiaoDesktopBridge {
   // --- 自动更新（老版本桌面端可能没有这些方法，所以全部可选）---
   getVersion?(): Promise<DesktopVersionInfo>;
   checkUpdate?(): Promise<DesktopUpdateInfo>;
+  getPendingUpdate?(): Promise<DesktopUpdateInfo>;
+  installUpdate?(payload?: InstallUpdatePayload): Promise<InstallUpdateResult>;
   downloadUpdate?(payload: DownloadUpdatePayload): Promise<DownloadUpdateResult>;
   onUpdateAvailable?(callback: (payload: DesktopUpdateInfo) => void): Unsubscribe;
+  onUpdateProgress?(callback: (payload: DesktopUpdateProgress) => void): Unsubscribe;
 }
 
 declare global {
@@ -276,4 +327,39 @@ export function getDesktopBridge(): XiajiaoDesktopBridge | null {
 /** 是否运行在小焦桌面端（Electron）。 */
 export function isDesktopApp(): boolean {
   return getDesktopBridge() !== null;
+}
+
+/* ------------------------------------------------------------------ */
+/* 轻量前端事件总线：供侧边栏徽标唤起「美化更新弹窗」                    */
+/* ------------------------------------------------------------------ */
+
+const updateModalListeners = new Set<() => void>();
+
+/** 订阅「请打开更新弹窗」（由侧边栏「发现 vX.Y.Z」徽标触发）。 */
+export function onOpenDesktopUpdateModal(callback: () => void): Unsubscribe {
+  if (typeof callback !== 'function') return () => {};
+  updateModalListeners.add(callback);
+  return () => {
+    updateModalListeners.delete(callback);
+  };
+}
+
+/** 通知弹窗组件打开（幂等：没有订阅者时静默忽略）。 */
+export function openDesktopUpdateModal(): void {
+  for (const listener of Array.from(updateModalListeners)) {
+    try {
+      listener();
+    } catch {
+      /* 单个订阅者异常不影响其它订阅者 */
+    }
+  }
+}
+
+/** 把字节数格式化成 MB / GB 文本。 */
+export function formatBytes(bytes?: number | null): string {
+  const value = Number(bytes);
+  if (!Number.isFinite(value) || value <= 0) return '未知大小';
+  const mb = value / (1024 * 1024);
+  if (mb >= 1024) return `${(mb / 1024).toFixed(2)} GB`;
+  return `${mb.toFixed(1)} MB`;
 }

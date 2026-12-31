@@ -9,7 +9,6 @@ import {
   ListChecks,
   MessageSquare,
   Server,
-  UserRound,
   UtensilsCrossed,
   type LucideIcon,
 } from 'lucide-react';
@@ -139,7 +138,10 @@ export const navGroups: NavGroup[] = [
         children: [{ to: '/other/ai-trainer', label: '人工智能三级考试', permission: 'other:ai-trainer' }],
       },
       { to: '/ai', label: 'AI对话', icon: MessageSquare, permission: 'ai' },
-      { to: '/me', label: '我的', icon: UserRound, alwaysAllowed: true },
+      // 说明：「我的」不再作为侧边栏菜单项展示，账号资料 / 服务器状态 / 用户与权限管理 /
+      // APK 更新灰度控制 / 菜单管理入口已迁移到左下角账号弹出菜单。
+      // `/me`（→ `/me/profile`）、`/me/server`、`/me/users`、`/me/apk-rollout` 路由与
+      // 登录后默认落地逻辑保持不变，且 `/me/*` 一律放行（管理员页在页面内自行校验）。
     ],
   },
 ];
@@ -209,7 +211,9 @@ export function requiredPermissionForPath(pathname: string): string | null {
 
 export function canAccessPath(pathname: string, permissions: ReadonlySet<string>): boolean {
   const clean = pathname.split(/[?#]/, 1)[0] || '/';
-  if (clean === '/me') return true;
+  // 「我的」下所有子页面（/me、/me/profile、/me/server、/me/users、/me/apk-rollout、/me/tabs …）
+  // 对所有已登录用户放行；管理员专属页面在页面内部做权限提示，不放宽接口权限。
+  if (clean === '/me' || clean.startsWith('/me/')) return true;
   const required = requiredPermissionForPath(clean);
   if (!required) return false;
   return permissions.has(required);

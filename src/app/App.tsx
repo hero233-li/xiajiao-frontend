@@ -6,6 +6,7 @@ import { useSession } from '../lib/useSession';
 import { refreshAccess, useAccess } from '../lib/permissions';
 import { CODE_TRACKS } from '../data/codeTracks';
 import { RouteFallback } from '../components/RouteFallback';
+import { DesktopUpdateModal } from '../components/DesktopUpdateModal';
 
 const HomePage = lazy(() => import('../pages/HomePage').then((m) => ({ default: m.HomePage })));
 const TasksPage = lazy(() => import('../pages/TasksPage').then((m) => ({ default: m.TasksPage })));
@@ -52,7 +53,18 @@ const JavaTutorialPage = lazy(() =>
 const AiTrainerPage = lazy(() =>
   import('../pages/other/AiTrainerPage').then((m) => ({ default: m.AiTrainerPage })),
 );
-const MyPage = lazy(() => import('../pages/MyPage').then((m) => ({ default: m.MyPage })));
+const MeProfilePage = lazy(() =>
+  import('../pages/MeProfilePage').then((m) => ({ default: m.MeProfilePage })),
+);
+const MeServerPage = lazy(() =>
+  import('../pages/MeServerPage').then((m) => ({ default: m.MeServerPage })),
+);
+const MeUsersPage = lazy(() =>
+  import('../pages/MeUsersPage').then((m) => ({ default: m.MeUsersPage })),
+);
+const MeApkRolloutPage = lazy(() =>
+  import('../pages/MeApkRolloutPage').then((m) => ({ default: m.MeApkRolloutPage })),
+);
 const TabSettingsPage = lazy(() =>
   import('../pages/TabSettingsPage').then((m) => ({ default: m.TabSettingsPage })),
 );
@@ -159,6 +171,8 @@ function AiRoute() {
 export function App() {
   return (
     <Suspense fallback={<RouteFallback />}>
+      {/* 桌面端美化更新弹窗：挂在根部，任何页面（含全屏专注学习模式）都能响应 */}
+      <DesktopUpdateModal />
       <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route element={<RequireAuth />}>
@@ -371,7 +385,11 @@ export function App() {
             </RequirePermission>
           }
         />
-        <Route path="/me" element={<MyPage />} />
+        <Route path="/me" element={<Navigate to="/me/profile" replace />} />
+        <Route path="/me/profile" element={<MeProfilePage />} />
+        <Route path="/me/server" element={<MeServerPage />} />
+        <Route path="/me/users" element={<MeUsersPage />} />
+        <Route path="/me/apk-rollout" element={<MeApkRolloutPage />} />
         <Route path="/me/tabs" element={<TabSettingsPage />} />
         <Route path="/tab-settings" element={<TabSettingsPage />} />
         <Route
