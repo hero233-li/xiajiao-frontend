@@ -2,6 +2,15 @@
  * 考试计划（即将到来的刚性考试按时间先后排列，弹性/已考场次置后）。
  * confirmed=true 表示官方已发布；false 表示按往年规律预估，官方公布后改这里即可。
  */
+/** 已出成绩场次的结果，用于在计划卡片上渲染绿色「通过」徽标。 */
+export type PlanResult = {
+  status: 'passed';
+  /** 徽标文案，如「已通过 · 合格」 */
+  label: string;
+  /** 成绩明细，如「理论 75.5 · 实操 62」 */
+  score: string;
+};
+
 export type PlanItem = {
   id: string;
   title: string;
@@ -10,6 +19,8 @@ export type PlanItem = {
   /** 日期旁的补充说明（场次/报名窗口/预估依据） */
   note?: string;
   confirmed: boolean;
+  /** 出成绩后填写；有值时计划卡片渲染绿色通过徽标 */
+  result?: PlanResult;
 };
 
 export const EXAM_PLAN: PlanItem[] = [
@@ -52,7 +63,8 @@ export const EXAM_PLAN: PlanItem[] = [
     id: 'ai-l3',
     title: '人工智能训练师（三级）',
     date: '2026-11-22',
-    note: '已考完，约 12 月下旬出成绩；合格后办自考 13011 转换，未过则明年 4 月后再补考',
+    note: '已通过（合格）｜理论 75.5 · 实操 62；待办理自考 13011 转换',
     confirmed: true,
+    result: { status: 'passed', label: '已通过 · 合格', score: '理论 75.5 · 实操 62' },
   },
 ];

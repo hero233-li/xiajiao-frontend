@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, LogOut, Moon, Sun } from 'lucide-react';
 import type { User } from '../lib/api';
+import { getDesktopBridge, type DesktopUpdateInfo } from '../lib/desktopBridge';
 import qGirl from '../assets/q-girl.svg';
 import { filterNavGroups } from './nav';
 
@@ -19,6 +20,110 @@ export function BrandLink({ to = '/' }: { to?: string }) {
       </span>
       <span className="whitespace-nowrap">菲比啾比卷卷卷</span>
     </Link>
+  );
+}
+
+/**
+ * 桌面端（Mac Electron）专属的版本号 + 一键检查更新入口。
+ * 普通浏览器 / APK 里 `getDesktopBridge()` 为 null，这里直接不渲染任何内容。
+ */
+function DesktopVersionBadge() {
+  const desktop = getDesktopBridge();
+  const [version, setVersion] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [hint, setHint] = useState<string | null>(null);
+  const [update, setUpdate] = useState<DesktopUpdateInfo | null>(null);
+  const hintTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!desktop?.getVersion) return;
+    let alive = true;
+    void desktop
+      .getVersion()
+      .then((info) => {
+        if (alive && info?.version) setVersion(info.version);
+      })
+      .catch(() => {
+        /* 拿不到版本号就只显示 "Mac" */
+      });
+    return () => {
+      alive = false;
+    };
+  }, [desktop]);
+
+  useEffect(
+    () => () => {
+      if (hintTimer.current !== null) window.clearTimeout(hintTimer.current);
+    },
+    [],
+  );
+
+  if (!desktop) return null;
+
+  const showHint = (text: string, ms = 2200) => {
+    setHint(text);
+    if (hintTimer.current !== null) window.clearTimeout(hintTimer.current);
+    hintTimer.current = window.setTimeout(() => setHint(null), ms);
+  };
+
+  const latestVersion = update?.hasUpdate ? update.latestVersion : null;
+
+  async function handleCheck() {
+    if (checking || downloading || !desktop) return;
+    if (!desktop.checkUpdate) {
+      showHint('当前版本不支持检查更新');
+      return;
+    }
+    setChecking(true);
+    setHint(null);
+    try {
+      const info = await desktop.checkUpdate();
+      setUpdate(info ?? null);
+      if (!info?.ok) showHint('检查更新失败');
+      else if (!info.hasUpdate) showHint('已是最新');
+    } catch {
+      showHint('检查更新失败');
+    } finally {
+      setChecking(false);
+    }
+  }
+
+  async function handleDownload() {
+    if (downloading || checking || !desktop?.downloadUpdate || !update?.url) return;
+    setDownloading(true);
+    try {
+      const result = await desktop.downloadUpdate({
+        url: update.url,
+        fileName: update.fileName ?? undefined,
+        sha256: update.sha256 ?? undefined,
+      });
+      showHint(result?.ok ? '安装包已下载' : '下载失败');
+    } catch {
+      showHint('下载失败');
+    } finally {
+      setDownloading(false);
+    }
+  }
+
+  let label = version ? `Mac v${version}` : 'Mac';
+  if (checking) label = '检查更新中…';
+  else if (downloading) label = '下载中…';
+  else if (latestVersion) label = `发现 v${latestVersion}`;
+  else if (hint) label = hint;
+
+  return (
+    <button
+      type="button"
+      onClick={() => void (latestVersion ? handleDownload() : handleCheck())}
+      disabled={checking || downloading}
+      title={latestVersion ? `点击下载 v${latestVersion}` : '点击检查更新'}
+      className={`hover:text-brand-ink inline-flex items-center gap-1 rounded-full text-left text-[11px] leading-none transition-colors disabled:opacity-60 ${
+        latestVersion ? 'text-brand-ink font-medium' : 'text-muted'
+      }`}
+    >
+      {label}
+    </button>
   );
 }
 
@@ -155,8 +260,11 @@ export function DesktopSidebar({
 
   return (
     <aside className="glass sticky top-5 hidden max-h-[calc(100dvh-2.5rem)] w-[236px] shrink-0 flex-col p-2 lg:flex">
-      <div className="px-2 pt-1.5 pb-2">
+      <div className="flex flex-col gap-0.5 px-2 pt-1.5 pb-2">
         <BrandLink to={defaultRoute} />
+        <div className="pl-9">
+          <DesktopVersionBadge />
+        </div>
       </div>
 
       <div className="hairline-t flex min-h-0 flex-1 flex-col pt-2">

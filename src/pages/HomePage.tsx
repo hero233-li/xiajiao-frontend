@@ -376,6 +376,8 @@ function ExamPlanCard({
           const isMain = item.id === mainId;
           const isSelected = item.id === selectedId;
           const passed = days < 0;
+          /** 已出成绩的场次用绿色通过徽标强调，不再整体置灰 */
+          const dimmed = passed && !item.result;
           const route = PLAN_ROUTES[item.id];
 
           return (
@@ -384,7 +386,7 @@ function ExamPlanCard({
               className={[
                 'hairline shrink-0 basis-[82%] snap-start rounded-[16px] transition-colors duration-[var(--duration)] ease-[var(--ease-out)] sm:basis-[62%] lg:basis-auto',
                 isSelected ? 'bg-brand-soft/70' : 'bg-glass-fill-quiet hover:bg-surface-2/70',
-                passed ? 'opacity-55' : '',
+                dimmed ? 'opacity-55' : '',
               ].join(' ')}
             >
               <div className="flex items-start gap-2 p-2">
@@ -413,12 +415,23 @@ function ExamPlanCard({
                           待公布
                         </span>
                       ) : null}
+                      {item.result ? (
+                        <span className="bg-success-soft text-success-ink rounded-full px-2 py-0.5 text-[12px] font-medium">
+                          {item.result.label}
+                        </span>
+                      ) : null}
                     </span>
 
                     <span className="text-muted mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[12px] tabular-nums">
                       <span>{item.date}</span>
                       <span className={isMain ? 'text-brand-ink font-medium' : ''}>
-                        {passed ? '已考' : days === 0 ? '今天' : `${days} 天后`}
+                        {item.result
+                          ? item.result.score
+                          : passed
+                            ? '已考'
+                            : days === 0
+                              ? '今天'
+                              : `${days} 天后`}
                       </span>
                     </span>
 
