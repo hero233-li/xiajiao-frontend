@@ -43,6 +43,9 @@ const RoadmapPage = lazy(() =>
 const TrackPage = lazy(() =>
   import('../pages/code/TrackPage').then((m) => ({ default: m.TrackPage })),
 );
+const PythonTutorialPage = lazy(() =>
+  import('../pages/code/PythonTutorialPage').then((m) => ({ default: m.PythonTutorialPage })),
+);
 const AiTrainerPage = lazy(() =>
   import('../pages/other/AiTrainerPage').then((m) => ({ default: m.AiTrainerPage })),
 );
@@ -299,11 +302,7 @@ export function App() {
           path="/backend/python"
           element={
             <RequirePermission permission="code">
-              <TrackPage
-                title={CODE_TRACKS.python.title}
-                note={CODE_TRACKS.python.note}
-                topics={CODE_TRACKS.python.topics}
-              />
+              <PythonTutorialPage />
             </RequirePermission>
           }
         />

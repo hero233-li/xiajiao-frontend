@@ -5,7 +5,7 @@ export interface TrackTopic {
 }
 
 export interface CodeTrackDef {
-  key: 'frontend' | 'backend' | 'ai' | 'python';
+  key: 'frontend' | 'backend' | 'ai';
   title: string;
   stageTitle: string;
   stageDetail: string;
@@ -63,77 +63,6 @@ export const CODE_TRACKS: Record<CodeTrackDef['key'], CodeTrackDef> = {
       { id: 'code-fe-react', title: 'React 组件与状态管理' },
       { id: 'code-fe-router', title: '路由与数据请求' },
       { id: 'code-fe-build', title: '构建工具与工程化' },
-    ],
-  },
-  python: {
-    key: 'python',
-    title: 'Python 提升（脚本级 → 后端 / Agent 工程级补课清单）',
-    stageTitle: 'Python 工程级补课（从会写脚本到能交付后端）',
-    stageDetail:
-      '类型注解与工程环境 → Pydantic / asyncio / FastAPI 后端底座 → RAG 与 Agent 核心骨架 → 可观测性评测 → 准生产级交付',
-    note: '按顺序勾选：先补工程基本功（1–3），再做后端能力（4–6），最后攻 Agent 与上线交付（7–10）；每个专题都以「能写进简历的产出物」为验收标准。',
-    route: '/backend/python',
-    topics: [
-      {
-        id: 'py-oop-typing',
-        title: '面向对象与类型注解（Class / dataclass / 继承与组合 / Type Hints）',
-        detail:
-          '掌握 class、__init__、dataclass、继承与组合的取舍，以及 typing 模块：Optional、Union、Literal、Protocol、泛型 TypeVar；让 IDE 与 mypy 能真正帮你查错。',
-      },
-      {
-        id: 'py-error-logging',
-        title: '异常处理体系与结构化日志（自定义业务异常 + logging 替代 print）',
-        detail:
-          '搭自定义业务异常层级、划清 try/except/finally 的精准边界（不吞异常、不裸 except）；用 logging 输出结构化日志，固定带时间、级别、trace_id，替代散落的 print。',
-      },
-      {
-        id: 'py-env-git-test',
-        title: '现代 Python 工程环境与测试（uv/venv + Git 协作 + .env + pytest + Docker）',
-        detail:
-          '用 uv 或 venv 做依赖与锁版本、Git 分支与 PR 协作流程；配置用 .env + pydantic-settings 做环境隔离；pytest 写单测并 mock 外部依赖；Docker / docker-compose 打包运行。',
-      },
-      {
-        id: 'py-pydantic',
-        title: 'Pydantic v2 数据校验与结构化输出',
-        detail:
-          '用 BaseModel / Field / field_validator 做接口入参与 Tool 参数校验；约束 LLM 输出 JSON 结构，校验失败时把错误信息回传模型自纠错重试。',
-      },
-      {
-        id: 'py-asyncio-httpx',
-        title: '异步并发编程（asyncio 事件循环 + asyncio.gather + httpx.AsyncClient）',
-        detail:
-          '吃透事件循环与 async/await；用 asyncio.gather 搭配 Semaphore 做并发控制；httpx.AsyncClient 连接池 + 超时 + 指数退避重试，实现多工具并发调用。',
-      },
-      {
-        id: 'py-fastapi-sse',
-        title: 'FastAPI 后端接口与 SSE 流式输出',
-        detail:
-          '路由分层、依赖注入 Depends、统一异常处理与中间件；用 StreamingResponse 实现 SSE 实时推送，输出流式 token 与状态事件（工具调用、结束标记）。',
-      },
-      {
-        id: 'py-rag-advanced',
-        title: '高级 RAG 工程实战（向量库 → 混合检索 → 精排）',
-        detail:
-          '选型 Pgvector / Qdrant / Milvus / Chroma；做父子分块与语义切片、Query 改写、向量 + BM25 混合检索召回，再接 BGE-Reranker 精排提升命中率。',
-      },
-      {
-        id: 'py-agent-core',
-        title: 'Agent 工程核心骨架（对齐 namiai.tech 体系）',
-        detail:
-          '最小 Agent Loop、Tool Calling 与参数自纠错、权限边界与危险操作拦截、上下文压缩与 Token 账本、Skills、MCP Server/Client、子 Agent / 多 Agent、Planning、Memory、Steer / Follow-up 队列、沙箱隔离原理；手写 GPT-2/LLaMA 训练先跳过。',
-      },
-      {
-        id: 'py-observability-eval',
-        title: '可观测性与自动化评测（Trace + Golden Dataset + LLM-as-a-Judge）',
-        detail:
-          '用 Langfuse 或自建结构化 Trace 日志追踪每次请求的 Token、耗时与工具调用链；维护 30–50 条 Golden Dataset 跑自动化评测脚本，并用 LLM-as-a-Judge 做回归，防止迭代退化。',
-      },
-      {
-        id: 'py-prod-project',
-        title: '准生产级项目交付与算法手感',
-        detail:
-          '把项目做成可交互 Web 界面；补齐重试、参数自纠错、最大步数防死循环、超时限流兜底；准备优化前后量化对比数据、架构图与踩坑讲稿；同时保持 LeetCode 高频手写题感。',
-      },
     ],
   },
 };
