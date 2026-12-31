@@ -1,8 +1,9 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
+import { Check, Copy } from 'lucide-react';
 
 /**
- * 极简 Markdown 渲染：只覆盖这份学习计划用到的语法
- * （二级/三级/四级标题、表格、有序/无序列表、复选框、引用、分隔线、粗体、行内代码、链接、裸链接）。
+ * 极简 Markdown 渲染：只覆盖学习计划与教程用到的语法
+ * （二级/三级/四级标题、表格、有序/无序列表、复选框、引用、分隔线、代码块、粗体、行内代码、链接、裸链接）。
  * 不走通用解析器：规则少、样式可控、不会被用户内容里的奇怪字符搞崩。
  */
 
@@ -15,6 +16,7 @@ type Block =
   | { kind: 'ul'; items: string[] }
   | { kind: 'ol'; items: string[] }
   | { kind: 'quote'; text: string }
+  | { kind: 'code'; lang: string; text: string }
   | { kind: 'table'; head: string[]; rows: string[][] };
 
 function stripFrontMatter(src: string) {
@@ -48,6 +50,19 @@ function parse(src: string): Block[] {
     if (raw.startsWith('# ')) {
       // 页面自己有标题，正文的一级标题不再重复渲染
       i += 1;
+      continue;
+    }
+    if (raw.startsWith('```')) {
+      // 围栏代码块：原样保留内部缩进与空行，直到遇到收尾围栏。
+      const lang = raw.slice(3).trim();
+      const buf: string[] = [];
+      i += 1;
+      while (i < lines.length && !lines[i].trim().startsWith('```')) {
+        buf.push(lines[i]);
+        i += 1;
+      }
+      if (i < lines.length) i += 1;
+      blocks.push({ kind: 'code', lang, text: buf.join('\n') });
       continue;
     }
     if (raw.startsWith('#### ')) {
@@ -194,6 +209,50 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
+/** 深色等宽代码块：右上角一键复制，左上角标注语言。 */
+function CodeFence({ lang, text }: { lang: string; text: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // 剪贴板权限受限时静默失败
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-1.5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-muted font-mono text-[12px]">{lang}</span>
+        <button
+          type="button"
+          onClick={() => void handleCopy()}
+          aria-label="复制代码"
+          className="pill text-secondary hover:text-ink h-7 shrink-0 gap-1.5 px-2.5 text-[12px] font-medium"
+        >
+          {copied ? (
+            <>
+              <Check size={12} strokeWidth={2.4} className="text-success" />
+              已复制
+            </>
+          ) : (
+            <>
+              <Copy size={12} strokeWidth={1.8} />
+              复制
+            </>
+          )}
+        </button>
+      </div>
+      <pre className="overflow-x-auto rounded-[14px] bg-[#0b1120] px-3.5 py-3 font-mono text-[12.5px] leading-relaxed text-[#e2e8f0] sm:px-4 sm:py-3.5">
+        <code>{text.replace(/\s+$/, '')}</code>
+      </pre>
+    </div>
+  );
+}
+
 export function MarkdownDoc({ source }: { source: string }) {
   const blocks = parse(source);
   return (
@@ -228,6 +287,9 @@ export function MarkdownDoc({ source }: { source: string }) {
               {inline(block.text, key)}
             </p>
           );
+        }
+        if (block.kind === 'code') {
+          return <CodeFence key={key} lang={block.lang} text={block.text} />;
         }
         if (block.kind === 'quote') {
           return (

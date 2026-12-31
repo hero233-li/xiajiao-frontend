@@ -46,6 +46,9 @@ const TrackPage = lazy(() =>
 const PythonFdeStudioPage = lazy(() =>
   import('../pages/code/PythonFdeStudioPage').then((m) => ({ default: m.PythonFdeStudioPage })),
 );
+const JavaTutorialPage = lazy(() =>
+  import('../pages/code/JavaTutorialPage').then((m) => ({ default: m.JavaTutorialPage })),
+);
 const AiTrainerPage = lazy(() =>
   import('../pages/other/AiTrainerPage').then((m) => ({ default: m.AiTrainerPage })),
 );
@@ -333,6 +336,22 @@ export function App() {
                 note={CODE_TRACKS.ai.note}
                 topics={CODE_TRACKS.ai.topics}
               />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="/backend/java"
+          element={
+            <RequirePermission permission="code">
+              <JavaTutorialPage />
+            </RequirePermission>
+          }
+        />
+        <Route
+          path="/code/java"
+          element={
+            <RequirePermission permission="code">
+              <Navigate to="/backend/java" replace />
             </RequirePermission>
           }
         />

@@ -127,7 +127,10 @@ export const navGroups: NavGroup[] = [
         label: '后端提升',
         icon: Server,
         permission: 'code',
-        children: [{ to: '/backend/python', label: 'Python 提升', permission: 'code' }],
+        children: [
+          { to: '/backend/python', label: 'Python 提升', permission: 'code' },
+          { to: '/backend/java', label: 'Java 提升', permission: 'code' },
+        ],
       },
       {
         to: '/other/ai-trainer',
