@@ -296,6 +296,18 @@ export function App() {
           }
         />
         <Route
+          path="/backend/python"
+          element={
+            <RequirePermission permission="code">
+              <TrackPage
+                title={CODE_TRACKS.python.title}
+                note={CODE_TRACKS.python.note}
+                topics={CODE_TRACKS.python.topics}
+              />
+            </RequirePermission>
+          }
+        />
+        <Route
           path="/other/ai-trainer"
           element={
             <RequirePermission permission="other:ai-trainer">

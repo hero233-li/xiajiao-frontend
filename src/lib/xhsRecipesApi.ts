@@ -112,6 +112,15 @@ export interface XhsBoardCard {
   favorite?: boolean;
 }
 
+export interface XhsQueueStats {
+  loadedTotal: number;
+  pendingTotal: number;
+  loadedRecipe: number;
+  loadedNonRecipe: number;
+  totalAuthors: number;
+  dueAuthors: number;
+}
+
 export interface XhsBoardPage {
   category: string;
   label: string;
@@ -127,6 +136,7 @@ export interface XhsBoardPage {
   limit: number;
   total: number;
   hasMore: boolean;
+  queueStats?: XhsQueueStats | null;
 }
 
 export interface XhsBoardImportResult {

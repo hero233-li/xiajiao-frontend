@@ -25,6 +25,7 @@ import { useOpenNavDrawer } from '../app/NavDrawerContext';
 import { filterNavGroups } from '../app/nav';
 import { AdminPermissionsPanel } from '../components/AdminPermissionsPanel';
 import { AdminApkRolloutPanel } from '../components/AdminApkRolloutPanel';
+import { AdminXhsApiPanel } from '../components/AdminXhsApiPanel';
 import { getVisibleMobileTabs, useCustomVisibleTabIds } from '../lib/tabPreferences';
 
 type ProbeState = 'checking' | 'up' | 'warn' | 'down';
@@ -551,6 +552,7 @@ export function MyPage() {
         ) : null}
       </div>
 
+      {isAdmin ? <AdminXhsApiPanel /> : null}
       {!isApk && isAdmin ? <AdminPermissionsPanel /> : null}
       {!isApk && isAdmin ? <AdminApkRolloutPanel /> : null}
 

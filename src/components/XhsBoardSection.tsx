@@ -1,22 +1,23 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Heart, Loader2, RefreshCw } from 'lucide-react';
 import {
   xhsRecipesApi,
   type XhsBoardCard,
   type XhsBoardPage,
+  type XhsQueueStats,
 } from '../lib/xhsRecipesApi';
 import { recipesApi } from '../lib/recipesApi';
+import { useSession } from '../lib/useSession';
 
 export const XHS_BOARD_CATEGORIES = [
-  { key: 'latest', label: '最新' },
   { key: 'hot', label: '最热' },
-  { key: 'daily', label: '每日' },
-  { key: 'weekly', label: '每周' },
-  { key: 'monthly', label: '每月' },
+  { key: 'latest', label: '最新' },
 ] as const;
 
-type BoardCategory = (typeof XHS_BOARD_CATEGORIES)[number]['key'];
-const PAGE_SIZE = 10;
+const ADMIN_OTHER_CATEGORY = { key: 'other', label: '其他' } as const;
+
+type BoardCategory = 'hot' | 'latest' | 'other';
+const PAGE_SIZE = 20;
 
 type BoardState = {
   items: XhsBoardCard[];
@@ -29,6 +30,7 @@ type BoardState = {
   rankingNote: string;
   periodKey: string;
   message: string | null;
+  queueStats: XhsQueueStats | null;
   loading: boolean;
   loadingMore: boolean;
   rotating: boolean;
@@ -46,6 +48,7 @@ const EMPTY_STATE: BoardState = {
   rankingNote: '',
   periodKey: '',
   message: null,
+  queueStats: null,
   loading: false,
   loadingMore: false,
   rotating: false,
@@ -54,19 +57,10 @@ const EMPTY_STATE: BoardState = {
 
 /** 同一会话内缓存已加载的榜单，切 tab 回来不重复请求。 */
 const boardCache = new Map<BoardCategory, BoardState>();
-let lastCategory: BoardCategory = 'latest';
+let lastCategory: BoardCategory = 'hot';
 
 function sleep(ms: number) {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
-}
-
-function formatTime(value: string | null): string {
-  if (!value) return '';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '';
-  return `${date.getMonth() + 1}月${date.getDate()}日 ${String(date.getHours()).padStart(2, '0')}:${String(
-    date.getMinutes(),
-  ).padStart(2, '0')}`;
 }
 
 function mergeState(base: BoardState, page: XhsBoardPage, append: boolean): BoardState {
@@ -88,6 +82,7 @@ function mergeState(base: BoardState, page: XhsBoardPage, append: boolean): Boar
     rankingNote: page.rankingNote,
     periodKey: page.periodKey,
     message: page.message,
+    queueStats: page.queueStats ?? base.queueStats,
     loading: false,
     loadingMore: false,
     rotating: false,
@@ -101,7 +96,13 @@ interface Props {
 }
 
 export function XhsBoardSection({ onOpenNote, onFavoriteChanged }: Props) {
-  const [active, setActive] = useState<BoardCategory>(lastCategory);
+  const session = useSession();
+  const isAdmin = session?.user?.role === 'ADMIN';
+  const categories = useMemo(
+    () => (isAdmin ? [...XHS_BOARD_CATEGORIES, ADMIN_OTHER_CATEGORY] : [...XHS_BOARD_CATEGORIES]),
+    [isAdmin],
+  );
+  const [active, setActive] = useState<BoardCategory>(lastCategory === 'other' && !isAdmin ? 'hot' : lastCategory);
   const [states, setStates] = useState<Record<string, BoardState>>(() => {
     const initial: Record<string, BoardState> = {};
     boardCache.forEach((state, key) => {
@@ -155,6 +156,7 @@ export function XhsBoardSection({ onOpenNote, onFavoriteChanged }: Props) {
             label: data.label,
             rankingNote: data.rankingNote,
             periodKey: data.periodKey,
+            queueStats: data.queueStats ?? null,
             total: 0,
             hasMore: false,
           });
@@ -302,16 +304,17 @@ export function XhsBoardSection({ onOpenNote, onFavoriteChanged }: Props) {
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-[15px] font-semibold text-ink">小红书榜单</h2>
+          <h2 className="text-[15px] font-semibold text-ink">热度排行</h2>
           <p className="mt-1 text-[12px] leading-relaxed text-muted">
-            按发布时间与互动量估算，非官方榜单
+            {active === 'other'
+              ? '管理员可见 · 非菜谱内容（穿搭、旅游、日常等）'
+              : '已抓取的全部作品详情，按热度从高到低排序'}
           </p>
         </div>
         <div className="flex items-center gap-2">
-          {state.refreshedAt ? (
+          {state.total > 0 ? (
             <span className="text-[12px] text-muted" data-testid="xhs-board-refreshed">
-              更新于 {formatTime(state.refreshedAt)}
-              {state.stale ? '，当前为最近缓存' : ''}
+              共 {state.total} 条
             </span>
           ) : null}
           <button
@@ -331,8 +334,8 @@ export function XhsBoardSection({ onOpenNote, onFavoriteChanged }: Props) {
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label="小红书榜单维度">
-        {XHS_BOARD_CATEGORIES.map((cat) => {
+      <div className="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label="热度排行维度">
+        {categories.map((cat) => {
           const selected = cat.key === active;
           return (
             <button
@@ -383,6 +386,18 @@ export function XhsBoardSection({ onOpenNote, onFavoriteChanged }: Props) {
           </span>
         ) : null}
       </div>
+
+      {active === 'other' && state.queueStats ? (
+        <p
+          className="mt-3 rounded-[12px] bg-surface/80 px-3 py-2 text-[12px] leading-relaxed text-secondary"
+          data-testid="xhs-board-queue-stats"
+        >
+          当前队列：已加载 {state.queueStats.loadedTotal} 条，未加载 {state.queueStats.pendingTotal} 条；已加载菜谱 {state.queueStats.loadedRecipe} 条，非菜谱 {state.queueStats.loadedNonRecipe} 条
+          {state.queueStats.totalAuthors > 0
+            ? `（作者队列 ${state.queueStats.totalAuthors} 人，待同步 ${state.queueStats.dueAuthors} 人）`
+            : ''}
+        </p>
+      ) : null}
 
       {notice ? (
         <p

@@ -160,7 +160,7 @@ export const MOBILE_TABS: readonly MobileTabDef[] = [
     description: '学习路线、前端、后端与 AI 专题',
     permission: 'code',
     icon: Code2,
-    active: (p: string) => p.startsWith('/code'),
+    active: (p: string) => p.startsWith('/code') || p.startsWith('/backend'),
   },
   {
     id: 'ai-trainer',

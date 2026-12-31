@@ -315,6 +315,7 @@ export function XhsRecipeSheet({
   const [slide, setSlide] = useState(0);
   const [viewer, setViewer] = useState<number | null>(null);
   const [viewerZoom, setViewerZoom] = useState(1);
+  const [viewerSwipeX, setViewerSwipeX] = useState(0);
   const [videoFailed, setVideoFailed] = useState(false);
   const [tallImageNote, setTallImageNote] = useState(false);
   const [comments, setComments] = useState<XhsNoteComment[]>([]);
@@ -328,7 +329,15 @@ export function XhsRecipeSheet({
 
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const galleryRef = useRef<HTMLDivElement | null>(null);
   const viewerScrollRef = useRef<HTMLDivElement | null>(null);
+  const viewerTouchRef = useRef<{
+    startX: number;
+    startY: number;
+    startTime: number;
+    locked: 'h' | 'v' | null;
+    dx: number;
+  } | null>(null);
   const searchRunRef = useRef(0);
   const detailRunRef = useRef(0);
   /** 记录已经从后端刷新过一次视频流的 noteId，避免 onError 无限重试。 */
@@ -737,18 +746,43 @@ export function XhsRecipeSheet({
     return () => window.cancelAnimationFrame(frame);
   }, [open]);
 
-  // 打开大图或切图时回到 100% 并滚回顶部
+  // 打开大图或切图时回到 100%、重置滑动偏移并同步详情页轮播位置
   useEffect(() => {
-    if (viewer === null) return;
+    if (viewer === null) {
+      setViewerSwipeX(0);
+      viewerTouchRef.current = null;
+      return;
+    }
     setViewerZoom(1);
-    const frame = window.requestAnimationFrame(() => viewerScrollRef.current?.scrollTo({ top: 0, left: 0 }));
+    setViewerSwipeX(0);
+    setSlide(viewer);
+    const frame = window.requestAnimationFrame(() => {
+      viewerScrollRef.current?.scrollTo({ top: 0, left: 0 });
+      const gallery = galleryRef.current;
+      if (gallery && gallery.clientWidth > 0) {
+        gallery.scrollTo({ left: viewer * gallery.clientWidth });
+      }
+    });
     return () => window.cancelAnimationFrame(frame);
   }, [viewer]);
 
-  // Esc：大图 -> 详情 -> 关闭抽屉
+  // Esc：大图 -> 详情 -> 关闭抽屉；大图打开时支持键盘左右切图
   useEffect(() => {
     if (!open) return;
+    const imageCount = detail?.noteType !== 'video' ? (detail?.images?.length ?? 0) : 0;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (viewer !== null && imageCount > 1) {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          setViewer((viewer + imageCount - 1) % imageCount);
+          return;
+        }
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          setViewer((viewer + 1) % imageCount);
+          return;
+        }
+      }
       if (event.key !== 'Escape') return;
       event.preventDefault();
       if (viewer !== null) {
@@ -764,7 +798,7 @@ export function XhsRecipeSheet({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, view, viewer, onClose, backToList, initialNote]);
+  }, [open, view, viewer, detail?.noteType, detail?.images?.length, onClose, backToList, initialNote]);
 
   // 当前弹层层级：列表 1 -> 做法详情 2 -> 大图预览 3；榜单直达无列表层，详情 1 -> 大图 2。
   const overlayDepth = !open
@@ -1382,6 +1416,7 @@ export function XhsRecipeSheet({
                     <div className={`flex flex-col gap-1.5${tallTextFirst ? ' order-5' : ''}`}>
                       <div className="relative overflow-hidden rounded-[18px]">
                         <div
+                          ref={galleryRef}
                           data-testid="xhs-gallery"
                           className="flex snap-x snap-mandatory overflow-x-auto"
                           style={{ scrollbarWidth: 'none' }}
@@ -1590,41 +1625,139 @@ export function XhsRecipeSheet({
           aria-modal="true"
           aria-label="查看大图"
           onClick={() => setViewer(null)}
-          className="fixed inset-0 z-[95] flex flex-col bg-black text-white"
+          className="fixed inset-0 z-[95] flex flex-col bg-black/95 text-white select-none"
         >
           <div
-            className="flex items-center justify-between px-4 py-3 text-white"
+            className="relative z-10 flex shrink-0 items-center justify-between px-4 py-3 text-white"
             style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))' }}
             onClick={(event) => event.stopPropagation()}
           >
-            <span className="text-[13px]">
+            <span className="text-[13px] tabular-nums">
               {viewer + 1} / {detailImages.length}
             </span>
             <button
               type="button"
               aria-label="关闭大图"
               onClick={() => setViewer(null)}
-              className="grid size-9 place-items-center rounded-full bg-white/15"
+              className="grid size-9 place-items-center rounded-full bg-white/15 hover:bg-white/25"
             >
               <X size={17} />
             </button>
           </div>
-          <div
-            ref={viewerScrollRef}
-            data-testid="xhs-viewer-scroll"
-            className="min-h-0 flex-1 overflow-auto overscroll-contain"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <img
-              src={detailImages[viewer].url}
-              alt={`${detail?.title ?? ''} 图片 ${viewer + 1}`}
-              data-testid="xhs-viewer-image"
-              className="mx-auto block h-auto max-w-none"
-              style={{ width: `${viewerZoom * 100}%` }}
-            />
+          <div className="relative min-h-0 flex-1">
+            {detailImages.length > 1 ? (
+              <>
+                <button
+                  type="button"
+                  aria-label="上一张"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setViewer((viewer + detailImages.length - 1) % detailImages.length);
+                  }}
+                  className="hidden sm:grid absolute top-1/2 left-4 z-10 size-11 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/25"
+                >
+                  <ChevronLeft size={22} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="下一张"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setViewer((viewer + 1) % detailImages.length);
+                  }}
+                  className="hidden sm:grid absolute top-1/2 right-4 z-10 size-11 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/25"
+                >
+                  <ChevronRight size={22} />
+                </button>
+              </>
+            ) : null}
+            <div
+              ref={viewerScrollRef}
+              data-testid="xhs-viewer-scroll"
+              className={`h-full w-full overscroll-contain ${viewerZoom > 1 ? 'overflow-auto' : 'overflow-hidden'}`}
+              style={{ touchAction: viewerZoom > 1 ? 'pan-x pan-y pinch-zoom' : 'pan-y' }}
+              onTouchStart={(event) => {
+                if (detailImages.length <= 1 || viewerZoom > 1.01 || event.touches.length !== 1) {
+                  viewerTouchRef.current = null;
+                  return;
+                }
+                const t = event.touches[0];
+                viewerTouchRef.current = {
+                  startX: t.clientX,
+                  startY: t.clientY,
+                  startTime: Date.now(),
+                  locked: null,
+                  dx: 0,
+                };
+              }}
+              onTouchMove={(event) => {
+                const st = viewerTouchRef.current;
+                if (!st || event.touches.length !== 1) return;
+                const t = event.touches[0];
+                const dx = t.clientX - st.startX;
+                const dy = t.clientY - st.startY;
+                if (st.locked === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+                  st.locked = Math.abs(dx) > Math.abs(dy) * 1.1 ? 'h' : 'v';
+                }
+                if (st.locked === 'h') {
+                  st.dx = dx;
+                  setViewerSwipeX(dx);
+                }
+              }}
+              onTouchEnd={() => {
+                const st = viewerTouchRef.current;
+                viewerTouchRef.current = null;
+                if (!st || st.locked !== 'h') {
+                  setViewerSwipeX(0);
+                  return;
+                }
+                const elapsed = Date.now() - st.startTime;
+                const triggered = Math.abs(st.dx) >= 50 || (Math.abs(st.dx) >= 24 && elapsed < 260);
+                setViewerSwipeX(0);
+                if (triggered && detailImages.length > 1) {
+                  if (st.dx < 0) setViewer((viewer + 1) % detailImages.length);
+                  else setViewer((viewer + detailImages.length - 1) % detailImages.length);
+                }
+              }}
+              onTouchCancel={() => {
+                viewerTouchRef.current = null;
+                setViewerSwipeX(0);
+              }}
+            >
+              <div
+                className="flex min-h-full min-w-full items-center justify-center p-2"
+                style={
+                  viewerSwipeX !== 0
+                    ? { transform: `translate3d(${viewerSwipeX}px, 0, 0)` }
+                    : { transform: 'translate3d(0, 0, 0)', transition: 'transform 180ms ease-out' }
+                }
+              >
+                <img
+                  src={detailImages[viewer].url}
+                  alt={`${detail?.title ?? ''} 图片 ${viewer + 1}`}
+                  data-testid="xhs-viewer-image"
+                  draggable={false}
+                  onClick={(event) => event.stopPropagation()}
+                  onDoubleClick={(event) => {
+                    event.stopPropagation();
+                    setViewerZoom((z) => (z > 1 ? 1 : 2));
+                  }}
+                  className={
+                    viewerZoom > 1
+                      ? 'block h-auto max-w-none shrink-0'
+                      : 'block max-h-[calc(100dvh-136px)] max-w-full h-auto w-auto object-contain'
+                  }
+                  style={
+                    viewerZoom > 1
+                      ? { width: `min(${viewerZoom * 100}%, ${viewerZoom * 900}px)` }
+                      : undefined
+                  }
+                />
+              </div>
+            </div>
           </div>
           <div
-            className="flex items-center justify-center gap-3 px-4 py-3"
+            className="relative z-10 flex shrink-0 items-center justify-center gap-3 px-4 py-3"
             style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom, 0px))' }}
             onClick={(event) => event.stopPropagation()}
           >
@@ -1633,7 +1766,7 @@ export function XhsRecipeSheet({
                 type="button"
                 aria-label="上一张"
                 onClick={() => setViewer((viewer + detailImages.length - 1) % detailImages.length)}
-                className="grid size-10 place-items-center rounded-full bg-white/15"
+                className="grid size-10 place-items-center rounded-full bg-white/15 hover:bg-white/25"
               >
                 <ChevronLeft size={20} />
               </button>
@@ -1643,7 +1776,7 @@ export function XhsRecipeSheet({
               aria-label="缩小图片"
               disabled={viewerZoom <= 1}
               onClick={() => setViewerZoom((value) => Math.max(1, Math.round((value - 0.5) * 10) / 10))}
-              className="grid size-10 place-items-center rounded-full bg-white/15 text-[20px] disabled:opacity-35"
+              className="grid size-10 place-items-center rounded-full bg-white/15 text-[20px] hover:bg-white/25 disabled:opacity-35"
             >
               −
             </button>
@@ -1655,7 +1788,7 @@ export function XhsRecipeSheet({
               aria-label="放大图片"
               disabled={viewerZoom >= 4}
               onClick={() => setViewerZoom((value) => Math.min(4, Math.round((value + 0.5) * 10) / 10))}
-              className="grid size-10 place-items-center rounded-full bg-white/15 text-[20px] disabled:opacity-35"
+              className="grid size-10 place-items-center rounded-full bg-white/15 text-[20px] hover:bg-white/25 disabled:opacity-35"
             >
               +
             </button>
@@ -1664,7 +1797,7 @@ export function XhsRecipeSheet({
                 type="button"
                 aria-label="下一张"
                 onClick={() => setViewer((viewer + 1) % detailImages.length)}
-                className="grid size-10 place-items-center rounded-full bg-white/15"
+                className="grid size-10 place-items-center rounded-full bg-white/15 hover:bg-white/25"
               >
                 <ChevronRight size={20} />
               </button>
