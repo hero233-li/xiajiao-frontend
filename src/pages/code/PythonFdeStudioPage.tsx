@@ -39,6 +39,12 @@ import type { PyRunResult, PyodideStatus } from '../../lib/pyodideRunner';
 import { STORY_DAYS, BUG_CASES } from '../../data/pythonTutorial/fdeCases';
 import type { StoryDay, BugCase } from '../../data/pythonTutorial/fdeCases';
 import { WORK_READINESS_MAP } from '../../data/pythonTutorial/workReadiness';
+import { getDesktopBridge } from '../../lib/desktopBridge';
+import type {
+  ExternalReviewPayload,
+  FileChangedPayload,
+  RunLocalResult,
+} from '../../lib/desktopBridge';
 
 /* ------------------------------ 数据装配 ------------------------------ */
 
@@ -169,6 +175,155 @@ function errorSummary(error: string): string {
   return lines.length > 0 ? lines[lines.length - 1].trim() : '未知错误';
 }
 
+/* ------------------------------ 桌面端：PyCharm 联动 ------------------------------ */
+
+/** 扫出匹配某个特征的行号（1 起，注释行不算）。 */
+function matchLines(source: string, pattern: RegExp): number[] {
+  const hits: number[] = [];
+  source.split('\n').forEach((line, index) => {
+    if (line.trim().startsWith('#')) return;
+    if (pattern.test(line)) hits.push(index + 1);
+  });
+  return hits;
+}
+
+/**
+ * 给 PyCharm / IDEA 推过来的代码做一次「资深同事式」的自动 Code Review。
+ * 纯函数：只吃 payload，吐一段能直接贴进导师对话、带行号的点评。
+ */
+function reviewExternalCode(payload: ExternalReviewPayload): string {
+  const code = (payload.code ?? '').replace(/\r\n/g, '\n');
+  const allLines = code.split('\n');
+  const effective = allLines.filter((line) => {
+    const text = line.trim();
+    return text.length > 0 && !text.startsWith('#');
+  });
+  const fileName = payload.fileName || '未命名文件';
+  const bytes = payload.bytes > 0 ? payload.bytes : code.length;
+  const note = payload.note ? `，你留的备注是「${payload.note}」` : '';
+  const head = `收到你从 ${fileName} 推过来的代码${note}（有效代码 ${effective.length} 行 / ${bytes} 字节）。我按我们组 Review 的老规矩过了一遍：`;
+
+  if (effective.length === 0) {
+    return `${head}\n\n里面全是空行和注释，没东西可评。先把实现写出来，再在 PyCharm 里推一次给我。`;
+  }
+
+  const findings: string[] = [];
+
+  // 1) 裸 except：吞掉异常，线上就变成「查不到原因的黑洞」
+  const bareExcept = matchLines(code, /^\s*except\s*:/);
+  if (bareExcept.length > 0) {
+    findings.push(
+      `第 ${bareExcept.join('、')} 行是裸 \`except:\` —— 它会连 Ctrl+C 和真正的 Bug 一起吞掉，出事了没人知道。改成 \`except Exception as exc:\` 并把 exc 记进日志，能不捕获就别捕获。`,
+    );
+  }
+
+  // 2) 拿 print 当日志用
+  const printLines = matchLines(code, /(^|[^\w.])print\s*\(/);
+  const usesLogging = /\b(?:import|from)\s+logging\b|logging\.getLogger|logger\.(?:debug|info|warning|error)/.test(
+    code,
+  );
+  if (printLines.length > 0 && !usesLogging) {
+    findings.push(
+      `第 ${printLines.join('、')} 行用 print 在打日志（一共 ${printLines.length} 处），而且整个文件没 import logging。线上要的是 \`logging.basicConfig(level=logging.INFO)\` + \`logger.info(...)\`，带时间戳、级别和模块名，排查才有的查。`,
+    );
+  }
+
+  // 3) 函数缺返回值类型注解
+  const untypedDefs: number[] = [];
+  allLines.forEach((line, index) => {
+    const text = line.trim();
+    if (text.startsWith('#')) return;
+    if (!/^(?:async\s+)?def\s+[A-Za-z_]\w*\s*\(/.test(text)) return;
+    if (text.includes('->') || !/:\s*$/.test(text)) return; // 已注解，或多行签名先放过
+    untypedDefs.push(index + 1);
+  });
+  if (untypedDefs.length > 0) {
+    findings.push(
+      `第 ${untypedDefs.join('、')} 行的函数只写了参数、没写返回值注解。加上 \`-> dict[str, int]\` 这类注解，IDE 和 mypy 才能真帮你抓类型错。`,
+    );
+  }
+
+  // 4) 疑似硬编码密钥
+  const secretLines = matchLines(
+    code,
+    /sk-[A-Za-z0-9_-]{12,}|(api[_-]?key|secret|token|password)\s*[:=]\s*['"][^'"]{6,}['"]/i,
+  );
+  if (secretLines.length > 0) {
+    findings.push(
+      `🚨 第 ${secretLines.join('、')} 行疑似把密钥写死在代码里。立刻删掉，改成 \`os.environ["OPENAI_API_KEY"]\` 或读 .env；这种密钥一旦提交过就视为已泄漏，要去后台吊销重建。`,
+    );
+  }
+
+  // 5) 遗留 TODO
+  const todoLines = matchLines(code, /(#|\/\/)\s*(TODO|FIXME|XXX)/);
+  if (todoLines.length > 0) {
+    findings.push(
+      `第 ${todoLines.join('、')} 行留着 TODO/FIXME。合进主线前要么补掉，要么转成工单并写上编号，别把待办埋在代码里。`,
+    );
+  }
+
+  const parts: string[] = [head];
+
+  if (findings.length === 0) {
+    parts.push(
+      '整体干净：没有裸 except、没有拿 print 当日志、函数都带返回注解、也没留 TODO 和明文密钥。这份我愿意给你 approve 👍',
+    );
+  } else {
+    parts.push(`拎出 ${findings.length} 处值得改的地方，按优先级排：\n${findings.map((item, i) => `${i + 1}. ${item}`).join('\n')}`);
+  }
+
+  if (effective.length > 120) {
+    parts.push(
+      `另外这个文件 ${effective.length} 行非空代码，一屏半都放不下了：把「准备数据 / 校验 / 主流程」拆成三个小函数，Review 的人才看得动。`,
+    );
+  } else if (effective.length < 8) {
+    parts.push(`只有 ${effective.length} 行非空代码，是不是还没写完就推过来了？`);
+  }
+
+  parts.push('改完在 PyCharm 里 Cmd+S 保存，我这边监听会立刻拿到新版本，顺手跑一遍本机真机判题。');
+
+  return parts.join('\n\n');
+}
+
+/** 把判题脚本包成一个 `python3 test_solution.py` 就能直接跑的本机脚本。 */
+function buildTestSolutionSource(testCode: string): string {
+  const body = testCode.trim().length > 0 ? testCode.trim() : 'assert True  # 这一关暂时没有判题脚本';
+  return [
+    '# 由「小焦 · Python 学习模式」自动生成的本机判题脚本，别手改（下次打开会覆盖）。',
+    '# 用法：在本目录执行  python3 test_solution.py',
+    'import solution  # noqa: F401  —— 被评测的实现写在 solution.py',
+    '',
+    '# 把 solution.py 里的函数 / 常量注入本脚本命名空间，判题断言就能直接调它们。',
+    'for _name, _value in list(vars(solution).items()):',
+    '    if not _name.startswith("__"):',
+    '        globals()[_name] = _value',
+    '',
+    '# ------------------------------ 判题脚本 ------------------------------',
+    body,
+    '',
+  ].join('\n');
+}
+
+/** 本机 RunLocalResult → 页面统一的 PyRunResult（终端渲染 / 判题结论都用它）。 */
+function toPyRunResult(local: RunLocalResult): PyRunResult {
+  const stdout = local.stdout ?? '';
+  const stderr = local.stderr ?? '';
+  const ok = Boolean(local.ok) && local.exitCode === 0 && !local.timedOut;
+  const error = ok
+    ? ''
+    : local.error ||
+      (local.timedOut
+        ? `本机执行超时被强杀${local.signal ? `（signal=${local.signal}）` : ''}：八成是死循环或卡在 input() 上。`
+        : stderr.trim() || `本机 python 进程退出码 ${local.exitCode ?? 'null'}`);
+  return {
+    ok,
+    stdout,
+    stderr,
+    error: error || undefined,
+    durationMs: local.durationMs ?? 0,
+  };
+}
+
 /* ------------------------------ 对话模型 ------------------------------ */
 
 type WorkMode = 'accuse' | 'fix' | 'scratch' | 'readiness' | 'bonus';
@@ -254,6 +409,12 @@ export function PythonFdeStudioPage() {
   const [judging, setJudging] = useState(false);
   const [status, setStatus] = useState<PyodideStatus>(() => getPyodideStatus());
   const [copied, setCopied] = useState(false);
+  // 桌面端（Electron）专属状态：普通浏览器里 desktop 恒为 null，这些状态永远不参与渲染。
+  const [ideWatching, setIdeWatching] = useState(false);
+  const [ideDir, setIdeDir] = useState<string | null>(null);
+  const [ideBusy, setIdeBusy] = useState(false);
+  const desktop = useMemo(() => getDesktopBridge(), []);
+  const runLocalRef = useRef<(codeOverride?: string) => Promise<void>>(async () => {});
 
   const chatRef = useRef<HTMLDivElement | null>(null);
   const areaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -787,6 +948,246 @@ export function PythonFdeStudioPage() {
     }
   }, []);
 
+  /* ---------------- 桌面端：PyCharm 联动 + 保存自动真机判题 ---------------- */
+
+  /** 当前模式下真正要跑的判题脚本（和 execute 同一套取值逻辑）。 */
+  const currentTestCode = useMemo(() => {
+    if (mode === 'scratch') return readiness?.scratch.testCode ?? bugCase.testCode;
+    if (mode === 'bonus') return day.bonus.testCode;
+    return bugCase.testCode;
+  }, [bugCase, day.bonus, mode, readiness]);
+
+  /** 写进 ~/xiajiao-labs/<labId>/README.md 的工单说明与验收要求。 */
+  const buildLabReadme = useCallback((): string => {
+    const requirement =
+      mode === 'scratch' && readiness
+        ? [
+            `从 0 手写：${readiness.scratch.title}`,
+            '',
+            readiness.scratch.spec,
+            '',
+            '验收条件：',
+            ...readiness.scratch.requirements.map((item) => `- [ ] ${item}`),
+          ]
+        : mode === 'bonus'
+          ? [day.bonus.title, '', day.bonus.prompt]
+          : [
+              `把 solution.py 里第 ${bugCase.suspectLines.join('、')} 行的问题改掉，让 test_solution.py 的断言全绿。`,
+              '',
+              `线索：${bugCase.clue}`,
+            ];
+    return `${[
+      `# ${day.taskNo} · ${day.subject}`,
+      '',
+      `- 工单来源：${day.from}`,
+      `- 优先级：${day.priority}`,
+      `- 关卡：Day ${day.day}（chapterId: ${day.chapterId}）`,
+      '',
+      '## 工单背景',
+      day.brief,
+      '',
+      '## 线上现象',
+      ...bugCase.symptom.map((line) => `- \`${line}\``),
+      '',
+      '## 你要做的',
+      ...requirement,
+      '',
+      '## 验收命令',
+      '```bash',
+      'python3 test_solution.py',
+      '```',
+      '',
+      '改完在 PyCharm 里按 Cmd+S 保存，小焦会自动跑一遍本机真机判题并把结果发到导师对话里。',
+      '',
+    ].join('\n')}`;
+  }, [bugCase, day, mode, readiness]);
+
+  const buildLabFiles = useCallback(
+    (codeOverride?: string): Record<string, string> => ({
+      'README.md': buildLabReadme(),
+      'solution.py': codeOverride ?? code,
+      'test_solution.py': buildTestSolutionSource(currentTestCode),
+    }),
+    [buildLabReadme, code, currentTestCode],
+  );
+
+  /** 把当前关卡工程丢进 PyCharm，并开启 solution.py 的保存监听。 */
+  const openInPyCharm = useCallback(async (): Promise<void> => {
+    if (!desktop || ideBusy) return;
+    setIdeBusy(true);
+    try {
+      const opened = await desktop.openInIde({
+        labId: day.chapterId,
+        ide: 'pycharm',
+        files: buildLabFiles(),
+      });
+      if (!opened.ok) {
+        pushMentor(
+          `PyCharm 没打开成功：${opened.message || '未知原因'}\n文件已经准备好放在 ${opened.labDir}，你可以自己用 PyCharm 打开这个目录；只想先看结果的话点「本机真机跑」。`,
+        );
+        return;
+      }
+      const watched = await desktop.watchLab({ labId: day.chapterId, files: ['solution.py'] });
+      setIdeWatching(Boolean(watched.watching));
+      setIdeDir(opened.labDir);
+      const kept = (opened.skipped ?? []).map((item) => item.file);
+      pushMentor(
+        `${day.taskNo} 的工程已经丢进 PyCharm 了：\n${opened.labDir}\n里面三个文件 —— README.md 是工单与验收要求，solution.py 是你现在的实现，test_solution.py 是判题脚本。\n改完 solution.py 按 Cmd+S 保存，我这边正在监听，保存的一瞬间会自动用本机 python3 跑一遍真机判题，结果直接发到这个对话里。\n${
+          kept.length > 0 ? `（这些文件保留了你本地的改动没覆盖：${kept.join('、')}）\n` : ''
+        }想让我评审你在 PyCharm 里写的其他文件：点上面的「快捷键配置」，配好 External Tool 就能选中代码一键推给我。`,
+      );
+    } catch (error) {
+      pushMentor(
+        `跟桌面端通信失败了：${error instanceof Error ? error.message : String(error)}\n确认你是从「小焦桌面端」打开的 —— 普通浏览器里没有本机能力。`,
+      );
+    } finally {
+      setIdeBusy(false);
+    }
+  }, [buildLabFiles, day.chapterId, day.taskNo, desktop, ideBusy, pushMentor]);
+
+  /** 直接用本机 python3 跑 test_solution.py（真机判题，不进浏览器沙箱）。 */
+  const runLocalNative = useCallback(
+    async (codeOverride?: string): Promise<void> => {
+      if (!desktop) return;
+      if (running) return;
+      const source = codeOverride ?? code;
+      const testSource = buildTestSolutionSource(currentTestCode);
+      setRunning(true);
+      setResult(null);
+      try {
+        // 先把 ~/xiajiao-labs/<labId> 里的文件对齐到当前编辑器内容。
+        // 磁盘一致就不落盘（openInIde 会把 PyCharm 唤到前台，能省则省）。
+        const [diskSolution, diskTest] = await Promise.all([
+          desktop.readFile({ labId: day.chapterId, fileName: 'solution.py' }),
+          desktop.readFile({ labId: day.chapterId, fileName: 'test_solution.py' }),
+        ]);
+        const needSync =
+          !diskSolution.exists ||
+          (diskSolution.content ?? '') !== source ||
+          !diskTest.exists ||
+          (diskTest.content ?? '') !== testSource;
+        if (needSync) {
+          const synced = await desktop.openInIde({
+            labId: day.chapterId,
+            ide: 'pycharm',
+            files: { 'solution.py': source, 'test_solution.py': testSource, 'README.md': buildLabReadme() },
+            overwriteExisting: true,
+          });
+          if (synced.labDir) setIdeDir(synced.labDir);
+        }
+
+        const local = await desktop.runLocal({
+          labId: day.chapterId,
+          runtime: 'python',
+          entryFile: 'test_solution.py',
+        });
+        const next = toPyRunResult(local);
+        setResult(next);
+
+        if (next.ok) {
+          if (mode === 'scratch') markScratchPassed(day.day);
+          else if (mode !== 'bonus') markShipped(day.day);
+          pushMentor(
+            `🖥️ 本机真机判题通过（python3 test_solution.py，退出码 0，${next.durationMs} 毫秒）—— 这是真在你本机 Python 上跑的，不是浏览器里模拟的。\n${
+              mode === 'scratch'
+                ? '「从 0 手写」这关的边界断言在本机全绿，硬核能力认证拿到手。'
+                : mode === 'bonus'
+                  ? '加餐的真机断言也过了，这套写法你拿下了。'
+                  : `${day.taskNo} 在本机跑通了，左边的监控面板已经翻成上线绿。`
+            }`,
+          );
+          return;
+        }
+
+        const error = next.error || next.stderr;
+        pushMentor(
+          `本机跑挂了：${errorSummary(error)}\n${friendlyHint(error)}\n改完在 PyCharm 里 Cmd+S 保存（或点「本机真机跑」）我立刻重跑。`,
+        );
+      } catch (error) {
+        pushMentor(
+          `本机执行出错了：${error instanceof Error ? error.message : String(error)}\n检查一下本机有没有 python3，或者点「在 PyCharm 打开」重新落一次文件。`,
+        );
+      } finally {
+        setRunning(false);
+      }
+    },
+    [
+      buildLabReadme,
+      code,
+      currentTestCode,
+      day,
+      desktop,
+      markScratchPassed,
+      markShipped,
+      mode,
+      pushMentor,
+      running,
+    ],
+  );
+
+  useEffect(() => {
+    runLocalRef.current = runLocalNative;
+  }, [runLocalNative]);
+
+  /** 告诉用户怎么在 PyCharm 里配 External Tool，把选中代码一键推到本机 /review。 */
+  const showExternalToolGuide = useCallback(async (): Promise<void> => {
+    if (!desktop) return;
+    try {
+      const guide = await desktop.getExternalToolGuide();
+      const endpoint = guide.endpoint || 'http://127.0.0.1:17890/review';
+      const tool = guide.externalTools.find((item) => item.ide === 'PyCharm') ?? guide.externalTools[0];
+      pushMentor(
+        `想在 PyCharm 里选中一段代码就丢给我评审，配一次 External Tool 就行（推送地址 ${endpoint}）：\n` +
+          `1) PyCharm → Preferences（Cmd+,）→ Tools → External Tools → 点「+」；\n` +
+          `2) Name：${tool?.name ?? '小焦：发送当前文件评审'}\n` +
+          `3) Program：${tool?.program ?? '/usr/bin/curl'}\n` +
+          `4) Arguments（整行粘贴）：\n${tool?.parameters ?? `-sS -X POST ${endpoint} -H "Content-Type: application/json" --data-binary "@$FilePath$"`}\n` +
+          `5) Working directory：${tool?.workingDirectory ?? '$FileDir$'}，把 Open console 勾掉；\n` +
+          `6) 保存后回到编辑器，右键 → External Tools → ${guide.groupName ?? '小焦'} → ${
+            tool?.name ?? '小焦：发送当前文件评审'
+          }，代码就推到 ${endpoint}，我这边立刻点评。\n` +
+          `连不通先看健康检查：${guide.healthUrl}\n` +
+          `不想配也行，直接把文件贴到下面输入框发我。`,
+      );
+    } catch (error) {
+      pushMentor(
+        `拿不到 External Tools 配置指南：${error instanceof Error ? error.message : String(error)}\n手写一份也行：Program 填 /usr/bin/curl，Arguments 填 -sS -X POST http://127.0.0.1:17890/review -H "Content-Type: application/json" --data-binary "@$FilePath$"。`,
+      );
+    }
+  }, [desktop, pushMentor]);
+
+  // 桌面端事件订阅：保存自动判题 + PyCharm 推送自动评审。切 Day / 卸载时全部清干净，防止泄漏。
+  useEffect(() => {
+    if (!desktop) return;
+    const offFileChanged = desktop.onFileChanged((payload: FileChangedPayload) => {
+      if (payload.labId !== day.chapterId) return;
+      if (payload.fileName !== 'solution.py') return;
+      setCode(payload.content);
+      pushMentor(
+        `看到你在 PyCharm 里保存 solution.py 了（${payload.size} 字节），同步进右边编辑器，我这就拿本机 python3 跑一遍真机判题…`,
+      );
+      void runLocalRef.current(payload.content);
+    });
+    const offExternalReview = desktop.onExternalReview((payload: ExternalReviewPayload) => {
+      pushMentor(reviewExternalCode(payload), [
+        {
+          kind: 'snippet',
+          code: payload.code,
+          caption: `PyCharm 推送 · ${payload.fileName || '未命名文件'}${
+            payload.note ? ` · ${payload.note}` : ''
+          }`,
+        },
+      ]);
+    });
+    return () => {
+      offFileChanged();
+      offExternalReview();
+      void desktop.stopWatch();
+      setIdeWatching(false);
+      setIdeDir(null);
+    };
+  }, [day.chapterId, desktop, pushMentor]);
+
   const modeLabel = WORK_MODES.find((item) => item.key === mode)?.label ?? '';
 
   return (
@@ -1088,6 +1489,50 @@ export function PythonFdeStudioPage() {
               {bugCase.caseNo} · Day {day.day}
             </span>
           </div>
+
+          {/* PyCharm 联动工具条：只有桌面端（Electron）才有本机能力，普通浏览器里整条不渲染 */}
+          {desktop ? (
+            <div className="hairline-b flex flex-none flex-wrap items-center gap-2 px-3.5 py-2">
+              <span className="text-secondary inline-flex flex-none items-center gap-1.5 text-[11.5px] font-medium">
+                <Laptop size={13} strokeWidth={2} />
+                PyCharm 联动
+              </span>
+              <button
+                type="button"
+                onClick={() => void openInPyCharm()}
+                disabled={ideBusy}
+                className="pill px-2.5 py-1 text-[12px] disabled:opacity-50"
+              >
+                <Terminal size={12} strokeWidth={2} />
+                在 PyCharm 打开
+              </button>
+              <button
+                type="button"
+                onClick={() => void runLocalNative()}
+                disabled={running || ideBusy}
+                className="pill px-2.5 py-1 text-[12px] disabled:opacity-50"
+              >
+                <Play size={12} strokeWidth={2} />
+                本机真机跑
+              </button>
+              <span
+                className="text-muted inline-flex flex-none items-center gap-1.5 text-[11.5px]"
+                title={ideDir ?? undefined}
+              >
+                <span
+                  className={`inline-block size-1.5 flex-none rounded-full ${ideWatching ? 'bg-success' : 'bg-muted'}`}
+                />
+                {ideWatching ? '监听中 · Cmd+S 自动判题' : '未监听'}
+              </span>
+              <button
+                type="button"
+                onClick={() => void showExternalToolGuide()}
+                className="pill ml-auto px-2.5 py-1 text-[11.5px]"
+              >
+                快捷键配置
+              </button>
+            </div>
+          ) : null}
 
           {mode === 'accuse' ? (
             <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto px-3.5 py-3">
