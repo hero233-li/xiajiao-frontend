@@ -16,7 +16,7 @@ const ROUTE_LOADERS: Array<[string, () => Promise<unknown>]> = [
   ['/recipes', () => import('../pages/RecipesPage')],
   ['/code/roadmap', () => import('../pages/code/RoadmapPage')],
   ['/code/', () => import('../pages/code/TrackPage')],
-  ['/backend/', () => import('../pages/code/PythonTutorialPage')],
+  ['/backend/', () => import('../pages/code/PythonFdeStudioPage')],
   ['/other/ai-trainer', () => import('../pages/other/AiTrainerPage')],
   ['/ai', () => import('../pages/AiPage')],
   ['/me', () => import('../pages/MyPage')],

@@ -1,9 +1,9 @@
 import { Suspense, lazy, type ReactNode } from 'react';
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { ShieldAlert } from 'lucide-react';
+import { Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { RefreshCw, ShieldAlert } from 'lucide-react';
 import { AppShell } from './AppShell';
 import { useSession } from '../lib/useSession';
-import { useAccess } from '../lib/permissions';
+import { refreshAccess, useAccess } from '../lib/permissions';
 import { CODE_TRACKS } from '../data/codeTracks';
 import { RouteFallback } from '../components/RouteFallback';
 
@@ -43,8 +43,8 @@ const RoadmapPage = lazy(() =>
 const TrackPage = lazy(() =>
   import('../pages/code/TrackPage').then((m) => ({ default: m.TrackPage })),
 );
-const PythonTutorialPage = lazy(() =>
-  import('../pages/code/PythonTutorialPage').then((m) => ({ default: m.PythonTutorialPage })),
+const PythonFdeStudioPage = lazy(() =>
+  import('../pages/code/PythonFdeStudioPage').then((m) => ({ default: m.PythonFdeStudioPage })),
 );
 const AiTrainerPage = lazy(() =>
   import('../pages/other/AiTrainerPage').then((m) => ({ default: m.AiTrainerPage })),
@@ -67,6 +67,44 @@ function RequireAuth() {
     return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
   }
   return <AppShell />;
+}
+
+/**
+ * 只做登录校验、不套 AppShell 的裸布局：
+ * 给需要 100% 宽屏的专注页面（如 Python 编程学习模式）使用。
+ */
+function RequireAuthBare() {
+  const session = useSession();
+  const location = useLocation();
+  const access = useAccess();
+  if (!session) {
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
+  }
+  if (access.status === 'idle' || access.status === 'loading') {
+    return (
+      <div className="min-h-dvh px-4 py-5 sm:px-6 lg:px-8">
+        <RouteFallback />
+      </div>
+    );
+  }
+  if (access.status === 'error') {
+    return (
+      <main className="flex min-h-dvh items-center justify-center px-4">
+        <div className="glass flex w-full max-w-[380px] flex-col items-center gap-3 p-6 text-center">
+          <h1 className="page-title">权限校验失败</h1>
+          <p className="text-secondary text-[13px]">{access.error || '无法从服务端读取权限配置'}</p>
+          <button
+            type="button"
+            onClick={() => void refreshAccess(true)}
+            className="pill pill--solid mt-2 min-h-11 px-5 text-[13px]"
+          >
+            <RefreshCw size={15} strokeWidth={1.8} /> 重试
+          </button>
+        </div>
+      </main>
+    );
+  }
+  return <Outlet />;
 }
 
 function ForbiddenView({ title = '无访问权限', note = '当前账号未开通该页面或考试模块的权限。' }: { title?: string; note?: string }) {
@@ -299,14 +337,6 @@ export function App() {
           }
         />
         <Route
-          path="/backend/python"
-          element={
-            <RequirePermission permission="code">
-              <PythonTutorialPage />
-            </RequirePermission>
-          }
-        />
-        <Route
           path="/other/ai-trainer"
           element={
             <RequirePermission permission="other:ai-trainer">
@@ -378,6 +408,17 @@ export function App() {
           }
         />
         <Route path="*" element={<NotFound />} />
+      </Route>
+      {/* 全屏专注页面：有登录态但没有左侧主菜单栏 */}
+      <Route element={<RequireAuthBare />}>
+        <Route
+          path="/backend/python"
+          element={
+            <RequirePermission permission="code">
+              <PythonFdeStudioPage />
+            </RequirePermission>
+          }
+        />
       </Route>
       </Routes>
     </Suspense>
