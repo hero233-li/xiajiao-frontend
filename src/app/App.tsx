@@ -431,6 +431,14 @@ export function App() {
       {/* 全屏专注页面：有登录态但没有左侧主菜单栏 */}
       <Route element={<RequireAuthBare />}>
         <Route
+          path="/backend"
+          element={
+            <RequirePermission permission="code">
+              <Navigate to="/backend/python" replace />
+            </RequirePermission>
+          }
+        />
+        <Route
           path="/backend/python"
           element={
             <RequirePermission permission="code">

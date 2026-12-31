@@ -123,7 +123,7 @@ export const navGroups: NavGroup[] = [
         ],
       },
       {
-        to: '/backend/python',
+        to: '/backend',
         label: '后端提升',
         icon: Server,
         permission: 'code',
@@ -153,9 +153,16 @@ export function filterNavGroups(permissions: ReadonlySet<string>): NavGroup[] {
         if (item.children && item.children.length > 0) {
           const allowedChildren = item.children.filter((child) => permissions.has(child.permission));
           if (allowedChildren.length === 0) continue;
+          // 父级入口保留自身 to（如「后端提升」指向 /backend 聚合路由）；
+          // 仅当父级 to 指向某个子项路由且该子项无权限时，才回退到首个可见子项，避免死链。
+          const ownedByChild = item.children.some((child) => child.to === item.to);
+          const to =
+            ownedByChild && !allowedChildren.some((child) => child.to === item.to)
+              ? allowedChildren[0].to
+              : item.to;
           items.push({
             ...item,
-            to: allowedChildren[0].to,
+            to,
             children: allowedChildren,
           });
           continue;
